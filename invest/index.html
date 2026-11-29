@@ -287,12 +287,14 @@ let isPlaying = false;
 let currentTime = 0;
 let playDuration = 0;
 let loadedDate = null;
+const positions = new Map();  // last playback position per episode date
+let pendingSeek = null;       // position to apply once metadata loads
 
 const latest = () => episodes[0] || null;
 const selectedMeta = () => (selectedDate ? byDate.get(selectedDate) || null : null);
 
 function progressFor(meta) {
-  if (playingDate === meta.date) {
+  if (loadedDate === meta.date) {
     return { currentTime, duration: playDuration || meta.duration || 0, seekEnabled: true };
   }
   return { currentTime: 0, duration: meta.duration || 0, seekEnabled: false };
@@ -422,7 +424,7 @@ function renderMain() {
 function renderBar() {
   const bar = $("#playerbar");
   const playerMeta = selectedMeta() || (playingDate ? byDate.get(playingDate) : null);
-  const onLoaded = !!(playerMeta && playerMeta.date === playingDate);
+  const onLoaded = !!(playerMeta && playerMeta.date === loadedDate);
   const barTime = onLoaded ? currentTime : 0;
   const barDur = onLoaded ? (playDuration || playerMeta.duration || 0) : (playerMeta ? playerMeta.duration || 0 : 0);
   const max = barDur > 0 ? barDur : 0;
@@ -437,7 +439,7 @@ function renderBar() {
   }
   h += '<p class="clock" id="bar-clock">' + fmtClock(barTime) + " / " + (max > 0 ? fmtClock(max) : "--:--") + "</p>";
   h += "</div>";
-  h += '<input type="range" class="seek" id="bar-seek" aria-label="播放进度" min="0" max="' + (max || 0) + '" step="0.5" value="' + Math.min(barTime, max || 0) + '"' + (!playerMeta || max === 0 || (playingDate != null && !onLoaded) ? " disabled" : "") + ' style="background:' + seekGradient(pct) + '">';
+  h += '<input type="range" class="seek" id="bar-seek" aria-label="播放进度" min="0" max="' + (max || 0) + '" step="0.5" value="' + Math.min(barTime, max || 0) + '"' + (!playerMeta || max === 0 || !onLoaded ? " disabled" : "") + ' style="background:' + seekGradient(pct) + '">';
   h += "</div></div>";
   h += '<div class="bar-speeds" role="group" aria-label="播放速度">';
   for (const r of RATES) {
@@ -458,16 +460,48 @@ function renderBar() {
 }
 
 /* ------------------------------- playback -------------------------------- */
-function loadAndPlay(date) {
+function playAudio() {
+  const p = audio.play();
+  if (p && p.catch) {
+    p.catch(() => {
+      // The load interrupted the first request: retry once when ready.
+      const retry = () => { audio.removeEventListener("canplay", retry); audio.play().catch(() => undefined); };
+      audio.addEventListener("canplay", retry);
+    });
+  }
+}
+function loadEpisode(date, autoplay) {
   const meta = byDate.get(date);
   if (!meta) return;
   if (loadedDate !== date) {
+    if (playingDate && loadedDate) positions.set(playingDate, audio.currentTime || currentTime);
     audio.src = meta.audio;
     loadedDate = date;
+    playingDate = date;
+    // Changing src drops any queued 'pause' event, so never trust the old
+    // isPlaying across a switch: the element is paused until 'play' fires.
+    isPlaying = false;
+    playDuration = 0;
+    const pos = positions.get(date) || 0;
+    currentTime = pos;
+    pendingSeek = pos > 0 ? pos : null;
+  } else {
+    playingDate = date;
   }
-  playingDate = date;
   audio.playbackRate = playRate;
-  audio.play().catch(() => undefined);
+  if (autoplay) playAudio();
+}
+function loadAndPlay(date) {
+  loadEpisode(date, true);
+}
+function cueEpisode(date) {
+  // Selection makes the episode the player's episode: load it (paused, at
+  // its remembered position) so bar, block, clock and seek all describe the
+  // same episode the user is looking at — never a frozen 0:00 shell while a
+  // different episode keeps playing underneath.
+  if (loadedDate === date) { playingDate = date; return; }
+  if (!audio.paused) audio.pause();
+  loadEpisode(date, false);
 }
 function selectAndPlay(date) {
   selectedDate = date;
@@ -479,17 +513,22 @@ function selectAndPlay(date) {
   renderMain();
 }
 function togglePlayFor(date) {
-  if (playingDate === date && loadedDate === date) {
-    if (isPlaying) audio.pause();
-    else audio.play().catch(() => undefined);
+  if (loadedDate === date) {
+    playingDate = date;
+    // audio.paused is the ground truth; isPlaying can go stale when a src
+    // switch swallows the 'pause' event.
+    if (!audio.paused) audio.pause();
+    else playAudio();
     return;
   }
   selectAndPlay(date);
 }
 function seekTo(sec) {
   if (loadedDate == null) return;
-  audio.currentTime = sec;
+  if (audio.readyState < 1) pendingSeek = sec;
+  else audio.currentTime = sec;
   currentTime = sec;
+  if (playingDate) positions.set(playingDate, sec);
   syncProgress();
 }
 
@@ -515,7 +554,7 @@ function syncProgress() {
   // (Previously it fell back to the loaded episode's playDuration whenever a
   // different episode was selected, so the clock kept showing the old total.)
   const sel = selectedMeta() || (playingDate ? byDate.get(playingDate) : null);
-  const onLoaded = !!(sel && sel.date === playingDate);
+  const onLoaded = !!(sel && sel.date === loadedDate);
   const barTime = onLoaded ? currentTime : 0;
   const barDur = onLoaded ? (playDuration || sel.duration || 0) : (sel ? sel.duration || 0 : 0);
   const max = barDur > 0 ? barDur : 0;
@@ -550,12 +589,17 @@ function syncPlayUI() {
   }
 }
 
-audio.addEventListener("timeupdate", () => { currentTime = audio.currentTime; syncProgress(); });
-audio.addEventListener("loadedmetadata", () => { playDuration = audio.duration || 0; syncProgress(); });
+audio.addEventListener("timeupdate", () => { currentTime = audio.currentTime; if (playingDate) positions.set(playingDate, currentTime); syncProgress(); });
+audio.addEventListener("loadedmetadata", () => {
+  playDuration = audio.duration || 0;
+  if (pendingSeek != null) { audio.currentTime = pendingSeek; currentTime = pendingSeek; pendingSeek = null; }
+  syncProgress();
+});
 audio.addEventListener("play", () => { isPlaying = true; syncPlayUI(); });
-audio.addEventListener("pause", () => { isPlaying = false; syncPlayUI(); });
+audio.addEventListener("pause", () => { isPlaying = false; if (playingDate) positions.set(playingDate, audio.currentTime); syncPlayUI(); });
 audio.addEventListener("ended", () => {
   isPlaying = false;
+  if (playingDate) positions.set(playingDate, 0);
   syncPlayUI();
   // Autoplay: roll straight into the next (older) episode.
   const idx = episodes.findIndex((e) => e.date === playingDate);
@@ -570,6 +614,7 @@ function selectDate(date, scroll) {
   const d = parseDate(date);
   calYear = d.getFullYear();
   calMonth = d.getMonth();
+  cueEpisode(date);
   renderMain();
   if (scroll) {
     requestAnimationFrame(() => {
