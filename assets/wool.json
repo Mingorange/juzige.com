@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "items": [
     {
       "amt": "4000",
@@ -8,7 +8,7 @@
       "url": "https://kiroween.devpost.com/resources",
       "due": "申请截止 12 月 2 日 04:00",
       "deadline": "2026-12-02",
-      "desc": "Devpost 提交申请领 4000 credits（需身份核验，审核约 48 小时）；12 月 4 日前兑换，可用到 12 月 31 日。11 月 29 日核验 · Devpost 官方"
+      "desc": "Devpost 提交申请领 4000 credits（需身份核验，审核约 48 小时）；12 月 4 日前兑换，可用到 12 月 31 日。11 月 30 日核验 · Devpost 官方"
     },
     {
       "amt": "$10",
@@ -17,7 +17,7 @@
       "url": "https://oneaiapikey.com/about",
       "due": "不绑卡 · 无截止日期",
       "deadline": "2027-12-31",
-      "desc": "一把 key 通吃 Claude / GPT / DeepSeek 等 47 个模型，新账号送 $10 额度，另有 47 个免费模型每天 100 次请求。11 月 29 日核验 · 官网"
+      "desc": "一把 key 通吃 Claude / GPT / DeepSeek 等 47 个模型，新账号送 $10 额度，另有 47 个免费模型每天 100 次请求。11 月 30 日核验 · 官网"
     },
     {
       "amt": "¥0",
@@ -26,7 +26,7 @@
       "url": "https://platform.sensenova.cn/token-plan",
       "due": "公测期免费 · 限时放量",
       "deadline": "2026-12-31",
-      "desc": "商汤官方大模型平台公测期完全免费，SenseNova 6.8 Flash 等模型 ¥0/月，兼容 OpenAI 接口；需大陆手机号实名。11 月 29 日核验 · 商汤官方"
+      "desc": "商汤官方大模型平台公测期完全免费，SenseNova 6.8 Flash 等模型 ¥0/月，兼容 OpenAI 接口；需大陆手机号实名。11 月 30 日核验 · 商汤官方"
     },
     {
       "amt": "$25",
@@ -35,7 +35,7 @@
       "url": "https://opengame.io",
       "due": "先到先得 · 12 月 18 日结束",
       "deadline": "2026-12-18",
-      "desc": "图片 / 视频 / 音频 / 3D 生成都能花，橘子哥 11 月 24 日实测到账。11 月 25 日核验 · OpenGame 官方"
+      "desc": "图片 / 视频 / 音频 / 3D 生成都能花，橘子哥 11 月 24 日实测到账。11 月 30 日核验 · OpenGame 官方"
     },
     {
       "amt": "免费",
@@ -44,16 +44,16 @@
       "url": "https://ghw.mlh.io/events",
       "due": "12 月 4 日–10 日",
       "deadline": "2026-12-10",
-      "desc": "线上开源挑战周，全程免费参加，完成挑战赢数字 / 实体周边。11 月 29 日核验 · MLH 官方"
+      "desc": "线上开源挑战周，全程免费参加，完成挑战赢数字 / 实体周边。11 月 30 日核验 · MLH 官方"
     },
     {
       "amt": "10亿",
       "title": "混元 Token · 小程序成长计划（二期）",
       "cta": "去领取 →",
       "url": "https://developers.weixin.qq.com/miniprogram/dev/wxcloudservice/wxcloud/billing/ai-inspire-plan.html",
-      "due": "报名截止 12 月 31 日",
+      "due": "二期至 12 月 31 日",
       "deadline": "2026-12-31",
-      "desc": "10 亿混元 Token＋10 万张生图＋6 个月云开发环境，小程序开发者免费领（限小程序内用）；已有环境改领 120 元代金券。11 月 29 日核验 · 微信开放文档"
+      "desc": "10 亿混元 Token＋10 万张生图＋6 个月云开发环境，小程序开发者免费领（限小程序内用）；已有环境改领 120 元代金券。11 月 30 日核验 · 微信开放文档"
     }
   ]
 }
