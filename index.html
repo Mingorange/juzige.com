@@ -176,28 +176,28 @@
   <!-- 橘子精选 · 每日 Agent 案例 -->
   <section class="picks" id="panel-picks" aria-label="橘子精选" data-src="assets/picks.json">
     <div class="picks-head">
-      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 1 日</span></div>
+      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 2 日</span></div>
       <p class="picks-sub">真实 Agent 案例 · 提示词拿走就能用</p>
     </div>
 
     <div class="pick" data-i="0">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">01</span>
-        <span class="pick-main"><span class="pick-name">3 个月用 Agent 造出 24 个 App，其中一个每天 500 人在用</span></span>
+        <span class="pick-main"><span class="pick-name">销售团队的自动获客引擎：1,500 封邮件换来 29 家企业客户</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">做产品 · Replit Agent</span> · 24 个 App / 3 个月</p>
-        <p class="pick-intro">一位评测者用 Replit Agent 在 3 个月里做了 24 个 App、12 个上线，其中一个 SaaS 日活约 500 人，跑在每月 15 美元的档位上；其中一个客户反馈工具是在客户通话进行中当场做出来的。</p>
+        <p class="pick-bmeta"><span class="pick-cat">搞钱 · N8N + LEMLIST</span> · 29 家新客户</p>
+        <p class="pick-intro">一个销售团队用 n8n、Lemlist、CRM 和 Claude 搭了一条自动获客流水线：每 6 小时扫招聘网站，找正在招市场运营、增长类岗位的公司，Claude 按目标客户画像打分，合格的推进 CRM，再由 Lemlist 找到决策人、写个性化邮件，按对方时区发出。共发 1,500 封邮件，收到 50 封回复，约到 10 场演示，拿下 29 家企业客户。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">我需要一个小型网页应用，用于[具体需求，例如在客户通话期间收集反馈]。先做出可用的第一版，包含[关键功能，例如一份简单表单、一份回复列表和一个可分享的链接]，并部署好让我能在浏览器里打开。完成标准是：我能用线上链接从头到尾走完一遍，并且你列出所有不确定是否正常工作的部分。用几个样本用例测试所有排序、筛选或计算逻辑，并把结果展示给我。</pre>
+        <pre class="pick-prompt">帮我搭建一个 n8n 工作流，在我的目标公司里找外联机会。它应该检查[目标公司列表]里与[能说明对方需要我产品的岗位或信号]相关的新招聘信息，在[CRM 或客户资料工具]里找到合适的联系人，再用 AI 步骤写一封简短的个性化邮件，引用这条招聘信息。把草稿发到[Slack 频道或 Google 表格]给我审批，不要自动发任何邮件；每天早上我能审一批草稿，就算完成。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/build-client-apps-and-saas-tools-with-an-agent" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/automate-enterprise-prospecting-and-outreach" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">I need a small web app for [specific need, e.g. collecting client feedback during a call]. Build a working first version with [key features, e.g. a simple form, a list of responses, and a shareable link], and deploy it so I can open it in a browser. You&#x27;re done when I can use the live link end to end and you&#x27;ve listed anything you&#x27;re unsure works correctly. Test any sorting, filtering or calculation logic with a few sample cases and show me the results.</pre>
+          <pre class="pick-prompt pick-prompt-en">Help me build an n8n workflow that finds outreach opportunities at my target companies. It should check [list of target companies] for new job postings related to [role or signal that suggests need for my product], look up the right contact in [CRM or enrichment tool], and use an AI step to draft a short personalized email referencing the posting. Send the drafts to [Slack channel or Google Sheet] for my approval and do not send any emails automatically; the job is done when I can review a batch of drafts each morning.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -205,21 +205,21 @@
     <div class="pick" data-i="1">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">02</span>
-        <span class="pick-main"><span class="pick-name">写稿、配图、发社媒，一条流水线全包了</span></span>
+        <span class="pick-main"><span class="pick-name">补货下单、投广告都交给 Agent：30 天卖出 $170,000</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">内容创作 · Replit Agent v2 + Make</span> · 端到端打通 / 一次测试跑通</p>
-        <p class="pick-intro">作者用 Replit Agent v2 搭了一个应用：输入主题，调 Claude API 写文章、发到 WordPress，再用 fal.ai 配图、通过 Make 自动发社媒；补上缺失的鉴权头后，端到端测试一次跑通。</p>
+        <p class="pick-bmeta"><span class="pick-cat">搞钱 · REPLIT AGENT</span> · $170,000 / 30 天</p>
+        <p class="pick-intro">一家教育电子产品生意，老板只用大白话告诉 Replit Agent 要买什么，浏览器子代理就在隔离会话里比价、装车，停在结账页不动；老板批准后才用 Stripe Link 付款。广告方面 Agent 写文案、做图、定预算、装转化追踪，同样先给人看方案。30 天销售额 $170,000，广告回报 4 倍。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">帮我做一个应用，能围绕[主题或细分领域]生成[文章类型，例如博客文章]，为每篇配一张匹配的图片，并提供一个受密钥保护的已授权 API 接口。再给我一个可接 webhook 的输出，以便我连到 Make，让它发布到[社交平台]。完成标准是：我能通过一次测试请求触发一篇文章，并看到返回的文章正文、图片链接和一篇社媒草稿。在任何内容真正发布到社交账号之前，先停下来给我看。</pre>
+        <pre class="pick-prompt">我经营一家[业务类型，例如小型电子产品店]。帮我调研[需要补货的商品]的供应商，列一份带价格、运费、到货时间和总价的短名单（数量为[数量]）。再起草一份 Google Ads 投放计划，包括关键词、广告文案和每天[金额]的预算。不要买任何东西、也不要上线任何广告。先把确切的订单或广告设置拿给我审批。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/automate-article-creation-and-social-posting" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/buy-business-supplies-and-launch-ad-campaigns" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Build me an app that generates [type of article, e.g. blog posts] on [topic or niche], creates a matching image for each one, and exposes an authorized API endpoint protected by a secret key. Then give me a webhook-ready output so I can connect it to Make and have it post to [social platforms]. You&#x27;re done when I can trigger one article from a test request and see the article text, image URL and a draft social post returned. Pause and show me before anything is actually published to a social account.</pre>
+          <pre class="pick-prompt pick-prompt-en">I run a [type of business, e.g. small electronics shop]. Research suppliers for [items I need to restock] and put together a shortlist with prices, shipping times and total cost for [quantity]. Then draft a Google Ads campaign plan with keywords, ad copy and a daily budget of [amount]. Do not buy anything or launch any campaign. Pause and show me the exact order or ad setup for my approval first.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -227,21 +227,21 @@
     <div class="pick" data-i="2">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">03</span>
-        <span class="pick-main"><span class="pick-name">一句话，让 Claude 订好全家两周行程的机票酒店</span></span>
+        <span class="pick-main"><span class="pick-name">全站 SEO 一条龙：12 个月 8.9 万点击、700 万曝光</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">家庭出行 · Claude</span> · 两周多地家庭行程 / 语音下单</p>
-        <p class="pick-intro">发帖人称，用语音告诉 Claude 出行需求，它能通过连接器搜索并预订机票酒店；有评论者接上 Ryanair 和 Booking.com 连接器后，让它规划了一趟两周多地的家庭行程。原帖没有给出具体的省钱数字，评论者提醒付款前务必人工批准。</p>
+        <p class="pick-bmeta"><span class="pick-cat">内容创作 · CLAUDE CODE</span> · 8.9 万点击 / 12 个月</p>
+        <p class="pick-intro">一位独立运营者每周花 15–20 小时做 SEO，索性搭了端到端系统：先爬自己网站抓品牌语调，再做关键词与竞品缺口研究，写带内链的文章，生成配图和信息图，最后经 API 发到 Next.js CMS。一个站 12 个月拿到 8.9 万点击、700 万曝光，日均 400+ 点击，平均排名 11，转化 1–2%，全靠自然流量。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">我计划带家人去[目的地]旅行，从[出发城市]出发，共[人数]人，大约在[日期]出发、[日期]返回。在[航空公司网站或订票网站]上搜索价格合理的最便宜机票，以及[景点或区域]附近每晚[预算]以下的酒店，每种至少比较三个选项，按总价、耗时和退改条款对比。不要输入支付信息，也不要完成任何预订；在结账页停下，把你推荐的机票和酒店连同完整价格明细展示给我，等我批准后再买。</pre>
+        <pre class="pick-prompt">针对我的网站[网址或项目路径]，爬取页面内容，研究[主题或细分领域]的关键词与竞品缺口，拟一份[数量]篇文章的清单。随后把批准的文章逐篇写好，带上指向已有页面的内链，并为每篇配一张图的建议。把它们存为[CMS 或文件夹]里的草稿，没有先给我看过，不要直接发布上线。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/find-and-book-cheaper-flights-and-hotels-for-a-family-trip" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/automate-the-full-seo-workflow-from-crawl-to-cms-publish" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">I&#x27;m planning a family trip to [destination] from [departure city] for [number] travelers, leaving around [dates] and returning around [dates]. Search [airline sites or booking sites] for the cheapest sensible flights and for hotels under [budget per night] near [area or attraction], and compare at least three options of each by total price, travel time, and cancellation terms. Do not enter payment details or complete any booking; stop at the checkout page and show me your recommended flight and hotel with the full price breakdown so I can approve before anything is purchased.</pre>
+          <pre class="pick-prompt pick-prompt-en">For my site at [URL or project path], crawl the pages, research keywords and competitor gaps for [topic or niche], and propose a list of [number] articles. Then draft each approved article with internal links to existing pages and suggest an image for each. Save them as drafts in [CMS or folder] and do not publish anything live without showing me first.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -249,21 +249,21 @@
     <div class="pick" data-i="3">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">04</span>
-        <span class="pick-main"><span class="pick-name">请一个 Agent 图书管理员，收拾你那堆乱文件夹</span></span>
+        <span class="pick-main"><span class="pick-name">社媒发帖先备好、批了再定时发：跨平台轮播帖也能跑</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">知识管理 · Claude Code</span> · 先盘点再出计划 / 批了才动手</p>
-        <p class="pick-intro">作者把 Claude Code 指向一个杂乱文件夹：先只盘点、不做任何改动，标出疑似重复和相关成组的文件；再让它写清理计划，人逐条调整后，才允许小批量执行。</p>
+        <p class="pick-bmeta"><span class="pick-cat">内容创作 · LINDY</span> · 批后才发 · 跨平台轮播</p>
+        <p class="pick-intro">用免费的 PostDovo MCP 接 Claude、ChatGPT 等 Agent：Agent 备好文案和轮播图，人批完再定时发到各平台。轻量做法是帖子先存 Google Sheets，n8n 流水线负责发；每条轮播打包成编号图片加文案，人始终保留最终批准权。瓶颈不在 Agent，在平台限制：Meta Business Suite 最多排 30 条，免费替代品每频道 10 条或每月 50 条。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">查看文件夹[杂乱文件夹或笔记的路径]，比较相关文件，找出重复内容、重复素材和同一文档的不同版本，标明版本之间哪里不同。然后写一份重组方案，列出你建议的每一次重命名、移动和删除。在我审阅并批准方案之前，不要重命名、移动或删除任何东西。</pre>
+        <pre class="pick-prompt">每[天/周]为[品牌]在[平台]上准备[数量]条社媒帖子，合适的地方做成轮播图，内容基于[主题或内容来源]。把草稿发给我审批。只定时发布我批准的，没有我的签字，什么都不要发。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/organize-messy-folders-and-notes-with-an-agent-librarian" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/prepare-and-schedule-approved-social-media-posts-with-an-age" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Look through the folder [path to messy folder or notes] and compare related files to find duplicates, repeated material and different versions of the same document, showing where the versions diverge. Then write a proposed reorganization plan listing every rename, move and deletion you suggest. Do not rename, move or delete anything until I have reviewed the plan and approved it.</pre>
+          <pre class="pick-prompt pick-prompt-en">Every [day/week], prepare [number] social posts for [brand] on [platforms], including carousels where useful, based on [topics or content source]. Send the drafts to me for approval. Only schedule the ones I approve, and never publish anything without my sign-off.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -271,21 +271,21 @@
     <div class="pick" data-i="4">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">05</span>
-        <span class="pick-main"><span class="pick-name">一个叫 Red 的个人助理：邮箱、日历、报销、约会全接管</span></span>
+        <span class="pick-main"><span class="pick-name">商务出行一句话订齐：机票、酒店和租车</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">生活效率 · Microsoft Scout</span> · 15 分钟心跳 / 先学 5 年习惯</p>
-        <p class="pick-intro">用户让名叫 Red 的 Microsoft Scout 助手先学习他 5 年的邮件、日历和开会习惯，再小任务试运行，几天后交出邮箱全权；它每 15 分钟心跳一次，现在管收件箱、报销、理发预约、电车充电规划和每月经营复盘 Deck。</p>
+        <p class="pick-bmeta"><span class="pick-cat">生活效率 · CLAUDE</span> · 一句话订齐三件套</p>
+        <p class="pick-intro">Otto 以 MCP 接入 Claude 或 ChatGPT，授权后用大白话说行程，Agent 查实时库存给选项；第一次订票录入个人资料与支付方式，明确确认后才扣款；之后用默认卡，仍需每次确认。它还会监控航班、执行公司差旅政策。注意：这是厂商博客稿，没有真实客户数据；价格监控只覆盖可退机票与可退酒店价。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">担任我的私人助理。每个工作日早上，先过一遍我的收件箱，给我一份简短清单：哪些需要回复、哪些可以等、哪些是垃圾。然后查看我[本周]的日历，为[我需要安排的任务或会议]推荐时间段，并把找到的收据收集成一份费用清单，记入[费用系统或表格]。在发送或确认任何回复、日历邀请、费用提交或预订之前，先停下来给我看；等我拿到早间摘要和一份待批草稿清单后就停下。</pre>
+        <pre class="pick-prompt">我需要订一次商务出行：从[出发地]到[目的地]，[日期]出发、[日期]返回，酒店要靠近[开会地点]，如果合适再加一辆租车。我的偏好是[航空公司、座位、酒店档次、预算]。机票、酒店、租车各给我 2 到 3 个带价格与退改政策的选项，然后停下来等我确认再订。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/run-a-personal-agent-for-email-calendar-expenses-and-appoint" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/book-business-flights-hotels-and-cars-from-claude-or-chatgpt" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Act as my personal assistant. Each weekday morning, go through my inbox and give me a short list of what needs a reply, what can wait, and what is junk. Then check my calendar for [this week] and propose slots for [tasks or meetings I need to schedule], and collect any receipts you find into an expense list for [expense system or spreadsheet]. Pause and show me any reply, calendar invite, expense submission, or booking before you send or confirm it, and stop once I have the morning summary and a list of drafts waiting for approval.</pre>
+          <pre class="pick-prompt pick-prompt-en">I need to book a business trip: [origin] to [destination], leaving [date] and returning [date], with a hotel near [meeting location] and a rental car if it makes sense. My preferences are [airline, seat, hotel tier, budget]. Give me 2 or 3 options for each part with prices and policies, then pause and ask me to confirm before booking anything.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -561,7 +561,7 @@
 </script>
 <script>
 (function(){
-  var PICKS = [{"name": "3 个月用 Agent 造出 24 个 App，其中一个每天 500 人在用", "intro": "一位评测者用 Replit Agent 在 3 个月里做了 24 个 App、12 个上线，其中一个 SaaS 日活约 500 人，跑在每月 15 美元的档位上；其中一个客户反馈工具是在客户通话进行中当场做出来的。", "prompt": "我需要一个小型网页应用，用于[具体需求，例如在客户通话期间收集反馈]。先做出可用的第一版，包含[关键功能，例如一份简单表单、一份回复列表和一个可分享的链接]，并部署好让我能在浏览器里打开。完成标准是：我能用线上链接从头到尾走完一遍，并且你列出所有不确定是否正常工作的部分。用几个样本用例测试所有排序、筛选或计算逻辑，并把结果展示给我。", "promptEn": "I need a small web app for [specific need, e.g. collecting client feedback during a call]. Build a working first version with [key features, e.g. a simple form, a list of responses, and a shareable link], and deploy it so I can open it in a browser. You're done when I can use the live link end to end and you've listed anything you're unsure works correctly. Test any sorting, filtering or calculation logic with a few sample cases and show me the results.", "url": "https://agentusecases.ai/use-case/build-client-apps-and-saas-tools-with-an-agent"}, {"name": "写稿、配图、发社媒，一条流水线全包了", "intro": "作者用 Replit Agent v2 搭了一个应用：输入主题，调 Claude API 写文章、发到 WordPress，再用 fal.ai 配图、通过 Make 自动发社媒；补上缺失的鉴权头后，端到端测试一次跑通。", "prompt": "帮我做一个应用，能围绕[主题或细分领域]生成[文章类型，例如博客文章]，为每篇配一张匹配的图片，并提供一个受密钥保护的已授权 API 接口。再给我一个可接 webhook 的输出，以便我连到 Make，让它发布到[社交平台]。完成标准是：我能通过一次测试请求触发一篇文章，并看到返回的文章正文、图片链接和一篇社媒草稿。在任何内容真正发布到社交账号之前，先停下来给我看。", "promptEn": "Build me an app that generates [type of article, e.g. blog posts] on [topic or niche], creates a matching image for each one, and exposes an authorized API endpoint protected by a secret key. Then give me a webhook-ready output so I can connect it to Make and have it post to [social platforms]. You're done when I can trigger one article from a test request and see the article text, image URL and a draft social post returned. Pause and show me before anything is actually published to a social account.", "url": "https://agentusecases.ai/use-case/automate-article-creation-and-social-posting"}, {"name": "一句话，让 Claude 订好全家两周行程的机票酒店", "intro": "发帖人称，用语音告诉 Claude 出行需求，它能通过连接器搜索并预订机票酒店；有评论者接上 Ryanair 和 Booking.com 连接器后，让它规划了一趟两周多地的家庭行程。原帖没有给出具体的省钱数字，评论者提醒付款前务必人工批准。", "prompt": "我计划带家人去[目的地]旅行，从[出发城市]出发，共[人数]人，大约在[日期]出发、[日期]返回。在[航空公司网站或订票网站]上搜索价格合理的最便宜机票，以及[景点或区域]附近每晚[预算]以下的酒店，每种至少比较三个选项，按总价、耗时和退改条款对比。不要输入支付信息，也不要完成任何预订；在结账页停下，把你推荐的机票和酒店连同完整价格明细展示给我，等我批准后再买。", "promptEn": "I'm planning a family trip to [destination] from [departure city] for [number] travelers, leaving around [dates] and returning around [dates]. Search [airline sites or booking sites] for the cheapest sensible flights and for hotels under [budget per night] near [area or attraction], and compare at least three options of each by total price, travel time, and cancellation terms. Do not enter payment details or complete any booking; stop at the checkout page and show me your recommended flight and hotel with the full price breakdown so I can approve before anything is purchased.", "url": "https://agentusecases.ai/use-case/find-and-book-cheaper-flights-and-hotels-for-a-family-trip"}, {"name": "请一个 Agent 图书管理员，收拾你那堆乱文件夹", "intro": "作者把 Claude Code 指向一个杂乱文件夹：先只盘点、不做任何改动，标出疑似重复和相关成组的文件；再让它写清理计划，人逐条调整后，才允许小批量执行。", "prompt": "查看文件夹[杂乱文件夹或笔记的路径]，比较相关文件，找出重复内容、重复素材和同一文档的不同版本，标明版本之间哪里不同。然后写一份重组方案，列出你建议的每一次重命名、移动和删除。在我审阅并批准方案之前，不要重命名、移动或删除任何东西。", "promptEn": "Look through the folder [path to messy folder or notes] and compare related files to find duplicates, repeated material and different versions of the same document, showing where the versions diverge. Then write a proposed reorganization plan listing every rename, move and deletion you suggest. Do not rename, move or delete anything until I have reviewed the plan and approved it.", "url": "https://agentusecases.ai/use-case/organize-messy-folders-and-notes-with-an-agent-librarian"}, {"name": "一个叫 Red 的个人助理：邮箱、日历、报销、约会全接管", "intro": "用户让名叫 Red 的 Microsoft Scout 助手先学习他 5 年的邮件、日历和开会习惯，再小任务试运行，几天后交出邮箱全权；它每 15 分钟心跳一次，现在管收件箱、报销、理发预约、电车充电规划和每月经营复盘 Deck。", "prompt": "担任我的私人助理。每个工作日早上，先过一遍我的收件箱，给我一份简短清单：哪些需要回复、哪些可以等、哪些是垃圾。然后查看我[本周]的日历，为[我需要安排的任务或会议]推荐时间段，并把找到的收据收集成一份费用清单，记入[费用系统或表格]。在发送或确认任何回复、日历邀请、费用提交或预订之前，先停下来给我看；等我拿到早间摘要和一份待批草稿清单后就停下。", "promptEn": "Act as my personal assistant. Each weekday morning, go through my inbox and give me a short list of what needs a reply, what can wait, and what is junk. Then check my calendar for [this week] and propose slots for [tasks or meetings I need to schedule], and collect any receipts you find into an expense list for [expense system or spreadsheet]. Pause and show me any reply, calendar invite, expense submission, or booking before you send or confirm it, and stop once I have the morning summary and a list of drafts waiting for approval.", "url": "https://agentusecases.ai/use-case/run-a-personal-agent-for-email-calendar-expenses-and-appoint"}];
+  var PICKS = [{"name": "销售团队的自动获客引擎：1,500 封邮件换来 29 家企业客户", "intro": "一个销售团队用 n8n、Lemlist、CRM 和 Claude 搭了一条自动获客流水线：每 6 小时扫招聘网站，找正在招市场运营、增长类岗位的公司，Claude 按目标客户画像打分，合格的推进 CRM，再由 Lemlist 找到决策人、写个性化邮件，按对方时区发出。共发 1,500 封邮件，收到 50 封回复，约到 10 场演示，拿下 29 家企业客户。", "prompt": "帮我搭建一个 n8n 工作流，在我的目标公司里找外联机会。它应该检查[目标公司列表]里与[能说明对方需要我产品的岗位或信号]相关的新招聘信息，在[CRM 或客户资料工具]里找到合适的联系人，再用 AI 步骤写一封简短的个性化邮件，引用这条招聘信息。把草稿发到[Slack 频道或 Google 表格]给我审批，不要自动发任何邮件；每天早上我能审一批草稿，就算完成。", "promptEn": "Help me build an n8n workflow that finds outreach opportunities at my target companies. It should check [list of target companies] for new job postings related to [role or signal that suggests need for my product], look up the right contact in [CRM or enrichment tool], and use an AI step to draft a short personalized email referencing the posting. Send the drafts to [Slack channel or Google Sheet] for my approval and do not send any emails automatically; the job is done when I can review a batch of drafts each morning.", "url": "https://agentusecases.ai/use-case/automate-enterprise-prospecting-and-outreach"}, {"name": "补货下单、投广告都交给 Agent：30 天卖出 $170,000", "intro": "一家教育电子产品生意，老板只用大白话告诉 Replit Agent 要买什么，浏览器子代理就在隔离会话里比价、装车，停在结账页不动；老板批准后才用 Stripe Link 付款。广告方面 Agent 写文案、做图、定预算、装转化追踪，同样先给人看方案。30 天销售额 $170,000，广告回报 4 倍。", "prompt": "我经营一家[业务类型，例如小型电子产品店]。帮我调研[需要补货的商品]的供应商，列一份带价格、运费、到货时间和总价的短名单（数量为[数量]）。再起草一份 Google Ads 投放计划，包括关键词、广告文案和每天[金额]的预算。不要买任何东西、也不要上线任何广告。先把确切的订单或广告设置拿给我审批。", "promptEn": "I run a [type of business, e.g. small electronics shop]. Research suppliers for [items I need to restock] and put together a shortlist with prices, shipping times and total cost for [quantity]. Then draft a Google Ads campaign plan with keywords, ad copy and a daily budget of [amount]. Do not buy anything or launch any campaign. Pause and show me the exact order or ad setup for my approval first.", "url": "https://agentusecases.ai/use-case/buy-business-supplies-and-launch-ad-campaigns"}, {"name": "全站 SEO 一条龙：12 个月 8.9 万点击、700 万曝光", "intro": "一位独立运营者每周花 15–20 小时做 SEO，索性搭了端到端系统：先爬自己网站抓品牌语调，再做关键词与竞品缺口研究，写带内链的文章，生成配图和信息图，最后经 API 发到 Next.js CMS。一个站 12 个月拿到 8.9 万点击、700 万曝光，日均 400+ 点击，平均排名 11，转化 1–2%，全靠自然流量。", "prompt": "针对我的网站[网址或项目路径]，爬取页面内容，研究[主题或细分领域]的关键词与竞品缺口，拟一份[数量]篇文章的清单。随后把批准的文章逐篇写好，带上指向已有页面的内链，并为每篇配一张图的建议。把它们存为[CMS 或文件夹]里的草稿，没有先给我看过，不要直接发布上线。", "promptEn": "For my site at [URL or project path], crawl the pages, research keywords and competitor gaps for [topic or niche], and propose a list of [number] articles. Then draft each approved article with internal links to existing pages and suggest an image for each. Save them as drafts in [CMS or folder] and do not publish anything live without showing me first.", "url": "https://agentusecases.ai/use-case/automate-the-full-seo-workflow-from-crawl-to-cms-publish"}, {"name": "社媒发帖先备好、批了再定时发：跨平台轮播帖也能跑", "intro": "用免费的 PostDovo MCP 接 Claude、ChatGPT 等 Agent：Agent 备好文案和轮播图，人批完再定时发到各平台。轻量做法是帖子先存 Google Sheets，n8n 流水线负责发；每条轮播打包成编号图片加文案，人始终保留最终批准权。瓶颈不在 Agent，在平台限制：Meta Business Suite 最多排 30 条，免费替代品每频道 10 条或每月 50 条。", "prompt": "每[天/周]为[品牌]在[平台]上准备[数量]条社媒帖子，合适的地方做成轮播图，内容基于[主题或内容来源]。把草稿发给我审批。只定时发布我批准的，没有我的签字，什么都不要发。", "promptEn": "Every [day/week], prepare [number] social posts for [brand] on [platforms], including carousels where useful, based on [topics or content source]. Send the drafts to me for approval. Only schedule the ones I approve, and never publish anything without my sign-off.", "url": "https://agentusecases.ai/use-case/prepare-and-schedule-approved-social-media-posts-with-an-age"}, {"name": "商务出行一句话订齐：机票、酒店和租车", "intro": "Otto 以 MCP 接入 Claude 或 ChatGPT，授权后用大白话说行程，Agent 查实时库存给选项；第一次订票录入个人资料与支付方式，明确确认后才扣款；之后用默认卡，仍需每次确认。它还会监控航班、执行公司差旅政策。注意：这是厂商博客稿，没有真实客户数据；价格监控只覆盖可退机票与可退酒店价。", "prompt": "我需要订一次商务出行：从[出发地]到[目的地]，[日期]出发、[日期]返回，酒店要靠近[开会地点]，如果合适再加一辆租车。我的偏好是[航空公司、座位、酒店档次、预算]。机票、酒店、租车各给我 2 到 3 个带价格与退改政策的选项，然后停下来等我确认再订。", "promptEn": "I need to book a business trip: [origin] to [destination], leaving [date] and returning [date], with a hotel near [meeting location] and a rental car if it makes sense. My preferences are [airline, seat, hotel tier, budget]. Give me 2 or 3 options for each part with prices and policies, then pause and ask me to confirm before booking anything.", "url": "https://agentusecases.ai/use-case/book-business-flights-hotels-and-cars-from-claude-or-chatgpt"}];
   (function(){
     var secEl = document.querySelector('.picks[data-src]');
     if (!secEl || !secEl.getAttribute('data-src') || !window.fetch) return;
