@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "items": [
     {
-      "cat": "搞钱 · N8N + LEMLIST",
-      "chip": "29 家新客户",
-      "intro": "一个销售团队用 n8n、Lemlist、CRM 和 Claude 搭了一条自动获客流水线：每 6 小时扫招聘网站，找正在招市场运营、增长类岗位的公司，Claude 按目标客户画像打分，合格的推进 CRM，再由 Lemlist 找到决策人、写个性化邮件，按对方时区发出。共发 1,500 封邮件，收到 50 封回复，约到 10 场演示，拿下 29 家企业客户。",
-      "name": "销售团队的自动获客引擎：1,500 封邮件换来 29 家企业客户",
+      "cat": "内容创作 · OPENCLAW",
+      "chip": "收藏率 3.7% / 47k 播放",
+      "intro": "一位创作者为 13 个自媒体平台各配了一个 OpenClaw Agent：每晚错峰复盘，各 Agent 抓取本平台数据、对比竞品和历史表现后自己改写 Playbook，另有一个统筹 Agent 每天汇总全网热点编成夜间简报。结果：一篇知乎文章收藏率 3.7%，约为平台均值 1–2% 的近 3 倍；一条视频 3 天播放 4.7 万、涨粉 300+；一篇掘金文章在热门榜上待了 9 天。",
+      "name": "11 个 Agent 分管 13 个平台，内容自己越做越准",
       "no": 1,
-      "promptEn": "Help me build an n8n workflow that finds outreach opportunities at my target companies. It should check [list of target companies] for new job postings related to [role or signal that suggests need for my product], look up the right contact in [CRM or enrichment tool], and use an AI step to draft a short personalized email referencing the posting. Send the drafts to [Slack channel or Google Sheet] for my approval and do not send any emails automatically; the job is done when I can review a batch of drafts each morning.",
-      "promptZh": "帮我搭建一个 n8n 工作流，在我的目标公司里找外联机会。它应该检查[目标公司列表]里与[能说明对方需要我产品的岗位或信号]相关的新招聘信息，在[CRM 或客户资料工具]里找到合适的联系人，再用 AI 步骤写一封简短的个性化邮件，引用这条招聘信息。把草稿发到[Slack 频道或 Google 表格]给我审批，不要自动发任何邮件；每天早上我能审一批草稿，就算完成。",
-      "url": "https://agentusecases.ai/use-case/automate-enterprise-prospecting-and-outreach"
+      "promptEn": "Help me run content for [platforms, e.g. Instagram, TikTok, Xiaohongshu] in the [niche] space. Set up separate agents for collecting performance data, analysing [number] competitor accounts [names or links], and suggesting content strategy changes each week. Finish with a weekly summary I can read in five minutes, and do not publish anything without my approval.",
+      "promptZh": "帮我在 [平台，如 Instagram、TikTok、小红书] 上运营 [细分领域] 的内容。分别设立 Agent 负责收集表现数据、分析 [数量] 个竞品账号 [名称或链接]，并每周给出内容策略调整建议。最后给我一份 5 分钟能读完的每周总结，没有我的批准不要发布任何内容。",
+      "url": "https://agentusecases.ai/use-case/run-content-across-13-platforms-with-11-agents"
     },
     {
-      "cat": "搞钱 · REPLIT AGENT",
-      "chip": "$170,000 / 30 天",
-      "intro": "一家教育电子产品生意，老板只用大白话告诉 Replit Agent 要买什么，浏览器子代理就在隔离会话里比价、装车，停在结账页不动；老板批准后才用 Stripe Link 付款。广告方面 Agent 写文案、做图、定预算、装转化追踪，同样先给人看方案。30 天销售额 $170,000，广告回报 4 倍。",
-      "name": "补货下单、投广告都交给 Agent：30 天卖出 $170,000",
+      "cat": "搞钱 · CLAUDE COWORK",
+      "chip": "$0 / 23 个赏金",
+      "intro": "作者搭了一个 Agent，每天扫描 GitHub 和赏金平台，判断每个赏金的真实性与回报，做任务、提交成果、跟进回访。第一天就评估了 23 个赏金，修了一个 Bug 并提交了 PR，还写了三篇文章。但一周收入是 0 美元：23 个里 4 个是骗局，其中一个合并且了 PR 却从不付款；KYC 卡住了交易所开户，OAuth 和验证码又让三篇文章一篇都没发出去。教训：先查仓库的付款历史，几十个已关闭 PR 却零合并就是红旗。",
+      "name": "让 Agent 去加密赏金平台「打工」一周，结果收入 0 美元",
       "no": 2,
-      "promptEn": "I run a [type of business, e.g. small electronics shop]. Research suppliers for [items I need to restock] and put together a shortlist with prices, shipping times and total cost for [quantity]. Then draft a Google Ads campaign plan with keywords, ad copy and a daily budget of [amount]. Do not buy anything or launch any campaign. Pause and show me the exact order or ad setup for my approval first.",
-      "promptZh": "我经营一家[业务类型，例如小型电子产品店]。帮我调研[需要补货的商品]的供应商，列一份带价格、运费、到货时间和总价的短名单（数量为[数量]）。再起草一份 Google Ads 投放计划，包括关键词、广告文案和每天[金额]的预算。不要买任何东西、也不要上线任何广告。先把确切的订单或广告设置拿给我审批。",
-      "url": "https://agentusecases.ai/use-case/buy-business-supplies-and-launch-ad-campaigns"
+      "promptEn": "Scan GitHub issues and bounty platforms for open bounties in [area, e.g. Python or smart contracts] and evaluate each one for legitimacy: check who posted it, whether payouts have happened before, and whether the terms are clear. Give me a ranked list of the top [number] with the red flags for each. Do not submit any work, sign up, or connect a wallet until I review the list and approve.",
+      "promptZh": "扫描 GitHub issues 和赏金平台上 [领域，如 Python 或智能合约] 的公开赏金，逐个评估真实性：查发布者是谁、以前是否真的付过款、条款是否清晰。给我一份排名前 [数量] 的清单，并标出每个的危险信号。在我审阅清单并批准之前，不要提交任何工作、注册或连接钱包。",
+      "url": "https://agentusecases.ai/use-case/let-an-agent-hunt-and-complete-crypto-bounties-as-a-side-hus"
     },
     {
-      "cat": "内容创作 · CLAUDE CODE",
-      "chip": "8.9 万点击 / 12 个月",
-      "intro": "一位独立运营者每周花 15–20 小时做 SEO，索性搭了端到端系统：先爬自己网站抓品牌语调，再做关键词与竞品缺口研究，写带内链的文章，生成配图和信息图，最后经 API 发到 Next.js CMS。一个站 12 个月拿到 8.9 万点击、700 万曝光，日均 400+ 点击，平均排名 11，转化 1–2%，全靠自然流量。",
-      "name": "全站 SEO 一条龙：12 个月 8.9 万点击、700 万曝光",
+      "cat": "做产品 · CLAUDE CODE",
+      "chip": "4 小时 / 省约 $10k",
+      "intro": "发帖人有网页设计经验、代码经验有限，原开发中途退出后，他用 Claude Code 从几张 Figma 设计稿直接建了一个完整电商站：Opus 4.7 做规划、Sonnet 4.6 写代码、Haiku 做商品信息补全，约 4 小时交付了商品列表、详情、购物车、结账，以及品种匹配小测验、供应商库存实时同步和后台仪表盘，1,400+ 商品、40+ 供应商一次导入，站点部署在 Vercel。作者称这顶掉了约 1 万美元的定制开发；评论区也指出了安全、坏按钮和扩展性问题，作者称正在逐项修复。",
+      "name": "几张 Figma 设计稿，4 小时变成完整电商站",
       "no": 3,
-      "promptEn": "For my site at [URL or project path], crawl the pages, research keywords and competitor gaps for [topic or niche], and propose a list of [number] articles. Then draft each approved article with internal links to existing pages and suggest an image for each. Save them as drafts in [CMS or folder] and do not publish anything live without showing me first.",
-      "promptZh": "针对我的网站[网址或项目路径]，爬取页面内容，研究[主题或细分领域]的关键词与竞品缺口，拟一份[数量]篇文章的清单。随后把批准的文章逐篇写好，带上指向已有页面的内链，并为每篇配一张图的建议。把它们存为[CMS 或文件夹]里的草稿，没有先给我看过，不要直接发布上线。",
-      "url": "https://agentusecases.ai/use-case/automate-the-full-seo-workflow-from-crawl-to-cms-publish"
+      "promptEn": "Build an e-commerce store from the Figma designs at [Figma link or exported design files], using [framework or stack, e.g. Next.js and Stripe test mode]. Start with the product listing, product detail and cart pages, then checkout, and match the layout, spacing and colors in the designs. You're done when I can run it locally, browse sample products, add them to a cart and reach checkout, and give me a short list of anything you couldn't match. Before installing anything major or touching real payment settings, pause and tell me what you plan to do.",
+      "promptZh": "根据 [Figma 链接或导出的设计文件] 的设计稿，用 [框架或技术栈，如 Next.js + Stripe 测试模式] 建一个电商站。先做商品列表、商品详情和购物车页面，再做结账，并还原设计稿的布局、间距和颜色。完成标准：我能在本地运行，浏览示例商品、加入购物车并走到结账，并给我一份没能还原的清单。安装重要依赖或碰真实支付设置之前，先停下来告诉我你的计划。",
+      "url": "https://agentusecases.ai/use-case/build-a-full-e-commerce-store-from-figma-designs"
     },
     {
-      "cat": "内容创作 · LINDY",
-      "chip": "批后才发 · 跨平台轮播",
-      "intro": "用免费的 PostDovo MCP 接 Claude、ChatGPT 等 Agent：Agent 备好文案和轮播图，人批完再定时发到各平台。轻量做法是帖子先存 Google Sheets，n8n 流水线负责发；每条轮播打包成编号图片加文案，人始终保留最终批准权。瓶颈不在 Agent，在平台限制：Meta Business Suite 最多排 30 条，免费替代品每频道 10 条或每月 50 条。",
-      "name": "社媒发帖先备好、批了再定时发：跨平台轮播帖也能跑",
+      "cat": "搞钱 · CHATGPT",
+      "chip": "每天自动巡检",
+      "intro": "一位转卖卖家把待售物品的照片丢进 Google Drive 文件夹，ChatGPT 每天定时检查：新照片出现就自动写 eBay listing、研究同类成交价、裁剪图片、直接上架。来源没有给出成交数字，只说免费档大概就够一个小店用；关键在工具选择——ChatGPT 常驻在虚拟机里，才能每天巡检。",
+      "name": "照片丢进网盘，Agent 每天自动上架闲置转卖",
       "no": 4,
-      "promptEn": "Every [day/week], prepare [number] social posts for [brand] on [platforms], including carousels where useful, based on [topics or content source]. Send the drafts to me for approval. Only schedule the ones I approve, and never publish anything without my sign-off.",
-      "promptZh": "每[天/周]为[品牌]在[平台]上准备[数量]条社媒帖子，合适的地方做成轮播图，内容基于[主题或内容来源]。把草稿发给我审批。只定时发布我批准的，没有我的签字，什么都不要发。",
-      "url": "https://agentusecases.ai/use-case/prepare-and-schedule-approved-social-media-posts-with-an-age"
+      "promptEn": "Every day, check my Google Drive folder [folder name] for new photos of items I want to sell on [marketplace, e.g. eBay]. For each new item, write a listing with title, description, and condition, research comparable sold prices and suggest one, and crop the photos so the item is clear. Put all the drafts in a summary for me, and pause for my approval before posting any listing or sending any message to marketplace support.",
+      "promptZh": "每天检查我的 Google Drive 文件夹 [文件夹名] 里有没有要卖到 [平台，如 eBay] 的新物品照片。每件新物品写一份 listing（标题、描述、成色），研究同类已成交价并给出一个建议价，把照片裁剪得物品清晰。把所有草稿汇总给我看，在发布 listing 或给平台客服发消息之前，先等我批准。",
+      "url": "https://agentusecases.ai/use-case/build-and-post-resale-listings-from-photos"
     },
     {
-      "cat": "生活效率 · CLAUDE",
-      "chip": "一句话订齐三件套",
-      "intro": "Otto 以 MCP 接入 Claude 或 ChatGPT，授权后用大白话说行程，Agent 查实时库存给选项；第一次订票录入个人资料与支付方式，明确确认后才扣款；之后用默认卡，仍需每次确认。它还会监控航班、执行公司差旅政策。注意：这是厂商博客稿，没有真实客户数据；价格监控只覆盖可退机票与可退酒店价。",
-      "name": "商务出行一句话订齐：机票、酒店和租车",
+      "cat": "效率 · GROK BOT",
+      "chip": "邮件直达 Agent",
+      "intro": "一个 Grok Bot 有自己的专属邮箱，客户被训练成把需求直接发到这个邮箱——加线索进销售管道、改预约营业时间、问其他专业 Bot 的问题——Bot 直接在客户的 GoHighLevel 账号里改 CRM 和日历，改完回信确认做了什么。发帖人称之为「game changer」，但没有给出具体数字和完成案例。",
+      "name": "客户发封邮件，Agent 自己改好 CRM 和预约日历",
       "no": 5,
-      "promptEn": "I need to book a business trip: [origin] to [destination], leaving [date] and returning [date], with a hotel near [meeting location] and a rental car if it makes sense. My preferences are [airline, seat, hotel tier, budget]. Give me 2 or 3 options for each part with prices and policies, then pause and ask me to confirm before booking anything.",
-      "promptZh": "我需要订一次商务出行：从[出发地]到[目的地]，[日期]出发、[日期]返回，酒店要靠近[开会地点]，如果合适再加一辆租车。我的偏好是[航空公司、座位、酒店档次、预算]。机票、酒店、租车各给我 2 到 3 个带价格与退改政策的选项，然后停下来等我确认再订。",
-      "url": "https://agentusecases.ai/use-case/book-business-flights-hotels-and-cars-from-claude-or-chatgpt"
+      "promptEn": "Watch the inbox [agent email address] for requests from [client name], such as adding a lead to the pipeline or changing booking hours. For each request, make the change in [CRM or booking tool] and reply to confirm what you changed. A request is finished when the account reflects the change and I have a log entry listing the request, the change, and the time. If a request would delete records, email customers, or is unclear, pause and show me what you intend to do first.",
+      "promptZh": "盯着邮箱 [Agent 邮箱地址]，处理来自 [客户名] 的请求，比如把线索加进销售管道或修改预约时间。每收到请求，就在 [CRM 或预约工具] 里完成修改，并回信确认改了什么。请求算完成的标准是：账号里已体现修改，且我有一条日志记录了请求、修改内容和时间。如果请求涉及删除记录、给客户发邮件或表述不清，先停下来把你的打算给我看。",
+      "url": "https://agentusecases.ai/use-case/update-client-crm-and-booking-calendar-from-emailed-requests"
     }
   ]
 }
