@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>没有 API Key，怎么让本地 AI 调用各家模型？｜看橘子哥</title>
+<meta name="description" content="封闭测试两天，我把 Claude、GPT、Gemini、Kiro、WorkBuddy 全接进本地一个叫 Magpie 的总机：免费优先、自动换号、统一记账。光 4 个 WorkBuddy 免费账号，一个月就攒出 3 亿多 token、约 24,000 张图。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--grey);font-weight:600;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .meta a{color:var(--sage);text-decoration:none;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .lead{margin-top:32px;font-size:17px;line-height:1.95;}
+  .chap{margin-top:46px;}
+  .chap h2{font-size:22px;font-weight:700;display:flex;align-items:baseline;gap:12px;margin-bottom:14px;}
+  .chap h2 .num{font-size:26px;font-weight:800;color:var(--orange);}
+  .chap h2 .en{font-size:11px;letter-spacing:.18em;color:#aeaeb2;font-weight:600;}
+  .chap p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .note{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;}
+  .note p{font-size:17px;margin:0;}
+  .player{ margin-top:18px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:14px; }
+  .player .plabel{font-size:12px;letter-spacing:.22em;color:var(--grey);font-weight:600;margin-bottom:12px;}
+  .player video{width:100%;display:block;border-radius:10px;background:#000;}
+  .revisit{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);margin:16px 0;}
+  .revisit .rt{font-size:12px;letter-spacing:.2em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .revisit .rh{font-size:16.5px;font-weight:700;line-height:1.6;}
+  .endbox{margin-top:40px;border-top:1px solid var(--line);padding-top:22px;}
+  .endbox p{font-size:16.5px;line-height:1.95;margin-bottom:1em;}
+  .share{margin:52px auto 0;max-width:560px;text-align:center;padding:26px 20px 4px;border-top:1px solid var(--line);}
+  .share .st{font-size:15px;font-weight:700;letter-spacing:.02em;}
+  .share .btns{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .share button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:11px 24px;font-size:15px;font-weight:700;background:var(--orange);color:#fff;}
+  .share .hint{margin-top:12px;font-size:13px;color:var(--grey);line-height:1.7;}
+  .share .qr{width:120px;height:120px;margin-top:18px;}
+  .share .qrcap{font-size:12.5px;color:var(--grey);margin-top:6px;}
+  #share-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#1d1d1f;color:#fff;font-size:14px;padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s ease;z-index:50;}
+  #share-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker">AI 实测 · Token 自由</p>
+    <h1>没有 API Key，怎么让本地 AI 调用各家模型？</h1>
+    <p class="meta">看橘子哥 · 2026 年 12 月 4 日<br>首发于微信公众号「看橘子哥」，<a href="https://mp.weixin.qq.com/s/eTpQTz1MhwvY8NxIfKWIBA" target="_blank" rel="noopener">在微信里看原文</a></p>
+    <img class="hero" src="/assets/magpie-cover.webp" alt="封面：各家云端的线缆汇聚到桌上一个发光的小盒子，橘子哥抛着金币，Muse 吉祥物在旁扶着线">
+    <p class="lead">这两天，我封闭式重度测试了一个叫 Magpie 的软件。先说结论：我找到了一条真正的 token 自由之路，比我原先试过的任何一种方法都要好。你睁大眼睛看好。</p>
+
+    <section class="chap">
+      <h2><span class="num">01</span>Magpie 是什么<span class="en">THE SWITCHBOARD</span></h2>
+      <p>Magpie（喜鹊）是华人开发者 yetone 做的一个开源软件。</p>
+      <p>说人话，它就是装在你电脑上的一个「总机」。各家大模型——Claude、GPT、Gemini、Kiro、WorkBuddy——全都接到这个总机上；你本地的工具，比如我常用的zcode、Qoder、Hermes，只连这一个总机，想用哪个模型，总机帮你转接。</p>
+      <img class="shot" src="/assets/magpie-img1.webp" alt="Magpie 原理图：云端供应商经 Magpie 网关供本地应用调用" loading="lazy">
+      <p class="cap">Magpie 的工作方式：左边各家模型，中间总机，右边本地工具</p>
+      <p>最关键的一点：接入不一定需要 API Key。有 key 最好；没有 key，你把账号登录进去，一样能调用，走的就是账号正常登录这条路。</p>
+      <p>总机还有个脾气：免费优先。它先把不花钱的额度用完，哪个账号的额度先重置就先用哪个，一个挂了自动换下一个，全程不用你管。</p>
+    </section>
+
+    <section class="chap">
+      <h2><span class="num">02</span>算一笔账，你就懂了<span class="en">THE MATH</span></h2>
+      <p>拿我接进去的 WorkBuddy 举例，我一共登了 4 个免费账号。</p>
+      <p>每个号每天签到 +100 积分，注册到手就是 480 积分。4 个号，一个月光签到积分就是 12,000。</p>
+      <p>积分听着没感觉，折成 token 你再看：按实测，100 积分一天约等于 265 万 token，一个号一个月约 7,950 万。4 个号加起来——每月 3 亿多 token。</p>
+      <img class="shot" src="/assets/magpie-img3.png" alt="100 积分约等于 265 万 token 一天的换算" loading="lazy">
+      <p class="cap">100 积分 ≈ 265 万 token/天（DeepSeek V4.1 Flash，按实测扣费折算）</p>
+      <p>这还没完。再折成实际产出：出一张图约 0.5 积分，4 个号一个月能出约 24,000 张图；换成 Kling 的 4 秒视频，一个月约 950 条。</p>
+      <img class="shot" src="/assets/magpie-img4.png" alt="积分折算成出图和视频产出的对照表" loading="lazy">
+      <p class="cap">折算成实际产出：图和视频都管够</p>
+      <p>路由跑起来的实况长这样：Qoder 在前面干活，后面 4 个 WorkBuddy 账号排队供血，每个号还剩多少、几号重置，一清二楚。</p>
+      <img class="shot" src="/assets/magpie-img2.webp" alt="Magpie 路由实况：多个账号排队供血" loading="lazy">
+      <p class="cap">路由实况：免费优先，一个号用完自动换下一个</p>
+      <p>算完这笔账，我突然理解了，为什么闲鱼上有人在卖 DeepSeek 的 token——token 是真的花不完。</p>
+    </section>
+
+    <section class="chap">
+      <h2><span class="num">03</span>所有渠道，归成一个口<span class="en">ONE GATEWAY</span></h2>
+      <p>除了 WorkBuddy，我 Magpie 里还有 Claude、ChatGPT、Kiro、Gemini Pro、Qoder、小米 MiMo，再加上我自己的 Key 池。以前这些额度散在七八个地方，各登各的号、各看各的余额；现在全归一个口。</p>
+      <img class="shot" src="/assets/magpie-img5.webp" alt="Magpie 总览：全部供应商和账号一屏看完" loading="lazy">
+      <p class="cap">Magpie 总览：全部供应商和账号，一屏看完</p>
+      <p>这几天重度跑下来，一周 4,521 次调用、4,200 万 token，全从这个总机走，每一笔花在哪个账号上，账都记得明明白白。我粗算了一下，每周至少省掉 20 美金的 token 用量。</p>
+    </section>
+
+    <section class="chap">
+      <h2><span class="num">04</span>Token 自由之后<span class="en">FREEDOM</span></h2>
+      <p>token 自由之后，干活的心态完全不一样了。以前派个活要先算额度够不够，现在想做什么，直接让不同的 AI 分头去搞。</p>
+      <p>我那个亲手打造的本地版画布（反正编程作本地版app），制作图片视频全部都在本地，调用这些模型就可以了。</p>
+      <img class="shot" src="/assets/magpie-img6.webp" alt="橘子哥画布：本地应用里满屏的设计图素材" loading="lazy">
+      <p class="cap">橘子哥画布：token 自由之后的产物</p>
+      <p>画布里面展示这些图片的制作风格非常统一，是为了让我的skill，prompt更好辨识，来自于前面一篇文章：《你的Gemini Pro账户终于不需要再积灰了》。</p>
+    </section>
+
+    <section class="endbox">
+      <p>说到底，额度从来不是不够，是散在各家、没人替你拧成一股绳。我是橘子哥，一个专研AI落地的创新实践者。</p>
+      <p>关注橘子哥，带你看目前最落地的 AI 运用案例。</p>
+      <p>想聊 AI 落地、Muse 号和本地化 AI 环境的，可以邮件联系我：<a href="mailto:ym@juzige.com" style="color:#7A8B6F;text-decoration:none;border-bottom:1px solid #F79343;">ym@juzige.com</a></p>
+    </section>
+
+    <div class="share">
+      <div class="st">觉得有用，分享给朋友</div>
+      <div class="btns">
+        <button class="primary" id="share-btn" type="button">分享这篇</button>
+      </div>
+      <p class="hint">在微信里打开的话，点右上角「···」就能分享到朋友圈。</p>
+      <img class="qr" id="qrimg" alt="扫码打开 juzige.com">
+      <div class="qrcap">扫码打开 juzige.com</div>
+    </div>
+    <div id="share-toast"></div>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">分享经验：AI 实测、走访手记、橘子电台。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+
+<script>
+  (function(){
+    var url = "https://juzige.com/article/magpie.html";
+    var toast = document.getElementById('share-toast'), timer = null;
+    function showToast(msg){
+      toast.textContent = msg; toast.classList.add('show');
+      clearTimeout(timer); timer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+    }
+    function copyLink(){
+      function done(){ if (window.umami && umami.track) umami.track('share', {via: 'copy'}); showToast('链接已复制，去分享给朋友吧'); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(e){ showToast('复制没成功，长按地址栏复制链接'); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback);
+      else fallback();
+    }
+    document.getElementById('share-btn').addEventListener('click', function(){
+      if (navigator.share) {
+        if (window.umami && umami.track) umami.track('share', {via: 'sheet'});
+        navigator.share({title: document.title, text: '没有 API Key，怎么让本地 AI 调用各家模型？', url: url})
+          .catch(function(err){ if (!err || err.name !== 'AbortError') copyLink(); });
+      } else copyLink();
+    });
+  })();
+</script>
+
+<script>
+  fetch('/assets/juzige-qr.b64').then(function(r){ return r.text(); }).then(function(t){
+    document.getElementById('qrimg').src = 'data:image/png;base64,' + t.trim();
+  }).catch(function(){});
+</script>
+</body>
+</html>
