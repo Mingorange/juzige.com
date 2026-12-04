@@ -184,28 +184,28 @@
   <!-- 橘子精选 · 每日 Agent 案例 -->
   <section class="picks" id="panel-picks" aria-label="橘子精选" data-src="assets/picks.json">
     <div class="picks-head">
-      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 4 日</span></div>
+      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 5 日</span></div>
       <p class="picks-sub">真实 Agent 案例 · 提示词拿走就能用</p>
     </div>
 
     <div class="pick" data-i="0">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">01</span>
-        <span class="pick-main"><span class="pick-name">指挥 Agent 剪片子：创始人让 Claude 剪出发布视频</span></span>
+        <span class="pick-main"><span class="pick-name">拍完丢进去，剪辑、动画、双画幅一次出完</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">内容创作 · CLAUDE</span> · 1 支发布视频 · 顺手做出 Mac App</p>
-        <p class="pick-intro">离职产品经理 John 让 Claude 帮他剪一条产品发布视频，边剪边搭工具箱，来回打磨几轮后成片；随后他把这套流程做成 Mac 应用 Dark Studio：素材丢进去自动转写，接上自己的 Agent 出粗剪，人直接在播放器上留批注让它改。应用刚上线，仅支持 Apple Silicon Mac。</p>
+        <p class="pick-bmeta"><span class="pick-cat">内容创作 · GEMINI NEON</span> · 零手动剪辑 / 16:9 + 9:16</p>
+        <p class="pick-intro">Google Cloud 工程师用 Gemini Neon 搭了一条视频生产流水线：素材一键上传后自动对音画、按文稿剪掉口误、按讲话节奏生成动画，时间戳评论可直接触发重新渲染，全程零手动剪辑，16:9 横版、9:16 竖版和缩略图一次出齐。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">我的原始素材在[文件夹路径]，并附有一份文字记录。请据此剪一支[时长]秒的发布视频粗剪，涵盖[要点]，从文字记录里挑最好的镜头，输出带时间戳的剪辑清单（或工程文件），保存到[输出文件夹]，然后等我的批注再改。交付标准：一段能看的粗剪，外加一份你做过的剪辑选择清单。</pre>
+        <pre class="pick-prompt">帮我把关于[主题]、面向[受众]的短视频和配套博文做出来。先写脚本、分镜表和博文正文，再用现有工具生成视频素材。生成前先把脚本和分镜给我过目，完成后交付成片加一篇可直接发布的博文草稿。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/edit-launch-videos-by-directing-an-agent" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/produce-videos-through-an-ai-driven-video-production-pipelin" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">I have raw footage in [folder path] and a transcript of it. Draft a rough edit of a [length]-second launch video that covers [key points], picking the best takes from the transcript and outputting an edit list (or project file) with timestamps. Save it in [output folder], then wait for my notes before revising anything. The job is done when I have an edit I can watch and a short list of the choices you made.</pre>
+          <pre class="pick-prompt pick-prompt-en">Help me produce a short video and a matching blog post about [topic] for [audience]. Draft a script, a shot-by-shot storyboard, and the blog text, then generate the video assets with the tools available. Show me the script and storyboard for approval before generating anything, and finish with a video plus a publish-ready blog draft.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -213,21 +213,21 @@
     <div class="pick" data-i="1">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">02</span>
-        <span class="pick-main"><span class="pick-name">一家人的行政杂事，交给一个会听语音的 Agent</span></span>
+        <span class="pick-main"><span class="pick-name">日历摘要每天自动送，30 天任务连跑两个月不断</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">生活效率 · DOTS</span> · 几小时搭好 · 语音一丢进任务清单</p>
-        <p class="pick-intro">一位用户用 Dot 打理家庭行政与邮件：接上邮箱、日历、Todoist、表格、笔记、提醒等插件，再写自定义指令讲清自己的规划框架和常踩的坑；Dot 主动扫描各处、管理任务清单，开车时或用 iPhone 快捷指令、Apple Watch、Supernote 语音丢任务，Dot 分类后自动写进 Todoist。搭建花了几小时沟通磨合。</p>
+        <p class="pick-bmeta"><span class="pick-cat">生活效率 · LINDY</span> · 30 天任务连跑 2 个月</p>
+        <p class="pick-intro">一位用户用 Lindy 跑日历摘要和一个 30 天循环任务，内置自动重试和 token 自动刷新，两个月里一次没断过，日历摘要每天稳定送达。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">做我的家庭行政助理。每天早上扫描我的日历、邮箱、待办事项和[表格名称]，找出截止日期、约会和需要回复的事，给我一份简短清单。我会用语音发来任务，把每一条转成任务清单里的一项。未经我确认，不要发任何邮件、不要接受任何邀请。</pre>
+        <pre class="pick-prompt">给我设一个 Lindy 智能体，在每个[工作日早上几点]查我的日历，给我发一份当天会议摘要，包含[时间、参会人、需要准备的材料]，并标出时间冲突。再建一个每[天/周]跑一次、持续 30 天的循环任务，内容是[任务描述]，失败自动重试。先给我看一份测试摘要，往外发任何东西前先跟我确认。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/handle-family-admin-and-email-populate-tasks-from-voice" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/summarize-calendars-and-run-recurring-tasks-with-lindy" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Act as my family admin assistant. Scan my calendar, email, to-dos, and [spreadsheet name] each morning for deadlines, appointments, and things needing replies, and give me a short list. I&#x27;ll send voice dumps of tasks; turn each one into an entry in my task list. Don&#x27;t send any emails or accept invitations without showing me first.</pre>
+          <pre class="pick-prompt pick-prompt-en">Set up a Lindy agent that checks my calendar every [weekday morning at time] and sends me a summary of the day&#x27;s meetings. Include [time, attendees, prep notes needed] and flag any conflicts. Also create a recurring task that runs [daily/weekly] for 30 days to [describe the task], and retry automatically if a run fails. Show me a test summary first, and confirm with me before it sends anything to anyone else.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -235,21 +235,21 @@
     <div class="pick" data-i="2">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">03</span>
-        <span class="pick-main"><span class="pick-name">每月自动查一遍：信用卡权益别白白过期</span></span>
+        <span class="pick-main"><span class="pick-name">报价 PDF 邮件自动进表，回复草稿也写好了</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">搞钱省钱 · CODEX</span> · 每月 1 次 · 过期前提醒你用掉</p>
-        <p class="pick-intro">一位非程序员用户让 Codex 每月自动跑一次：登录后核对各张卡本周期还没用的权益（旅行、餐饮、流媒体等），列出未用权益、到期日和兑换办法。只读信息，不买东西、不改账户设置。原文未给出省钱总额或成功率数据。</p>
+        <p class="pick-bmeta"><span class="pick-cat">做生意 · N8N</span> · PDF 进表 + 自动起草</p>
+        <p class="pick-intro">一个 n8n 工作流接管带 PDF 附件的询价邮件：Claude Haiku 先分类，报价类再由 Claude Sonnet 抽字段进 Google Sheets 当 CRM，同时起草回复存草稿等人核对再发，零手工录入。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">设置一个每月自动执行的任务，检查我的信用卡权益：针对[卡名]，核对本周期还没用掉的权益，比如[旅行额度、餐饮额度、流媒体额度]。每月给我一份简短清单：未用权益、到期日和兑换办法。只读取我提供或已登录共享的信息，绝不购买任何东西、绝不更改账户设置。</pre>
+        <pre class="pick-prompt">建一个工作流：收到带 PDF 附件的新邮件（[Gmail/Outlook 账号]）就触发，从每份 PDF 里提取[字段，如发件人、发票号、金额、到期日]，写进我的 Google 表格[表格名]的一行，再起草一封回复存为草稿，确认收到并提到关键细节。测试邮件能产出新行加草稿才算完成；绝不自动发送。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/check-unused-credit-card-benefits-monthly" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/extract-pdf-data-from-emails-into-a-crm-and-draft-replies" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Set up a monthly automation that reviews my credit card benefits for [card names] and checks which ones I haven&#x27;t used this period, such as [travel credits, dining credits, streaming credits]. Each month, give me a short list of unused benefits, their expiry dates and how to redeem them. Only read information I provide or have logged in to share; never make purchases or change account settings.</pre>
+          <pre class="pick-prompt pick-prompt-en">Build a workflow that triggers on new emails in [Gmail/Outlook account] that have PDF attachments. Extract [fields, e.g. sender, invoice number, amount, due date] from each PDF into a row in my Google Sheet [sheet name], then draft a reply saved as a draft that acknowledges receipt and mentions the key details. It&#x27;s done when a test email produces a new row and a draft; never send automatically.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -257,21 +257,21 @@
     <div class="pick" data-i="3">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">04</span>
-        <span class="pick-main"><span class="pick-name">大文件本地分析：表格去重、排序一次清干净</span></span>
+        <span class="pick-main"><span class="pick-name">匿名让 Agent 跟车商砍价，号称省 $1,500</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">数据处理 · CODEX</span> · 本地跑 · 无上传上限</p>
-        <p class="pick-intro">用户在本地用 Codex 直接对大文件做探索性分析，不用走 ChatGPT 的上传限制：有人用它写 Stata 分析代码，有人把它限定在指定文件夹里做格式化、排序、找重复；原文件不动，结果另存新文件并附一份改动小结。</p>
+        <p class="pick-bmeta"><span class="pick-cat">省钱 · CHATGPT AGENT</span> · 约省 $1,500 / 月费 $49</p>
+        <p class="pick-intro">CarEdge 的 AI 砍价工具代买家联系经销商、谈出含全部费用的最终落地价，全程隐藏买家身份；CEO 称首份报价到最终价的差额约 $1,500，该数字未经独立验证，月费 $49。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">在[文件夹路径]里，打开[文件名]并清理：按[列名]去掉重复行，按[列名]排序，统一[日期、姓名或其他字段]的格式。结果保存为新文件，不要改动原文件，并写一份简短小结：改了什么、去掉了多少行。如需分析，再写一段[Stata/Python/R]代码，产出[想要的汇总或统计量]。</pre>
+        <pre class="pick-prompt">我想在[城市/邮编]附近买一辆新的[品牌/型号/配置]。找到[4–5]家经销商的在线联系表或邮箱，分别起草一封消息，索要包含全部费用的书面落地价，不要透露我的姓名或电话。发送前每封都先给我看；收到回复后做一张按总价排序的对比表。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/analyze-large-data-files-and-clean-up-spreadsheets" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/negotiate-out-the-door-car-prices-with-dealers-anonymously" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">In the folder [path], open [file name(s)] and clean them up: remove duplicate rows based on [column], sort by [column], and standardize formatting for [dates, names, or other fields]. Save the result as a new file without changing the original, and write a short summary of what changed and how many rows were removed. If analysis is needed, also write [Stata/Python/R] code that produces [the summary or statistic you want].</pre>
+          <pre class="pick-prompt pick-prompt-en">I want to buy a new [make/model/trim] near [city/zip]. Find [4-5] dealerships&#x27; online contact forms or email addresses and draft a message to each asking for a written out-the-door price including all fees, without sharing my name or phone number. Pause and show me each message before sending anything, and when replies come in, put them in a comparison table sorted by total price.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -279,21 +279,21 @@
     <div class="pick" data-i="4">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">05</span>
-        <span class="pick-main"><span class="pick-name">排好计划让 Agent 通宵干活：醒来收一份通过 / 失败清单</span></span>
+        <span class="pick-main"><span class="pick-name">学校停课 20 秒进日历，派对供应商也帮你问价</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">做产品 · CLAUDE CODE</span> · 数千个计划已跑完 · 失败极少</p>
-        <p class="pick-intro">CodeYam 把 Claude Code / Codex 包起来：人写计划（有配套 skill 帮忙写），Agent 按颗粒步骤执行——先做原型，再把重构拆成小函数试跑、记进术语表、给不同应用状态造模拟数据；审批可开可关，计划能排队连跑。作者称几个月里已执行数千个计划、失败极少，无成本与失败率数字；免费版可在 Codespace 里零安装试用。</p>
+        <p class="pick-bmeta"><span class="pick-cat">家庭行政 · GROK BOT</span> · 20 秒 / 6 家比价</p>
+        <p class="pick-intro">一位妈妈把家务行政交给 Grok Bot：读学校邮件 PDF，把停课和提前放学日加进 Google 日历并邀请丈夫；生日派对 Agent 找供应商、询价并跟踪回复，日历单 20 秒一次做对，还联系了 6 家保温公司、谈下一份餐饮合同。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">我的项目在[仓库路径]，有一份计划好的编码任务清单：[任务 1、任务 2、任务 3]。按顺序逐项完成，重构先写测试，每项任务单独提交到自己的分支。不要合并、不要推送。完成后给我一份小结：哪些通过了、哪些失败了、哪些需要我复核。</pre>
+        <pre class="pick-prompt">我把家务行政交给你。先读附件里的[学校邮件或 PDF]，把所有停课或不上学的日子加进我的 Google 日历，并邀请[伴侣邮箱]参加每个活动。然后在[城市]附近找[数量]家[事项，如生日派对表演者]的供应商，发邮件问档期和报价，并持续汇总回复与 RSVP。发任何邮件或邀请前，先把草稿和收件人给我看、等我点头。日历更新完、供应商回复汇总好才算完成。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/run-planned-coding-work-overnight-with-a-software-factory-ha" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/hand-household-admin-to-personal-agents" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">I have a list of planned coding tasks for my project at [repo path]: [task 1, task 2, task 3]. Work through them in order, writing tests first for any refactor, and commit each task separately on its own branch. Do not merge or push anything. When done, leave me a summary of what passed, what failed, and what needs my review.</pre>
+          <pre class="pick-prompt pick-prompt-en">I&#x27;m handing you some household admin. First, read the attached [school email or PDF], add every closure or no-school date to my Google Calendar, and invite [partner&#x27;s email] to each event. Then find [number] vendors for [job, e.g. birthday party entertainer] near [city], email them for availability and quotes, and keep a running list of replies and RSVPs for [event]. Before you send any email or invite, show me the draft and recipients and wait for my OK. You&#x27;re done when the calendar is updated and I have a summary of vendor responses.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -580,7 +580,7 @@
 </script>
 <script>
 (function(){
-  var PICKS = [{"name": "指挥 Agent 剪片子：创始人让 Claude 剪出发布视频", "intro": "离职产品经理 John 让 Claude 帮他剪一条产品发布视频，边剪边搭工具箱，来回打磨几轮后成片；随后他把这套流程做成 Mac 应用 Dark Studio：素材丢进去自动转写，接上自己的 Agent 出粗剪，人直接在播放器上留批注让它改。应用刚上线，仅支持 Apple Silicon Mac。", "prompt": "我的原始素材在[文件夹路径]，并附有一份文字记录。请据此剪一支[时长]秒的发布视频粗剪，涵盖[要点]，从文字记录里挑最好的镜头，输出带时间戳的剪辑清单（或工程文件），保存到[输出文件夹]，然后等我的批注再改。交付标准：一段能看的粗剪，外加一份你做过的剪辑选择清单。", "promptEn": "I have raw footage in [folder path] and a transcript of it. Draft a rough edit of a [length]-second launch video that covers [key points], picking the best takes from the transcript and outputting an edit list (or project file) with timestamps. Save it in [output folder], then wait for my notes before revising anything. The job is done when I have an edit I can watch and a short list of the choices you made.", "url": "https://agentusecases.ai/use-case/edit-launch-videos-by-directing-an-agent"}, {"name": "一家人的行政杂事，交给一个会听语音的 Agent", "intro": "一位用户用 Dot 打理家庭行政与邮件：接上邮箱、日历、Todoist、表格、笔记、提醒等插件，再写自定义指令讲清自己的规划框架和常踩的坑；Dot 主动扫描各处、管理任务清单，开车时或用 iPhone 快捷指令、Apple Watch、Supernote 语音丢任务，Dot 分类后自动写进 Todoist。搭建花了几小时沟通磨合。", "prompt": "做我的家庭行政助理。每天早上扫描我的日历、邮箱、待办事项和[表格名称]，找出截止日期、约会和需要回复的事，给我一份简短清单。我会用语音发来任务，把每一条转成任务清单里的一项。未经我确认，不要发任何邮件、不要接受任何邀请。", "promptEn": "Act as my family admin assistant. Scan my calendar, email, to-dos, and [spreadsheet name] each morning for deadlines, appointments, and things needing replies, and give me a short list. I'll send voice dumps of tasks; turn each one into an entry in my task list. Don't send any emails or accept invitations without showing me first.", "url": "https://agentusecases.ai/use-case/handle-family-admin-and-email-populate-tasks-from-voice"}, {"name": "每月自动查一遍：信用卡权益别白白过期", "intro": "一位非程序员用户让 Codex 每月自动跑一次：登录后核对各张卡本周期还没用的权益（旅行、餐饮、流媒体等），列出未用权益、到期日和兑换办法。只读信息，不买东西、不改账户设置。原文未给出省钱总额或成功率数据。", "prompt": "设置一个每月自动执行的任务，检查我的信用卡权益：针对[卡名]，核对本周期还没用掉的权益，比如[旅行额度、餐饮额度、流媒体额度]。每月给我一份简短清单：未用权益、到期日和兑换办法。只读取我提供或已登录共享的信息，绝不购买任何东西、绝不更改账户设置。", "promptEn": "Set up a monthly automation that reviews my credit card benefits for [card names] and checks which ones I haven't used this period, such as [travel credits, dining credits, streaming credits]. Each month, give me a short list of unused benefits, their expiry dates and how to redeem them. Only read information I provide or have logged in to share; never make purchases or change account settings.", "url": "https://agentusecases.ai/use-case/check-unused-credit-card-benefits-monthly"}, {"name": "大文件本地分析：表格去重、排序一次清干净", "intro": "用户在本地用 Codex 直接对大文件做探索性分析，不用走 ChatGPT 的上传限制：有人用它写 Stata 分析代码，有人把它限定在指定文件夹里做格式化、排序、找重复；原文件不动，结果另存新文件并附一份改动小结。", "prompt": "在[文件夹路径]里，打开[文件名]并清理：按[列名]去掉重复行，按[列名]排序，统一[日期、姓名或其他字段]的格式。结果保存为新文件，不要改动原文件，并写一份简短小结：改了什么、去掉了多少行。如需分析，再写一段[Stata/Python/R]代码，产出[想要的汇总或统计量]。", "promptEn": "In the folder [path], open [file name(s)] and clean them up: remove duplicate rows based on [column], sort by [column], and standardize formatting for [dates, names, or other fields]. Save the result as a new file without changing the original, and write a short summary of what changed and how many rows were removed. If analysis is needed, also write [Stata/Python/R] code that produces [the summary or statistic you want].", "url": "https://agentusecases.ai/use-case/analyze-large-data-files-and-clean-up-spreadsheets"}, {"name": "排好计划让 Agent 通宵干活：醒来收一份通过 / 失败清单", "intro": "CodeYam 把 Claude Code / Codex 包起来：人写计划（有配套 skill 帮忙写），Agent 按颗粒步骤执行——先做原型，再把重构拆成小函数试跑、记进术语表、给不同应用状态造模拟数据；审批可开可关，计划能排队连跑。作者称几个月里已执行数千个计划、失败极少，无成本与失败率数字；免费版可在 Codespace 里零安装试用。", "prompt": "我的项目在[仓库路径]，有一份计划好的编码任务清单：[任务 1、任务 2、任务 3]。按顺序逐项完成，重构先写测试，每项任务单独提交到自己的分支。不要合并、不要推送。完成后给我一份小结：哪些通过了、哪些失败了、哪些需要我复核。", "promptEn": "I have a list of planned coding tasks for my project at [repo path]: [task 1, task 2, task 3]. Work through them in order, writing tests first for any refactor, and commit each task separately on its own branch. Do not merge or push anything. When done, leave me a summary of what passed, what failed, and what needs my review.", "url": "https://agentusecases.ai/use-case/run-planned-coding-work-overnight-with-a-software-factory-ha"}];
+  var PICKS = [{"name": "拍完丢进去，剪辑、动画、双画幅一次出完", "intro": "Google Cloud 工程师用 Gemini Neon 搭了一条视频生产流水线：素材一键上传后自动对音画、按文稿剪掉口误、按讲话节奏生成动画，时间戳评论可直接触发重新渲染，全程零手动剪辑，16:9 横版、9:16 竖版和缩略图一次出齐。", "prompt": "帮我把关于[主题]、面向[受众]的短视频和配套博文做出来。先写脚本、分镜表和博文正文，再用现有工具生成视频素材。生成前先把脚本和分镜给我过目，完成后交付成片加一篇可直接发布的博文草稿。", "promptEn": "Help me produce a short video and a matching blog post about [topic] for [audience]. Draft a script, a shot-by-shot storyboard, and the blog text, then generate the video assets with the tools available. Show me the script and storyboard for approval before generating anything, and finish with a video plus a publish-ready blog draft.", "url": "https://agentusecases.ai/use-case/produce-videos-through-an-ai-driven-video-production-pipelin"}, {"name": "日历摘要每天自动送，30 天任务连跑两个月不断", "intro": "一位用户用 Lindy 跑日历摘要和一个 30 天循环任务，内置自动重试和 token 自动刷新，两个月里一次没断过，日历摘要每天稳定送达。", "prompt": "给我设一个 Lindy 智能体，在每个[工作日早上几点]查我的日历，给我发一份当天会议摘要，包含[时间、参会人、需要准备的材料]，并标出时间冲突。再建一个每[天/周]跑一次、持续 30 天的循环任务，内容是[任务描述]，失败自动重试。先给我看一份测试摘要，往外发任何东西前先跟我确认。", "promptEn": "Set up a Lindy agent that checks my calendar every [weekday morning at time] and sends me a summary of the day's meetings. Include [time, attendees, prep notes needed] and flag any conflicts. Also create a recurring task that runs [daily/weekly] for 30 days to [describe the task], and retry automatically if a run fails. Show me a test summary first, and confirm with me before it sends anything to anyone else.", "url": "https://agentusecases.ai/use-case/summarize-calendars-and-run-recurring-tasks-with-lindy"}, {"name": "报价 PDF 邮件自动进表，回复草稿也写好了", "intro": "一个 n8n 工作流接管带 PDF 附件的询价邮件：Claude Haiku 先分类，报价类再由 Claude Sonnet 抽字段进 Google Sheets 当 CRM，同时起草回复存草稿等人核对再发，零手工录入。", "prompt": "建一个工作流：收到带 PDF 附件的新邮件（[Gmail/Outlook 账号]）就触发，从每份 PDF 里提取[字段，如发件人、发票号、金额、到期日]，写进我的 Google 表格[表格名]的一行，再起草一封回复存为草稿，确认收到并提到关键细节。测试邮件能产出新行加草稿才算完成；绝不自动发送。", "promptEn": "Build a workflow that triggers on new emails in [Gmail/Outlook account] that have PDF attachments. Extract [fields, e.g. sender, invoice number, amount, due date] from each PDF into a row in my Google Sheet [sheet name], then draft a reply saved as a draft that acknowledges receipt and mentions the key details. It's done when a test email produces a new row and a draft; never send automatically.", "url": "https://agentusecases.ai/use-case/extract-pdf-data-from-emails-into-a-crm-and-draft-replies"}, {"name": "匿名让 Agent 跟车商砍价，号称省 $1,500", "intro": "CarEdge 的 AI 砍价工具代买家联系经销商、谈出含全部费用的最终落地价，全程隐藏买家身份；CEO 称首份报价到最终价的差额约 $1,500，该数字未经独立验证，月费 $49。", "prompt": "我想在[城市/邮编]附近买一辆新的[品牌/型号/配置]。找到[4–5]家经销商的在线联系表或邮箱，分别起草一封消息，索要包含全部费用的书面落地价，不要透露我的姓名或电话。发送前每封都先给我看；收到回复后做一张按总价排序的对比表。", "promptEn": "I want to buy a new [make/model/trim] near [city/zip]. Find [4-5] dealerships' online contact forms or email addresses and draft a message to each asking for a written out-the-door price including all fees, without sharing my name or phone number. Pause and show me each message before sending anything, and when replies come in, put them in a comparison table sorted by total price.", "url": "https://agentusecases.ai/use-case/negotiate-out-the-door-car-prices-with-dealers-anonymously"}, {"name": "学校停课 20 秒进日历，派对供应商也帮你问价", "intro": "一位妈妈把家务行政交给 Grok Bot：读学校邮件 PDF，把停课和提前放学日加进 Google 日历并邀请丈夫；生日派对 Agent 找供应商、询价并跟踪回复，日历单 20 秒一次做对，还联系了 6 家保温公司、谈下一份餐饮合同。", "prompt": "我把家务行政交给你。先读附件里的[学校邮件或 PDF]，把所有停课或不上学的日子加进我的 Google 日历，并邀请[伴侣邮箱]参加每个活动。然后在[城市]附近找[数量]家[事项，如生日派对表演者]的供应商，发邮件问档期和报价，并持续汇总回复与 RSVP。发任何邮件或邀请前，先把草稿和收件人给我看、等我点头。日历更新完、供应商回复汇总好才算完成。", "promptEn": "I'm handing you some household admin. First, read the attached [school email or PDF], add every closure or no-school date to my Google Calendar, and invite [partner's email] to each event. Then find [number] vendors for [job, e.g. birthday party entertainer] near [city], email them for availability and quotes, and keep a running list of replies and RSVPs for [event]. Before you send any email or invite, show me the draft and recipients and wait for my OK. You're done when the calendar is updated and I have a summary of vendor responses.", "url": "https://agentusecases.ai/use-case/hand-household-admin-to-personal-agents"}];
   (function(){
     var secEl = document.querySelector('.picks[data-src]');
     if (!secEl || !secEl.getAttribute('data-src') || !window.fetch) return;
