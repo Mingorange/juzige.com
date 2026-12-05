@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "items": [
     {
-      "cat": "内容创作 · GEMINI NEON",
-      "chip": "零手动剪辑 / 16:9 + 9:16",
-      "intro": "Google Cloud 工程师用 Gemini Neon 搭了一条视频生产流水线：素材一键上传后自动对音画、按文稿剪掉口误、按讲话节奏生成动画，时间戳评论可直接触发重新渲染，全程零手动剪辑，16:9 横版、9:16 竖版和缩略图一次出齐。",
-      "name": "拍完丢进去，剪辑、动画、双画幅一次出完",
+      "cat": "搞钱 · META MUSE",
+      "chip": "传票 2 天下达",
+      "intro": "一位用户让 Meta Muse 做的第一件事就是替他立一起小额诉讼案；两天后棕榈滩县法院书记官签发了传票。案号与当事人均打码，被告是否送达、法院是否接受 Agent 准备的文书仍未知，属单人未经核实的上报。",
+      "name": "让 Agent 帮你打一场小额官司：传票 2 天就下来了",
       "no": 1,
-      "promptEn": "Help me produce a short video and a matching blog post about [topic] for [audience]. Draft a script, a shot-by-shot storyboard, and the blog text, then generate the video assets with the tools available. Show me the script and storyboard for approval before generating anything, and finish with a video plus a publish-ready blog draft.",
-      "promptZh": "帮我把关于[主题]、面向[受众]的短视频和配套博文做出来。先写脚本、分镜表和博文正文，再用现有工具生成视频素材。生成前先把脚本和分镜给我过目，完成后交付成片加一篇可直接发布的博文草稿。",
-      "url": "https://agentusecases.ai/use-case/produce-videos-through-an-ai-driven-video-production-pipelin"
+      "promptEn": "I want to file a small-claims case in [county, state] against [person or business] for about [amount] over [short description of the dispute]. Find the court's current filing rules, fees, and required forms, then fill out the forms using the details I give you. Stop and show me the completed paperwork, the fee, and the filing method before you submit, pay, or send anything. Finish by telling me what happens next and what dates I need to track.",
+      "promptZh": "我想在[县、州]对[个人或商家]立一起小额诉讼案，金额约[金额]，事由是[纠纷简述]。先查法院现行的立案规则、费用与所需表格，再用我给你的信息填表。在你提交、付款或寄出任何东西之前，先停下来给我看填好的文书、费用与递交方式。最后告诉我接下来会发生什么、有哪些日期需要留意。",
+      "url": "https://agentusecases.ai/use-case/file-a-small-claims-lawsuit-with-an-ai-agent"
     },
     {
-      "cat": "生活效率 · LINDY",
-      "chip": "30 天任务连跑 2 个月",
-      "intro": "一位用户用 Lindy 跑日历摘要和一个 30 天循环任务，内置自动重试和 token 自动刷新，两个月里一次没断过，日历摘要每天稳定送达。",
-      "name": "日历摘要每天自动送，30 天任务连跑两个月不断",
+      "cat": "搞钱 · CLAUDE + MCP",
+      "chip": "每周复核 < 10 分钟",
+      "intro": "一位店主把 Claude 用 MCP 接进公司工具：Meow 企业卡管循环扣费，另接 QuickBooks 与银行；Claude 负责续费、记账与分类，店主每天早上和每周看一次汇总。两个月下来零差错，会计说账比人工做的还干净；风控靠每天 $500 限额、单笔 $100 上限与每周人工复核。",
+      "name": "公司财务交给 Claude：每周复核不到 10 分钟，账比人做的还干净",
       "no": 2,
-      "promptEn": "Set up a Lindy agent that checks my calendar every [weekday morning at time] and sends me a summary of the day's meetings. Include [time, attendees, prep notes needed] and flag any conflicts. Also create a recurring task that runs [daily/weekly] for 30 days to [describe the task], and retry automatically if a run fails. Show me a test summary first, and confirm with me before it sends anything to anyone else.",
-      "promptZh": "给我设一个 Lindy 智能体，在每个[工作日早上几点]查我的日历，给我发一份当天会议摘要，包含[时间、参会人、需要准备的材料]，并标出时间冲突。再建一个每[天/周]跑一次、持续 30 天的循环任务，内容是[任务描述]，失败自动重试。先给我看一份测试摘要，往外发任何东西前先跟我确认。",
-      "url": "https://agentusecases.ai/use-case/summarize-calendars-and-run-recurring-tasks-with-lindy"
+      "promptEn": "Using the accounting and payment tools I've connected through MCP, go through my business finances for [month or quarter]. Categorize uncategorized transactions in [bookkeeping tool], list upcoming renewals for [subscriptions, domains, or licenses] with dates and amounts, and flag anything that looks unusual. Before paying any renewal or changing any record, stop and show me exactly what you plan to do, and only use the spending-capped card of [card name or limit]. You're done when I have a clean summary of categorized spending and a renewal calendar.",
+      "promptZh": "用我通过 MCP 接好的记账与支付工具，过一遍我[某月或某季度]的公司财务。把[记账工具]里未分类的交易分类好，列出[订阅、域名或许可证]即将到期的续费，注明日期与金额，并标出任何看起来异常的项目。支付任何续费或改动任何记录之前，先停下来把你的具体计划原样给我看，并且只用[卡名或限额]那张限额卡。完成标准是给我一份分类清晰的支出汇总与一张续费日历。",
+      "url": "https://agentusecases.ai/use-case/run-business-finances-and-renewals-through-claude-via-mcp"
     },
     {
-      "cat": "做生意 · N8N",
-      "chip": "PDF 进表 + 自动起草",
-      "intro": "一个 n8n 工作流接管带 PDF 附件的询价邮件：Claude Haiku 先分类，报价类再由 Claude Sonnet 抽字段进 Google Sheets 当 CRM，同时起草回复存草稿等人核对再发，零手工录入。",
-      "name": "报价 PDF 邮件自动进表，回复草稿也写好了",
+      "cat": "省钱 · PERPLEXITY COMET",
+      "chip": "官翻价 $631.99 / 4 分钟",
+      "intro": "发帖人用同一组购物提示词横评 Gemini 2.5 Pro、ChatGPT Agent Mode 与 Comet：Comet 是唯一找到实时价与官翻价的——宠物零食 Chewy 实时单价 $0.43，LG B4 电视 Best Buy 官翻价 $631.99 与 $667.99；ChatGPT 花了约 10 分钟仍在引用过期优惠。",
+      "name": "三家 Agent 比价实测：只有 Comet 找到了 $631.99 的官翻价",
       "no": 3,
-      "promptEn": "Build a workflow that triggers on new emails in [Gmail/Outlook account] that have PDF attachments. Extract [fields, e.g. sender, invoice number, amount, due date] from each PDF into a row in my Google Sheet [sheet name], then draft a reply saved as a draft that acknowledges receipt and mentions the key details. It's done when a test email produces a new row and a draft; never send automatically.",
-      "promptZh": "建一个工作流：收到带 PDF 附件的新邮件（[Gmail/Outlook 账号]）就触发，从每份 PDF 里提取[字段，如发件人、发票号、金额、到期日]，写进我的 Google 表格[表格名]的一行，再起草一封回复存为草稿，确认收到并提到关键细节。测试邮件能产出新行加草稿才算完成；绝不自动发送。",
-      "url": "https://agentusecases.ai/use-case/extract-pdf-data-from-emails-into-a-crm-and-draft-replies"
+      "promptEn": "I want to buy [product name and model]. Search major retailers, marketplaces, and open-box or refurbished listings to find the lowest current price in [my location or country], including shipping, tax, and return policy. Give me a short ranked table of the top [number] options with price, condition, seller, and link, and flag any price that looks unreliable. Don't add anything to a cart or make a purchase.",
+      "promptZh": "我想买[产品名与型号]。搜主流零售商、电商平台与官翻/开箱价，找出[我所在地区或国家]目前的最低价，含运费、税费与退货政策。给我一张简短的排名表，列出前[数量]个选项的价格、成色、卖家与链接，并标出任何看起来不可靠的价格。不要把任何东西加入购物车，也不要下单。",
+      "url": "https://agentusecases.ai/use-case/find-best-real-time-and-open-box-prices-while-shopping"
     },
     {
-      "cat": "省钱 · CHATGPT AGENT",
-      "chip": "约省 $1,500 / 月费 $49",
-      "intro": "CarEdge 的 AI 砍价工具代买家联系经销商、谈出含全部费用的最终落地价，全程隐藏买家身份；CEO 称首份报价到最终价的差额约 $1,500，该数字未经独立验证，月费 $49。",
-      "name": "匿名让 Agent 跟车商砍价，号称省 $1,500",
+      "cat": "生活效率 · N8N + GPT-4O-MINI",
+      "chip": "6 个邮箱 / 16 类自动分",
+      "intro": "一个自托管 n8n 工作流轮询 6 个收件箱，用 LangChain Agent 加 GPT-4o-mini 把每封邮件分进 16 类、识别语言、提取发件人并定优先级；起草回复、查表、核日历后推到 Telegram，让人点一下批准、编辑或归档。真实跑了约 6 周，后因约 5 万字符的系统提示词触发节点崩溃。",
+      "name": "6 个邮箱交给一个 Agent：16 类自动分，Telegram 里点一下就办",
       "no": 4,
-      "promptEn": "I want to buy a new [make/model/trim] near [city/zip]. Find [4-5] dealerships' online contact forms or email addresses and draft a message to each asking for a written out-the-door price including all fees, without sharing my name or phone number. Pause and show me each message before sending anything, and when replies come in, put them in a comparison table sorted by total price.",
-      "promptZh": "我想在[城市/邮编]附近买一辆新的[品牌/型号/配置]。找到[4–5]家经销商的在线联系表或邮箱，分别起草一封消息，索要包含全部费用的书面落地价，不要透露我的姓名或电话。发送前每封都先给我看；收到回复后做一张按总价排序的对比表。",
-      "url": "https://agentusecases.ai/use-case/negotiate-out-the-door-car-prices-with-dealers-anonymously"
+      "promptEn": "Build an n8n email agent that watches my [number] email accounts: [list accounts]. For each new message, classify it as [categories, e.g. urgent, needs reply, newsletter, receipt, spam], apply the matching label or folder, and add a one-line summary to a daily digest sent to me at [time]. Don't delete or send anything without my approval, and test on [number] recent emails before turning it on.",
+      "promptZh": "给我建一个 n8n 邮件智能体，盯着我的[数量]个邮箱账号：[账号列表]。每收到一封新邮件，按[分类，如紧急、需回复、Newsletter、收据、垃圾邮件]分类，贴上对应的标签或移进对应文件夹，并把一句话摘要加进每天[时间]发给我的日报里。未经我批准不要删除或发送任何东西，上线前先用[数量]封最近的邮件测试。",
+      "url": "https://agentusecases.ai/use-case/classify-and-handle-email-across-six-accounts"
     },
     {
-      "cat": "家庭行政 · GROK BOT",
-      "chip": "20 秒 / 6 家比价",
-      "intro": "一位妈妈把家务行政交给 Grok Bot：读学校邮件 PDF，把停课和提前放学日加进 Google 日历并邀请丈夫；生日派对 Agent 找供应商、询价并跟踪回复，日历单 20 秒一次做对，还联系了 6 家保温公司、谈下一份餐饮合同。",
-      "name": "学校停课 20 秒进日历，派对供应商也帮你问价",
+      "cat": "内容创作 · MAKE",
+      "chip": "3 个模块 / 零打理",
+      "intro": "一位用户在 Make 里搭了一套复杂的内容自动化：监听下层 AI、分多路分支、挂两套联动排期。复杂版把乐趣都搭没了，最后砍回只剩 3 个模块的极简版，从此完美运行、再也不用管。",
+      "name": "内容自动化越搭越复杂？砍到 3 个模块后反而零打理",
       "no": 5,
-      "promptEn": "I'm handing you some household admin. First, read the attached [school email or PDF], add every closure or no-school date to my Google Calendar, and invite [partner's email] to each event. Then find [number] vendors for [job, e.g. birthday party entertainer] near [city], email them for availability and quotes, and keep a running list of replies and RSVPs for [event]. Before you send any email or invite, show me the draft and recipients and wait for my OK. You're done when the calendar is updated and I have a summary of vendor responses.",
-      "promptZh": "我把家务行政交给你。先读附件里的[学校邮件或 PDF]，把所有停课或不上学的日子加进我的 Google 日历，并邀请[伴侣邮箱]参加每个活动。然后在[城市]附近找[数量]家[事项，如生日派对表演者]的供应商，发邮件问档期和报价，并持续汇总回复与 RSVP。发任何邮件或邀请前，先把草稿和收件人给我看、等我点头。日历更新完、供应商回复汇总好才算完成。",
-      "url": "https://agentusecases.ai/use-case/hand-household-admin-to-personal-agents"
+      "promptEn": "Help me design a Make scenario for [content goal, e.g. turning one idea into posts for several channels]. It should take input from [source, e.g. an AI module or sheet], branch by [condition, e.g. content type or channel], and run on two linked schedules: [schedule 1] and [schedule 2]. Walk me through the modules one at a time, then test each branch with sample data. It is finished when every branch produces output in [destination].",
+      "promptZh": "帮我设计一个 Make 场景，实现[内容目标，如把一个想法变成多渠道帖子]。它要从[来源，如某个 AI 模块或表格]接收输入，按[条件，如内容类型或渠道]分流，并在两套联动的排期上运行：[排期 1]与[排期 2]。一个模块一个模块带我走一遍，再用样本数据测试每个分支。当每个分支都能在[目的地]产出内容时才算完成。",
+      "url": "https://agentusecases.ai/use-case/build-branching-content-automation-in-make"
     }
   ]
 }
