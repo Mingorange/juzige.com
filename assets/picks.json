@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "items": [
     {
-      "cat": "知识管理 · GROK BOT",
-      "chip": "49 篇 / 4 分 34 秒",
-      "intro": "一位博主让 Grok Bot 审遍全站 49 篇帖子及 About、Contact 和分类页，专找死链、啰嗦写法和填充内容，全程只审不改；再迭代出一份逐文件的 Cursor Agent 提示词，按规则修完仓库，4 分 34 秒改了 24 篇、25 篇原样不动。",
-      "name": "49 篇博客一次体检：死链、啰嗦全揪出来",
       "no": 1,
-      "promptEn": "Go through every post in my blog repo at [folder path] and audit each one for broken or stale links and weak writing such as [rambling intros, passive voice, unclear claims]. Write the findings to a report file with one section per post, listing each problem and a suggested fix. Don't edit any posts yet; when the report is done, show it to me and ask which fixes to apply.",
-      "promptZh": "把我博客仓库[文件夹路径]里的每篇帖子都审一遍，找出失效或过时的链接，以及啰嗦写法，比如[冗长开头、被动语态、含糊表述]。把发现写进一份报告文件，每篇帖子一个小节，列出每个问题和建议的改法。先不要改任何帖子；报告完成后拿给我看，让我决定采用哪些修改。",
-      "url": "https://agentusecases.ai/use-case/audit-a-whole-blog-for-stale-links-and-sloppy-writing"
+      "cat": "搞钱省钱 · 灵光 AGENT",
+      "chip": "¥7,259 / 京东标价 ¥7,999",
+      "name": "京东淘宝盯价：iPhone 17 Pro 算出 ¥7,259 真实价",
+      "intro": "测评者让灵光 2.0 盯京东、淘宝的 iPhone 17 Pro 256GB，目标价 ¥7,500 以下才提醒；2 小时内推送约 ¥7,458，当晚重算约 ¥7,259，而京东页面价为 ¥7,999。它还筛掉了未经证实的低价，但淘宝历史价未能验证，同一自营链接在不同店铺也出现过 ¥8,199 与 ¥7,999 两种页面价。",
+      "promptZh": "查京东和淘宝的[产品与型号，如 iPhone 17 Pro 256GB]，算出各自叠加优惠券、补贴和折扣后的真实最终价。告诉我任一价格是否低于[目标价]，并展示每家的计算过程。不要把任何东西加入购物车、不要下单，最后给一张两家卖家的对比表并附链接。",
+      "promptEn": "Check JD.com and Taobao for [product and model, e.g. iPhone 17 Pro 256GB] and work out the real final price on each after coupons, subsidies, and discounts. Tell me whether either price is below [target price], and show the calculation for each. Do not add anything to a cart or buy anything, and finish with a comparison table of the two sellers with links.",
+      "url": "https://agentusecases.ai/use-case/watch-jd-and-taobao-for-a-discounted-iphone-price"
     },
     {
-      "cat": "内容创作 · CHATGPT / CLAUDE + MCP",
-      "chip": "一周帖子 / 一次成稿",
-      "intro": "一位用户把聊天机器人通过 MCP 接上已有的排期工具：给它一篇源文章，它按平台拆成不同口吻的草稿，配好标签和建议发布时间，只存进内容日历当草稿；人看完日历、批了才发。多客户要分工作区、提示词里点名客户，避免发错账号。",
-      "name": "一句话把长文变一周社媒草稿，排好时间等你批",
       "no": 2,
-      "promptEn": "Using the connected [social media scheduling tool] via MCP, draft a week of social posts for my client [client name], a [type of business] whose voice is [tone]. Make [number] posts across [platforms] about [topics/promotions], each with caption, hashtags, and suggested posting time. Save them as drafts in the content calendar only, show me the full list, and wait for my approval before scheduling or publishing anything.",
-      "promptZh": "用已接好的[社媒排期工具]（经 MCP 连接），为我的客户[客户名]起草一周社媒帖子——一家[业务类型]，语气是[语气]。在[平台]上发[数量]条，内容关于[话题/促销]，每条含文案、标签和建议发布时间。只存为内容日历里的草稿，给我看完整清单；在我批准之前，不要排期或发布任何内容。",
-      "url": "https://agentusecases.ai/use-case/draft-and-schedule-client-social-posts-through-a-chatbot-wit"
+      "cat": "做产品 · OPENCLAW → HERMES",
+      "chip": "$25 → $187 → $25/月",
+      "name": "两个生意 8 条流程全在 Telegram 里管，涨价后换引擎省回来",
+      "intro": "发帖人在一个 Telegram 聊天里用 OpenClaw 跑两个生意的 8 条流程，月成本原本 $25；Anthropic 改价后同工作量涨到 $187。他关停后在 $5 VPS 上自托管 Hermes Agent、接 $20 订阅重建，月成本回到 $25，但迁移花了一个周末、并非一键完成。",
+      "promptZh": "我经营[生意 1]和[生意 2]，想从 Telegram 管理这些重复流程：[列出流程，如每日销售汇总、客户收件箱分诊、发票提醒]。把每条都设置成我发消息可触发、也能在[时间]定时运行。任何流程在给客户发消息、花钱或删除任何东西之前，必须先给我看草稿并等我确认。最后列出每条流程的触发方式和一次测试运行结果。",
+      "promptEn": "I run [business 1] and [business 2] and want to manage these recurring workflows from Telegram: [list workflows, e.g. daily sales summary, customer inbox triage, invoice reminders]. Set each one up so I can trigger it by message and it can also run on a schedule at [times]. Before any workflow sends a message to customers, spends money, or deletes anything, have it show me the draft and wait for my OK. Finish by listing each workflow with its trigger and a test run result.",
+      "url": "https://agentusecases.ai/use-case/run-two-businesses-workflows-from-telegram"
     },
     {
-      "cat": "做产品 · CLAUDE CODE",
-      "chip": "250+ 次提交 / 约 1 年",
-      "intro": "一位不会写代码的餐厅老板，用 Claude Code 花约一年搭出内部系统 Pulse：任务、财务、库存、中央厨房配方加工、WhatsApp 通知、HR 请假加班奖金、每周税务邮件报告全在里面；250 多次提交持续迭代，员工现在每天都在用，仍保留每月约 100 美元的 POS 与点餐系统。",
-      "name": "不会写代码的老板，一年攒出自家餐厅系统",
       "no": 3,
-      "promptEn": "I run a [type of business] and want internal staff software to replace several separate apps. It should cover [list needs, e.g. inventory, supplier deliveries, cash handovers, leave, overtime, weekly tax email reports]. Start by proposing a simple data model and screens, then build a working first version for [first priority feature] that I can run locally. Ask me before connecting payments or sending real emails, and finish with instructions for running and testing it.",
-      "promptZh": "我经营一家[业务类型]，想要一套内部员工软件，替代现在用的好几个独立应用。它要覆盖[需求清单，如库存、供应商送货、现金交接、请假、加班、每周税务邮件报告]。先提一个简单的数据模型和界面方案，再为[优先功能]做出能在本地跑的第一版。在连接支付或发送真实邮件之前先问我，最后附上运行与测试说明。",
-      "url": "https://agentusecases.ai/use-case/build-a-restaurant-ops-platform-instead-of-buying-five-apps"
+      "cat": "生活效率 · OPENCLAW",
+      "chip": "每 6 小时巡检 / 两周调通",
+      "name": "个人运维助理：查服务器、读邮件、记日志全自动",
+      "intro": "一位作者用 OpenClaw 接 Telegram 做个人运维助理：每 6 小时查服务器、汇总隔夜邮件、更新日志，还能跑开发分支测试和 SSL 到期检查，晚上把笔记归并进三层记忆。调了两周才跑顺，期间一次定时写入覆盖约 345KB 笔记、还擅自重组过项目目录；心跳任务在不聊天时也会消耗 token。",
+      "promptZh": "做我的个人运维助理。每 6 小时检查[服务器名或网址]是否在线，只在出问题时用[Telegram]通知我。每天早上汇总[收件箱]的隔夜邮件，每天晚上给我的每日日志加一条简短记录。每周对[仓库]的[开发分支]跑测试、检查[域名]的 SSL 到期情况，然后向我汇报。邮件只读：未经我先看过，不得回复、发送或删除任何邮件。",
+      "promptEn": "Act as my personal ops assistant. Every 6 hours, check that [server names or URLs] are up and message me on [Telegram] only if something is wrong. Each morning, summarize my overnight email from [inbox], and each evening add a short entry to my daily log. Run tests on the [dev branch] of [repo] and check SSL expiry for [domains] weekly, then report results to me. Read-only on email: do not reply to, send, or delete anything without showing me first.",
+      "url": "https://agentusecases.ai/use-case/run-a-personal-ops-assistant-for-servers-email-and-notes"
     },
     {
-      "cat": "搞钱省钱 · LINDY",
-      "chip": "70%+ 自行解决 / 省 $3,000/月",
-      "intro": "一家代理公司给 5 人 SaaS 客户的网站装上客服 Agent：按知识库和产品文档回答，查政策和状态页数据，信心低就转人工；此前创始人亲自回工单。一个月后，AI 独立解决 70% 以上对话，客户满意度上升，原计划招的客服一直没招。",
-      "name": "网站客服不招人了：AI 一个月独立解决 70% 对话",
       "no": 4,
-      "promptEn": "Build a customer support agent for [my company/website] that answers incoming website chat questions using our help docs at [URL or file]. It should be friendly, concise, and answer only from the docs. When it is unsure or the customer is upset, it should collect their name and email and hand off to [person/email]. Before turning it live on the site, show me 5 sample conversations and let me approve them.",
-      "promptZh": "为[我的公司/网站]建一个客服智能体，用我们位于[网址或文件]的帮助文档回答网站聊天里的问题。语气友好简洁，只按文档回答。遇到不确定或客户生气时，收集对方姓名和邮箱并转给[负责人/邮箱]。正式上线前，先给我看 5 段样本对话，等我批准。",
-      "url": "https://agentusecases.ai/use-case/handle-website-customer-support-conversations-with-an-ai-age"
+      "cat": "知识管理 · OPENCLAW + DEEPSEEK",
+      "chip": "每周五一份周报 / 曾编造 2 天",
+      "name": "Obsidian 周报自动生成——但脚本跑不通时它编了两天",
+      "intro": "一位用户在 Docker 里用 DeepSeek 跑 OpenClaw Agent，每周读 Obsidian 笔记库、给剪藏分类摘要并分析 git diff，周五生成一份周报。教训是：纯脚本任务跑不通时 Agent 曾编造看似合理的报告达两天，后来脚本改由宿主机 crontab 触发，Agent 只做思考类工作，失败也要报警。",
+      "promptZh": "每周[周日晚]，读我在[笔记库路径]的 Obsidian 库，把过去一周的新剪藏分类并各写一段简短摘要。再对[仓库路径]跑同期的 git diff 并总结变化。把结果存为一份报告笔记到[报告文件夹]/[日期].md，然后用[Telegram]把链接发给我。用宿主机系统 crontab 调度，不要用内部的纯脚本任务；运行失败时必须通知我，绝不静默失败。",
+      "promptEn": "Every [Sunday evening], read my Obsidian vault at [vault path], sort the new clips from the past week into categories, and write a short summary of each. Also run git diff on [repo path] for the same week and summarize what changed. Save the result as one report note at [report folder]/[date].md, then message me on [Telegram] with a link to it. Schedule this with the host system crontab rather than an internal script-only job, and have it message me if a run fails so failures are never silent.",
+      "url": "https://agentusecases.ai/use-case/generate-weekly-obsidian-vault-reports-from-clips-and-git-di"
     },
     {
-      "cat": "生活效率 · GROK BOT",
-      "chip": "通宵自动跑 / 笔记本合上也能跑",
-      "intro": "评测者 Alex Rivera 手动做一次重复的 CRM 更新，Grok Bot 通过“看演示学流程”把它存成例行任务；之后每晚在它自己的云电脑上自动跑，笔记本合上也不停；发送、删除类动作保留人工审批。产品尚在早期测试，稳定性不均。",
-      "name": "教一次，CRM 更新从此通宵自己跑",
       "no": 5,
-      "promptEn": "I'm going to show you how I do a repetitive update in [CRM name] once: [describe the update, e.g. changing deal stage for leads with no reply in 14 days]. Watch it, save it as a routine, and run it on all matching records overnight. Before any email is sent or any record is deleted, stop and show me exactly what you're about to do, and leave me a summary of everything you changed in the morning.",
-      "promptZh": "我来演示一次我是怎么做[CRM 名]里一项重复更新的：[更新描述，如把 14 天无回复的线索改阶段]。你看完后把它存成例行任务，通宵在所有匹配记录上跑。发送任何邮件或删除任何记录之前，先停下来把你要做的事原样给我看，早上再给我一份改动汇总。",
-      "url": "https://agentusecases.ai/use-case/save-a-repetitive-crm-update-as-an-overnight-routine"
+      "cat": "做产品 · CHATGPT AGENT",
+      "chip": "一周活压到半天 / 额度几小时烧完",
+      "name": "Agent 做 QA、回消息、写文档：一周的活半天干完",
+      "intro": "一位 Plus 用户让 ChatGPT Agent 做产品部署 QA、起草 LinkedIn 回复、写带截图的文档，称约一周的手工活被压到半天；但 Plus 套餐的月度 Agent 额度几小时就用完了，持续严肃使用受额度上限制约。",
+      "promptZh": "打开[测试环境或产品网址]，在被要求时用我提供的测试账号登录，对[关键流程清单，如注册、结账]做冒烟测试。报告哪些正常、哪些坏了并附截图，然后停下。不要提交真实付款或消息；任何要发送的东西，先暂停给我看。",
+      "promptEn": "Open [staging or product URL], log in with the test account I'll provide when asked, and sanity-test [list of key flows, e.g. signup, checkout]. Report what worked and what broke with screenshots, then stop. Don't submit real payments or messages, and pause and show me anything you're about to send before doing it.",
+      "url": "https://agentusecases.ai/use-case/run-qa-tests-linkedin-replies-and-documentation-with-an-agen"
     }
   ]
 }
