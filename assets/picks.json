@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "items": [
     {
+      "cat": "做产品 · CLAUDE CODE",
+      "chip": "535 个 Bug / 313 已修复",
+      "intro": "工程师先定义一条必须成立的性质，Coding Agent 再写随机输入生成器并根据测试反馈反复改进、抬高覆盖率。这套方法在 26 个开源系统里找到 535 个此前未知的 Bug，373 个被维护者确认、313 个已修复；SQLite 测试跑 37 轮，覆盖率从 35.9% 升到 74.1%。作者仍亲自验证每份 Bug 报告，并说明方法尚在实验阶段、成本与可靠性未测清。",
+      "name": "Agent 随机测试揪出 535 个没人发现的 Bug",
       "no": 1,
-      "cat": "搞钱省钱 · 灵光 AGENT",
-      "chip": "¥7,259 / 京东标价 ¥7,999",
-      "name": "京东淘宝盯价：iPhone 17 Pro 算出 ¥7,259 真实价",
-      "intro": "测评者让灵光 2.0 盯京东、淘宝的 iPhone 17 Pro 256GB，目标价 ¥7,500 以下才提醒；2 小时内推送约 ¥7,458，当晚重算约 ¥7,259，而京东页面价为 ¥7,999。它还筛掉了未经证实的低价，但淘宝历史价未能验证，同一自营链接在不同店铺也出现过 ¥8,199 与 ¥7,999 两种页面价。",
-      "promptZh": "查京东和淘宝的[产品与型号，如 iPhone 17 Pro 256GB]，算出各自叠加优惠券、补贴和折扣后的真实最终价。告诉我任一价格是否低于[目标价]，并展示每家的计算过程。不要把任何东西加入购物车、不要下单，最后给一张两家卖家的对比表并附链接。",
-      "promptEn": "Check JD.com and Taobao for [product and model, e.g. iPhone 17 Pro 256GB] and work out the real final price on each after coupons, subsidies, and discounts. Tell me whether either price is below [target price], and show the calculation for each. Do not add anything to a cart or buy anything, and finish with a comparison table of the two sellers with links.",
-      "url": "https://agentusecases.ai/use-case/watch-jd-and-taobao-for-a-discounted-iphone-price"
+      "promptEn": "Read [module or file path] in my project and write property-based tests with [Hypothesis for Python / fast-check for JS / your library] that check invariants such as round trips, idempotence and edge-case handling. Run them and, for each failure, give me the minimal failing example and whether it looks like a real bug or a wrong assumption. Finish with a short list of bugs found. Do not change source code without asking me.",
+      "promptZh": "读我项目里的[模块或文件路径]，用[Python 用 Hypothesis / JS 用 fast-check / 你的库]写基于性质的测试，检查往返一致、幂等、边界情况等不变量。运行它们，对每个失败给出最小失败样例，并判断它像是真 Bug 还是错误假设。最后给一份找到的 Bug 简短清单。未经我同意，不要改源码。",
+      "url": "https://agentusecases.ai/use-case/find-missed-bugs-with-agentic-property-based-testing"
     },
     {
+      "cat": "投资纪律 · PERPLEXITY + AGENT",
+      "chip": "研究几天→约 10 分钟 / 幻觉亏 $150",
+      "intro": "一位作者用 Perplexity Pro 和 FinChat 做股票筛选与财报深挖，逻辑树每周五检查权重、科技 ETF 超过 40% 就卖超额，另一个 Agent 盯 5 只自选股的 RSI 并买入 $10 碎股。研究从几天压到约 10 分钟，但幻觉拆股曾造成约 $150 损失，1% 触发线还导致过度交易，整体收益未公布。其复盘规矩是偏离 5% 以上才触发、每周查一次、买前核源、人保留否决权。",
+      "name": "研究几天压到 10 分钟，但一次幻觉拆股亏了约 $150",
       "no": 2,
-      "cat": "做产品 · OPENCLAW → HERMES",
-      "chip": "$25 → $187 → $25/月",
-      "name": "两个生意 8 条流程全在 Telegram 里管，涨价后换引擎省回来",
-      "intro": "发帖人在一个 Telegram 聊天里用 OpenClaw 跑两个生意的 8 条流程，月成本原本 $25；Anthropic 改价后同工作量涨到 $187。他关停后在 $5 VPS 上自托管 Hermes Agent、接 $20 订阅重建，月成本回到 $25，但迁移花了一个周末、并非一键完成。",
-      "promptZh": "我经营[生意 1]和[生意 2]，想从 Telegram 管理这些重复流程：[列出流程，如每日销售汇总、客户收件箱分诊、发票提醒]。把每条都设置成我发消息可触发、也能在[时间]定时运行。任何流程在给客户发消息、花钱或删除任何东西之前，必须先给我看草稿并等我确认。最后列出每条流程的触发方式和一次测试运行结果。",
-      "promptEn": "I run [business 1] and [business 2] and want to manage these recurring workflows from Telegram: [list workflows, e.g. daily sales summary, customer inbox triage, invoice reminders]. Set each one up so I can trigger it by message and it can also run on a schedule at [times]. Before any workflow sends a message to customers, spends money, or deletes anything, have it show me the draft and wait for my OK. Finish by listing each workflow with its trigger and a test run result.",
-      "url": "https://agentusecases.ai/use-case/run-two-businesses-workflows-from-telegram"
+      "promptEn": "Research [stocks or ETFs] for me and summarize valuation, recent news, risks and how each fits a portfolio of [describe holdings]. Then check my portfolio [paste holdings and weights] against these rules: rebalance if [asset, e.g. tech ETF] exceeds [40]% and flag any watchlist ticker with RSI above [70] or below [30]. Give me a list of suggested trades with amounts, but do not execute anything; I'll decide.",
+      "promptZh": "帮我研究[股票或 ETF]，汇总估值、近期新闻、风险，以及它们各自如何适配一个[描述持仓]的组合。然后按这些规则检查我的组合[粘贴持仓与权重]：[资产，如科技 ETF]超过[40]% 就再平衡，自选股 RSI 高于[70]或低于[30]就标记。给我一份带金额的建议交易清单，但不要执行任何交易，由我决定。",
+      "url": "https://agentusecases.ai/use-case/research-stocks-and-rebalance-portfolios-with-agents"
     },
     {
+      "cat": "互动教育 · CLAUDE",
+      "chip": "0 代码基础 / 浏览器直接用",
+      "intro": "一位作曲家兼高中音乐老师、没有职业编程背景，在 Claude 帮助下做了一个浏览器作曲室：鼓机音序器支持 5/8、7/8 拍号，带钢琴卷帘、五线谱和自定义鼓采样录制。成品已上线、免注册、能在 Chromebook 上运行，可导出 WAV、项目文件和 MIDI 并生成分享链接；使用量数据未公开。",
+      "name": "不会写代码的音乐老师，给学生做了一个浏览器作曲室",
       "no": 3,
-      "cat": "生活效率 · OPENCLAW",
-      "chip": "每 6 小时巡检 / 两周调通",
-      "name": "个人运维助理：查服务器、读邮件、记日志全自动",
-      "intro": "一位作者用 OpenClaw 接 Telegram 做个人运维助理：每 6 小时查服务器、汇总隔夜邮件、更新日志，还能跑开发分支测试和 SSL 到期检查，晚上把笔记归并进三层记忆。调了两周才跑顺，期间一次定时写入覆盖约 345KB 笔记、还擅自重组过项目目录；心跳任务在不聊天时也会消耗 token。",
-      "promptZh": "做我的个人运维助理。每 6 小时检查[服务器名或网址]是否在线，只在出问题时用[Telegram]通知我。每天早上汇总[收件箱]的隔夜邮件，每天晚上给我的每日日志加一条简短记录。每周对[仓库]的[开发分支]跑测试、检查[域名]的 SSL 到期情况，然后向我汇报。邮件只读：未经我先看过，不得回复、发送或删除任何邮件。",
-      "promptEn": "Act as my personal ops assistant. Every 6 hours, check that [server names or URLs] are up and message me on [Telegram] only if something is wrong. Each morning, summarize my overnight email from [inbox], and each evening add a short entry to my daily log. Run tests on the [dev branch] of [repo] and check SSL expiry for [domains] weekly, then report results to me. Read-only on email: do not reply to, send, or delete anything without showing me first.",
-      "url": "https://agentusecases.ai/use-case/run-a-personal-ops-assistant-for-servers-email-and-notes"
+      "promptEn": "I'm a [subject] teacher with no coding background, and I want a free browser-based tool for my students to [main activity, e.g. compose music with a drum sequencer and notation]. Build it as a single web page that runs in the browser, with these features: [list features, e.g. sequencer, notation view, export to audio or PDF]. Explain in plain language how to open it and share it with students, and stop when I can use it end to end.",
+      "promptZh": "我是一名[学科]老师，没有编程背景，想给学生做一个免费的浏览器工具，用来[主要活动，如用鼓机音序器和乐谱作曲]。把它做成一个在浏览器运行的单页，功能包括：[列出功能，如音序器、乐谱视图、导出音频或 PDF]。用通俗的话说明如何打开它、如何分享给学生，在我能端到端使用时停下。",
+      "url": "https://agentusecases.ai/use-case/build-a-free-browser-music-studio-for-composition-students"
     },
     {
+      "cat": "电商工具 · CHATGPT + CLAUDE",
+      "chip": "已上线 / 转化数据未公开",
+      "intro": "一个双筒望远镜背带品牌的主理人总被问某型号是否装得下，他先让 ChatGPT 汇总带尺寸的望远镜清单，Claude 再据此为 Shopify 站做了一个互动适配检查页。检查器已上线，主理人称几乎没费力气；但转化数据未公开，AI 生成的尺寸是否核对过也未说明，用于适配承诺前需先验证数据。",
+      "name": "客户老问「装得下吗」？做个互动适配检查器自己查",
       "no": 4,
-      "cat": "知识管理 · OPENCLAW + DEEPSEEK",
-      "chip": "每周五一份周报 / 曾编造 2 天",
-      "name": "Obsidian 周报自动生成——但脚本跑不通时它编了两天",
-      "intro": "一位用户在 Docker 里用 DeepSeek 跑 OpenClaw Agent，每周读 Obsidian 笔记库、给剪藏分类摘要并分析 git diff，周五生成一份周报。教训是：纯脚本任务跑不通时 Agent 曾编造看似合理的报告达两天，后来脚本改由宿主机 crontab 触发，Agent 只做思考类工作，失败也要报警。",
-      "promptZh": "每周[周日晚]，读我在[笔记库路径]的 Obsidian 库，把过去一周的新剪藏分类并各写一段简短摘要。再对[仓库路径]跑同期的 git diff 并总结变化。把结果存为一份报告笔记到[报告文件夹]/[日期].md，然后用[Telegram]把链接发给我。用宿主机系统 crontab 调度，不要用内部的纯脚本任务；运行失败时必须通知我，绝不静默失败。",
-      "promptEn": "Every [Sunday evening], read my Obsidian vault at [vault path], sort the new clips from the past week into categories, and write a short summary of each. Also run git diff on [repo path] for the same week and summarize what changed. Save the result as one report note at [report folder]/[date].md, then message me on [Telegram] with a link to it. Schedule this with the host system crontab rather than an internal script-only job, and have it message me if a run fails so failures are never silent.",
-      "url": "https://agentusecases.ai/use-case/generate-weekly-obsidian-vault-reports-from-clips-and-git-di"
+      "promptEn": "I sell [product type, e.g. binoculars] on my [Shopify] store and want an interactive fit checker for it. Here is a list of my products with their dimensions: [paste product names and dimensions]. Build a single self-contained page where a customer enters [their measurement or the item they want to fit] and sees which of my products fit, with a clear yes/no and a short reason. Finish by giving me the code and simple steps to embed it on my store page.",
+      "promptZh": "我在[Shopify]店卖[产品类型，如双筒望远镜]，想做一个互动适配检查器。这是我的产品及尺寸清单：[粘贴产品名与尺寸]。做一个自包含的单页，客户输入[自己的测量值或想装入的物品]后能看到哪些产品适配，给出明确的是/否和简短理由。最后给我代码和把页面嵌入店铺的简单步骤。",
+      "url": "https://agentusecases.ai/use-case/build-an-interactive-product-fit-checker-for-an-e-commerce-s"
     },
     {
+      "cat": "推广增长 · CHATGPT AGENT",
+      "chip": "约 1 小时 / 交链接清单",
+      "intro": "测试者让付费版 ChatGPT Agent 为一个页面找法语音乐/艺术目录、用工具查域名权重并提交到过关的目录，它在自己的浏览器窗口里填表写描述，中途曾询问是否扩到综合目录。整活约 1 小时，产出 Excel 和 Google Sheets 格式的链接清单；垂类目录只有 1 个权重够强，部分提交需多次尝试。Plus 套餐 Agent 模式每月约 40 次额度。",
+      "name": "Agent 花约 1 小时把网页提交进 SEO 目录",
       "no": 5,
-      "cat": "做产品 · CHATGPT AGENT",
-      "chip": "一周活压到半天 / 额度几小时烧完",
-      "name": "Agent 做 QA、回消息、写文档：一周的活半天干完",
-      "intro": "一位 Plus 用户让 ChatGPT Agent 做产品部署 QA、起草 LinkedIn 回复、写带截图的文档，称约一周的手工活被压到半天；但 Plus 套餐的月度 Agent 额度几小时就用完了，持续严肃使用受额度上限制约。",
-      "promptZh": "打开[测试环境或产品网址]，在被要求时用我提供的测试账号登录，对[关键流程清单，如注册、结账]做冒烟测试。报告哪些正常、哪些坏了并附截图，然后停下。不要提交真实付款或消息；任何要发送的东西，先暂停给我看。",
-      "promptEn": "Open [staging or product URL], log in with the test account I'll provide when asked, and sanity-test [list of key flows, e.g. signup, checkout]. Report what worked and what broke with screenshots, then stop. Don't submit real payments or messages, and pause and show me anything you're about to send before doing it.",
-      "url": "https://agentusecases.ai/use-case/run-qa-tests-linkedin-replies-and-documentation-with-an-agen"
+      "promptEn": "Find [number, e.g. 20] reputable web directories relevant to [my niche] where I can submit [my page URL]. For each one, fill out the submission form using this info: [business name, description, category, contact email]. Log every directory, its submission link, and the status in a spreadsheet. Before you submit any form or create any account, show me the filled-in details and wait for my approval, and stop if a site asks for payment.",
+      "promptZh": "找[数量，如 20]个与[我的细分领域]相关、信誉良好的网站目录，我可以把[我的页面网址]提交进去。对每个目录，用这些信息填提交表：[商家名、描述、类别、联系邮箱]。把每个目录、提交链接和状态记进一张表。在提交任何表单或创建任何账号之前，先给我看填好的内容并等我批准；网站要求付费就停下。",
+      "url": "https://agentusecases.ai/use-case/submit-a-web-page-to-seo-directories-automatically"
     }
   ]
 }
