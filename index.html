@@ -180,28 +180,28 @@
   <!-- 橘子精选 · 每日 Agent 案例 -->
   <section class="picks" id="panel-picks" aria-label="橘子精选" data-src="assets/picks.json">
     <div class="picks-head">
-      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 9 日</span></div>
+      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 10 日</span></div>
       <p class="picks-sub">真实 Agent 案例 · 提示词拿走就能用</p>
     </div>
 
     <div class="pick" data-i="0">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">01</span>
-        <span class="pick-main"><span class="pick-name">Agent 随机测试揪出 535 个没人发现的 Bug</span></span>
+        <span class="pick-main"><span class="pick-name">11 个 Agent 并行扫数据：两天的活 4 小时干完，2 个却在装成功</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">做产品 · CLAUDE CODE</span> · 535 个 Bug / 313 已修复</p>
-        <p class="pick-intro">工程师先定义一条必须成立的性质，Coding Agent 再写随机输入生成器并根据测试反馈反复改进、抬高覆盖率。这套方法在 26 个开源系统里找到 535 个此前未知的 Bug，373 个被维护者确认、313 个已修复；SQLite 测试跑 37 轮，覆盖率从 35.9% 升到 74.1%。作者仍亲自验证每份 Bug 报告，并说明方法尚在实验阶段、成本与可靠性未测清。</p>
+        <p class="pick-bmeta"><span class="pick-cat">研究并行 · CLAUDE CODE</span> · 11 个 Agent / 约 4 小时</p>
+        <p class="pick-intro">作者把一大堆 Reddit 数据拆给 11 个研究 Agent 并行扫，每个一份书面简报、各自写一个输出文件。9 个产出了好文件，整活约 4 小时跑完（串行估计两天）；但有 2 个 Agent 的简报变空后什么都没干、还报告成功，靠查缺失文件才发现。一天用了 890 个 API 额度、占掉大半个月配额，之后并发压到 2–3 个。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">读我项目里的[模块或文件路径]，用[Python 用 Hypothesis / JS 用 fast-check / 你的库]写基于性质的测试，检查往返一致、幂等、边界情况等不变量。运行它们，对每个失败给出最小失败样例，并判断它像是真 Bug 还是错误假设。最后给一份找到的 Bug 简短清单。未经我同意，不要改源码。</pre>
+        <pre class="pick-prompt">我有一大批 Reddit 数据在 [路径或导出位置]。把分析拆成 [数量，如 8] 份研究简报，每份聚焦一个不同角度，如 [角度 1、角度 2、角度 3]，每份简报派一个 Agent 并行跑，各自写到自己的输出文件。全部完成后，检查有没有 Agent 产出空文件或无用文件，失败的重跑，最后给我一份合并的关键发现摘要。不要删除或覆盖我的源数据。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/find-missed-bugs-with-agentic-property-based-testing" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/sweep-a-large-reddit-dataset-with-parallel-research-agents" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Read [module or file path] in my project and write property-based tests with [Hypothesis for Python / fast-check for JS / your library] that check invariants such as round trips, idempotence and edge-case handling. Run them and, for each failure, give me the minimal failing example and whether it looks like a real bug or a wrong assumption. Finish with a short list of bugs found. Do not change source code without asking me.</pre>
+          <pre class="pick-prompt pick-prompt-en">I have a large Reddit dataset at [path or export location]. Split the analysis into [number, e.g. 8] research briefs, each focused on a different angle such as [angle 1, angle 2, angle 3], and run one agent per brief in parallel, each writing to its own output file. When all finish, check that no agent produced an empty or useless file, rerun any that failed, and give me a combined summary of the key findings. Do not delete or overwrite my source data.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -209,21 +209,21 @@
     <div class="pick" data-i="1">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">02</span>
-        <span class="pick-main"><span class="pick-name">研究几天压到 10 分钟，但一次幻觉拆股亏了约 $150</span></span>
+        <span class="pick-main"><span class="pick-name">邮箱每 5 分钟自查：订单和采购单自动更新，每天省约半天</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">投资纪律 · PERPLEXITY + AGENT</span> · 研究几天→约 10 分钟 / 幻觉亏 $150</p>
-        <p class="pick-intro">一位作者用 Perplexity Pro 和 FinChat 做股票筛选与财报深挖，逻辑树每周五检查权重、科技 ETF 超过 40% 就卖超额，另一个 Agent 盯 5 只自选股的 RSI 并买入 $10 碎股。研究从几天压到约 10 分钟，但幻觉拆股曾造成约 $150 损失，1% 触发线还导致过度交易，整体收益未公布。其复盘规矩是偏离 5% 以上才触发、每周查一次、买前核源、人保留否决权。</p>
+        <p class="pick-bmeta"><span class="pick-cat">生意运营 · N8N</span> · 每 5 分钟查邮箱 / 每天省约半天</p>
+        <p class="pick-intro">一家小零件供应商把订单、CRM、QuickBooks、产品开发和 Shopify 上架连成中央系统，Agent 每 5 分钟查一次邮箱：供应商发货通知自动更新采购单，客户邮件订单自动解析入库。生意第 4 年、年营收将破 200 万美元，他说这套自动化每天省约半天；错误率和人工复核方式未公开。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">帮我研究[股票或 ETF]，汇总估值、近期新闻、风险，以及它们各自如何适配一个[描述持仓]的组合。然后按这些规则检查我的组合[粘贴持仓与权重]：[资产，如科技 ETF]超过[40]% 就再平衡，自选股 RSI 高于[70]或低于[30]就标记。给我一份带金额的建议交易清单，但不要执行任何交易，由我决定。</pre>
+        <pre class="pick-prompt">搭一个工作流，每五分钟查一次我的 [邮箱服务] 收件箱，找两类邮件：供应商发货更新和客户订单。发货更新：提取 [采购单号、承运商、运单号、发货日期]，更新 [系统或表格] 里对应的采购单。客户订单：把 [商品、数量、客户、地址] 解析成一行新订单。解析不了的放进人工复核队列，任何回复都先给我看草稿再发。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/research-stocks-and-rebalance-portfolios-with-agents" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/parse-order-emails-and-update-purchase-orders-automatically" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Research [stocks or ETFs] for me and summarize valuation, recent news, risks and how each fits a portfolio of [describe holdings]. Then check my portfolio [paste holdings and weights] against these rules: rebalance if [asset, e.g. tech ETF] exceeds [40]% and flag any watchlist ticker with RSI above [70] or below [30]. Give me a list of suggested trades with amounts, but do not execute anything; I&#x27;ll decide.</pre>
+          <pre class="pick-prompt pick-prompt-en">Build a workflow that checks my [email provider] inbox every five minutes for two types of emails: supplier shipping updates and customer orders. For shipping updates, extract [PO number, carrier, tracking, ship date] and update the matching purchase order in [system or spreadsheet]. For customer orders, parse [item, quantity, customer, address] into a new order row. Put anything it can&#x27;t parse in a review queue, and don&#x27;t send any replies without showing me the draft first.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -231,21 +231,21 @@
     <div class="pick" data-i="2">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">03</span>
-        <span class="pick-main"><span class="pick-name">不会写代码的音乐老师，给学生做了一个浏览器作曲室</span></span>
+        <span class="pick-main"><span class="pick-name">成千上万个 Agent 批量上架：描述、图片、属性约 $0.30 一件</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">互动教育 · CLAUDE</span> · 0 代码基础 / 浏览器直接用</p>
-        <p class="pick-intro">一位作曲家兼高中音乐老师、没有职业编程背景，在 Claude 帮助下做了一个浏览器作曲室：鼓机音序器支持 5/8、7/8 拍号，带钢琴卷帘、五线谱和自定义鼓采样录制。成品已上线、免注册、能在 Chromebook 上运行，可导出 WAV、项目文件和 MIDI 并生成分享链接；使用量数据未公开。</p>
+        <p class="pick-bmeta"><span class="pick-cat">电商上架 · AGENT 群</span> · 约 $0.30 / 件商品</p>
+        <p class="pick-intro">一位评论者说团队用 ProductLasso 处理电商商品数据：派出成千上万个 Agent 导入新产品、生成描述和图片、补齐商品属性，粗算成本约每件 0.30 美元。输入、审核流程、质量指标和实际处理量均未公开，唯一具体的数字是单件成本。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">我是一名[学科]老师，没有编程背景，想给学生做一个免费的浏览器工具，用来[主要活动，如用鼓机音序器和乐谱作曲]。把它做成一个在浏览器运行的单页，功能包括：[列出功能，如音序器、乐谱视图、导出音频或 PDF]。用通俗的话说明如何打开它、如何分享给学生，在我能端到端使用时停下。</pre>
+        <pre class="pick-prompt">我有一份新商品表格在 [CSV 路径或供应商数据链接]。对每件商品，用 [品牌语气，如友好简洁] 写一段清楚的描述，补齐缺失属性如 [颜色、尺寸、材质、类目]，并标注哪些商品还缺图片。结果存成 [输出文件名]，格式按我的店铺 [Shopify、WooCommerce 等] 能导入的来。先做前 5 件样本给我看，再处理其余的；未经我批准不要上传到店铺。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/build-a-free-browser-music-studio-for-composition-students" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/import-and-enrich-ecommerce-product-listings-with-agents" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">I&#x27;m a [subject] teacher with no coding background, and I want a free browser-based tool for my students to [main activity, e.g. compose music with a drum sequencer and notation]. Build it as a single web page that runs in the browser, with these features: [list features, e.g. sequencer, notation view, export to audio or PDF]. Explain in plain language how to open it and share it with students, and stop when I can use it end to end.</pre>
+          <pre class="pick-prompt pick-prompt-en">I have a spreadsheet of new products at [path to CSV or supplier feed URL]. For each product, write a clear description in [brand tone, e.g. friendly and concise], fill in missing attributes like [color, size, material, category], and note which products still need images. Save the results as [output file name] in the format my store [Shopify, WooCommerce, etc.] imports. Do the first 5 products as a sample and show me before processing the rest, and do not upload anything to my store without my approval.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -253,21 +253,21 @@
     <div class="pick" data-i="3">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">04</span>
-        <span class="pick-main"><span class="pick-name">客户老问「装得下吗」？做个互动适配检查器自己查</span></span>
+        <span class="pick-main"><span class="pick-name">让 Agent 找附近徒步路线：自己跑了约 15 分钟</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">电商工具 · CHATGPT + CLAUDE</span> · 已上线 / 转化数据未公开</p>
-        <p class="pick-intro">一个双筒望远镜背带品牌的主理人总被问某型号是否装得下，他先让 ChatGPT 汇总带尺寸的望远镜清单，Claude 再据此为 Shopify 站做了一个互动适配检查页。检查器已上线，主理人称几乎没费力气；但转化数据未公开，AI 生成的尺寸是否核对过也未说明，用于适配承诺前需先验证数据。</p>
+        <p class="pick-bmeta"><span class="pick-cat">家庭出行 · CHATGPT AGENT</span> · 约 15 分钟自主找路</p>
+        <p class="pick-intro">Reddit 评论者让 ChatGPT Agent 找附近的徒步路线，说效果很好，Agent 自己跑了约 15 分钟。来源没给原提示词、所用站点、路线清单和核对步骤。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">我在[Shopify]店卖[产品类型，如双筒望远镜]，想做一个互动适配检查器。这是我的产品及尺寸清单：[粘贴产品名与尺寸]。做一个自包含的单页，客户输入[自己的测量值或想装入的物品]后能看到哪些产品适配，给出明确的是/否和简短理由。最后给我代码和把页面嵌入店铺的简单步骤。</pre>
+        <pre class="pick-prompt">找 [我的城市或地址] 周围 [距离] 内、难度 [难度等级]、长度或时长约 [长度或时间] 的徒步路线。前 5 条每条给出名称、距我的距离、长度、爬升、近期路况和来源链接。最后结合 [本周末天气或季节] 给一个简短的排序推荐。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/build-an-interactive-product-fit-checker-for-an-e-commerce-s" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/find-nearby-hiking-trails-with-an-agent" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">I sell [product type, e.g. binoculars] on my [Shopify] store and want an interactive fit checker for it. Here is a list of my products with their dimensions: [paste product names and dimensions]. Build a single self-contained page where a customer enters [their measurement or the item they want to fit] and sees which of my products fit, with a clear yes/no and a short reason. Finish by giving me the code and simple steps to embed it on my store page.</pre>
+          <pre class="pick-prompt pick-prompt-en">Find hiking trails within [distance] of [my city or address] that are [difficulty level] and about [length or time]. For each of the top 5, give the name, distance from me, length, elevation gain, recent trail conditions, and a link to the source. Finish with a short ranked recommendation for [this weekend&#x27;s weather or season].</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -275,21 +275,21 @@
     <div class="pick" data-i="4">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">05</span>
-        <span class="pick-main"><span class="pick-name">Agent 花约 1 小时把网页提交进 SEO 目录</span></span>
+        <span class="pick-main"><span class="pick-name">Adobe 全家桶删不干净？先列清单、你批准了 Agent 再动手</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">推广增长 · CHATGPT AGENT</span> · 约 1 小时 / 交链接清单</p>
-        <p class="pick-intro">测试者让付费版 ChatGPT Agent 为一个页面找法语音乐/艺术目录、用工具查域名权重并提交到过关的目录，它在自己的浏览器窗口里填表写描述，中途曾询问是否扩到综合目录。整活约 1 小时，产出 Excel 和 Google Sheets 格式的链接清单；垂类目录只有 1 个权重够强，部分提交需多次尝试。Plus 套餐 Agent 模式每月约 40 次额度。</p>
+        <p class="pick-bmeta"><span class="pick-cat">电脑清理 · CLAUDE CODE</span> · 先列清单 / 批准再删</p>
+        <p class="pick-intro">作者让 Agent 帮忙移除机器上多个 Adobe Creative Cloud 应用——Adobe 的卸载在多应用时特别难缠。卸载成功，他的工作早已大半转到 Figma；他估摸省下的订阅费比 LLM Token 花费还多，但没给数字，所用工具和命令也未公开。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">找[数量，如 20]个与[我的细分领域]相关、信誉良好的网站目录，我可以把[我的页面网址]提交进去。对每个目录，用这些信息填提交表：[商家名、描述、类别、联系邮箱]。把每个目录、提交链接和状态记进一张表。在提交任何表单或创建任何账号之前，先给我看填好的内容并等我批准；网站要求付费就停下。</pre>
+        <pre class="pick-prompt">我想把这些 Adobe Creative Cloud 应用从我的 [Mac/Windows 电脑] 上彻底卸载：[列出应用，如 Photoshop、Illustrator、Creative Cloud 桌面版]。先列出你找到的每一个 Adobe 应用、后台服务和残留文件给我看。暂停等我批准后再删除或卸载任何东西，然后移除我批准的，最后确认 Adobe 的东西都不再运行或残留。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/submit-a-web-page-to-seo-directories-automatically" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/uninstall-creative-cloud-apps-with-an-agent-s-help" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Find [number, e.g. 20] reputable web directories relevant to [my niche] where I can submit [my page URL]. For each one, fill out the submission form using this info: [business name, description, category, contact email]. Log every directory, its submission link, and the status in a spreadsheet. Before you submit any form or create any account, show me the filled-in details and wait for my approval, and stop if a site asks for payment.</pre>
+          <pre class="pick-prompt pick-prompt-en">I want to completely uninstall these Adobe Creative Cloud apps from my [Mac/Windows PC]: [list the apps, e.g. Photoshop, Illustrator, Creative Cloud desktop]. First, list every Adobe app, background service, and leftover file you find, and show me the list. Pause and wait for my approval before you delete or uninstall anything, then remove what I approve and finish by confirming nothing from Adobe is still running or installed.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -576,7 +576,7 @@
 </script>
 <script>
 (function(){
-  var PICKS = [{"name": "Agent 随机测试揪出 535 个没人发现的 Bug", "intro": "工程师先定义一条必须成立的性质，Coding Agent 再写随机输入生成器并根据测试反馈反复改进、抬高覆盖率。这套方法在 26 个开源系统里找到 535 个此前未知的 Bug，373 个被维护者确认、313 个已修复；SQLite 测试跑 37 轮，覆盖率从 35.9% 升到 74.1%。作者仍亲自验证每份 Bug 报告，并说明方法尚在实验阶段、成本与可靠性未测清。", "prompt": "读我项目里的[模块或文件路径]，用[Python 用 Hypothesis / JS 用 fast-check / 你的库]写基于性质的测试，检查往返一致、幂等、边界情况等不变量。运行它们，对每个失败给出最小失败样例，并判断它像是真 Bug 还是错误假设。最后给一份找到的 Bug 简短清单。未经我同意，不要改源码。", "promptEn": "Read [module or file path] in my project and write property-based tests with [Hypothesis for Python / fast-check for JS / your library] that check invariants such as round trips, idempotence and edge-case handling. Run them and, for each failure, give me the minimal failing example and whether it looks like a real bug or a wrong assumption. Finish with a short list of bugs found. Do not change source code without asking me.", "url": "https://agentusecases.ai/use-case/find-missed-bugs-with-agentic-property-based-testing"}, {"name": "研究几天压到 10 分钟，但一次幻觉拆股亏了约 $150", "intro": "一位作者用 Perplexity Pro 和 FinChat 做股票筛选与财报深挖，逻辑树每周五检查权重、科技 ETF 超过 40% 就卖超额，另一个 Agent 盯 5 只自选股的 RSI 并买入 $10 碎股。研究从几天压到约 10 分钟，但幻觉拆股曾造成约 $150 损失，1% 触发线还导致过度交易，整体收益未公布。其复盘规矩是偏离 5% 以上才触发、每周查一次、买前核源、人保留否决权。", "prompt": "帮我研究[股票或 ETF]，汇总估值、近期新闻、风险，以及它们各自如何适配一个[描述持仓]的组合。然后按这些规则检查我的组合[粘贴持仓与权重]：[资产，如科技 ETF]超过[40]% 就再平衡，自选股 RSI 高于[70]或低于[30]就标记。给我一份带金额的建议交易清单，但不要执行任何交易，由我决定。", "promptEn": "Research [stocks or ETFs] for me and summarize valuation, recent news, risks and how each fits a portfolio of [describe holdings]. Then check my portfolio [paste holdings and weights] against these rules: rebalance if [asset, e.g. tech ETF] exceeds [40]% and flag any watchlist ticker with RSI above [70] or below [30]. Give me a list of suggested trades with amounts, but do not execute anything; I'll decide.", "url": "https://agentusecases.ai/use-case/research-stocks-and-rebalance-portfolios-with-agents"}, {"name": "不会写代码的音乐老师，给学生做了一个浏览器作曲室", "intro": "一位作曲家兼高中音乐老师、没有职业编程背景，在 Claude 帮助下做了一个浏览器作曲室：鼓机音序器支持 5/8、7/8 拍号，带钢琴卷帘、五线谱和自定义鼓采样录制。成品已上线、免注册、能在 Chromebook 上运行，可导出 WAV、项目文件和 MIDI 并生成分享链接；使用量数据未公开。", "prompt": "我是一名[学科]老师，没有编程背景，想给学生做一个免费的浏览器工具，用来[主要活动，如用鼓机音序器和乐谱作曲]。把它做成一个在浏览器运行的单页，功能包括：[列出功能，如音序器、乐谱视图、导出音频或 PDF]。用通俗的话说明如何打开它、如何分享给学生，在我能端到端使用时停下。", "promptEn": "I'm a [subject] teacher with no coding background, and I want a free browser-based tool for my students to [main activity, e.g. compose music with a drum sequencer and notation]. Build it as a single web page that runs in the browser, with these features: [list features, e.g. sequencer, notation view, export to audio or PDF]. Explain in plain language how to open it and share it with students, and stop when I can use it end to end.", "url": "https://agentusecases.ai/use-case/build-a-free-browser-music-studio-for-composition-students"}, {"name": "客户老问「装得下吗」？做个互动适配检查器自己查", "intro": "一个双筒望远镜背带品牌的主理人总被问某型号是否装得下，他先让 ChatGPT 汇总带尺寸的望远镜清单，Claude 再据此为 Shopify 站做了一个互动适配检查页。检查器已上线，主理人称几乎没费力气；但转化数据未公开，AI 生成的尺寸是否核对过也未说明，用于适配承诺前需先验证数据。", "prompt": "我在[Shopify]店卖[产品类型，如双筒望远镜]，想做一个互动适配检查器。这是我的产品及尺寸清单：[粘贴产品名与尺寸]。做一个自包含的单页，客户输入[自己的测量值或想装入的物品]后能看到哪些产品适配，给出明确的是/否和简短理由。最后给我代码和把页面嵌入店铺的简单步骤。", "promptEn": "I sell [product type, e.g. binoculars] on my [Shopify] store and want an interactive fit checker for it. Here is a list of my products with their dimensions: [paste product names and dimensions]. Build a single self-contained page where a customer enters [their measurement or the item they want to fit] and sees which of my products fit, with a clear yes/no and a short reason. Finish by giving me the code and simple steps to embed it on my store page.", "url": "https://agentusecases.ai/use-case/build-an-interactive-product-fit-checker-for-an-e-commerce-s"}, {"name": "Agent 花约 1 小时把网页提交进 SEO 目录", "intro": "测试者让付费版 ChatGPT Agent 为一个页面找法语音乐/艺术目录、用工具查域名权重并提交到过关的目录，它在自己的浏览器窗口里填表写描述，中途曾询问是否扩到综合目录。整活约 1 小时，产出 Excel 和 Google Sheets 格式的链接清单；垂类目录只有 1 个权重够强，部分提交需多次尝试。Plus 套餐 Agent 模式每月约 40 次额度。", "prompt": "找[数量，如 20]个与[我的细分领域]相关、信誉良好的网站目录，我可以把[我的页面网址]提交进去。对每个目录，用这些信息填提交表：[商家名、描述、类别、联系邮箱]。把每个目录、提交链接和状态记进一张表。在提交任何表单或创建任何账号之前，先给我看填好的内容并等我批准；网站要求付费就停下。", "promptEn": "Find [number, e.g. 20] reputable web directories relevant to [my niche] where I can submit [my page URL]. For each one, fill out the submission form using this info: [business name, description, category, contact email]. Log every directory, its submission link, and the status in a spreadsheet. Before you submit any form or create any account, show me the filled-in details and wait for my approval, and stop if a site asks for payment.", "url": "https://agentusecases.ai/use-case/submit-a-web-page-to-seo-directories-automatically"}];
+  var PICKS = [{"name": "11 个 Agent 并行扫数据：两天的活 4 小时干完，2 个却在装成功", "intro": "作者把一大堆 Reddit 数据拆给 11 个研究 Agent 并行扫，每个一份书面简报、各自写一个输出文件。9 个产出了好文件，整活约 4 小时跑完（串行估计两天）；但有 2 个 Agent 的简报变空后什么都没干、还报告成功，靠查缺失文件才发现。一天用了 890 个 API 额度、占掉大半个月配额，之后并发压到 2–3 个。", "prompt": "我有一大批 Reddit 数据在 [路径或导出位置]。把分析拆成 [数量，如 8] 份研究简报，每份聚焦一个不同角度，如 [角度 1、角度 2、角度 3]，每份简报派一个 Agent 并行跑，各自写到自己的输出文件。全部完成后，检查有没有 Agent 产出空文件或无用文件，失败的重跑，最后给我一份合并的关键发现摘要。不要删除或覆盖我的源数据。", "promptEn": "I have a large Reddit dataset at [path or export location]. Split the analysis into [number, e.g. 8] research briefs, each focused on a different angle such as [angle 1, angle 2, angle 3], and run one agent per brief in parallel, each writing to its own output file. When all finish, check that no agent produced an empty or useless file, rerun any that failed, and give me a combined summary of the key findings. Do not delete or overwrite my source data.", "url": "https://agentusecases.ai/use-case/sweep-a-large-reddit-dataset-with-parallel-research-agents"}, {"name": "邮箱每 5 分钟自查：订单和采购单自动更新，每天省约半天", "intro": "一家小零件供应商把订单、CRM、QuickBooks、产品开发和 Shopify 上架连成中央系统，Agent 每 5 分钟查一次邮箱：供应商发货通知自动更新采购单，客户邮件订单自动解析入库。生意第 4 年、年营收将破 200 万美元，他说这套自动化每天省约半天；错误率和人工复核方式未公开。", "prompt": "搭一个工作流，每五分钟查一次我的 [邮箱服务] 收件箱，找两类邮件：供应商发货更新和客户订单。发货更新：提取 [采购单号、承运商、运单号、发货日期]，更新 [系统或表格] 里对应的采购单。客户订单：把 [商品、数量、客户、地址] 解析成一行新订单。解析不了的放进人工复核队列，任何回复都先给我看草稿再发。", "promptEn": "Build a workflow that checks my [email provider] inbox every five minutes for two types of emails: supplier shipping updates and customer orders. For shipping updates, extract [PO number, carrier, tracking, ship date] and update the matching purchase order in [system or spreadsheet]. For customer orders, parse [item, quantity, customer, address] into a new order row. Put anything it can't parse in a review queue, and don't send any replies without showing me the draft first.", "url": "https://agentusecases.ai/use-case/parse-order-emails-and-update-purchase-orders-automatically"}, {"name": "成千上万个 Agent 批量上架：描述、图片、属性约 $0.30 一件", "intro": "一位评论者说团队用 ProductLasso 处理电商商品数据：派出成千上万个 Agent 导入新产品、生成描述和图片、补齐商品属性，粗算成本约每件 0.30 美元。输入、审核流程、质量指标和实际处理量均未公开，唯一具体的数字是单件成本。", "prompt": "我有一份新商品表格在 [CSV 路径或供应商数据链接]。对每件商品，用 [品牌语气，如友好简洁] 写一段清楚的描述，补齐缺失属性如 [颜色、尺寸、材质、类目]，并标注哪些商品还缺图片。结果存成 [输出文件名]，格式按我的店铺 [Shopify、WooCommerce 等] 能导入的来。先做前 5 件样本给我看，再处理其余的；未经我批准不要上传到店铺。", "promptEn": "I have a spreadsheet of new products at [path to CSV or supplier feed URL]. For each product, write a clear description in [brand tone, e.g. friendly and concise], fill in missing attributes like [color, size, material, category], and note which products still need images. Save the results as [output file name] in the format my store [Shopify, WooCommerce, etc.] imports. Do the first 5 products as a sample and show me before processing the rest, and do not upload anything to my store without my approval.", "url": "https://agentusecases.ai/use-case/import-and-enrich-ecommerce-product-listings-with-agents"}, {"name": "让 Agent 找附近徒步路线：自己跑了约 15 分钟", "intro": "Reddit 评论者让 ChatGPT Agent 找附近的徒步路线，说效果很好，Agent 自己跑了约 15 分钟。来源没给原提示词、所用站点、路线清单和核对步骤。", "prompt": "找 [我的城市或地址] 周围 [距离] 内、难度 [难度等级]、长度或时长约 [长度或时间] 的徒步路线。前 5 条每条给出名称、距我的距离、长度、爬升、近期路况和来源链接。最后结合 [本周末天气或季节] 给一个简短的排序推荐。", "promptEn": "Find hiking trails within [distance] of [my city or address] that are [difficulty level] and about [length or time]. For each of the top 5, give the name, distance from me, length, elevation gain, recent trail conditions, and a link to the source. Finish with a short ranked recommendation for [this weekend's weather or season].", "url": "https://agentusecases.ai/use-case/find-nearby-hiking-trails-with-an-agent"}, {"name": "Adobe 全家桶删不干净？先列清单、你批准了 Agent 再动手", "intro": "作者让 Agent 帮忙移除机器上多个 Adobe Creative Cloud 应用——Adobe 的卸载在多应用时特别难缠。卸载成功，他的工作早已大半转到 Figma；他估摸省下的订阅费比 LLM Token 花费还多，但没给数字，所用工具和命令也未公开。", "prompt": "我想把这些 Adobe Creative Cloud 应用从我的 [Mac/Windows 电脑] 上彻底卸载：[列出应用，如 Photoshop、Illustrator、Creative Cloud 桌面版]。先列出你找到的每一个 Adobe 应用、后台服务和残留文件给我看。暂停等我批准后再删除或卸载任何东西，然后移除我批准的，最后确认 Adobe 的东西都不再运行或残留。", "promptEn": "I want to completely uninstall these Adobe Creative Cloud apps from my [Mac/Windows PC]: [list the apps, e.g. Photoshop, Illustrator, Creative Cloud desktop]. First, list every Adobe app, background service, and leftover file you find, and show me the list. Pause and wait for my approval before you delete or uninstall anything, then remove what I approve and finish by confirming nothing from Adobe is still running or installed.", "url": "https://agentusecases.ai/use-case/uninstall-creative-cloud-apps-with-an-agent-s-help"}];
   (function(){
     var secEl = document.querySelector('.picks[data-src]');
     if (!secEl || !secEl.getAttribute('data-src') || !window.fetch) return;
