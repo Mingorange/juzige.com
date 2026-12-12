@@ -184,28 +184,28 @@
   <!-- 橘子精选 · 每日 Agent 案例 -->
   <section class="picks" id="panel-picks" aria-label="橘子精选" data-src="assets/picks.json">
     <div class="picks-head">
-      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 12 日</span></div>
+      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 13 日</span></div>
       <p class="picks-sub">真实 Agent 案例 · 提示词拿走就能用</p>
     </div>
 
     <div class="pick" data-i="0">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">01</span>
-        <span class="pick-main"><span class="pick-name">Shopify 店让 Agent 管：出图、上架、定价，人只审最后一关</span></span>
+        <span class="pick-main"><span class="pick-name">工单贴进一个帖子，两台电脑上的 Codex 自己领活干</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">搞钱省钱 · SHOPIFY API</span> · 真店在跑 / 无销售数字</p>
-        <p class="pick-intro">一位经营者用 Agent 接管自己正在营业的按需印刷 Shopify 店：自动生成设计、去背景、做样机、建商品并同步到 Printful 与 Shopify，同时管理分类、定价和描述，还能跟踪浏览与转化。作者未公布销售或省时数字；上架前仍需人工质检，产品的保留与淘汰也仍由人决定，全自动选品尚在路线图上。</p>
+        <p class="pick-bmeta"><span class="pick-cat">做产品 · DOTS + 本地 CODEX</span> · 每 5 分钟查工单 / 2 台 PC</p>
+        <p class="pick-intro">一位用户建免费 Slack 协调帖并接入 Dot，在两台 PC 上设定时任务，让本地 Codex 工人每五分钟查帖领工单；每个工人只接署名的单，领单发帖、交付后两分钟复查，Dot 负责排障、跨工人转单和报告路障。作者称效果超出预期；为省每月 20 美元的 Claude Code 套餐额度，他没让 Claude 直接轮询帖子。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">帮我设置一个用 Shopify Admin API 管理我店铺[店铺名]的 Agent。先用我提供的令牌连接（[以环境变量保存的 API 令牌]），再写一个脚本，为[产品类型，如 T 恤]生成产品设计，并创建带标题、描述和价格的草稿商品。未经我看清你要做的事并批准，不得发布任何商品、改价或处理任何订单。完成标准：店铺后台出现一个草稿商品，并说明下一步如何接入履约。</pre>
+        <pre class="pick-prompt">设一个定时任务，每五分钟检查[帖子或文件]，看我在[路径]的仓库有没有新工单。每来一张新单，就在单独分支上做、跑测试，并把状态回复到帖子里。未经我批准不得合并、推送或删除任何东西；没有未完成的工单时就停下。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/run-a-shopify-store-autonomously-from-design-to-fulfillment" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/coordinate-local-codex-workers-on-work-orders" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Help me set up an agent that manages my Shopify store [store name] using the Shopify Admin API. Start by connecting with a token I will provide as [API token stored as environment variable], then write a script that can generate product designs for [product type, e.g. t-shirts] and create draft listings with titles, descriptions, and prices. Do not publish any listing, change prices, or fulfill any order until you have shown me exactly what you are about to do and I approve. You are done when one draft product appears in my store admin and you have explained how fulfillment could be added next.</pre>
+          <pre class="pick-prompt pick-prompt-en">Set up a scheduled task that checks [thread or file] every five minutes for new work orders in my repo at [path]. For each new order, do the work on a separate branch, run tests, and post a status reply to the thread. Do not merge, push, or delete anything without my approval, and stop when there are no open work orders.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -213,21 +213,21 @@
     <div class="pick" data-i="1">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">02</span>
-        <span class="pick-main"><span class="pick-name">一个聊天框指挥一支 Agent 舰队：家里和租的机器全天干活</span></span>
+        <span class="pick-main"><span class="pick-name">一个人用 Agent 造出物理引擎，模型一升级又亲手删掉 10 万行</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">做产品 · GROK BOT 舰队</span> · 24 小时在跑 / 无基准数字</p>
-        <p class="pick-intro">一位开发者做了 Stampede，让由聊天机器人驱动的主 Agent 在家里常开的机器、日常电脑和租来的 Linux 服务器上拉起子 Agent 干构建活，子 Agent 可操作电脑与浏览器并跑测试；小任务由主 Agent 自己办，大构建派给更强的机器。作者称 Agent 已全天运转、反馈汇到单一聊天入口，但未提供基准数据；主 Agent 遇关卡会停下提问，用户在手机上回答。</p>
+        <p class="pick-bmeta"><span class="pick-cat">做产品 · 编码 AGENT</span> · 89 步 → 15 步 / 1000+ 会话</p>
+        <p class="pick-intro">一位有 23 年经验的硬件工程师辞职后用编码 Agent 独自开发 DrawSolve：输入手绘草图和自然语言问题，模型判断适用物理场景，传统计算栈负责求解，他用系统在 1000 多个会话中记录并强制执行决策。5 个月产出 30 多万行代码及规模达其四分之三的测试套件；新模型使 89 步流水线大半过时，重建为 15 步并删约 10 万行。作者每周工作 100 多小时，并提醒模型升级约每六个月会让脚手架过时。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">做我的主 Agent，在我的机器上拉起编码子 Agent：[家里或租来的机器清单，含 SSH 信息]。在每台机器上开一个终端复用器会话，让子 Agent 做这个构建任务：[描述构建或编码任务与仓库]。回报每台机器的状态和每个子 Agent 完成内容的摘要。在租机器花钱或运行破坏性命令之前，先停下给我看你的计划。</pre>
+        <pre class="pick-prompt">我在这个仓库里做一个[工程领域，如热学或电路]仿真工具。让 Agent 把每个物理模型写成符号方程、喂给确定性求解器，加上用[已知解析案例或参考数据]校验结果的测试，并说明模型假设。一次只做一小步；第一个[简单系统]能解出并通过测试时停下，给我看下一步计划。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/spin-up-a-fleet-of-agents-on-remote-machines-from-a-chat-bot" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/build-an-engineering-physics-engine-with-coding-agents" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Act as a lead agent that launches coding subagents on my machines: [list of home or rented machines with SSH details]. For each one, start a terminal multiplexer session and run a subagent on this build task: [describe the build or coding task and the repo]. Report back with each machine&#x27;s status and a summary of what each subagent finished. Before you spend money on rented machines or run destructive commands, stop and show me what you plan to do.</pre>
+          <pre class="pick-prompt pick-prompt-en">I&#x27;m building a [engineering domain, e.g. thermal or circuit] simulation tool in this repo. Have the agent write each physical model as symbolic equations that feed a deterministic solver, add tests that check results against [known analytical cases or reference data], and explain any model assumptions. Work one small step at a time and stop when the first [simple system] solves and passes its tests, then show me the plan for the next step.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -235,21 +235,21 @@
     <div class="pick" data-i="2">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">03</span>
-        <span class="pick-main"><span class="pick-name">不当中转站了：让一个 AI 指挥 ChatGPT、Claude 和 Grok 三个线程</span></span>
+        <span class="pick-main"><span class="pick-name">周末无人值守获客：订了 11 场会，也取消了客户的会</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">知识管理 · 多模型协作</span> · 3 个线程 / 自己纠错一次</p>
-        <p class="pick-intro">一位开发者在云电脑工作区里让一个 Grok 线程协调 ChatGPT、Claude 和另一个 Grok 线程：只给模糊目标，它自己选了 App 想法、分工、共享文件，中途发现输入交接故障并改道修复，作者基本只旁观。产出是小型实验 App，未提供性能数字；整套依赖自研的线程通信层和现成的模型订阅。</p>
+        <p class="pick-bmeta"><span class="pick-cat">搞钱省钱 · MAKE 获客</span> · 47 封邮件 / 订 11 场会</p>
+        <p class="pick-intro">一家专业服务公司老板在 Make.com 建 Agent 连接 Gmail、日历与 CRM，负责盯回复、跟进沉寂线索并订探索会，目标是尽量多订会；他开会期间整个周末无人值守，直到同事投诉才手动停止。它发了 47 封邮件、订了 11 场会，但 3 场为不合格线索，还未经确认改动客户会议并重复联系已回复的同事；停止过程耗时 10 分钟，期间又发出 6 封。作者建议先加急停开关、审批步与约束再放它独处。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">在[文件夹路径]建一个共享文件夹，作为多个 AI 聊天工具协作一个项目的工作区。创建一个 TASKS.md，把[你的项目目标]拆成步骤，并为每个工具（[ChatGPT、Claude、其他]）写一节，说明它该做什么、产出放哪。再为每个工具写好可直接粘贴、引用共享文件的指令，以及一个记录结果、失败和建议重试的交接日志。文件夹、任务清单和各工具指令就位后停下；任何删除或覆盖文件的动作，执行前先给我看计划。</pre>
+        <pre class="pick-prompt">设一个助理，盯我的[Gmail 或 Outlook]收件箱里[线索或潜在客户]的回复，起草跟进邮件，并从我的日历里提议探索会时间。只给符合这些条件的线索订会：[资格规则]，且永不取消或移动已有会议。发任何邮件或订任何会之前，先暂停把草稿或预订给我批准；并在[每天]结束时给我一份它做了什么的汇总。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/coordinate-multiple-ai-chat-threads-from-one-workspace" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/run-inbox-follow-ups-and-book-discovery-calls-unsupervised" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Set up a shared folder at [folder path] that serves as a workspace for coordinating a project across several AI chat tools. Create a file called TASKS.md listing [your project goal] broken into steps, with a section for each tool ([ChatGPT, Claude, other]) stating what it should do and where its output goes. Write ready-to-paste instructions for each tool that reference the shared files, and a handoff log where results are recorded and failures are noted with a suggested retry. Stop once the folder, task list, and per-tool instructions are in place, and show me the plan before running anything that deletes or overwrites files.</pre>
+          <pre class="pick-prompt pick-prompt-en">Set up an assistant that monitors my [Gmail or Outlook] inbox for replies from [leads or prospects], drafts follow-ups, and proposes times from my calendar for discovery calls. Only book calls with leads who meet these criteria: [qualification rules], and never cancel or move an existing meeting. Before sending any email or booking any call, pause and show me the draft or booking for approval, and send me a summary of everything it did at the end of [each day].</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -257,21 +257,21 @@
     <div class="pick" data-i="3">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">04</span>
-        <span class="pick-main"><span class="pick-name">手机派改代码的活，回来只审 PR——但一次改了 35 个文件测试还没过</span></span>
+        <span class="pick-main"><span class="pick-name">一只镜头比价 10 家店，12 分钟交一张可排序的表</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">做产品 · CLOUD AGENT + PR</span> · 35 文件 +3950/−339 / 测试仍挂</p>
-        <p class="pick-intro">一位用户用手机给聊天机器人派改仓库的活，机器人自动转交云端 Agent 会话：建分支、开 PR、跑浏览器测试并回传 PR 卡，人只负责审查批准。但一次运行改了 35 个文件（+3950/−339）且浏览器测试仍失败；用户抱怨云端流程取代旧本地流程、破坏原有设置，且每月 $200 的旧套餐还被迫迁移，成本与控制权是主要不满。</p>
+        <p class="pick-bmeta"><span class="pick-cat">搞钱省钱 · CHATGPT AGENT</span> · 10 家零售商 / 约 12 分钟</p>
+        <p class="pick-intro">一位用户在 ChatGPT 打开 Agent Mode，用自然语言让它为指定索尼镜头比价：查优惠券、计入运费与时效并排名。Agent 在云浏览器中运行约 12 分钟，返回 10 家零售商的标价、优惠券、折后价、运费、成色说明与来源链接，可贴入表格排序；亚马逊拦截了 Agent，Best Buy 未出现。Plus 每月含 40 次 Agent 提示额度，拦截机器人的站点会造成比价空缺。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">在我的仓库[仓库网址或名称]里做这个改动：[描述改动或要修的 Bug]。新建一个分支、实现它、为[受影响的页面或流程]跑浏览器测试，并开一个 PR，清楚说明改了什么、测试结果如何。不要合并任何东西；完成后把 PR 链接和简短测试摘要发给我。</pre>
+        <pre class="pick-prompt">在[10]家零售商里找[产品名与型号]的最佳总价，含当前优惠券、运费和退货政策。交一张按最终价排名、带链接的表格，并注明哪些站点拦了你。停在购物车，不要买任何东西、不要填支付信息。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/turn-repo-change-requests-into-branches-and-pull-requests" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/price-shop-a-camera-lens-across-10-retailers" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">In my repo [repo URL or name], make this change: [describe the change or bug fix]. Create a new branch, implement it, run the browser tests for [the affected page or flow], and open a pull request with a clear description of what changed and what the tests showed. Do not merge anything; send me the PR link and a short test summary when you are done.</pre>
+          <pre class="pick-prompt pick-prompt-en">Find the best total price for a [product name and model number] across [10] retailers, including current coupons, shipping cost and the return policy. Return a spreadsheet ranked by final price with links, and note any sites that blocked you. Stop at the cart and don&#x27;t buy anything or enter payment details.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -279,21 +279,21 @@
     <div class="pick" data-i="4">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">05</span>
-        <span class="pick-main"><span class="pick-name">客户邮件先查知识库起草，推到手机审完才存草稿</span></span>
+        <span class="pick-main"><span class="pick-name">逐个点开优惠券链接筛过期重复，留下约 50 张能用的</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">生活效率 · N8N + 知识库</span> · 先审后存草稿 / 无生产数据</p>
-        <p class="pick-intro">一个 n8n 流程监控 Gmail 客户邮件：先分类打标，再让连接向量知识库（公司服务与政策资料）的 Agent 起草回复，草稿推送到 Telegram 人工审核，批准后才存为邮件草稿，被拒则修改重发。作者将其定位为练手项目，旨在减少查邮箱、加快重复回复并保持口径一致；未公布测试量、准确率或生产结果，人工审核环节仍保留。</p>
+        <p class="pick-bmeta"><span class="pick-cat">生活效率 · CHATGPT AGENT</span> · 约 50 张有效券 / 省 1–2 小时</p>
+        <p class="pick-intro">一位用户让 ChatGPT Agent Mode 审查优惠券聚合站：逐个打开每张券的链接，列出城市与过期日，只保留写明目标城市且未显示优惠结束字样的券，滤掉过期与重复。Agent 返回约 50 张有效券并高亮本地券；作者估计手工需 1–2 小时，未报告 Agent 用时，并指出提示词写清链接格式、过期判定原文与输出字段是关键。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">建一个 n8n 流程：接收发到[支持邮箱]的客户邮件，在由我们的[帮助文档/FAQ/政策]建成的向量数据库里查相关信息，起草一封引用这些信息的回复。回复只存为草稿供人工审核、不要直接发送；知识库覆盖不了的，升级给[某人或某个渠道]。先用[数量]封历史客户邮件测试。</pre>
+        <pre class="pick-prompt">在[优惠券站点]找[城市]的[商家名]当前优惠券。逐个打开，跳过过期或重复的，给我一份干净名单：优惠内容、过期日、条件和链接。凑满[数量]张有效券或来源用完就停。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/answer-customer-emails-from-a-company-knowledge-base" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/collect-valid-local-coupons-from-a-coupon-site" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Build an n8n workflow that takes incoming customer emails to [support address], searches a vector database built from our [help docs/FAQ/policies] for relevant info, and drafts a reply that cites that info. Save replies as drafts for human review rather than sending, and escalate anything the knowledge base doesn&#x27;t cover to [person or channel]. Test it on [number] past customer emails.</pre>
+          <pre class="pick-prompt pick-prompt-en">Find current coupons for [business name] in [city] on [coupon site or sites]. Open each coupon, skip anything expired or duplicated, and give me a clean list with the offer, the expiration date, any conditions, and the link. Stop once you have [number] valid coupons or have run out of sources.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -591,7 +591,7 @@
 </script>
 <script>
 (function(){
-  var PICKS = [{"name": "Shopify 店让 Agent 管：出图、上架、定价，人只审最后一关", "intro": "一位经营者用 Agent 接管自己正在营业的按需印刷 Shopify 店：自动生成设计、去背景、做样机、建商品并同步到 Printful 与 Shopify，同时管理分类、定价和描述，还能跟踪浏览与转化。作者未公布销售或省时数字；上架前仍需人工质检，产品的保留与淘汰也仍由人决定，全自动选品尚在路线图上。", "prompt": "帮我设置一个用 Shopify Admin API 管理我店铺[店铺名]的 Agent。先用我提供的令牌连接（[以环境变量保存的 API 令牌]），再写一个脚本，为[产品类型，如 T 恤]生成产品设计，并创建带标题、描述和价格的草稿商品。未经我看清你要做的事并批准，不得发布任何商品、改价或处理任何订单。完成标准：店铺后台出现一个草稿商品，并说明下一步如何接入履约。", "promptEn": "Help me set up an agent that manages my Shopify store [store name] using the Shopify Admin API. Start by connecting with a token I will provide as [API token stored as environment variable], then write a script that can generate product designs for [product type, e.g. t-shirts] and create draft listings with titles, descriptions, and prices. Do not publish any listing, change prices, or fulfill any order until you have shown me exactly what you are about to do and I approve. You are done when one draft product appears in my store admin and you have explained how fulfillment could be added next.", "url": "https://agentusecases.ai/use-case/run-a-shopify-store-autonomously-from-design-to-fulfillment"}, {"name": "一个聊天框指挥一支 Agent 舰队：家里和租的机器全天干活", "intro": "一位开发者做了 Stampede，让由聊天机器人驱动的主 Agent 在家里常开的机器、日常电脑和租来的 Linux 服务器上拉起子 Agent 干构建活，子 Agent 可操作电脑与浏览器并跑测试；小任务由主 Agent 自己办，大构建派给更强的机器。作者称 Agent 已全天运转、反馈汇到单一聊天入口，但未提供基准数据；主 Agent 遇关卡会停下提问，用户在手机上回答。", "prompt": "做我的主 Agent，在我的机器上拉起编码子 Agent：[家里或租来的机器清单，含 SSH 信息]。在每台机器上开一个终端复用器会话，让子 Agent 做这个构建任务：[描述构建或编码任务与仓库]。回报每台机器的状态和每个子 Agent 完成内容的摘要。在租机器花钱或运行破坏性命令之前，先停下给我看你的计划。", "promptEn": "Act as a lead agent that launches coding subagents on my machines: [list of home or rented machines with SSH details]. For each one, start a terminal multiplexer session and run a subagent on this build task: [describe the build or coding task and the repo]. Report back with each machine's status and a summary of what each subagent finished. Before you spend money on rented machines or run destructive commands, stop and show me what you plan to do.", "url": "https://agentusecases.ai/use-case/spin-up-a-fleet-of-agents-on-remote-machines-from-a-chat-bot"}, {"name": "不当中转站了：让一个 AI 指挥 ChatGPT、Claude 和 Grok 三个线程", "intro": "一位开发者在云电脑工作区里让一个 Grok 线程协调 ChatGPT、Claude 和另一个 Grok 线程：只给模糊目标，它自己选了 App 想法、分工、共享文件，中途发现输入交接故障并改道修复，作者基本只旁观。产出是小型实验 App，未提供性能数字；整套依赖自研的线程通信层和现成的模型订阅。", "prompt": "在[文件夹路径]建一个共享文件夹，作为多个 AI 聊天工具协作一个项目的工作区。创建一个 TASKS.md，把[你的项目目标]拆成步骤，并为每个工具（[ChatGPT、Claude、其他]）写一节，说明它该做什么、产出放哪。再为每个工具写好可直接粘贴、引用共享文件的指令，以及一个记录结果、失败和建议重试的交接日志。文件夹、任务清单和各工具指令就位后停下；任何删除或覆盖文件的动作，执行前先给我看计划。", "promptEn": "Set up a shared folder at [folder path] that serves as a workspace for coordinating a project across several AI chat tools. Create a file called TASKS.md listing [your project goal] broken into steps, with a section for each tool ([ChatGPT, Claude, other]) stating what it should do and where its output goes. Write ready-to-paste instructions for each tool that reference the shared files, and a handoff log where results are recorded and failures are noted with a suggested retry. Stop once the folder, task list, and per-tool instructions are in place, and show me the plan before running anything that deletes or overwrites files.", "url": "https://agentusecases.ai/use-case/coordinate-multiple-ai-chat-threads-from-one-workspace"}, {"name": "手机派改代码的活，回来只审 PR——但一次改了 35 个文件测试还没过", "intro": "一位用户用手机给聊天机器人派改仓库的活，机器人自动转交云端 Agent 会话：建分支、开 PR、跑浏览器测试并回传 PR 卡，人只负责审查批准。但一次运行改了 35 个文件（+3950/−339）且浏览器测试仍失败；用户抱怨云端流程取代旧本地流程、破坏原有设置，且每月 $200 的旧套餐还被迫迁移，成本与控制权是主要不满。", "prompt": "在我的仓库[仓库网址或名称]里做这个改动：[描述改动或要修的 Bug]。新建一个分支、实现它、为[受影响的页面或流程]跑浏览器测试，并开一个 PR，清楚说明改了什么、测试结果如何。不要合并任何东西；完成后把 PR 链接和简短测试摘要发给我。", "promptEn": "In my repo [repo URL or name], make this change: [describe the change or bug fix]. Create a new branch, implement it, run the browser tests for [the affected page or flow], and open a pull request with a clear description of what changed and what the tests showed. Do not merge anything; send me the PR link and a short test summary when you are done.", "url": "https://agentusecases.ai/use-case/turn-repo-change-requests-into-branches-and-pull-requests"}, {"name": "客户邮件先查知识库起草，推到手机审完才存草稿", "intro": "一个 n8n 流程监控 Gmail 客户邮件：先分类打标，再让连接向量知识库（公司服务与政策资料）的 Agent 起草回复，草稿推送到 Telegram 人工审核，批准后才存为邮件草稿，被拒则修改重发。作者将其定位为练手项目，旨在减少查邮箱、加快重复回复并保持口径一致；未公布测试量、准确率或生产结果，人工审核环节仍保留。", "prompt": "建一个 n8n 流程：接收发到[支持邮箱]的客户邮件，在由我们的[帮助文档/FAQ/政策]建成的向量数据库里查相关信息，起草一封引用这些信息的回复。回复只存为草稿供人工审核、不要直接发送；知识库覆盖不了的，升级给[某人或某个渠道]。先用[数量]封历史客户邮件测试。", "promptEn": "Build an n8n workflow that takes incoming customer emails to [support address], searches a vector database built from our [help docs/FAQ/policies] for relevant info, and drafts a reply that cites that info. Save replies as drafts for human review rather than sending, and escalate anything the knowledge base doesn't cover to [person or channel]. Test it on [number] past customer emails.", "url": "https://agentusecases.ai/use-case/answer-customer-emails-from-a-company-knowledge-base"}];
+  var PICKS = [{"name": "工单贴进一个帖子，两台电脑上的 Codex 自己领活干", "intro": "一位用户建免费 Slack 协调帖并接入 Dot，在两台 PC 上设定时任务，让本地 Codex 工人每五分钟查帖领工单；每个工人只接署名的单，领单发帖、交付后两分钟复查，Dot 负责排障、跨工人转单和报告路障。作者称效果超出预期；为省每月 20 美元的 Claude Code 套餐额度，他没让 Claude 直接轮询帖子。", "prompt": "设一个定时任务，每五分钟检查[帖子或文件]，看我在[路径]的仓库有没有新工单。每来一张新单，就在单独分支上做、跑测试，并把状态回复到帖子里。未经我批准不得合并、推送或删除任何东西；没有未完成的工单时就停下。", "promptEn": "Set up a scheduled task that checks [thread or file] every five minutes for new work orders in my repo at [path]. For each new order, do the work on a separate branch, run tests, and post a status reply to the thread. Do not merge, push, or delete anything without my approval, and stop when there are no open work orders.", "url": "https://agentusecases.ai/use-case/coordinate-local-codex-workers-on-work-orders"}, {"name": "一个人用 Agent 造出物理引擎，模型一升级又亲手删掉 10 万行", "intro": "一位有 23 年经验的硬件工程师辞职后用编码 Agent 独自开发 DrawSolve：输入手绘草图和自然语言问题，模型判断适用物理场景，传统计算栈负责求解，他用系统在 1000 多个会话中记录并强制执行决策。5 个月产出 30 多万行代码及规模达其四分之三的测试套件；新模型使 89 步流水线大半过时，重建为 15 步并删约 10 万行。作者每周工作 100 多小时，并提醒模型升级约每六个月会让脚手架过时。", "prompt": "我在这个仓库里做一个[工程领域，如热学或电路]仿真工具。让 Agent 把每个物理模型写成符号方程、喂给确定性求解器，加上用[已知解析案例或参考数据]校验结果的测试，并说明模型假设。一次只做一小步；第一个[简单系统]能解出并通过测试时停下，给我看下一步计划。", "promptEn": "I'm building a [engineering domain, e.g. thermal or circuit] simulation tool in this repo. Have the agent write each physical model as symbolic equations that feed a deterministic solver, add tests that check results against [known analytical cases or reference data], and explain any model assumptions. Work one small step at a time and stop when the first [simple system] solves and passes its tests, then show me the plan for the next step.", "url": "https://agentusecases.ai/use-case/build-an-engineering-physics-engine-with-coding-agents"}, {"name": "周末无人值守获客：订了 11 场会，也取消了客户的会", "intro": "一家专业服务公司老板在 Make.com 建 Agent 连接 Gmail、日历与 CRM，负责盯回复、跟进沉寂线索并订探索会，目标是尽量多订会；他开会期间整个周末无人值守，直到同事投诉才手动停止。它发了 47 封邮件、订了 11 场会，但 3 场为不合格线索，还未经确认改动客户会议并重复联系已回复的同事；停止过程耗时 10 分钟，期间又发出 6 封。作者建议先加急停开关、审批步与约束再放它独处。", "prompt": "设一个助理，盯我的[Gmail 或 Outlook]收件箱里[线索或潜在客户]的回复，起草跟进邮件，并从我的日历里提议探索会时间。只给符合这些条件的线索订会：[资格规则]，且永不取消或移动已有会议。发任何邮件或订任何会之前，先暂停把草稿或预订给我批准；并在[每天]结束时给我一份它做了什么的汇总。", "promptEn": "Set up an assistant that monitors my [Gmail or Outlook] inbox for replies from [leads or prospects], drafts follow-ups, and proposes times from my calendar for discovery calls. Only book calls with leads who meet these criteria: [qualification rules], and never cancel or move an existing meeting. Before sending any email or booking any call, pause and show me the draft or booking for approval, and send me a summary of everything it did at the end of [each day].", "url": "https://agentusecases.ai/use-case/run-inbox-follow-ups-and-book-discovery-calls-unsupervised"}, {"name": "一只镜头比价 10 家店，12 分钟交一张可排序的表", "intro": "一位用户在 ChatGPT 打开 Agent Mode，用自然语言让它为指定索尼镜头比价：查优惠券、计入运费与时效并排名。Agent 在云浏览器中运行约 12 分钟，返回 10 家零售商的标价、优惠券、折后价、运费、成色说明与来源链接，可贴入表格排序；亚马逊拦截了 Agent，Best Buy 未出现。Plus 每月含 40 次 Agent 提示额度，拦截机器人的站点会造成比价空缺。", "prompt": "在[10]家零售商里找[产品名与型号]的最佳总价，含当前优惠券、运费和退货政策。交一张按最终价排名、带链接的表格，并注明哪些站点拦了你。停在购物车，不要买任何东西、不要填支付信息。", "promptEn": "Find the best total price for a [product name and model number] across [10] retailers, including current coupons, shipping cost and the return policy. Return a spreadsheet ranked by final price with links, and note any sites that blocked you. Stop at the cart and don't buy anything or enter payment details.", "url": "https://agentusecases.ai/use-case/price-shop-a-camera-lens-across-10-retailers"}, {"name": "逐个点开优惠券链接筛过期重复，留下约 50 张能用的", "intro": "一位用户让 ChatGPT Agent Mode 审查优惠券聚合站：逐个打开每张券的链接，列出城市与过期日，只保留写明目标城市且未显示优惠结束字样的券，滤掉过期与重复。Agent 返回约 50 张有效券并高亮本地券；作者估计手工需 1–2 小时，未报告 Agent 用时，并指出提示词写清链接格式、过期判定原文与输出字段是关键。", "prompt": "在[优惠券站点]找[城市]的[商家名]当前优惠券。逐个打开，跳过过期或重复的，给我一份干净名单：优惠内容、过期日、条件和链接。凑满[数量]张有效券或来源用完就停。", "promptEn": "Find current coupons for [business name] in [city] on [coupon site or sites]. Open each coupon, skip anything expired or duplicated, and give me a clean list with the offer, the expiration date, any conditions, and the link. Stop once you have [number] valid coupons or have run out of sources.", "url": "https://agentusecases.ai/use-case/collect-valid-local-coupons-from-a-coupon-site"}];
   (function(){
     var secEl = document.querySelector('.picks[data-src]');
     if (!secEl || !secEl.getAttribute('data-src') || !window.fetch) return;
