@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "items": [
     {
       "no": 1,
-      "cat": "运营分流 · N8N 四个专员",
-      "chip": "1 个分类器 / 4 条专线",
-      "name": "一个邮箱拆给四个专员：先分类，再各干各的",
-      "intro": "一位用户把单个包打天下的邮件 Agent 在 n8n 里重构成 Gmail 触发的流程：第一个 AI 只做分类，开关节点把邮件分给销售、HR、客服、招聘四条独立流程，分别起草回复记线索、建日历事件、查知识库回答、抽候选人信息约面试。作者称拆分治好了提示词膨胀与不一致，但未给性能数字；多 Agent 更耗 token，他建议用 Ollama 压成本。",
-      "promptZh": "设计一个 n8n 邮件系统：一个路由 Agent 把[邮箱账号]进来的邮件分类，分给[类别 1，如销售]、[类别 2，如客服]、[类别 3，如日程]、[类别 4，如其他]四个专员子 Agent。每个子 Agent 按[各自的规范]起草回复并存为草稿。不要自动发送任何邮件；每类先拿一封样本邮件测试。",
-      "promptEn": "Design an n8n email system with a router agent that classifies incoming mail from [email account] and passes it to specialized sub-agents for [category 1, e.g. sales], [category 2, e.g. support], [category 3, e.g. scheduling], and [category 4, e.g. everything else]. Each sub-agent should draft a reply saved as a draft, following [guidelines for each]. Don't send anything automatically, and test with one sample email per category.",
-      "url": "https://agentusecases.ai/use-case/route-emails-to-four-specialized-agents"
+      "cat": "获客验证 · MAKE / N8N",
+      "chip": "800+ 私信 / 150+ 人进等候名单",
+      "name": "产品还没做出来，先攒了 150 个等候名单",
+      "intro": "一位创业者先用 Lovable 做产品样子并录 30 秒演示、用 Framer 搭落地页，再按关键词在 LinkedIn 找到 800 多位潜在用户自动发首封私信，接受后切回人工聊天。几周内 150 多人加入等候名单、2 个潜在合作方主动联系，聊天反馈直接用于改产品；当时尚无可用产品，作者强调自动化只到首封、后续人工跟进效果更好。",
+      "promptZh": "搭一个 n8n 流程，找符合这些关键词的 LinkedIn 潜在客户：[关键词、职位、行业]。把每人的姓名、职位、公司和主页链接收进 Google 表格，并起草一条短消息，请对方对[我的产品]提意见、邀请加入[链接]的等候名单。任何消息发出前先暂停，把名单和草稿给我看。表格里有[数量]个合格潜在客户、每人一条草稿，就算完成。",
+      "promptEn": "Build an n8n workflow that finds LinkedIn prospects matching these keywords: [keywords, job titles, industries]. Collect each person's name, title, company, and profile URL into a Google Sheet, and draft a short message asking for feedback on [my product] and inviting them to join the waitlist at [link]. Pause and show me the list and the drafts before any message is sent. The job is done when the sheet holds [number] qualified prospects with a draft for each.",
+      "url": "https://agentusecases.ai/use-case/find-linkedin-prospects-for-waitlist-outreach"
     },
     {
       "no": 2,
-      "cat": "小生意 · DOTS 预跑工资",
-      "chip": "约 90% 预跑 / 人只复核",
-      "name": "人还没到公司，工资已经跑完九成",
-      "intro": "一位用户把存放任务、日历与每日笔记的 Capacities 工作区完整开放给 Dot：它每天早上查新笔记、更新工作记忆、排计划、跑定时任务并把结果写进每日笔记，工资流程也由它先跑完大半。作者称到岗前已完成约 90%，人只做复核；原文未拆解自动化步骤与剩余 10%，只提到给的上下文越多效果越好。",
-      "promptZh": "用[工资系统或表格]准备[公司名][日期区间]的工资。汇总工时、与[数据源]核对，把最后一步之前的所有内容填好。提交或给任何人付款之前停下，把完整结果、总数和所有异常给我看。",
-      "promptEn": "Prepare payroll for [company name] for the period [dates] using [payroll system or spreadsheet]. Gather hours, check them against [source], and fill in everything up to the final step. Stop and show me the full run, totals, and any anomalies before submitting or paying anyone.",
-      "url": "https://agentusecases.ai/use-case/run-most-of-business-payroll-before-work-starts"
+      "cat": "投资研究 · CLAUDE CODE",
+      "chip": "30+ 分钟 → 2 分钟以内",
+      "name": "股票尽调 30 分钟压到 2 分钟：关键是双源对账",
+      "intro": "一位作者构建了股票研究 Agent：从多个金融数据源拉取数据、交叉核对，生成覆盖关键指标、催化剂、风险与技术位的 Markdown 报告，并加入质量回路，数据弱或缺失时自动重跑流水线。作者称尽调时间由 30 多分钟降至 2 分钟以内；原文未给出任何投资业绩数字。",
+      "promptZh": "给我做一个小工具：输入股票代码如[代码]，就把一份 Markdown 研究报告写到文件里。从[我能用的数据源或免费 API]拉数据，关键数字至少两个来源交叉核对，对不上的标出来。报告要覆盖关键指标、 即将到来的催化剂、风险和技术位。拿[代码]跑一遍证明能用，并把输出文件给我看。",
+      "promptEn": "Build me a small tool that takes a stock ticker like [ticker] and writes a markdown research report to a file. Pull data from [data sources or free APIs I have access to], cross-check key numbers across at least two sources, and flag any that disagree. The report should cover key metrics, upcoming catalysts, risks and technical levels. Run it on [ticker] to prove it works and show me the output file.",
+      "url": "https://agentusecases.ai/use-case/automate-stock-research-into-markdown-reports"
     },
     {
       "no": 3,
-      "cat": "内容运营 · MAKE 自动归档",
-      "chip": "50–60 条广告 / 手工约 2 小时",
-      "name": "50 多条广告素材手工搬运 2 小时，这步就该交给流水线",
-      "intro": "一个团队在 Google Docs 做好营销卡片后，逐张下载进特定命名文件夹再上传 ClickUp 或 Dropbox；评论区建议用 Make.com 盯 Google Drive 文件夹、按文件名自动建目标文件夹并完成上传，人只做内容与搭场景。50–60 条广告一批时手工搬运约需 2 小时；原文未报告已落地的实测结果，仅判断该步骤适合自动化。",
-      "promptZh": "搭一个 Make 场景，盯着[营销文件落入的文件夹或表单，如 Google Drive 文件夹]的新文件。每个新文件都上传到我的 Dropbox 文件夹[Dropbox 路径]，并在 ClickUp 列表[列表名]建一条任务，带文件名、Dropbox 链接和负责人[姓名]。先拿一个测试文件跑一次、把结果给我看，再打开定时。",
-      "promptEn": "Build a Make scenario that watches [folder or form where marketing files land, e.g. a Google Drive folder] for new files. For each new file, upload it to my Dropbox folder [Dropbox path] and create a task in my ClickUp list [list name] with the file name, a link to the Dropbox copy, and the assignee [name]. Run it once on a test file and show me the result before I switch the schedule on.",
-      "url": "https://agentusecases.ai/use-case/automate-marketing-content-uploads-to-clickup-and-dropbox"
+      "cat": "生活助理 · OPENCLAW",
+      "chip": "旧平板常驻 / 醒来多一份面试准备",
+      "name": "醒来多了一份面试准备：晨间简报自己先干活",
+      "intro": "两名 OpenClaw 用户分享用法：一人设置晨间简报后，Agent 看到日历中的面试事件，自行研究公司与岗位并结合简历生成面试准备文档；另一人在小米平板 6（骁龙 870、8GB 内存）的 Termux 中常驻运行 OpenClaw，监控 Reddit 与 Discord、构建工具并管理分层记忆。限制包括安卓无 Docker、需关闭 Termux 电池优化以保持稳定。",
+      "promptZh": "每天早上[时间]给我发一份短新闻简报，主题是[我关心的领域]，共[条数]条标题，每条一句话加一个链接。从[我偏好的来源或站点]取材，超过 24 小时的不要。一周后问我加什么、砍什么；给除我以外的任何人发东西之前，先问我。",
+      "promptEn": "Every morning at [time] send me a short news briefing on [topics I care about] with [number] headlines, one sentence each, and a link for each. Pull from [sources or sites you prefer] and skip anything older than 24 hours. After a week, ask me what to add or cut, and ask me before you start sending anything to anyone other than me.",
+      "url": "https://agentusecases.ai/use-case/send-a-daily-news-briefing-and-run-an-autonomous-kid-tablet-"
     },
     {
       "no": 4,
-      "cat": "生活省钱 · 客服 AGENT 退款",
-      "chip": "过截止 38 分钟 / 全额退一周",
-      "name": "改餐被拒、跳过被拒，一说取消反而全额退款",
-      "intro": "一位长期订餐盒的用户在周五 13:00（美东）锁定时间过后 38 分钟联系客服：改餐与跳过退款两次被拒后，她提出取消，AI 客服随即停掉后续订单并退还当周费用，全程无真人介入。退款很快，但她想要的换餐未达成，客户就此流失，确认信息将取消写成暂停；作者不确定是 Agent 无破例权限还是政策已变。",
-      "promptZh": "我想取消[订餐公司]的订阅，并申请退[日期]那一周的钱，因为过了截止就改不了餐。打开他们的客服聊天或账户页说明情况，要求停掉后续订单并退那一周。确认取消或提交任何东西之前，先把你要做的事原样给我看。办完后给我确认原文，以及他们说的退款金额和到账时间。",
-      "promptEn": "I want to cancel my [meal subscription company] subscription and request a refund for the week of [date], since I can't change meals after the deadline. Open their support chat or account page, explain this, and ask for future orders to be stopped and that week refunded. Before you confirm any cancellation or submit anything, show me exactly what you are about to do. When finished, give me the confirmation text and any refund amount or timeline they stated.",
-      "url": "https://agentusecases.ai/use-case/cancel-a-meal-subscription-and-get-a-refund-via-support-agen"
+      "cat": "内容创作 · MANUS",
+      "chip": "多轮改图 / 约 5 倍 token",
+      "name": "多轮改图交给 Agent：先看样本，再谈批量",
+      "intro": "多名 Manus 用户分享用法：生图、电脑操作与需要连接器的多轮长项目，称其很少拒绝难请求；一位重度用户将其用于配方、logo、包装、营销与网站等业务工作并全程监督，因其出错时同样自信。代价包括速度慢、丢上下文与额度消耗快，一名评论者估算同类工作 token 消耗至少为 Claude 的 5 倍。",
+      "promptZh": "我在做[项目，如一组营销视觉图]，想分几轮完成。先生成[张数]张[主体与风格]的图片给我看。然后我给反馈，你按反馈修改，直到我说完成为止。最终版存到[位置]，文件名要清楚。",
+      "promptEn": "I'm working on [project, e.g. a set of marketing visuals] and want to do it over several rounds. First, generate [number] images of [subject and style] and show them to me. Then I'll give feedback and you'll revise until I say it's done. Save the final versions to [location] with clear file names.",
+      "url": "https://agentusecases.ai/use-case/run-image-generation-and-multi-turn-projects-with-an-agent"
     },
     {
       "no": 5,
-      "cat": "购物决策 · GEMINI 调研",
-      "chip": "21 页报告 / 劝退一支润唇膏",
-      "name": "为一支润唇膏写了 21 页报告：结论是别买",
-      "intro": "一位 Reddit 用户称，他用 Gemini 网页版任务模式评估是否购买一支润唇膏，得到一份 21 页、排版工整的技术报告，论证不应购买并给出替代产品；评论者猜测其优势在于先规划与自我纠错。作者指出用量额度是主要痛点，原文未报告最终购买结果、准确性、耗时与成本。",
-      "promptZh": "我在考虑买[产品]。请调研评价、成分或规格隐患、价格历史和常见吐槽，写一份报告，明确建议我到底该不该买。附 3–5 个替代品及价格，并说明它们可能好在哪。摘要压到顶部一页，来源列在下面。",
-      "promptEn": "I'm thinking about buying [product]. Research reviews, ingredient or spec concerns, price history, and common complaints, then write a report with a clear recommendation on whether I should buy it. Include 3 to 5 alternatives with prices and why they might be better. Keep the summary to one page at the top, with sources listed below.",
-      "url": "https://agentusecases.ai/use-case/research-whether-to-buy-a-product"
+      "cat": "客户运营 · CHATGPT / DOTS",
+      "chip": "揪出一次「只做一半就标完成」",
+      "name": "客户邮件自动变任务，还揪出一次假完成",
+      "intro": "一位用户将客户邮件转发至专用收件箱，由 ChatGPT 定时读取并在 Asana 中新建或更新任务；流程中的 Dot 自行监控进度，对比网站 listing 与需求，发现一项任务只完成一半却被标完成并主动提醒，后又标出第三方站点的错误活动日期。原文未给出更广指标，指出代价是交出邮箱工作流权限，且干预为 Agent 自发而非预先配置。",
+      "promptZh": "每隔[频率]，读我专用收件箱[地址]里客户转发来的新邮件。每封都在 Asana 项目[项目名]里新建或更新一个任务，带清楚的标题、邮件里提到的截止日和客户名。创建前先把拟建的任务给我批准，最后列出你改了什么。",
+      "promptEn": "Every [frequency], read new emails in my dedicated inbox [address] that were forwarded from clients. For each one, create or update a task in Asana project [project name] with a clear title, due date if mentioned, and client name. Show me the proposed tasks for approval before creating them, and list what you changed at the end.",
+      "url": "https://agentusecases.ai/use-case/turn-client-emails-into-asana-tasks-on-a-schedule"
     }
   ]
 }
