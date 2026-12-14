@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>两位锡业大佬给我的灵感：¥99 订阅电台服务｜看橘子哥</title>
+<meta name="description" content="自己用了满满50天的私人电台，被两位锡业朋友一句话点醒：第一批20位，¥99/月，量身定做你的私人FM。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--grey);font-weight:600;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .meta a{color:var(--sage);text-decoration:none;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .lead{margin-top:32px;font-size:17px;line-height:1.95;}
+  .chap{margin-top:46px;}
+  .chap h2{font-size:22px;font-weight:700;display:flex;align-items:baseline;gap:12px;margin-bottom:14px;}
+  .chap h2 .num{font-size:26px;font-weight:800;color:var(--orange);}
+  .chap h2 .en{font-size:11px;letter-spacing:.18em;color:#aeaeb2;font-weight:600;}
+  .chap p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .note{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;}
+  .note p{font-size:17px;margin:0;}
+  .player{ margin-top:18px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:14px; }
+  .player .plabel{font-size:12px;letter-spacing:.22em;color:var(--grey);font-weight:600;margin-bottom:12px;}
+  .player video{width:100%;display:block;border-radius:10px;background:#000;}
+  .revisit{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);margin:16px 0;}
+  .revisit .rt{font-size:12px;letter-spacing:.2em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .revisit .rh{font-size:16.5px;font-weight:700;line-height:1.6;}
+  .endbox{margin-top:40px;border-top:1px solid var(--line);padding-top:22px;}
+  .endbox p{font-size:16.5px;line-height:1.95;margin-bottom:1em;}
+  .share{margin:52px auto 0;max-width:560px;text-align:center;padding:26px 20px 4px;border-top:1px solid var(--line);}
+  .share .st{font-size:15px;font-weight:700;letter-spacing:.02em;}
+  .share .btns{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .share button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:11px 24px;font-size:15px;font-weight:700;background:var(--orange);color:#fff;}
+  .share .hint{margin-top:12px;font-size:13px;color:var(--grey);line-height:1.7;}
+  .share .qr{width:120px;height:120px;margin-top:18px;}
+  .share .qrcap{font-size:12.5px;color:var(--grey);margin-top:6px;}
+  #share-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#1d1d1f;color:#fff;font-size:14px;padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s ease;z-index:50;}
+  #share-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker">橘子哥手记 · 私人电台</p>
+    <h1>两位锡业大佬给我的灵感：¥99 订阅电台服务</h1>
+    <p class="meta">看橘子哥 · 2026 年 12 月 14 日</p>
+    <img class="hero" src="/assets/cover-private-fm.webp" alt="封面：橘子哥戴着耳机吃早餐听私人电台，声波里融着新闻、元宝和地球">
+    <section class="chap">
+<p class="lead">你有没有这种感觉？</p>
+<p>每天信息爆炸多得看不完，真正对自己生意有用的，却总是淹没在信息海洋里。</p>
+<p>我以前每天要花两到三个小时，刷我经常关注的 推特大 V，再看各种行业资讯。看完脑子很累，不看又怕错过什么。</p>
+<p>后来我给自己做了一个私人电台，叫「橘子财经 FM」。</p>
+<p>它每天把我关心的 AI、美股、美国经济政策这些信息整理好，做成一段 5 分钟左右的音频。早上吃早饭的时候听完，就知道今天发生了什么、哪些事或许对我做美股投资可以提供参考。</p>
+<p>这个电台，我已经用了 满满50 天。</p>
+<p><a href="https://juzige.com/invest" style="color:var(--sage)">juzige.com/invest</a></p>
+<p>之前我从来没想过推广它。它就是我自己的一个小工具，只内部分享给过几个做投资的朋友。</p>
+<p>直到今天下午，我聊了两位新朋友。</p>
+<p>他们是做金属行业的，锡业。</p>
+<p>说实话，这是我完全没接触过的行业。我不知道他们每天在愁什么，也不知道他们的采购是怎么判断买和卖的。</p>
+<p>聊的时候，我感觉有点投资相关，我给他们听了一小段我的私人电台。</p>
+<p>他们一下子就听进去了。</p>
+<p>原来，他们也有同样的需求。</p>
+<p>他们平时接触最多的，是国内的信息，国外的信息，他们能掌握的其实很少，几乎没有。</p>
+<p>可是欧美的经济政策、贵金属行业的动向，都会实实在在影响国内的价格。</p>
+<p>如果能提前一点知道这些行业消息，特别是国际上的消息，他们在做判断的时候，至少能比国内的同行快一步。</p>
+<p>听到这里，我突然反应过来。</p>
+<p>原来我自己的痛点，只要稍微改一改，就能帮到更多有类似需求的人。</p>
+<p>你缺的不是信息，是有人每天帮你把信息筛好、五分钟内讲明白，从而每天节约一大段原本需要通过自己浏览信息的时间。</p>
+<p>所以我决定做一个尝试。先帮有需求的朋友来做一份FM私人定制。</p>
+<p>第一批，我接受 20 位朋友的私人订阅服务，¥99/月。首年一次性付清，五折，¥599/年。</p>
+<p>每一位订阅者，我会用一个单独服务的 AI 机器人，帮你量身定做一套私人电台。</p>
+<p>新闻源由你提供，你关心什么行业、想盯哪些人、哪些政策，我就按你的需求来整理。每天，我负责把做好的 FM 音频email推送给你。</p>
+<p>说清楚一点：我卖的不是投资建议，也不替你做判断。我卖的是替你省时间，让你每天用 5 分钟，就知道国内外发生了什么？且还都是你平时熟悉的那些信息源。</p>
+<p>喜欢尝鲜的朋友，可以提前私信我。</p>
+<p>我是橘子哥，你有想法，我通过ai帮你来落地。</p>
+<p>自己的痛点先解决，再看看能不能帮到别人，这大概就是目前我所做的。</p>
+    </section>
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</div>
+      <a class="backhome" href="/">← 回主页</a>
+    </div>
+    <p class="foot">JUZIGE.COM</p>
+  </main>
+</body>
+</html>
