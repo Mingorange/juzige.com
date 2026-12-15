@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "items": [
     {
       "no": 1,
-      "cat": "获客验证 · MAKE / N8N",
-      "chip": "800+ 私信 / 150+ 人进等候名单",
-      "name": "产品还没做出来，先攒了 150 个等候名单",
-      "intro": "一位创业者先用 Lovable 做产品样子并录 30 秒演示、用 Framer 搭落地页，再按关键词在 LinkedIn 找到 800 多位潜在用户自动发首封私信，接受后切回人工聊天。几周内 150 多人加入等候名单、2 个潜在合作方主动联系，聊天反馈直接用于改产品；当时尚无可用产品，作者强调自动化只到首封、后续人工跟进效果更好。",
-      "promptZh": "搭一个 n8n 流程，找符合这些关键词的 LinkedIn 潜在客户：[关键词、职位、行业]。把每人的姓名、职位、公司和主页链接收进 Google 表格，并起草一条短消息，请对方对[我的产品]提意见、邀请加入[链接]的等候名单。任何消息发出前先暂停，把名单和草稿给我看。表格里有[数量]个合格潜在客户、每人一条草稿，就算完成。",
-      "promptEn": "Build an n8n workflow that finds LinkedIn prospects matching these keywords: [keywords, job titles, industries]. Collect each person's name, title, company, and profile URL into a Google Sheet, and draft a short message asking for feedback on [my product] and inviting them to join the waitlist at [link]. Pause and show me the list and the drafts before any message is sent. The job is done when the sheet holds [number] qualified prospects with a draft for each.",
-      "url": "https://agentusecases.ai/use-case/find-linkedin-prospects-for-waitlist-outreach"
+      "cat": "产品质检 · CLAUDE CODE",
+      "chip": "pass@2 1.00 / pass^2 0.88",
+      "name": "专给 Agent 设陷阱：工具改名、报错时它还靠谱吗",
+      "intro": "Faultline 是一个 MIT 开源评测环境，让 Agent 用 MCP 工具处理退款工单和 IT 服务记录，工具在中途会漂移或报错；评分只查最终数据库状态，包括不该动的记录有没有被改。GLM-5.3-Flash 在描述漂移下 pass@2 为 1.00、pass^2 为 0.88，说明只看「几次里对一次」会掩盖不稳定；该轮只跑了 100 道题中的 42 道、未测顶级模型，结论仍是初步的。",
+      "promptZh": "帮我在这个仓库里搭一个小型评测框架，测试 Agent 处理[退款工单或 IT 服务管理记录]，用的模拟工具会时不时漂移（字段改名、参数变化）或报错。建一个种子数据库、10 张测试工单，和一个评分器——评分器查最终数据库状态是否符合预期，而不是看 Agent 的回复。跑一遍后，给我一张通过/失败表，并指出你认为由工具漂移导致的失败。",
+      "promptEn": "Help me build a small eval harness in this repo that tests an agent on [refund tickets or IT service management records] using mock tools that sometimes drift (renamed fields, changed parameters) or fail with errors. Create a seed database, 10 test tickets, and a grader that checks the final database state against the expected result instead of the agent's reply. Run it once, then show me a pass/fail table and the failures you think are caused by tool drift.",
+      "url": "https://agentusecases.ai/use-case/evaluate-tool-using-agents-on-refund-and-itsm-tickets-under-"
     },
     {
       "no": 2,
-      "cat": "投资研究 · CLAUDE CODE",
-      "chip": "30+ 分钟 → 2 分钟以内",
-      "name": "股票尽调 30 分钟压到 2 分钟：关键是双源对账",
-      "intro": "一位作者构建了股票研究 Agent：从多个金融数据源拉取数据、交叉核对，生成覆盖关键指标、催化剂、风险与技术位的 Markdown 报告，并加入质量回路，数据弱或缺失时自动重跑流水线。作者称尽调时间由 30 多分钟降至 2 分钟以内；原文未给出任何投资业绩数字。",
-      "promptZh": "给我做一个小工具：输入股票代码如[代码]，就把一份 Markdown 研究报告写到文件里。从[我能用的数据源或免费 API]拉数据，关键数字至少两个来源交叉核对，对不上的标出来。报告要覆盖关键指标、 即将到来的催化剂、风险和技术位。拿[代码]跑一遍证明能用，并把输出文件给我看。",
-      "promptEn": "Build me a small tool that takes a stock ticker like [ticker] and writes a markdown research report to a file. Pull data from [data sources or free APIs I have access to], cross-check key numbers across at least two sources, and flag any that disagree. The report should cover key metrics, upcoming catalysts, risks and technical levels. Run it on [ticker] to prove it works and show me the output file.",
-      "url": "https://agentusecases.ai/use-case/automate-stock-research-into-markdown-reports"
+      "cat": "业务运营 · CHATGPT AGENT",
+      "chip": "几千份文件 / 先跑通几百份",
+      "name": "几千份发票报价单，抽成一张客户表",
+      "intro": "一位用户让 ChatGPT Agent 从几千份 Excel 发票和报价单里抽取公司名、邮箱、手机号和订购产品。第一批几百份抽取准确，但同一会话继续上传新批次后，Agent 开始声称看不到文件夹和文件、回复不可靠，流程无法放大到全部文件。教训是分批处理并保留来源与断点，而不是在一个长会话里硬跑到底。",
+      "promptZh": "我会给你一个装着 Excel 发票和报价单文件的文件夹，位置在[文件夹位置或上传的文件]。每个文件抽出公司名、邮箱、手机号和产品，在一张总表里每个文件加一行，并留一列写来源文件名。按每批[50]个文件推进，字段缺失或不清楚的文件只标记、不许猜；每个文件都有行或被标记后停下。继续之前，先把第一批给我看。",
+      "promptEn": "I'll give you a folder of Excel invoice and quote files at [folder location or uploaded files]. For each file, pull out the company name, email, phone number, and product, and add one row per file to a single spreadsheet with a column for the source filename. Work in batches of [50] files, flag any file where a field is missing or unclear instead of guessing, and stop when every file has a row or been flagged. Show me the first batch for review before continuing.",
+      "url": "https://agentusecases.ai/use-case/extract-client-data-from-thousands-of-invoice-files"
     },
     {
       "no": 3,
-      "cat": "生活助理 · OPENCLAW",
-      "chip": "旧平板常驻 / 醒来多一份面试准备",
-      "name": "醒来多了一份面试准备：晨间简报自己先干活",
-      "intro": "两名 OpenClaw 用户分享用法：一人设置晨间简报后，Agent 看到日历中的面试事件，自行研究公司与岗位并结合简历生成面试准备文档；另一人在小米平板 6（骁龙 870、8GB 内存）的 Termux 中常驻运行 OpenClaw，监控 Reddit 与 Discord、构建工具并管理分层记忆。限制包括安卓无 Docker、需关闭 Termux 电池优化以保持稳定。",
-      "promptZh": "每天早上[时间]给我发一份短新闻简报，主题是[我关心的领域]，共[条数]条标题，每条一句话加一个链接。从[我偏好的来源或站点]取材，超过 24 小时的不要。一周后问我加什么、砍什么；给除我以外的任何人发东西之前，先问我。",
-      "promptEn": "Every morning at [time] send me a short news briefing on [topics I care about] with [number] headlines, one sentence each, and a link for each. Pull from [sources or sites you prefer] and skip anything older than 24 hours. After a week, ask me what to add or cut, and ask me before you start sending anything to anyone other than me.",
-      "url": "https://agentusecases.ai/use-case/send-a-daily-news-briefing-and-run-an-autonomous-kid-tablet-"
+      "cat": "财务记账 · CLAUDE CODE",
+      "chip": "2 天记账活 / 搭建 20–30 分钟",
+      "name": "收据照片丢进云盘，出来一张报税 CSV",
+      "intro": "作者用 Claude Code Agent 处理收据记账：手机拍的收据丢进 Google Drive 文件夹，Agent 逐张 OCR、按业务档案分科目、写入表格，再导出 freee 或 Money Forward 能导入的报税 CSV，拿不准的标记人工复核且默认不进导出。搬文件、写表、导出由确定性 Python 脚本完成。原文称这活原先要两天，搭建约 20–30 分钟，完整包付费 2,980 日元，未给出准确率数字。",
+      "promptZh": "我 Google Drive 文件夹[文件夹名或路径]里的每张照片都是一张收据。用 OCR 逐张读取，抽出日期、商家、金额和税额，按我的科目表[列出你的科目]归类，在我的表格[表格名]里加一行。全部录完后，按[你的报税软件或会计的格式]导出一份报税 CSV，并列出读不清或分类拿不准的收据。不要删除或重命名我的任何原始文件。",
+      "promptEn": "Every photo in my Google Drive folder [folder name or path] is a receipt. Read each one with OCR, pull out the date, vendor, amount and tax, assign each to an account from my chart of accounts [list your categories], and add a row to my spreadsheet [spreadsheet name]. When every receipt is entered, export a tax-return CSV in the format [your tax software or accountant's format] and list any receipts you couldn't read or weren't sure how to classify. Don't delete or rename any of my original files.",
+      "url": "https://agentusecases.ai/use-case/turn-receipt-photos-into-bookkeeping-and-a-tax-return-csv"
     },
     {
       "no": 4,
-      "cat": "内容创作 · MANUS",
-      "chip": "多轮改图 / 约 5 倍 token",
-      "name": "多轮改图交给 Agent：先看样本，再谈批量",
-      "intro": "多名 Manus 用户分享用法：生图、电脑操作与需要连接器的多轮长项目，称其很少拒绝难请求；一位重度用户将其用于配方、logo、包装、营销与网站等业务工作并全程监督，因其出错时同样自信。代价包括速度慢、丢上下文与额度消耗快，一名评论者估算同类工作 token 消耗至少为 Claude 的 5 倍。",
-      "promptZh": "我在做[项目，如一组营销视觉图]，想分几轮完成。先生成[张数]张[主体与风格]的图片给我看。然后我给反馈，你按反馈修改，直到我说完成为止。最终版存到[位置]，文件名要清楚。",
-      "promptEn": "I'm working on [project, e.g. a set of marketing visuals] and want to do it over several rounds. First, generate [number] images of [subject and style] and show them to me. Then I'll give feedback and you'll revise until I say it's done. Save the final versions to [location] with clear file names.",
-      "url": "https://agentusecases.ai/use-case/run-image-generation-and-multi-turn-projects-with-an-agent"
+      "cat": "投资纪律 · CLAUDE CODE",
+      "chip": "19 只持仓 / 模拟盘 +8%",
+      "name": "芒格式 Agent 只跑模拟盘：先证明，再谈真钱",
+      "intro": "一位作者按芒格的投资原则做了个 Agent：安全边际、只碰看得懂的生意、每个论点先反过来想、耐心交易、胜率明显占优才加仓，并喂入实时经济数据，管理一个 19 只持仓的模拟组合。组合自 2026-04-20 上线至发帖约涨 8%、近一月约 3.95%；这是模拟盘，不含真实执行的滑点与交易成本。",
+      "promptZh": "帮我做一个基于[投资者，如查理·芒格]原则的投资 Agent，原则包括优质生意、安全边际和避免犯错。从[数据源]喂给它实时经济数据，让它管理一个[数量]只持仓、起始资金[金额]的模拟组合，只跑模拟盘。每次运行都要记录买入、持有或卖出的理由，并与[基准，如标普 500]对比表现。做完后把第一版组合和理由给我看。",
+      "promptEn": "Build me an investing agent based on [investor, e.g. Charlie Munger]'s principles, such as quality businesses, a margin of safety and avoiding mistakes. Feed it real-time economic data from [source] and have it manage a modeled portfolio of [number] holdings starting at [amount], paper only. Each run should log buy, hold or sell reasoning and compare performance against [benchmark, e.g. S&P 500]. Show me the first portfolio and its rationale when done.",
+      "url": "https://agentusecases.ai/use-case/run-a-munger-style-investing-agent-on-a-tracker-portfolio"
     },
     {
       "no": 5,
-      "cat": "客户运营 · CHATGPT / DOTS",
-      "chip": "揪出一次「只做一半就标完成」",
-      "name": "客户邮件自动变任务，还揪出一次假完成",
-      "intro": "一位用户将客户邮件转发至专用收件箱，由 ChatGPT 定时读取并在 Asana 中新建或更新任务；流程中的 Dot 自行监控进度，对比网站 listing 与需求，发现一项任务只完成一半却被标完成并主动提醒，后又标出第三方站点的错误活动日期。原文未给出更广指标，指出代价是交出邮箱工作流权限，且干预为 Agent 自发而非预先配置。",
-      "promptZh": "每隔[频率]，读我专用收件箱[地址]里客户转发来的新邮件。每封都在 Asana 项目[项目名]里新建或更新一个任务，带清楚的标题、邮件里提到的截止日和客户名。创建前先把拟建的任务给我批准，最后列出你改了什么。",
-      "promptEn": "Every [frequency], read new emails in my dedicated inbox [address] that were forwarded from clients. For each one, create or update a task in Asana project [project name] with a clear title, due date if mentioned, and client name. Show me the proposed tasks for approval before creating them, and list what you changed at the end.",
-      "url": "https://agentusecases.ai/use-case/turn-client-emails-into-asana-tasks-on-a-schedule"
+      "cat": "生活效率 · OPENCLAW",
+      "chip": "晨间简报起步 / 约 3 个月接走大块工作",
+      "name": "从一份晨间新闻简报，养大成半个助理",
+      "intro": "一位用户先让 OpenClaw 只做晨间新闻简报，然后不断添加小自动化，哪怕初期配置比亲手做还费时也坚持。约三个月后，它接走了他大块的日常工作。原帖没有列具体任务清单，也没有量化产出，价值主要在节奏：先用每日简报建立使用习惯，再逐步扩大接管范围。",
+      "promptZh": "先在[时间]给我发一份晨间简报，覆盖[主题]，来源用[信息源]。然后在接下来几周里，观察我工作里你能接手的重复任务，比如[例子：总结邮件、起草状态更新、跟踪某个项目]。每一项先向我提案，说明你会怎么做、我怎么核对，我批准后才开始。没给我看之前，不要发消息或改文件。",
+      "promptEn": "Start by sending me a morning digest at [time] covering [topics] from [sources]. Then, over the next few weeks, watch for recurring tasks in my work that you could take over, such as [examples: summarizing email, drafting status updates, tracking a project]. Propose each one to me with what you would do and how I can check it, and only start once I approve. Don't send messages or change files without showing me first.",
+      "url": "https://agentusecases.ai/use-case/offload-daily-news-and-growing-chunks-of-work-to-an-agent"
     }
   ]
 }
