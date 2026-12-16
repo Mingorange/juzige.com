@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "items": [
     {
       "no": 1,
-      "cat": "产品质检 · CLAUDE CODE",
-      "chip": "pass@2 1.00 / pass^2 0.88",
-      "name": "专给 Agent 设陷阱：工具改名、报错时它还靠谱吗",
-      "intro": "Faultline 是一个 MIT 开源评测环境，让 Agent 用 MCP 工具处理退款工单和 IT 服务记录，工具在中途会漂移或报错；评分只查最终数据库状态，包括不该动的记录有没有被改。GLM-5.3-Flash 在描述漂移下 pass@2 为 1.00、pass^2 为 0.88，说明只看「几次里对一次」会掩盖不稳定；该轮只跑了 100 道题中的 42 道、未测顶级模型，结论仍是初步的。",
-      "promptZh": "帮我在这个仓库里搭一个小型评测框架，测试 Agent 处理[退款工单或 IT 服务管理记录]，用的模拟工具会时不时漂移（字段改名、参数变化）或报错。建一个种子数据库、10 张测试工单，和一个评分器——评分器查最终数据库状态是否符合预期，而不是看 Agent 的回复。跑一遍后，给我一张通过/失败表，并指出你认为由工具漂移导致的失败。",
-      "promptEn": "Help me build a small eval harness in this repo that tests an agent on [refund tickets or IT service management records] using mock tools that sometimes drift (renamed fields, changed parameters) or fail with errors. Create a seed database, 10 test tickets, and a grader that checks the final database state against the expected result instead of the agent's reply. Run it once, then show me a pass/fail table and the failures you think are caused by tool drift.",
-      "url": "https://agentusecases.ai/use-case/evaluate-tool-using-agents-on-refund-and-itsm-tickets-under-"
+      "cat": "产品验收 · OPERATOR",
+      "chip": "新用户全流程 / 无量化指标",
+      "name": "让 Agent 当新用户注册你的产品，卡在哪它先报",
+      "intro": "一位创始人让 OpenAI Operator 审计自己的平台：Agent 自行注册账号、读取说明、试用主要功能并尝试解决遇到的问题。原帖未给出具体 bug、修复或量化指标，评论者指出演示中多次卡住，因此这则的价值在「新用户视角验收」的方法，而非已证实的效果。",
+      "promptZh": "以全新用户的身份审计我在[网址]的产品。用[测试邮箱]注册，读完所有说明，逐个试主要功能，记下任何让人困惑、坏掉或缺失的地方。输入付款信息或提交任何不可逆操作之前先停下，最后给我一份按优先级排的问题与修复建议清单。",
+      "promptEn": "Audit my product at [URL] as if you were a brand-new user. Sign up with [test email], read any instructions, try each main feature, and note anything confusing, broken, or missing. Pause before entering payment details or submitting anything irreversible, and finish with a prioritized list of issues and suggested fixes.",
+      "url": "https://agentusecases.ai/use-case/audit-a-product-by-having-an-agent-sign-up-and-use-it"
     },
     {
       "no": 2,
-      "cat": "业务运营 · CHATGPT AGENT",
-      "chip": "几千份文件 / 先跑通几百份",
-      "name": "几千份发票报价单，抽成一张客户表",
-      "intro": "一位用户让 ChatGPT Agent 从几千份 Excel 发票和报价单里抽取公司名、邮箱、手机号和订购产品。第一批几百份抽取准确，但同一会话继续上传新批次后，Agent 开始声称看不到文件夹和文件、回复不可靠，流程无法放大到全部文件。教训是分批处理并保留来源与断点，而不是在一个长会话里硬跑到底。",
-      "promptZh": "我会给你一个装着 Excel 发票和报价单文件的文件夹，位置在[文件夹位置或上传的文件]。每个文件抽出公司名、邮箱、手机号和产品，在一张总表里每个文件加一行，并留一列写来源文件名。按每批[50]个文件推进，字段缺失或不清楚的文件只标记、不许猜；每个文件都有行或被标记后停下。继续之前，先把第一批给我看。",
-      "promptEn": "I'll give you a folder of Excel invoice and quote files at [folder location or uploaded files]. For each file, pull out the company name, email, phone number, and product, and add one row per file to a single spreadsheet with a column for the source filename. Work in batches of [50] files, flag any file where a field is missing or unclear instead of guessing, and stop when every file has a row or been flagged. Show me the first batch for review before continuing.",
-      "url": "https://agentusecases.ai/use-case/extract-client-data-from-thousands-of-invoice-files"
+      "cat": "派单协作 · CODEX",
+      "chip": "3 阶段 / 每项一张回执",
+      "name": "派活三件套：任务清单、待决文件、逐项回执",
+      "intro": "Nightshift 把编码 Agent 的工作拆成计划、执行、回执三段，状态全部存放在仓库的 .nightshift/ 文件夹：计划阶段只读代码并产出带完成定义的任务清单，执行时无法决定的事项被停放并记录所选默认与理由，每项完成留一张回执，记录改动、被放弃的尝试、所跑检查及 token 与时间。状态在磁盘上，崩溃或上下文压缩后进度不丢，也可两条命令切换 Agent；原帖未给出产出数字。",
+      "promptZh": "在我位于[路径或项目名]的仓库里，围绕[目标，如清理任务或小功能]头脑风暴一份任务清单，存成 punchlist.md。然后逐项推进；遇到需要我拍板的决策，写进 decisions.md 并继续下一项，不许猜。每完成一项，在 receipts 文件夹里留一张简短回执，写清改了什么、为什么、怎么核对的。所有项都完成或停放后停下，未给我看之前不要推送或合并任何东西。",
+      "promptEn": "In my repo at [path or project name], brainstorm a punch list of [goal, e.g. cleanup tasks or small features] and save it as a file called punchlist.md. Then work through the items one at a time; when you hit a decision that needs me, write it to a decisions.md file and move on instead of guessing. For each finished item, save a short receipt file in a receipts folder showing what changed, why, and how you checked it. Stop when every item is either done or parked, and do not push or merge anything without showing me first.",
+      "url": "https://agentusecases.ai/use-case/plan-execute-and-review-coding-agent-work-as-files"
     },
     {
       "no": 3,
-      "cat": "财务记账 · CLAUDE CODE",
-      "chip": "2 天记账活 / 搭建 20–30 分钟",
-      "name": "收据照片丢进云盘，出来一张报税 CSV",
-      "intro": "作者用 Claude Code Agent 处理收据记账：手机拍的收据丢进 Google Drive 文件夹，Agent 逐张 OCR、按业务档案分科目、写入表格，再导出 freee 或 Money Forward 能导入的报税 CSV，拿不准的标记人工复核且默认不进导出。搬文件、写表、导出由确定性 Python 脚本完成。原文称这活原先要两天，搭建约 20–30 分钟，完整包付费 2,980 日元，未给出准确率数字。",
-      "promptZh": "我 Google Drive 文件夹[文件夹名或路径]里的每张照片都是一张收据。用 OCR 逐张读取，抽出日期、商家、金额和税额，按我的科目表[列出你的科目]归类，在我的表格[表格名]里加一行。全部录完后，按[你的报税软件或会计的格式]导出一份报税 CSV，并列出读不清或分类拿不准的收据。不要删除或重命名我的任何原始文件。",
-      "promptEn": "Every photo in my Google Drive folder [folder name or path] is a receipt. Read each one with OCR, pull out the date, vendor, amount and tax, assign each to an account from my chart of accounts [list your categories], and add a row to my spreadsheet [spreadsheet name]. When every receipt is entered, export a tax-return CSV in the format [your tax software or accountant's format] and list any receipts you couldn't read or weren't sure how to classify. Don't delete or rename any of my original files.",
-      "url": "https://agentusecases.ai/use-case/turn-receipt-photos-into-bookkeeping-and-a-tax-return-csv"
+      "cat": "获客销售 · MANUS",
+      "chip": "几十个并行 Agent / 仅 6 个用户",
+      "name": "几十个浏览器 Agent 并行找买家，邮件先审后发",
+      "intro": "一位作者独立开发了 AI 联合创始人工具 Case：创始人给出简报后，它并行运行几十个浏览器 Agent 寻找潜在买家并起草外联邮件，所有草稿须经创始人批准才发送。原帖仅报告 6 个用户，未给出买家数量、邮件发送量、回复或成交数据，效果尚未证实。",
+      "promptZh": "我正在为[目标客户类型]做[产品或生意]。调研[数量，如 30]个符合画像的潜在买家，为每人找到联系方式和一个他可能关心的具体理由，并各起草一封简短的个性化外联邮件。全部放进一张表格，不要发送任何邮件；先把草稿给我看，我批准后再说。",
+      "promptEn": "I'm building [product or business] for [target customer type]. Research [number, e.g. 30] likely buyers that fit this profile, find a contact and a specific reason each one might care, and draft a short personalized outreach email for each. Put everything in a spreadsheet and do not send any email; show me the drafts so I can approve them first.",
+      "url": "https://agentusecases.ai/use-case/find-buyers-and-draft-outreach-emails-for-founders"
     },
     {
       "no": 4,
-      "cat": "投资纪律 · CLAUDE CODE",
-      "chip": "19 只持仓 / 模拟盘 +8%",
-      "name": "芒格式 Agent 只跑模拟盘：先证明，再谈真钱",
-      "intro": "一位作者按芒格的投资原则做了个 Agent：安全边际、只碰看得懂的生意、每个论点先反过来想、耐心交易、胜率明显占优才加仓，并喂入实时经济数据，管理一个 19 只持仓的模拟组合。组合自 2026-04-20 上线至发帖约涨 8%、近一月约 3.95%；这是模拟盘，不含真实执行的滑点与交易成本。",
-      "promptZh": "帮我做一个基于[投资者，如查理·芒格]原则的投资 Agent，原则包括优质生意、安全边际和避免犯错。从[数据源]喂给它实时经济数据，让它管理一个[数量]只持仓、起始资金[金额]的模拟组合，只跑模拟盘。每次运行都要记录买入、持有或卖出的理由，并与[基准，如标普 500]对比表现。做完后把第一版组合和理由给我看。",
-      "promptEn": "Build me an investing agent based on [investor, e.g. Charlie Munger]'s principles, such as quality businesses, a margin of safety and avoiding mistakes. Feed it real-time economic data from [source] and have it manage a modeled portfolio of [number] holdings starting at [amount], paper only. Each run should log buy, hold or sell reasoning and compare performance against [benchmark, e.g. S&P 500]. Show me the first portfolio and its rationale when done.",
-      "url": "https://agentusecases.ai/use-case/run-a-munger-style-investing-agent-on-a-tracker-portfolio"
+      "cat": "家庭出行 · OPENCLAW",
+      "chip": "50ms 轮询抢到桌 / 次日被封号",
+      "name": "抢餐厅的机器人赢了，第二天账号被封",
+      "intro": "一位开发者用 Resy 的逆向接口做了订座机器人，在放位时刻定时抢订并轮询取消位。捡漏基本无效；最终以 50 毫秒间隔、提前 1 秒轮询抢到热门餐厅周五 17:30 的桌，但账号次日被 Resy 封禁，云服务器 IP 也被拦截。这类机器人违反平台条款，合规做法是低频检查、开位提醒、人工确认。",
+      "promptZh": "我想订[餐厅]在[日期范围]、[人数]位、[时间段]的桌。通过订座平台[Resy/OpenTable]的正常公开界面以礼貌频率检查，不超过[每 X 分钟一次]，一有符合的桌位立刻提醒我。不要用任何违反网站条款的手段；确认任何预订之前先停下，把时段和细节给我看、等我批准。我批准一单或过了[截止日期]就停。",
+      "promptEn": "I want a reservation at [restaurant] on [date range] for [party size] at [time window]. Check the booking platform [Resy/OpenTable] through its normal public interface at a polite rate, no more than [once every X minutes], and alert me as soon as a matching table opens. Do not use anything that violates the site's terms, and before you confirm any booking, pause and show me the slot and details so I can approve. Stop once I approve a booking or after [end date].",
+      "url": "https://agentusecases.ai/use-case/build-a-bot-to-snag-hard-to-get-restaurant-reservations"
     },
     {
       "no": 5,
-      "cat": "生活效率 · OPENCLAW",
-      "chip": "晨间简报起步 / 约 3 个月接走大块工作",
-      "name": "从一份晨间新闻简报，养大成半个助理",
-      "intro": "一位用户先让 OpenClaw 只做晨间新闻简报，然后不断添加小自动化，哪怕初期配置比亲手做还费时也坚持。约三个月后，它接走了他大块的日常工作。原帖没有列具体任务清单，也没有量化产出，价值主要在节奏：先用每日简报建立使用习惯，再逐步扩大接管范围。",
-      "promptZh": "先在[时间]给我发一份晨间简报，覆盖[主题]，来源用[信息源]。然后在接下来几周里，观察我工作里你能接手的重复任务，比如[例子：总结邮件、起草状态更新、跟踪某个项目]。每一项先向我提案，说明你会怎么做、我怎么核对，我批准后才开始。没给我看之前，不要发消息或改文件。",
-      "promptEn": "Start by sending me a morning digest at [time] covering [topics] from [sources]. Then, over the next few weeks, watch for recurring tasks in my work that you could take over, such as [examples: summarizing email, drafting status updates, tracking a project]. Propose each one to me with what you would do and how I can check it, and only start once I approve. Don't send messages or change files without showing me first.",
-      "url": "https://agentusecases.ai/use-case/offload-daily-news-and-growing-chunks-of-work-to-an-agent"
+      "cat": "秘书效率 · CLAUDE CODE",
+      "chip": "1 个 MCP 接邮箱+日历",
+      "name": "一个 MCP 接通邮箱和日历：会前背景一次给齐",
+      "intro": "一位用户把 Claude Code 通过单个 MCP 服务器接通邮箱与日历（OAuth 登录、无需粘贴 API Key），并配规则文件让它自动处理邮件与排期任务，包括起草回复、贴标签、创建和改期日程、查询空档，以及把参会人背景与上一封往来邮件合并进会前准备。原帖未给出硬指标，并强调草稿与提案仍由人批准，并非全自动。",
+      "promptZh": "用已连接的邮箱与日历 MCP 服务器，把我最近[天数]天的未读邮件分成三类：需要回复、仅供知晓、可以忽略。对需要回复的，写好草稿，并从我的空档里提议日历时间。发送或创建任何东西之前，先停下把每份草稿和邀请都给我看。",
+      "promptEn": "Using the connected inbox and calendar MCP server, go through my unread email from the last [number] days and sort it into reply needed, FYI, and ignorable. For the reply-needed ones, write drafts and propose calendar times from my free slots. Pause and show me every draft and invite before sending or creating anything.",
+      "url": "https://agentusecases.ai/use-case/handle-inbox-and-calendar-work-through-one-mcp"
     }
   ]
 }
