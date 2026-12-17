@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "items": [
     {
       "no": 1,
-      "cat": "产品验收 · OPERATOR",
-      "chip": "新用户全流程 / 无量化指标",
-      "name": "让 Agent 当新用户注册你的产品，卡在哪它先报",
-      "intro": "一位创始人让 OpenAI Operator 审计自己的平台：Agent 自行注册账号、读取说明、试用主要功能并尝试解决遇到的问题。原帖未给出具体 bug、修复或量化指标，评论者指出演示中多次卡住，因此这则的价值在「新用户视角验收」的方法，而非已证实的效果。",
-      "promptZh": "以全新用户的身份审计我在[网址]的产品。用[测试邮箱]注册，读完所有说明，逐个试主要功能，记下任何让人困惑、坏掉或缺失的地方。输入付款信息或提交任何不可逆操作之前先停下，最后给我一份按优先级排的问题与修复建议清单。",
-      "promptEn": "Audit my product at [URL] as if you were a brand-new user. Sign up with [test email], read any instructions, try each main feature, and note anything confusing, broken, or missing. Pause before entering payment details or submitting anything irreversible, and finish with a prioritized list of issues and suggested fixes.",
-      "url": "https://agentusecases.ai/use-case/audit-a-product-by-having-an-agent-sign-up-and-use-it"
+      "cat": "本地开发 · CLAUDE MCP",
+      "chip": "45 秒审批超时 / .env 拦截",
+      "name": "浏览器里的 Claude 改本地代码，每次写入先经你批准",
+      "intro": "一位开发者用零知识 MCP 桥让浏览器里的 Claude.ai 编辑本地代码库，避免复制粘贴：本地运行隧道程序连接托管中继，Claude 可映射目录并读写文件，但每次写入或删除都暂停等待终端批准，45 秒内未批准则自动取消。在危险测试中，访问 .env、删除文件、列举上级目录均触发提示或警报；作者未报告真实重构工作，且不支持命令执行。",
+      "promptZh": "打开我在[本地仓库路径]的项目，帮我做这个改动：[描述功能或 bug]。先读相关文件，直接做编辑，并运行[测试或构建命令]来检查。测试通过就停下，给我一份你改过的每个文件的简短摘要；删除任何文件或安装新依赖之前先问我。",
+      "promptEn": "Open my project at [path to local repo] and help me with this change: [describe the feature or bug]. Read the relevant files first, make the edits directly, and run [test or build command] to check them. Stop when the tests pass and give me a short summary of every file you changed; ask me before deleting any file or installing new dependencies.",
+      "url": "https://agentusecases.ai/use-case/let-claude-ai-edit-a-local-codebase-via-mcp-bridge"
     },
     {
       "no": 2,
-      "cat": "派单协作 · CODEX",
-      "chip": "3 阶段 / 每项一张回执",
-      "name": "派活三件套：任务清单、待决文件、逐项回执",
-      "intro": "Nightshift 把编码 Agent 的工作拆成计划、执行、回执三段，状态全部存放在仓库的 .nightshift/ 文件夹：计划阶段只读代码并产出带完成定义的任务清单，执行时无法决定的事项被停放并记录所选默认与理由，每项完成留一张回执，记录改动、被放弃的尝试、所跑检查及 token 与时间。状态在磁盘上，崩溃或上下文压缩后进度不丢，也可两条命令切换 Agent；原帖未给出产出数字。",
-      "promptZh": "在我位于[路径或项目名]的仓库里，围绕[目标，如清理任务或小功能]头脑风暴一份任务清单，存成 punchlist.md。然后逐项推进；遇到需要我拍板的决策，写进 decisions.md 并继续下一项，不许猜。每完成一项，在 receipts 文件夹里留一张简短回执，写清改了什么、为什么、怎么核对的。所有项都完成或停放后停下，未给我看之前不要推送或合并任何东西。",
-      "promptEn": "In my repo at [path or project name], brainstorm a punch list of [goal, e.g. cleanup tasks or small features] and save it as a file called punchlist.md. Then work through the items one at a time; when you hit a decision that needs me, write it to a decisions.md file and move on instead of guessing. For each finished item, save a short receipt file in a receipts folder showing what changed, why, and how you checked it. Stop when every item is either done or parked, and do not push or merge anything without showing me first.",
-      "url": "https://agentusecases.ai/use-case/plan-execute-and-review-coding-agent-work-as-files"
+      "cat": "秘书效率 · DOTS",
+      "chip": "离席自办 2–3 件小事",
+      "name": "你去吃午饭，Agent 盯邮箱并自己修完小事",
+      "intro": "有用户把工作邮箱和任务交给带独立浏览器/虚拟机的 Dot 助理：它在主人离席时持续盯项目、发手机通知，并根据上下文自行完成两三件未完的小事，还提出中途洞察。原帖未给出邮件处理指标或失败案例，主要顾虑是把浏览器、邮箱、日历和账号权限交给 Agent 的信任问题。",
+      "promptZh": "在我从[开始时间]到[结束时间]离席期间，盯着我的工作邮箱和任务清单。紧急的标出来，回复先起草，你能安全自己修的就先动手。任何消息不要发送、任何东西不要删除，先给我看；我回来时留一份你发现了什么、做了什么的短摘要。",
+      "promptEn": "Watch my work email and task list while I'm away from [time] to [time]. Flag anything urgent, draft replies, and start working on fixes you can do safely on your own. Do not send any messages or delete anything without showing me first, and leave me a short summary of what you found and did when I'm back.",
+      "url": "https://agentusecases.ai/use-case/triage-work-email-and-start-fixes-while-away"
     },
     {
       "no": 3,
-      "cat": "获客销售 · MANUS",
-      "chip": "几十个并行 Agent / 仅 6 个用户",
-      "name": "几十个浏览器 Agent 并行找买家，邮件先审后发",
-      "intro": "一位作者独立开发了 AI 联合创始人工具 Case：创始人给出简报后，它并行运行几十个浏览器 Agent 寻找潜在买家并起草外联邮件，所有草稿须经创始人批准才发送。原帖仅报告 6 个用户，未给出买家数量、邮件发送量、回复或成交数据，效果尚未证实。",
-      "promptZh": "我正在为[目标客户类型]做[产品或生意]。调研[数量，如 30]个符合画像的潜在买家，为每人找到联系方式和一个他可能关心的具体理由，并各起草一封简短的个性化外联邮件。全部放进一张表格，不要发送任何邮件；先把草稿给我看，我批准后再说。",
-      "promptEn": "I'm building [product or business] for [target customer type]. Research [number, e.g. 30] likely buyers that fit this profile, find a contact and a specific reason each one might care, and draft a short personalized outreach email for each. Put everything in a spreadsheet and do not send any email; show me the drafts so I can approve them first.",
-      "url": "https://agentusecases.ai/use-case/find-buyers-and-draft-outreach-emails-for-founders"
+      "cat": "本地算力 · OPENCLAW",
+      "chip": "4060 Ti 16GB 跑本地 Qwen",
+      "name": "家里服务器跑本地 Agent，绕开云端用量上限",
+      "intro": "一位用户让 Codex 帮忙搭建 OpenClaw 环境：网关运行在家庭服务器上，本地推理使用 Qwen 模型、跑在 4060 Ti 16GB 显卡上，目的是绕开云端服务的低用量上限。作者称配置高度可用，但原帖未提供基准、速度或搭建步骤，仅点名了硬件。",
+      "promptZh": "帮我在家庭服务器[服务器主机名或 IP]上搭 OpenClaw，网关跑在那里，本地推理用[模型名，如 Qwen]、跑在我的[显卡型号]上。先查已装了什么，缺的补装，并把 OpenClaw 配置成使用本地模型。当我能给 Agent 发一条测试消息、并收到本地模型生成的回复时，你就完成了。任何改网络设置、开端口或删文件的命令，运行前先停下给我看。",
+      "promptEn": "Help me set up OpenClaw on my homelab server at [server hostname or IP], with the gateway running there and local inference using [model name, e.g. Qwen] on my [GPU model]. Check what is already installed, install what is missing, and configure OpenClaw to use the local model. You are done when I can send a test message to the agent and get a reply generated by the local model. Pause and show me any command that changes network settings, opens ports, or deletes files before you run it.",
+      "url": "https://agentusecases.ai/use-case/run-a-local-openclaw-agent-on-a-homelab-server"
     },
     {
       "no": 4,
-      "cat": "家庭出行 · OPENCLAW",
-      "chip": "50ms 轮询抢到桌 / 次日被封号",
-      "name": "抢餐厅的机器人赢了，第二天账号被封",
-      "intro": "一位开发者用 Resy 的逆向接口做了订座机器人，在放位时刻定时抢订并轮询取消位。捡漏基本无效；最终以 50 毫秒间隔、提前 1 秒轮询抢到热门餐厅周五 17:30 的桌，但账号次日被 Resy 封禁，云服务器 IP 也被拦截。这类机器人违反平台条款，合规做法是低频检查、开位提醒、人工确认。",
-      "promptZh": "我想订[餐厅]在[日期范围]、[人数]位、[时间段]的桌。通过订座平台[Resy/OpenTable]的正常公开界面以礼貌频率检查，不超过[每 X 分钟一次]，一有符合的桌位立刻提醒我。不要用任何违反网站条款的手段；确认任何预订之前先停下，把时段和细节给我看、等我批准。我批准一单或过了[截止日期]就停。",
-      "promptEn": "I want a reservation at [restaurant] on [date range] for [party size] at [time window]. Check the booking platform [Resy/OpenTable] through its normal public interface at a polite rate, no more than [once every X minutes], and alert me as soon as a matching table opens. Do not use anything that violates the site's terms, and before you confirm any booking, pause and show me the slot and details so I can approve. Stop once I approve a booking or after [end date].",
-      "url": "https://agentusecases.ai/use-case/build-a-bot-to-snag-hard-to-get-restaurant-reservations"
+      "cat": "家庭产品 · CODEX",
+      "chip": "约 4 小时做出可用 App",
+      "name": "不会写代码，4 小时做出管孩子上网时间的 App",
+      "intro": "一位编程经验很少的用户用 Codex 做了一个 pfSense 家庭网络控制 App，用于开关孩子 VLAN 的上网时段，无需直接登录防火墙。据其描述，Codex 负责写代码、自测自修、配置含令牌与证书的后端 API 并按简单指令构建调整 UI，人只定义需求并创建 Cloudflare 域名，约四小时得到可用应用；评论提醒安全与过宽权限仍需人工审查。",
+      "promptZh": "在名为[项目名]的新文件夹里，给我做一个简单的[网页/桌面/手机]应用，功能是[描述它做什么]。做一个干净的 UI，包含[关键页面或功能]，跑起来让我看，然后我再提修改意见。当应用能无错误启动、并附一份如何运行的简短 README 时，你就完成了。",
+      "promptEn": "Build me a simple [web/desktop/mobile] app that [describe what it does] in a new folder called [project name]. Make a clean UI with [key screens or features], run it so I can see it, then let me ask for tweaks. You're done when the app launches without errors and includes a short README on how to run it.",
+      "url": "https://agentusecases.ai/use-case/build-a-streamlining-app-with-ui-from-simple-prompts"
     },
     {
       "no": 5,
-      "cat": "秘书效率 · CLAUDE CODE",
-      "chip": "1 个 MCP 接邮箱+日历",
-      "name": "一个 MCP 接通邮箱和日历：会前背景一次给齐",
-      "intro": "一位用户把 Claude Code 通过单个 MCP 服务器接通邮箱与日历（OAuth 登录、无需粘贴 API Key），并配规则文件让它自动处理邮件与排期任务，包括起草回复、贴标签、创建和改期日程、查询空档，以及把参会人背景与上一封往来邮件合并进会前准备。原帖未给出硬指标，并强调草稿与提案仍由人批准，并非全自动。",
-      "promptZh": "用已连接的邮箱与日历 MCP 服务器，把我最近[天数]天的未读邮件分成三类：需要回复、仅供知晓、可以忽略。对需要回复的，写好草稿，并从我的空档里提议日历时间。发送或创建任何东西之前，先停下把每份草稿和邀请都给我看。",
-      "promptEn": "Using the connected inbox and calendar MCP server, go through my unread email from the last [number] days and sort it into reply needed, FYI, and ignorable. For the reply-needed ones, write drafts and propose calendar times from my free slots. Pause and show me every draft and invite before sending or creating anything.",
-      "url": "https://agentusecases.ai/use-case/handle-inbox-and-calendar-work-through-one-mcp"
+      "cat": "健康数据 · CLAUDE",
+      "chip": "A1c>9 患者逐个筛出",
+      "name": "先脱敏再上传：从表格里筛出该复诊的人",
+      "intro": "一位医生将去除个人健康信息的群体健康表格上传给 Claude，寻找质改机会：筛出糖化血红蛋白 A1c 超过 9 且逾期复诊或缺化验的糖尿病患者，标记用药与检查缺口，并起草通俗的外联话术；病历号只在护士于 Claude 之外排期时才加回。作者称效果显著，但未给出人数、耗时或对照数据。",
+      "promptZh": "我上传一份去标识的患者群体数据表格，列包括[A1c、上次就诊日期、上次化验日期、其他列]。找出 A1c 高于[9]、逾期未复诊或缺近期化验的患者，逾期以[12 个月]为界。再提出你在数据中看到的[3 到 5]个质改机会，每个附简短理由。按记录编号给我被标出的患者清单和规律摘要，并说明数据局限或你做的假设。",
+      "promptEn": "I'm uploading a spreadsheet of de-identified patient population data with columns like [A1c, last visit date, last lab date, other columns]. Find patients with A1c above [9] who are overdue for an appointment or missing recent labs, using [12 months] as the cutoff for overdue. Then suggest [3 to 5] quality-improvement opportunities you see in the data, with a short rationale for each. Give me a list of the flagged patients by their record ID and a summary of the patterns, and tell me about any data limits or assumptions you made.",
+      "url": "https://agentusecases.ai/use-case/analyze-de-identified-patient-data-to-find-care-gaps"
     }
   ]
 }
