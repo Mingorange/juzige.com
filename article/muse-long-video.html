@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 长视频总变脸？用 Muse 做 95 秒无缝长视频的完整方法</title><style>
+body{margin:0;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 22px 64px;background:#fff;min-height:100vh;box-sizing:border-box}
+h1{font-size:28px;line-height:1.45;margin:18px 0 10px} h2{font-size:22px;margin:38px 0 14px}
+p,li{font-size:16.5px;line-height:1.9} ul,ol{padding-left:24px} img{width:100%;border-radius:12px;display:block}
+.meta{color:#86868b;font-size:14px;line-height:1.7}.meta a,a{color:#b25f16}
+.callout{background:#fff7ef;border:1px solid #f3d3ae;border-radius:14px;padding:16px 18px;margin:24px 0}
+.codewrap{position:relative;margin:20px 0}pre{background:#1d1d1f;color:#f5f5f7;padding:18px;border-radius:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.75}
+.copy{position:absolute;right:10px;top:10px;border:0;border-radius:999px;background:#f79343;color:#fff;padding:6px 14px;font-weight:700;cursor:pointer}
+hr{border:0;border-top:1px solid #d2d2d7;margin:36px 0}
+</style></head><body><main>
+<p class="meta"><a href="../index.html">← 回橘子哥首页</a></p>
+<img src="../assets/cover-garylee-long-video.jpg" alt="Muse 长视频教程封面">
+<h1>AI 长视频总变脸？用 Muse 做 95 秒无缝长视频的完整方法</h1>
+<p class="meta">原作者：Gary｜AI Dev（@GaryLee1314）· 原文：<a href="https://x.com/GaryLee1314/status/2133473158682366271" target="_blank" rel="noopener">X 原帖</a> · 2026 年 12 月 18 日整理分享到橘子哥首页 · 学习整理，版权归原作者</p>
+
+<p>单段 AI 视频看着不错，一拼成长视频就变脸、换场景、硬跳切——Gary 这篇教程的核心判断是：问题通常不在模型，而在制作方法。不要指望一句话生成两分钟；把 Muse 当导演助理，先锁人物和风格，再拆分镜、逐段生成、补过渡、统一配乐，最后组装。他用这套流程做出了约 95 秒的无缝长视频。</p>
+<div class="callout"><strong>一句话记住：</strong>定妆照锁人，10 秒拆镜，过渡片段连场景，一首 BGM 贯穿全片。</div>
+
+<h2>一、先定短片总纲，不要急着生成</h2>
+<p>开工前先回答四件事：讲什么、主角是谁、整体什么情绪和风格、发在哪里以及横屏还是竖屏。画幅和情绪一旦中途摇摆，后面每段的镜头、光线和音乐都会跟着漂。</p>
+<p>把目标压缩成一句话交给 Muse，后续所有分镜都围绕它验收：</p>
+<div class="codewrap"><button class="copy" type="button">复制</button><pre>我想做一条约 90 秒的竖屏长视频：同一位主角、同一个主要空间、统一的暖色胶片风格；拆成 7 个日常场景，每段约 10 秒；段与段之间用过渡片段无缝衔接，最后配一首连续的背景音乐。先帮我规划，不要直接生成。</pre></div>
+<p>注意：总纲能帮助对话保持方向，但每段生成提示词里仍要重复人物与风格锚点，不能只靠对话记忆。</p>
+
+<h2>二、先做人物定妆照</h2>
+<p>这是整套方法里最不能省的一步。先生成一张高质量人物参考图，把脸型、发型、服装、气质、光线和画风一次定死；不满意就只改这张图，改到“就是这个人”为止。之后每段视频都以它为人物和风格参考。</p>
+<ul>
+<li>脸要清楚，最好正对或接近正对镜头，方便模型抓住特征。</li>
+<li>服装与背景别太复杂，元素越少，后续越不容易被模型改掉。</li>
+<li>色调、光线、质感一次到位，因为后面所有段落都会继承。</li>
+</ul>
+<p>纯文字说“长发、浅色上衣、温柔微笑”，每次生成都可能理解成不同的人；参考图是具体锚点，一致性明显更稳。</p>
+
+<h2>三、把长视频拆成每段约 10 秒</h2>
+<p>当前 AI 视频的稳定区间仍是几秒到十几秒。时长越长，变形、动作失控和画面漂移越容易发生。正确做法是拆成若干个约 10 秒的片段，每段只完成一个场景、一条动作链。</p>
+<ul>
+<li><strong>一段一个空间：</strong>不要在 10 秒里塞三个地点、五次转场。</li>
+<li><strong>首尾要明确：</strong>开头主角是什么状态，结尾停在什么画面；尾帧越稳定，下一段越好接。</li>
+<li><strong>顺序有逻辑：</strong>按时间、空间移动或情绪变化排线，让观众感到这是一段完整生活，而不是素材拼贴。</li>
+</ul>
+<p>七段正片约 70 秒，再加过渡，就能组成约 90 秒的完整短片。</p>
+
+<h2>四、每段提示词套同一个公式</h2>
+<div class="callout"><strong>公式：</strong>人物一致性声明 + 场景 + 动作链 + 镜头语言 + 风格与光线 + 声音要求 + 禁止项</div>
+<ul>
+<li>每段开头重复“同一位主角、同一张脸、同一发型服装、同一空间、同一风格”。</li>
+<li>场景只写关键元素，不堆细节。</li>
+<li>动作链用动词拆成三到四个连续动作，并写清收尾表情或姿态。</li>
+<li>提前写明无文字、无字幕、无对白等禁止项，省掉大量返工。</li>
+<li>写状态变化，不只写静态画面：走近、停下、闭眼呼吸、睁眼看向镜头，比“站在窗边”更有呼吸感。</li>
+</ul>
+
+<h2>五、逐段生成、逐段验收</h2>
+<p>不要一次下单七段。生成一段、看一段、确认没问题，再做下一段；第一段人物跑偏，后面六段都会跟着跑偏。</p>
+<p>每段验收看四处：脸是否还是定妆照里的人；手和动作是否自然；色调光线是否与前面一致；尾帧是否稳定、方便衔接。反馈要具体，例如“眼睛比参考图大”“动作太快，结尾没有看向镜头”“色调太冷”，不要只说不好看。</p>
+<p>已确认满意的段落可以和定妆照一起作为下一段参考，像接力一样把人物与风格状态传下去。</p>
+
+<h2>六、先定最终顺序，再做过渡</h2>
+<p>生成顺序不必等于成片顺序。全部段落出来后，可以按时间线、空间路线或情绪线重排：质量最高的放开头抓人，氛围最好的放结尾收束。</p>
+<p>顺序定死之后再生成过渡，因为过渡必须服务于最终相邻的两段。次序不能反。</p>
+
+<h2>七、过渡片段是无缝感的灵魂</h2>
+<p>普通拼接是硬切；高级做法是在相邻两段之间专门生成约 4–5 秒的过渡，让主角自然地从上一个场景走到下一个场景。</p>
+<ul>
+<li><strong>首帧</strong>接住上一段尾帧：人物状态和位置尽量一致。</li>
+<li><strong>中间</strong>写一个连续移动：起身、转身、走几步、拿起或放下关键道具。</li>
+<li><strong>尾帧</strong>落到下一段首帧附近：姿态和构图尽量接近。</li>
+<li>生成时同时把上一段和下一段成片作为参考，并明确要求首尾匹配。</li>
+</ul>
+<p>如果接不顺，先调整段落顺序，把空间相近的场景排在一起；也可以让过渡承担时间流逝，例如走过窗边时光线变化，暗示从上午到了下午。</p>
+
+<h2>八、BGM 只用一首，从头铺到尾</h2>
+<p>每段自带不同音乐，拼起来就像换台。前期每段只保留轻微环境音，后期用一首完整背景音乐贯穿全片。</p>
+<ul>
+<li>情绪要匹配：治愈用轻柔钢琴或吉他，活力用轻快节拍，悬疑用低沉氛围音。</li>
+<li>音量克制，BGM 是底色，环境音保留一层即可。</li>
+<li>开头淡入、结尾淡出；平台版权敏感时优先用 Muse 生成的原创音乐。</li>
+</ul>
+
+<h2>九、组装与终检</h2>
+<p>组装时正片段落与过渡片段交替排列，段间加约 0.3–0.5 秒短交叉淡化；连续 BGM 铺满全程，环境音压低；统一分辨率、帧率和画幅后导出。还可以顺手生成章节标记和封面帧。</p>
+<p>成片完整看一遍，重点查三处：每处衔接是否顺滑、有没有哪段脸明显变了、音乐音量是否全程稳定。模块化流程的好处是哪里不好修哪里，不必推倒重来。</p>
+
+<h2>十、常见坑速查</h2>
+<ul>
+<li><strong>越生成越不像：</strong>回到定妆照，强化一致性声明，用最近一段满意成片作参考；不要拿跑偏段落继续接力。</li>
+<li><strong>手部变形：</strong>简化动作链，一段只做一件事，减少手部特写和复杂手势。</li>
+<li><strong>风格漂移：</strong>每段都重复完整风格描述，不要因为前面说过就省略。</li>
+<li><strong>段与段接不上：</strong>检查首尾帧是否稳定，必要时重做过渡或微调顺序。</li>
+<li><strong>想批量提速：</strong>可以批量规划分镜和提示词，但生成仍逐段验收。</li>
+</ul>
+
+<h2>新手最小可行版</h2>
+<p>第一次别直接做七段。先跑三段迷你版：一张定妆照、三段各约 10 秒、两段过渡、统一 BGM、组装成片。完整跑通一次，理解每个环节后，再扩展到七段、十段，方法不变。</p>
+<div class="callout">你负责创意、顺序和审美判断；Muse 负责生成、衔接和组装。不要把 Muse 当抽卡机，把它当协作者：目标说清、标准定死、逐段验收、反馈具体。</div>
+<hr>
+<p class="meta">整理自 Gary｜AI Dev 的 X 教程，原文与 95 秒成片见 <a href="https://x.com/GaryLee1314/status/2133473158682366271" target="_blank" rel="noopener">X 原帖</a>。联系橘子哥：<a href="mailto:ym@juzige.com">ym@juzige.com</a></p>
+</main><script>document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.innerText);b.textContent='已复制';setTimeout(()=>b.textContent='复制',1500)})</script></body></html>
