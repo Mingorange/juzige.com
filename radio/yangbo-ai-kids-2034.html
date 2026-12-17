@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>橘子电台 · 一个14岁的孩子，2034年靠什么吃饭？｜看橘子哥</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<style>
+  :root{
+    --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7;
+    --orange:#F79343; --sage:#7A8B6F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  .site-nav{
+    position:fixed;top:22px;left:26px;z-index:10;
+    display:flex;align-items:center;gap:9px;
+    font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;
+    transition:opacity .25s ease;
+  }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--grey);font-weight:600;}
+  h1{font-size:clamp(28px,5.4vw,44px);font-weight:700;line-height:1.3;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:20px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .meta a{color:var(--grey);}
+  .cover{margin-top:34px;width:100%;height:auto;display:block;border-radius:14px;}
+  .player{
+    margin-top:30px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  }
+  .player .plabel{font-size:12px;letter-spacing:.22em;color:var(--grey);font-weight:600;margin-bottom:12px;}
+  .player audio{width:100%;display:block;}
+  .script{margin-top:44px;}
+  .script p{font-size:17px;line-height:1.95;margin-bottom:1.4em;color:var(--ink);}
+  .signoff{
+    margin-top:64px;padding-top:40px;border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .signoff svg{width:44px;height:44px;}
+  .signoff .colname{margin-top:14px;font-size:26px;font-weight:700;letter-spacing:.12em;}
+  .signoff .fm{margin-top:6px;font-size:12px;letter-spacing:.34em;color:var(--grey);font-weight:600;}
+  .signoff .tagline{margin-top:18px;font-size:15px;color:var(--grey);line-height:1.8;}
+  .signoff .src{margin-top:14px;font-size:13px;color:var(--grey);}
+  .signoff .src a{color:var(--grey);}
+  .backhome{margin-top:26px;display:inline-block;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .foot{
+    margin-top:70px;padding:26px 0 34px;border-top:1px solid var(--line);
+    text-align:center;font-size:11px;letter-spacing:.22em;color:#aeaeb2;
+  }
+
+  /* ---------- 文末分享 ---------- */
+  .share{margin:34px auto 0;max-width:560px;text-align:center;padding:26px 20px 4px;border-top:1px solid var(--line);}
+  .share .st{font-size:15px;font-weight:700;letter-spacing:.02em;}
+  .share .btns{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .share button{font:inherit;cursor:pointer;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:600;}
+  .share .primary{background:var(--orange);color:#fff;border:1px solid var(--orange);}
+  .share .ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .share .hint{margin-top:12px;font-size:13px;color:var(--grey);line-height:1.6;}
+  .share .qr{margin-top:16px;width:132px;height:132px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;}
+  .share .qrcap{font-size:12.5px;color:var(--grey);margin-top:7px;letter-spacing:.05em;}
+  #share-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);background:#1d1d1f;color:#fff;font-size:14px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;white-space:nowrap;}
+  #share-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+  .playbtn{margin-top:10px;display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:none;border-radius:999px;padding:12px 22px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .playbtn[disabled]{opacity:.6;cursor:wait;}
+</style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+</head>
+<body>
+  <a class="site-nav" href="../index.html"><span class="name">看橘子哥</span></a>
+  <main class="article">
+    <p class="kicker">橘子电台 · EP017</p>
+    <h1>一个14岁的孩子，2034年靠什么吃饭？</h1>
+    <p class="meta">2026 年 12 月 18 日 · 3 分 15 秒<br>本期来自黄小木分享的<a href="https://x.com/ai_xiaomu/status/2133216830852624854" target="_blank" rel="noopener">杨波教授人大附中家长讲座视频</a></p>
+    <img class="cover" src="../assets/cover-yangbo.webp" alt="橘子电台封面：橘子哥与少女、Muse 吉祥物一起看能力地图">
+    <div class="player"><div class="plabel">点击播放 · 橘子电台</div><audio controls preload="metadata" src="../assets/ep017-yangbo.mp3"></audio></div>
+    <div class="script">
+      <p>黄小木在网上转了一条视频，只写了一句话：好视频，有娃的都值得听听。我点开一看，是中国人民大学杨波教授，在人大附中给家长做的一场讲座，题目叫《AI时代，我们到底要把孩子培养成什么样的人》。他一上来就问了个特别扎心的问题：一个十四岁的孩子，再过八年大学毕业，靠什么吃饭？</p>
+      <p>杨教授的第一个判断是：孩子不能和AI竞争，要学会指挥AI。他引用吴晓波的话说，每一代人的代际淘汰，和年龄、行业无关，更多来自对新工具的率先使用；罗振宇则说，AI不是工具，而是伙伴。用AI，就像当领导带下属：你要知道它擅长什么、怎么验收、怎么纠正，而不是坐在那儿等它给答案。</p>
+      <p>第二个判断更反直觉：这一波AI，冲击最大的不是体力劳动者，而是高学历、高薪酬的知识工作者。他把能力的变化总结成三句话：知识在贬值，判断在升值；答案在贬值，问题在升值；努力在贬值，方向在升值。记住再多知识，也快不过一问AI；真正值钱的，是能不能提出好问题，能不能判断它说得对不对。</p>
+      <p>那孩子到底要练什么？他给了个三层框架。最底层是根基：身心健康、品格价值观、和人打交道的能力。中间层是内核：学习力、思维力、表达力。最上面一层，是AI素养、跨界整合，还有创造力和品味。AI素养说到底就三件事：会用、会判断、会协作。会用，是知道什么事交给AI；会判断，是能识破它的错误和偏见；会协作，是把AI当团队成员指挥，而不是当作弊工具抄答案。</p>
+      <p>落到家长身上，他给了几条很实在的建议：和孩子一起用AI，而不是禁止；保护孩子无聊和发呆的时间，创造力来自留白，不来自塞满的日程；把读书、运动、睡觉当成不可妥协的底线；多问「你怎么想」，少问「考多少分」；最后，管理好自己的焦虑，因为焦虑会传染，从容也会。</p>
+      <p>我家正好有个十四岁的孩子，所以这场讲座我听得格外认真。他最后说，AI最大的好消息，是让「听话、刷题、考高分」这条窄路，不再是唯一的答案，我们终于有理由，把孩子还原成一个完整的人：有体力、有定力、有判断、有审美，也会爱人。这件事AI替代不了，也只有做父母的，能为他们做。</p>
+      <p>本期内容来自黄小木分享的杨波教授人大附中家长讲座视频，原文链接放在节目页里。这里是橘子电台，感谢你的收听，我们下期继续。</p>
+    </div>
+    <div class="signoff">
+      <div class="colname">橘子电台</div>
+      <div class="fm">JUZI FM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <p class="src">原文：<a href="https://x.com/ai_xiaomu/status/2133216830852624854" target="_blank" rel="noopener">黄小木分享的杨波教授讲座视频</a></p>
+      <a class="backhome" href="../index.html">← 回橘子哥首页</a>
+    </div>
+    <p class="foot">看橘子哥 · JUZI FM</p>
+  </main>
+</body>
+</html>
