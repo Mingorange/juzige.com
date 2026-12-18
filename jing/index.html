@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>文殊心咒 · 心经｜日常功课</title>
+<meta name="description" content="皈依、四无量心、文殊心咒或心经、回向。一页大字，清晨照着诵。愿以此功德，利益一切众生。">
+<meta property="og:title" content="文殊心咒 · 心经｜日常功课">
+<meta property="og:description" content="皈依 → 四无量心 → 文殊心咒 / 心经 → 回向。一页大字，照着诵即可。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juzige.com/jing/">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f7f2e9;color:#2b2620;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 72px}
+.top{text-align:center;padding:18px 0 8px}
+.lotus{font-size:34px;line-height:1}
+h1{font-size:30px;margin:14px 0 8px;letter-spacing:.06em;font-weight:650}
+.sub{color:#7a6f60;font-size:15px;line-height:1.8;margin:0}
+.status{margin:22px 0 6px;text-align:center;color:#8a7a63;font-size:14px;line-height:1.9}
+.status b{color:#b25f16;font-weight:650}
+.card{background:#fffdf8;border:1px solid #eadfc9;border-radius:20px;padding:24px 22px;margin:18px 0;box-shadow:0 6px 24px rgba(120,90,40,.06)}
+.card.done{border-color:#d9b878;background:#fffaf0}
+.step{color:#b25f16;font-size:13px;letter-spacing:.18em;margin:0 0 6px}
+h2{font-size:21px;margin:0 0 16px;font-weight:650}
+.verse{font-size:21px;line-height:2.05;letter-spacing:.04em;margin:0}
+.verse.small{font-size:18.5px;line-height:2}
+.note{color:#8a7a63;font-size:14px;line-height:1.8;margin:14px 0 0}
+.dots{display:flex;gap:14px;margin-top:20px}
+.dot{width:52px;height:52px;border-radius:50%;border:1.5px solid #d9c39a;background:#fff;color:#a68b5b;font-size:17px;cursor:pointer;transition:all .2s}
+.dot.on{background:#f79343;border-color:#f79343;color:#fff}
+.toggle{display:flex;background:#f1e7d3;border-radius:999px;padding:4px;margin:0 0 20px}
+.toggle button{flex:1;border:0;background:transparent;padding:11px 0;border-radius:999px;font-size:16px;color:#7a6f60;cursor:pointer}
+.toggle button.on{background:#fff;color:#2b2620;font-weight:650;box-shadow:0 2px 8px rgba(120,90,40,.12)}
+.mantra{text-align:center;font-size:24px;line-height:1.9;letter-spacing:.05em;margin:6px 0}
+.countbtn{display:block;width:150px;height:150px;margin:24px auto 8px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffb26b,#f79343 65%,#e07f2e);color:#fff;cursor:pointer;box-shadow:0 12px 30px rgba(247,147,67,.35);transition:transform .08s}
+.countbtn:active{transform:scale(.96)}
+.countbtn .n{display:block;font-size:42px;font-weight:700;line-height:1.1}
+.countbtn .t{display:block;font-size:14px;opacity:.92;margin-top:4px}
+.minus{display:block;margin:6px auto 0;border:0;background:none;color:#a68b5b;font-size:14px;cursor:pointer;padding:8px}
+.finish{text-align:center;padding:10px 0 0}
+.finish .msg{font-size:19px;line-height:1.9;margin:0 0 6px}
+.btn{display:inline-block;border:0;border-radius:999px;background:#2b2620;color:#fff;font-size:16px;padding:13px 30px;cursor:pointer;margin:8px 6px}
+.btn.ghost{background:#fff;color:#7a6f60;border:1px solid #d9c39a}
+.history{margin-top:34px}
+.history h3{font-size:16px;color:#7a6f60;font-weight:600;margin:0 0 10px}
+.history ul{list-style:none;margin:0;padding:0}
+.history li{display:flex;justify-content:space-between;align-items:center;background:#fffdf8;border:1px solid #eadfc9;border-radius:12px;padding:12px 16px;margin:8px 0;font-size:15px}
+.history .del{border:0;background:none;color:#c4b294;font-size:14px;cursor:pointer;padding:4px 2px 4px 12px}
+.empty{color:#a99a83;font-size:14px;text-align:center;padding:14px 0}
+.foot{text-align:center;color:#a99a83;font-size:13.5px;line-height:2;margin-top:40px}
+.foot a{color:#b25f16;text-decoration:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="lotus">🪷</div>
+    <h1>文殊心咒 · 心经</h1>
+    <p class="sub">皈依 → 四无量心 → 正行 → 回向<br>一页大字，照着诵即可。愿以此功德，利益一切众生。</p>
+  </div>
+  <p class="status" id="status"></p>
+
+  <section class="card" id="card-guiyi">
+    <p class="step">第一步 · 皈依发心</p>
+    <h2>皈依（三遍）</h2>
+    <p class="verse">佛陀妙法众中尊<br>直至菩提我皈依<br>愿我所作诸功德<br>为利众生而成佛</p>
+    <div class="dots" data-dots="guiyi"></div>
+  </section>
+
+  <section class="card" id="card-wuliang">
+    <p class="step">第二步 · 发心</p>
+    <h2>四无量心（三遍）</h2>
+    <p class="verse small">愿一切众生具足乐及乐因<br>愿一切众生永离苦及苦因<br>愿一切众生不离无苦之乐<br>愿一切众生远离爱憎住平等舍</p>
+    <p class="note">慈、悲、喜、舍。自己也是众生的一份子，自利与利他，原是一件事。</p>
+    <div class="dots" data-dots="wuliang"></div>
+  </section>
+
+  <section class="card" id="card-zhengxing">
+    <p class="step">第三步 · 正行念诵</p>
+    <h2>正行</h2>
+    <div class="toggle">
+      <button type="button" id="tab-mantra" class="on">文殊心咒</button>
+      <button type="button" id="tab-xinjing">心经</button>
+    </div>
+    <div id="pane-mantra">
+      <p class="mantra">南无大智文殊师利菩萨摩诃萨</p>
+      <p class="note" style="text-align:center">先念三遍或七遍，再念心咒，遍数随意。</p>
+      <p class="mantra" style="margin-top:18px">嗡 阿拉 巴杂 那帝</p>
+      <button type="button" class="countbtn" id="mantra-btn"><span class="n" id="mantra-n">0</span><span class="t">念一遍，点一下</span></button>
+      <button type="button" class="minus" id="mantra-minus">点错了，减一遍</button>
+    </div>
+    <div id="pane-xinjing" hidden>
+      <p class="verse small">观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。舍利子，色不异空，空不异色；色即是空，空即是色。受想行识，亦复如是。舍利子，是诸法空相，不生不灭，不垢不净，不增不减。是故空中无色，无受想行识，无眼耳鼻舌身意，无色声香味触法，无眼界，乃至无意识界。无无明，亦无无明尽，乃至无老死，亦无老死尽。无苦集灭道，无智亦无得。以无所得故，菩提萨埵，依般若波罗蜜多故，心无挂碍；无挂碍故，无有恐怖，远离颠倒梦想，究竟涅槃。三世诸佛，依般若波罗蜜多故，得阿耨多罗三藐三菩提。故知般若波罗蜜多，是大神咒，是大明咒，是无上咒，是无等等咒，能除一切苦，真实不虚。故说般若波罗蜜多咒，即说咒曰：揭谛，揭谛，波罗揭谛，波罗僧揭谛，菩提萨婆诃。</p>
+      <button type="button" class="countbtn" id="xinjing-btn"><span class="n" id="xinjing-n">0</span><span class="t">念一遍，点一下</span></button>
+      <button type="button" class="minus" id="xinjing-minus">点错了，减一遍</button>
+    </div>
+  </section>
+
+  <section class="card" id="card-huixiang">
+    <p class="step">第四步 · 回向</p>
+    <h2>回向（三遍）</h2>
+    <p class="verse">以此功德愿证佛自性<br>降伏烦恼怨敌之过患<br>生老病死汹涌之波涛<br>愿渡众生解脱轮回海</p>
+    <p class="note">普遍回向之后，也可以特别回向给自己和家人。如一灯点亮其他灯火，自己的光不减，世界光明炽盛。</p>
+    <div class="dots" data-dots="huixiang"></div>
+  </section>
+
+  <div class="finish" id="finish" hidden>
+    <p class="msg">🙏 一次完整功课，已记下。</p>
+    <p class="note" id="finish-detail"></p>
+    <button type="button" class="btn" id="again">再诵一次</button>
+    <button type="button" class="btn ghost" id="share">分享给朋友</button>
+  </div>
+  <div class="finish" id="share-row">
+    <button type="button" class="btn ghost" id="share2">分享这一页，愿更多人受益</button>
+  </div>
+
+  <section class="history">
+    <h3>我的功课记录（只存在这台设备上）</h3>
+    <ul id="history-list"></ul>
+    <p class="empty" id="history-empty">还没有记录。诵完四步，这里会自动记下。</p>
+  </section>
+
+  <p class="foot">范式依《日常课诵本》日常最小课诵：皈依 → 四无量心 → 正行 → 回向<br>
+  <a href="../index.html">橘子哥首页</a> · juzige.com/jing</p>
+</main>
+<script>
+(function(){
+  var KEY='jing-records-v1', SKEY='jing-session-v1';
+  var state={guiyi:0,wuliang:0,huixiang:0,mantra:0,xinjing:0,mode:'mantra',recordedId:null};
+  try{var s=JSON.parse(localStorage.getItem(SKEY));if(s&&s.date===today())state=Object.assign(state,s.state);}catch(e){}
+  function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function records(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+  function saveRecords(r){localStorage.setItem(KEY,JSON.stringify(r));}
+  function saveSession(){localStorage.setItem(SKEY,JSON.stringify({date:today(),state:state}));}
+
+  document.querySelectorAll('[data-dots]').forEach(function(box){
+    var k=box.getAttribute('data-dots');
+    for(var i=1;i<=3;i++){(function(i){
+      var b=document.createElement('button');b.type='button';b.className='dot';b.textContent=i;
+      b.onclick=function(){state[k]=(state[k]===i)?i-1:i;render();};
+      box.appendChild(b);
+    })(i);}
+  });
+
+  var tabM=document.getElementById('tab-mantra'),tabX=document.getElementById('tab-xinjing');
+  tabM.onclick=function(){state.mode='mantra';render();};
+  tabX.onclick=function(){state.mode='xinjing';render();};
+  document.getElementById('mantra-btn').onclick=function(){state.mantra++;render();};
+  document.getElementById('xinjing-btn').onclick=function(){state.xinjing++;render();};
+  document.getElementById('mantra-minus').onclick=function(){state.mantra=Math.max(0,state.mantra-1);render();};
+  document.getElementById('xinjing-minus').onclick=function(){state.xinjing=Math.max(0,state.xinjing-1);render();};
+  document.getElementById('again').onclick=function(){
+    state={guiyi:0,wuliang:0,huixiang:0,mantra:0,xinjing:0,mode:state.mode,recordedId:null};
+    render();window.scrollTo({top:0,behavior:'smooth'});
+  };
+  function share(){
+    var data={title:'文殊心咒 · 心经｜日常功课',text:'皈依、四无量心、文殊心咒或心经、回向。一页大字，照着诵即可。愿以此功德，利益一切众生。',url:'https://juzige.com/jing/'};
+    if(navigator.share){navigator.share(data).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(data.url);alert('链接已复制：'+data.url);}
+  }
+  document.getElementById('share').onclick=share;
+  document.getElementById('share2').onclick=share;
+
+  function complete(){
+    return state.guiyi>=3&&state.wuliang>=3&&state.huixiang>=3&&(state.mantra>0||state.xinjing>0);
+  }
+  function maybeRecord(){
+    if(!complete()||state.recordedId)return;
+    var now=new Date();
+    var rec={id:'r'+now.getTime(),date:today(),
+      time:String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),
+      mantra:state.mantra,xinjing:state.xinjing};
+    var r=records();r.unshift(rec);saveRecords(r);
+    state.recordedId=rec.id;
+  }
+  function render(){
+    maybeRecord();saveSession();
+    document.querySelectorAll('[data-dots]').forEach(function(box){
+      var k=box.getAttribute('data-dots');
+      Array.prototype.forEach.call(box.children,function(b,i){b.classList.toggle('on',state[k]>i);});
+      document.getElementById('card-'+k).classList.toggle('done',state[k]>=3);
+    });
+    document.getElementById('card-zhengxing').classList.toggle('done',state.mantra>0||state.xinjing>0);
+    tabM.classList.toggle('on',state.mode==='mantra');
+    tabX.classList.toggle('on',state.mode==='xinjing');
+    document.getElementById('pane-mantra').hidden=state.mode!=='mantra';
+    document.getElementById('pane-xinjing').hidden=state.mode!=='xinjing';
+    document.getElementById('mantra-n').textContent=state.mantra;
+    document.getElementById('xinjing-n').textContent=state.xinjing;
+
+    var r=records(),todayCount=r.filter(function(x){return x.date===today()}).length;
+    var days={};r.forEach(function(x){days[x.date]=1});
+    var streak=0,d=new Date();
+    if(!days[today()])d.setDate(d.getDate()-1);
+    while(true){var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      if(days[k]){streak++;d.setDate(d.getDate()-1);}else break;}
+    document.getElementById('status').innerHTML=
+      (todayCount?('今天已完成 <b>'+todayCount+'</b> 次'):'今天的功课，从皈依开始')+
+      (r.length?(' · 累计 <b>'+r.length+'</b> 次'+(streak>1?(' · 连续 <b>'+streak+'</b> 天'):'')):'');
+
+    var fin=document.getElementById('finish');
+    fin.hidden=!state.recordedId;
+    document.getElementById('share-row').hidden=!!state.recordedId;
+    if(state.recordedId){
+      var parts=[];
+      if(state.mantra)parts.push('文殊心咒 '+state.mantra+' 遍');
+      if(state.xinjing)parts.push('心经 '+state.xinjing+' 遍');
+      document.getElementById('finish-detail').textContent=parts.join(' · ');
+    }
+    var list=document.getElementById('history-list');list.innerHTML='';
+    document.getElementById('history-empty').hidden=r.length>0;
+    r.slice(0,30).forEach(function(rec){
+      var li=document.createElement('li');
+      var parts=[];
+      if(rec.mantra)parts.push('心咒 '+rec.mantra+' 遍');
+      if(rec.xinjing)parts.push('心经 '+rec.xinjing+' 遍');
+      var left=document.createElement('span');
+      left.textContent=rec.date+' '+rec.time+' · '+parts.join(' · ');
+      var del=document.createElement('button');del.type='button';del.className='del';del.textContent='删除';
+      del.onclick=function(){saveRecords(records().filter(function(x){return x.id!==rec.id}));
+        if(state.recordedId===rec.id)state.recordedId=null;render();};
+      li.appendChild(left);li.appendChild(del);list.appendChild(li);
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
