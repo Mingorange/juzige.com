@@ -184,28 +184,28 @@
   <!-- 橘子精选 · 每日 Agent 案例 -->
   <section class="picks" id="panel-picks" aria-label="橘子精选" data-src="assets/picks.json">
     <div class="picks-head">
-      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 18 日</span></div>
+      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 19 日</span></div>
       <p class="picks-sub">真实 Agent 案例 · 提示词拿走就能用</p>
     </div>
 
     <div class="pick" data-i="0">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">01</span>
-        <span class="pick-main"><span class="pick-name">浏览器里的 Claude 改本地代码，每次写入先经你批准</span></span>
+        <span class="pick-main"><span class="pick-name">一条线索从近10小时压到5分钟，每周攒250+合格名单</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">本地开发 · CLAUDE MCP</span> · 45 秒审批超时 / .env 拦截</p>
-        <p class="pick-intro">一位开发者用零知识 MCP 桥让浏览器里的 Claude.ai 编辑本地代码库，避免复制粘贴：本地运行隧道程序连接托管中继，Claude 可映射目录并读写文件，但每次写入或删除都暂停等待终端批准，45 秒内未批准则自动取消。在危险测试中，访问 .env、删除文件、列举上级目录均触发提示或警报；作者未报告真实重构工作，且不支持命令执行。</p>
+        <p class="pick-bmeta"><span class="pick-cat">获客销售 · N8N AGENT链</span> · 每周250+线索 / 回复率20–40%</p>
+        <p class="pick-intro">一位外联销售从业者搭建了 Agent 链：按目标条件寻找公司、研究公司与联系人、为线索打分并个性化外联，浏览器自动化处理 LinkedIn 重复动作，邮件流程查找并验证企业邮箱，回复、约会与 CRM 更新自动处理。据其报告，单条线索耗时从近 10 小时降到约 5 分钟，每周交付 250+ 合格线索，回复率 20–40%，成交量持平或更好；首聊仍由真人完成。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">打开我在[本地仓库路径]的项目，帮我做这个改动：[描述功能或 bug]。先读相关文件，直接做编辑，并运行[测试或构建命令]来检查。测试通过就停下，给我一份你改过的每个文件的简短摘要；删除任何文件或安装新依赖之前先问我。</pre>
+        <pre class="pick-prompt">给我搭一个 n8n 工作流，每周为[我的业务和理想客户描述]生成并筛选线索。它应从[来源，如 LinkedIn 搜索导出、Apollo 或公司数据库]拉取公司和联系人，按这些标准过滤：[行业、规模、地点、职位]，为每条补全[邮箱、公司详情]，并把结果写入[Google 表格或 CRM]。当每周运行能产出一份干净的合格线索清单时完成；向这些联系人发送任何东西之前先问我。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/let-claude-ai-edit-a-local-codebase-via-mcp-bridge" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/automate-lead-generation-and-qualification" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Open my project at [path to local repo] and help me with this change: [describe the feature or bug]. Read the relevant files first, make the edits directly, and run [test or build command] to check them. Stop when the tests pass and give me a short summary of every file you changed; ask me before deleting any file or installing new dependencies.</pre>
+          <pre class="pick-prompt pick-prompt-en">Build me an n8n workflow that generates and qualifies leads weekly for [my business and ideal customer description]. It should pull companies and contacts from [sources such as LinkedIn search export, Apollo, or a company database], filter them against these criteria: [industry, size, location, role], enrich each with [email, company details], and write the results to [Google Sheet or CRM]. Finish when a weekly run produces a clean list of qualified leads, and ask me before anything is sent to those contacts.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -213,21 +213,21 @@
     <div class="pick" data-i="1">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">02</span>
-        <span class="pick-main"><span class="pick-name">你去吃午饭，Agent 盯邮箱并自己修完小事</span></span>
+        <span class="pick-main"><span class="pick-name">别再翻一堆 Markdown：让 Agent 给项目做一页讲解站</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">秘书效率 · DOTS</span> · 离席自办 2–3 件小事</p>
-        <p class="pick-intro">有用户把工作邮箱和任务交给带独立浏览器/虚拟机的 Dot 助理：它在主人离席时持续盯项目、发手机通知，并根据上下文自行完成两三件未完的小事，还提出中途洞察。原帖未给出邮件处理指标或失败案例，主要顾虑是把浏览器、邮箱、日历和账号权限交给 Agent 的信任问题。</p>
+        <p class="pick-bmeta"><span class="pick-cat">知识管理 · CLAUDE CODE</span> · Markdown文件夹 → 一页讲解站</p>
+        <p class="pick-intro">开发者 Hendrik Mans 建议让编程 Agent 为复杂项目生成一个面向人的讲解网站，替代代码库中成堆的 Markdown 笔记：架构、主要模块及其连接、数据流、如何运行与修改项目都放在一页里，配简单图示。原帖未提供提示词、工具、成本或实测结果，属于经验分享；作者称其为自己 Agentic 工程的头号技巧。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">在我从[开始时间]到[结束时间]离席期间，盯着我的工作邮箱和任务清单。紧急的标出来，回复先起草，你能安全自己修的就先动手。任何消息不要发送、任何东西不要删除，先给我看；我回来时留一份你发现了什么、做了什么的短摘要。</pre>
+        <pre class="pick-prompt">通读[项目路径]的代码库，为新来的人做一个单页讲解网站。它应涵盖架构、主要模块及它们如何连接、数据如何流动、以及如何运行和修改这个项目，有帮助的地方配简单图示。保存为名为[文件夹名]的文件夹里的静态 HTML 文件，并告诉我如何打开它。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/triage-work-email-and-start-fixes-while-away" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/generate-a-project-explainer-website-with-an-agent" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Watch my work email and task list while I&#x27;m away from [time] to [time]. Flag anything urgent, draft replies, and start working on fixes you can do safely on your own. Do not send any messages or delete anything without showing me first, and leave me a short summary of what you found and did when I&#x27;m back.</pre>
+          <pre class="pick-prompt pick-prompt-en">Read through the codebase in [path to project] and build a single-page explainer website for a human newcomer. It should cover the architecture, the main modules and how they connect, how data flows, and how to run and change the project, with simple diagrams where they help. Save it as static HTML files in a folder called [folder name] and tell me how to open it.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -235,21 +235,21 @@
     <div class="pick" data-i="2">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">03</span>
-        <span class="pick-main"><span class="pick-name">家里服务器跑本地 Agent，绕开云端用量上限</span></span>
+        <span class="pick-main"><span class="pick-name">对话里订酒店：选房、看取消政策、再付款</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">本地算力 · OPENCLAW</span> · 4060 Ti 16GB 跑本地 Qwen</p>
-        <p class="pick-intro">一位用户让 Codex 帮忙搭建 OpenClaw 环境：网关运行在家庭服务器上，本地推理使用 Qwen 模型、跑在 4060 Ti 16GB 显卡上，目的是绕开云端服务的低用量上限。作者称配置高度可用，但原帖未提供基准、速度或搭建步骤，仅点名了硬件。</p>
+        <p class="pick-bmeta"><span class="pick-cat">家庭出行 · GOOGLE AI MODE</span> · 对话选房 / 付款前看取消政策</p>
+        <p class="pick-intro">Google AI Mode 让美国用户对话式预订酒店：描述行程与偏好后获得带评价的选项，选定酒店后通过集成伙伴继续选房型、查看取消政策并用 Google Pay 付款。该功能正在美国以英文逐步上线，伙伴包括 Booking.com、Expedia、Hilton、Marriott、IHG 等；来源未报告用户实测结果，预订与客服由酒店或平台伙伴负责。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">帮我在家庭服务器[服务器主机名或 IP]上搭 OpenClaw，网关跑在那里，本地推理用[模型名，如 Qwen]、跑在我的[显卡型号]上。先查已装了什么，缺的补装，并把 OpenClaw 配置成使用本地模型。当我能给 Agent 发一条测试消息、并收到本地模型生成的回复时，你就完成了。任何改网络设置、开端口或删文件的命令，运行前先停下给我看。</pre>
+        <pre class="pick-prompt">帮我在[城市]找一家酒店，[入住日期]到[退房日期]，[人数]位客人，预算约每晚[价格]，必须满足：[如免费取消、靠近市中心]。比较 3 个选项，然后带我看我选的那家的房型和取消政策。付款前停下，把完整预订详情和总价给我确认。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/run-a-local-openclaw-agent-on-a-homelab-server" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/book-hotels-through-conversation-in-google-ai-mode" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Help me set up OpenClaw on my homelab server at [server hostname or IP], with the gateway running there and local inference using [model name, e.g. Qwen] on my [GPU model]. Check what is already installed, install what is missing, and configure OpenClaw to use the local model. You are done when I can send a test message to the agent and get a reply generated by the local model. Pause and show me any command that changes network settings, opens ports, or deletes files before you run it.</pre>
+          <pre class="pick-prompt pick-prompt-en">Help me find a hotel in [city] for [check-in date] to [check-out date], for [number] guests, with a budget of about [price] per night and these must-haves: [e.g. free cancellation, near downtown]. Compare 3 options, then walk me through room types and the cancellation policy for the one I choose. Stop before payment and show me the full booking details and total price so I can confirm.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -257,21 +257,21 @@
     <div class="pick" data-i="3">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">04</span>
-        <span class="pick-main"><span class="pick-name">不会写代码，4 小时做出管孩子上网时间的 App</span></span>
+        <span class="pick-main"><span class="pick-name">Agent 说「做完了」，截图一看全是错的</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">家庭产品 · CODEX</span> · 约 4 小时做出可用 App</p>
-        <p class="pick-intro">一位编程经验很少的用户用 Codex 做了一个 pfSense 家庭网络控制 App，用于开关孩子 VLAN 的上网时段，无需直接登录防火墙。据其描述，Codex 负责写代码、自测自修、配置含令牌与证书的后端 API 并按简单指令构建调整 UI，人只定义需求并创建 Cloudflare 域名，约四小时得到可用应用；评论提醒安全与过宽权限仍需人工审查。</p>
+        <p class="pick-bmeta"><span class="pick-cat">本地Agent · HERMES MCP</span> · 错误率约高1–5个百分点</p>
+        <p class="pick-intro">一位用户在专用裸机上运行 Hermes 加 MCP 连接器处理项目工作，包括在 Blender 中为裁缝 Agent 做贴合与权重绘制。开工前先写 SOUL.md 并让 Agent 盘点工具与连接器；验收时分享模型截图，发现了 MCP 输出未报告的贴合与权重问题——Agent 报告成功而结果肉眼可见是错的。作者估计产出在多数项目上接近 Opus 5.5，错误率约高 1–5 个百分点。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">在名为[项目名]的新文件夹里，给我做一个简单的[网页/桌面/手机]应用，功能是[描述它做什么]。做一个干净的 UI，包含[关键页面或功能]，跑起来让我看，然后我再提修改意见。当应用能无错误启动、并附一份如何运行的简短 README 时，你就完成了。</pre>
+        <pre class="pick-prompt">用我在这台机器上设好的 MCP 连接器，帮我做[项目任务，如在 Blender 里给角色骨骼做贴合与权重绘制]。每个主要步骤后，给结果截一张图，对照[正确的样子，如抬臂时网格不拉伸]检查。一直做到检查通过，然后给我一份你改了什么、文件存在哪的简短摘要。删除或覆盖任何原始文件之前先给我看。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/build-a-streamlining-app-with-ui-from-simple-prompts" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/run-project-work-through-hermes-agent-with-mcp-connectors" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Build me a simple [web/desktop/mobile] app that [describe what it does] in a new folder called [project name]. Make a clean UI with [key screens or features], run it so I can see it, then let me ask for tweaks. You&#x27;re done when the app launches without errors and includes a short README on how to run it.</pre>
+          <pre class="pick-prompt pick-prompt-en">Using the MCP connectors I&#x27;ve set up on this machine, help me with [project task, e.g. fitting and weight painting a character rig in Blender]. After each major step, take a screenshot of the result and check it against [what correct looks like, e.g. no mesh stretching when the arm is raised]. Keep going until the check passes, then give me a short summary of what you changed and where the files are saved. Don&#x27;t delete or overwrite any original files without showing me first.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -279,21 +279,21 @@
     <div class="pick" data-i="4">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">05</span>
-        <span class="pick-main"><span class="pick-name">先脱敏再上传：从表格里筛出该复诊的人</span></span>
+        <span class="pick-main"><span class="pick-name">先拿模拟盘验信号：涨到1.35万又跌回1.08万</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">健康数据 · CLAUDE</span> · A1c&gt;9 患者逐个筛出</p>
-        <p class="pick-intro">一位医生将去除个人健康信息的群体健康表格上传给 Claude，寻找质改机会：筛出糖化血红蛋白 A1c 超过 9 且逾期复诊或缺化验的糖尿病患者，标记用药与检查缺口，并起草通俗的外联话术；病历号只在护士于 Claude 之外排期时才加回。作者称效果显著，但未给出人数、耗时或对照数据。</p>
+        <p class="pick-bmeta"><span class="pick-cat">交易纪律 · GEMINI 模拟盘</span> · £10k → £13.5k → £10.8k → £12k</p>
+        <p class="pick-intro">一位作者在 n8n 中自建选股流程，调用 GPT 与 Gemini API 及 Financial Modeling Prep 数据，按设定参数筛选股票并附新闻与财报上下文，信号记录在 Trading 212 模拟账户中跟踪、不使用真钱。模拟盘从 £10k 起步，2025 年 11 月峰值约 £13.5k，次年 3 月跌至约 £10.8k，发帖时约 £12.0k；作者称已暂停数月进行托管迁移与回测调整，运行时约每周一次。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">我上传一份去标识的患者群体数据表格，列包括[A1c、上次就诊日期、上次化验日期、其他列]。找出 A1c 高于[9]、逾期未复诊或缺近期化验的患者，逾期以[12 个月]为界。再提出你在数据中看到的[3 到 5]个质改机会，每个附简短理由。按记录编号给我被标出的患者清单和规律摘要，并说明数据局限或你做的假设。</pre>
+        <pre class="pick-prompt">给我做一个选股器，从[数据提供商，如 Financial Modeling Prep]拉基本面，用 LLM API 解释每只股票为什么通过筛选，并附近期新闻上下文。按[标准，如市值、增长、估值]筛选，把每个信号连同日期和价格记进 CSV，让我在模拟账户里跟踪、不用真钱。先跑一次，把前[数量]个结果连同理由给我看。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/analyze-de-identified-patient-data-to-find-care-gaps" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/screen-stocks-with-an-ai-agent-in-a-paper-trading-account" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">I&#x27;m uploading a spreadsheet of de-identified patient population data with columns like [A1c, last visit date, last lab date, other columns]. Find patients with A1c above [9] who are overdue for an appointment or missing recent labs, using [12 months] as the cutoff for overdue. Then suggest [3 to 5] quality-improvement opportunities you see in the data, with a short rationale for each. Give me a list of the flagged patients by their record ID and a summary of the patterns, and tell me about any data limits or assumptions you made.</pre>
+          <pre class="pick-prompt pick-prompt-en">Build me a stock screener that pulls fundamentals from [data provider, e.g. Financial Modeling Prep] and uses an LLM API to explain why each stock passed, with context from recent news. Screen for [criteria, e.g. market cap, growth, valuation] and log each signal with date and price to a CSV so I can track it in a paper-trading account, not real money. Run it once and show me the top [number] results with the reasoning.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -624,7 +624,7 @@
 </script>
 <script>
 (function(){
-  var PICKS = [{"name": "浏览器里的 Claude 改本地代码，每次写入先经你批准", "intro": "一位开发者用零知识 MCP 桥让浏览器里的 Claude.ai 编辑本地代码库，避免复制粘贴：本地运行隧道程序连接托管中继，Claude 可映射目录并读写文件，但每次写入或删除都暂停等待终端批准，45 秒内未批准则自动取消。在危险测试中，访问 .env、删除文件、列举上级目录均触发提示或警报；作者未报告真实重构工作，且不支持命令执行。", "prompt": "打开我在[本地仓库路径]的项目，帮我做这个改动：[描述功能或 bug]。先读相关文件，直接做编辑，并运行[测试或构建命令]来检查。测试通过就停下，给我一份你改过的每个文件的简短摘要；删除任何文件或安装新依赖之前先问我。", "promptEn": "Open my project at [path to local repo] and help me with this change: [describe the feature or bug]. Read the relevant files first, make the edits directly, and run [test or build command] to check them. Stop when the tests pass and give me a short summary of every file you changed; ask me before deleting any file or installing new dependencies.", "url": "https://agentusecases.ai/use-case/let-claude-ai-edit-a-local-codebase-via-mcp-bridge"}, {"name": "你去吃午饭，Agent 盯邮箱并自己修完小事", "intro": "有用户把工作邮箱和任务交给带独立浏览器/虚拟机的 Dot 助理：它在主人离席时持续盯项目、发手机通知，并根据上下文自行完成两三件未完的小事，还提出中途洞察。原帖未给出邮件处理指标或失败案例，主要顾虑是把浏览器、邮箱、日历和账号权限交给 Agent 的信任问题。", "prompt": "在我从[开始时间]到[结束时间]离席期间，盯着我的工作邮箱和任务清单。紧急的标出来，回复先起草，你能安全自己修的就先动手。任何消息不要发送、任何东西不要删除，先给我看；我回来时留一份你发现了什么、做了什么的短摘要。", "promptEn": "Watch my work email and task list while I'm away from [time] to [time]. Flag anything urgent, draft replies, and start working on fixes you can do safely on your own. Do not send any messages or delete anything without showing me first, and leave me a short summary of what you found and did when I'm back.", "url": "https://agentusecases.ai/use-case/triage-work-email-and-start-fixes-while-away"}, {"name": "家里服务器跑本地 Agent，绕开云端用量上限", "intro": "一位用户让 Codex 帮忙搭建 OpenClaw 环境：网关运行在家庭服务器上，本地推理使用 Qwen 模型、跑在 4060 Ti 16GB 显卡上，目的是绕开云端服务的低用量上限。作者称配置高度可用，但原帖未提供基准、速度或搭建步骤，仅点名了硬件。", "prompt": "帮我在家庭服务器[服务器主机名或 IP]上搭 OpenClaw，网关跑在那里，本地推理用[模型名，如 Qwen]、跑在我的[显卡型号]上。先查已装了什么，缺的补装，并把 OpenClaw 配置成使用本地模型。当我能给 Agent 发一条测试消息、并收到本地模型生成的回复时，你就完成了。任何改网络设置、开端口或删文件的命令，运行前先停下给我看。", "promptEn": "Help me set up OpenClaw on my homelab server at [server hostname or IP], with the gateway running there and local inference using [model name, e.g. Qwen] on my [GPU model]. Check what is already installed, install what is missing, and configure OpenClaw to use the local model. You are done when I can send a test message to the agent and get a reply generated by the local model. Pause and show me any command that changes network settings, opens ports, or deletes files before you run it.", "url": "https://agentusecases.ai/use-case/run-a-local-openclaw-agent-on-a-homelab-server"}, {"name": "不会写代码，4 小时做出管孩子上网时间的 App", "intro": "一位编程经验很少的用户用 Codex 做了一个 pfSense 家庭网络控制 App，用于开关孩子 VLAN 的上网时段，无需直接登录防火墙。据其描述，Codex 负责写代码、自测自修、配置含令牌与证书的后端 API 并按简单指令构建调整 UI，人只定义需求并创建 Cloudflare 域名，约四小时得到可用应用；评论提醒安全与过宽权限仍需人工审查。", "prompt": "在名为[项目名]的新文件夹里，给我做一个简单的[网页/桌面/手机]应用，功能是[描述它做什么]。做一个干净的 UI，包含[关键页面或功能]，跑起来让我看，然后我再提修改意见。当应用能无错误启动、并附一份如何运行的简短 README 时，你就完成了。", "promptEn": "Build me a simple [web/desktop/mobile] app that [describe what it does] in a new folder called [project name]. Make a clean UI with [key screens or features], run it so I can see it, then let me ask for tweaks. You're done when the app launches without errors and includes a short README on how to run it.", "url": "https://agentusecases.ai/use-case/build-a-streamlining-app-with-ui-from-simple-prompts"}, {"name": "先脱敏再上传：从表格里筛出该复诊的人", "intro": "一位医生将去除个人健康信息的群体健康表格上传给 Claude，寻找质改机会：筛出糖化血红蛋白 A1c 超过 9 且逾期复诊或缺化验的糖尿病患者，标记用药与检查缺口，并起草通俗的外联话术；病历号只在护士于 Claude 之外排期时才加回。作者称效果显著，但未给出人数、耗时或对照数据。", "prompt": "我上传一份去标识的患者群体数据表格，列包括[A1c、上次就诊日期、上次化验日期、其他列]。找出 A1c 高于[9]、逾期未复诊或缺近期化验的患者，逾期以[12 个月]为界。再提出你在数据中看到的[3 到 5]个质改机会，每个附简短理由。按记录编号给我被标出的患者清单和规律摘要，并说明数据局限或你做的假设。", "promptEn": "I'm uploading a spreadsheet of de-identified patient population data with columns like [A1c, last visit date, last lab date, other columns]. Find patients with A1c above [9] who are overdue for an appointment or missing recent labs, using [12 months] as the cutoff for overdue. Then suggest [3 to 5] quality-improvement opportunities you see in the data, with a short rationale for each. Give me a list of the flagged patients by their record ID and a summary of the patterns, and tell me about any data limits or assumptions you made.", "url": "https://agentusecases.ai/use-case/analyze-de-identified-patient-data-to-find-care-gaps"}];
+  var PICKS = [{"name": "一条线索从近10小时压到5分钟，每周攒250+合格名单", "intro": "一位外联销售从业者搭建了 Agent 链：按目标条件寻找公司、研究公司与联系人、为线索打分并个性化外联，浏览器自动化处理 LinkedIn 重复动作，邮件流程查找并验证企业邮箱，回复、约会与 CRM 更新自动处理。据其报告，单条线索耗时从近 10 小时降到约 5 分钟，每周交付 250+ 合格线索，回复率 20–40%，成交量持平或更好；首聊仍由真人完成。", "prompt": "给我搭一个 n8n 工作流，每周为[我的业务和理想客户描述]生成并筛选线索。它应从[来源，如 LinkedIn 搜索导出、Apollo 或公司数据库]拉取公司和联系人，按这些标准过滤：[行业、规模、地点、职位]，为每条补全[邮箱、公司详情]，并把结果写入[Google 表格或 CRM]。当每周运行能产出一份干净的合格线索清单时完成；向这些联系人发送任何东西之前先问我。", "promptEn": "Build me an n8n workflow that generates and qualifies leads weekly for [my business and ideal customer description]. It should pull companies and contacts from [sources such as LinkedIn search export, Apollo, or a company database], filter them against these criteria: [industry, size, location, role], enrich each with [email, company details], and write the results to [Google Sheet or CRM]. Finish when a weekly run produces a clean list of qualified leads, and ask me before anything is sent to those contacts.", "url": "https://agentusecases.ai/use-case/automate-lead-generation-and-qualification"}, {"name": "别再翻一堆 Markdown：让 Agent 给项目做一页讲解站", "intro": "开发者 Hendrik Mans 建议让编程 Agent 为复杂项目生成一个面向人的讲解网站，替代代码库中成堆的 Markdown 笔记：架构、主要模块及其连接、数据流、如何运行与修改项目都放在一页里，配简单图示。原帖未提供提示词、工具、成本或实测结果，属于经验分享；作者称其为自己 Agentic 工程的头号技巧。", "prompt": "通读[项目路径]的代码库，为新来的人做一个单页讲解网站。它应涵盖架构、主要模块及它们如何连接、数据如何流动、以及如何运行和修改这个项目，有帮助的地方配简单图示。保存为名为[文件夹名]的文件夹里的静态 HTML 文件，并告诉我如何打开它。", "promptEn": "Read through the codebase in [path to project] and build a single-page explainer website for a human newcomer. It should cover the architecture, the main modules and how they connect, how data flows, and how to run and change the project, with simple diagrams where they help. Save it as static HTML files in a folder called [folder name] and tell me how to open it.", "url": "https://agentusecases.ai/use-case/generate-a-project-explainer-website-with-an-agent"}, {"name": "对话里订酒店：选房、看取消政策、再付款", "intro": "Google AI Mode 让美国用户对话式预订酒店：描述行程与偏好后获得带评价的选项，选定酒店后通过集成伙伴继续选房型、查看取消政策并用 Google Pay 付款。该功能正在美国以英文逐步上线，伙伴包括 Booking.com、Expedia、Hilton、Marriott、IHG 等；来源未报告用户实测结果，预订与客服由酒店或平台伙伴负责。", "prompt": "帮我在[城市]找一家酒店，[入住日期]到[退房日期]，[人数]位客人，预算约每晚[价格]，必须满足：[如免费取消、靠近市中心]。比较 3 个选项，然后带我看我选的那家的房型和取消政策。付款前停下，把完整预订详情和总价给我确认。", "promptEn": "Help me find a hotel in [city] for [check-in date] to [check-out date], for [number] guests, with a budget of about [price] per night and these must-haves: [e.g. free cancellation, near downtown]. Compare 3 options, then walk me through room types and the cancellation policy for the one I choose. Stop before payment and show me the full booking details and total price so I can confirm.", "url": "https://agentusecases.ai/use-case/book-hotels-through-conversation-in-google-ai-mode"}, {"name": "Agent 说「做完了」，截图一看全是错的", "intro": "一位用户在专用裸机上运行 Hermes 加 MCP 连接器处理项目工作，包括在 Blender 中为裁缝 Agent 做贴合与权重绘制。开工前先写 SOUL.md 并让 Agent 盘点工具与连接器；验收时分享模型截图，发现了 MCP 输出未报告的贴合与权重问题——Agent 报告成功而结果肉眼可见是错的。作者估计产出在多数项目上接近 Opus 5.5，错误率约高 1–5 个百分点。", "prompt": "用我在这台机器上设好的 MCP 连接器，帮我做[项目任务，如在 Blender 里给角色骨骼做贴合与权重绘制]。每个主要步骤后，给结果截一张图，对照[正确的样子，如抬臂时网格不拉伸]检查。一直做到检查通过，然后给我一份你改了什么、文件存在哪的简短摘要。删除或覆盖任何原始文件之前先给我看。", "promptEn": "Using the MCP connectors I've set up on this machine, help me with [project task, e.g. fitting and weight painting a character rig in Blender]. After each major step, take a screenshot of the result and check it against [what correct looks like, e.g. no mesh stretching when the arm is raised]. Keep going until the check passes, then give me a short summary of what you changed and where the files are saved. Don't delete or overwrite any original files without showing me first.", "url": "https://agentusecases.ai/use-case/run-project-work-through-hermes-agent-with-mcp-connectors"}, {"name": "先拿模拟盘验信号：涨到1.35万又跌回1.08万", "intro": "一位作者在 n8n 中自建选股流程，调用 GPT 与 Gemini API 及 Financial Modeling Prep 数据，按设定参数筛选股票并附新闻与财报上下文，信号记录在 Trading 212 模拟账户中跟踪、不使用真钱。模拟盘从 £10k 起步，2025 年 11 月峰值约 £13.5k，次年 3 月跌至约 £10.8k，发帖时约 £12.0k；作者称已暂停数月进行托管迁移与回测调整，运行时约每周一次。", "prompt": "给我做一个选股器，从[数据提供商，如 Financial Modeling Prep]拉基本面，用 LLM API 解释每只股票为什么通过筛选，并附近期新闻上下文。按[标准，如市值、增长、估值]筛选，把每个信号连同日期和价格记进 CSV，让我在模拟账户里跟踪、不用真钱。先跑一次，把前[数量]个结果连同理由给我看。", "promptEn": "Build me a stock screener that pulls fundamentals from [data provider, e.g. Financial Modeling Prep] and uses an LLM API to explain why each stock passed, with context from recent news. Screen for [criteria, e.g. market cap, growth, valuation] and log each signal with date and price to a CSV so I can track it in a paper-trading account, not real money. Run it once and show me the top [number] results with the reasoning.", "url": "https://agentusecases.ai/use-case/screen-stocks-with-an-ai-agent-in-a-paper-trading-account"}];
   (function(){
     var secEl = document.querySelector('.picks[data-src]');
     if (!secEl || !secEl.getAttribute('data-src') || !window.fetch) return;
