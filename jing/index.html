@@ -10,130 +10,201 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://juzige.com/jing/">
 <style>
+:root{--paper:#faf5ea;--card:#fffdf6;--ink:#33302a;--red:#7a2e35;--gold:#b8862f;--gray:#8a7d6b;--line:#e6dcc4}
+@media(prefers-color-scheme:dark){:root{--paper:#211c16;--card:#2a241c;--ink:#ece2cf;--red:#c98a90;--gold:#d3a856;--gray:#a99a83;--line:#453b2d}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#f7f2e9;color:#2b2620;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
-main{max-width:680px;margin:0 auto;padding:28px 20px 72px}
-.top{text-align:center;padding:18px 0 8px}
-.lotus{font-size:34px;line-height:1}
-h1{font-size:30px;margin:14px 0 8px;letter-spacing:.06em;font-weight:650}
-.sub{color:#7a6f60;font-size:15px;line-height:1.8;margin:0}
-.status{margin:22px 0 6px;text-align:center;color:#8a7a63;font-size:14px;line-height:1.9}
-.status b{color:#b25f16;font-weight:650}
-.card{background:#fffdf8;border:1px solid #eadfc9;border-radius:20px;padding:24px 22px;margin:18px 0;box-shadow:0 6px 24px rgba(120,90,40,.06)}
-.card.done{border-color:#d9b878;background:#fffaf0}
-.step{color:#b25f16;font-size:13px;letter-spacing:.18em;margin:0 0 6px}
-h2{font-size:21px;margin:0 0 16px;font-weight:650}
-.verse{font-size:21px;line-height:2.05;letter-spacing:.04em;margin:0}
-.verse.small{font-size:18.5px;line-height:2}
-.note{color:#8a7a63;font-size:14px;line-height:1.8;margin:14px 0 0}
-.dots{display:flex;gap:14px;margin-top:20px}
-.dot{width:52px;height:52px;border-radius:50%;border:1.5px solid #d9c39a;background:#fff;color:#a68b5b;font-size:17px;cursor:pointer;transition:all .2s}
-.dot.on{background:#f79343;border-color:#f79343;color:#fff}
-.toggle{display:flex;background:#f1e7d3;border-radius:999px;padding:4px;margin:0 0 20px}
-.toggle button{flex:1;border:0;background:transparent;padding:11px 0;border-radius:999px;font-size:16px;color:#7a6f60;cursor:pointer}
-.toggle button.on{background:#fff;color:#2b2620;font-weight:650;box-shadow:0 2px 8px rgba(120,90,40,.12)}
-.mantra{text-align:center;font-size:24px;line-height:1.9;letter-spacing:.05em;margin:6px 0}
-.countbtn{display:block;width:150px;height:150px;margin:24px auto 8px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffb26b,#f79343 65%,#e07f2e);color:#fff;cursor:pointer;box-shadow:0 12px 30px rgba(247,147,67,.35);transition:transform .08s}
-.countbtn:active{transform:scale(.96)}
-.countbtn .n{display:block;font-size:42px;font-weight:700;line-height:1.1}
-.countbtn .t{display:block;font-size:14px;opacity:.92;margin-top:4px}
-.minus{display:block;margin:6px auto 0;border:0;background:none;color:#a68b5b;font-size:14px;cursor:pointer;padding:8px}
-.finish{text-align:center;padding:10px 0 0}
-.finish .msg{font-size:19px;line-height:1.9;margin:0 0 6px}
-.btn{display:inline-block;border:0;border-radius:999px;background:#2b2620;color:#fff;font-size:16px;padding:13px 30px;cursor:pointer;margin:8px 6px}
-.btn.ghost{background:#fff;color:#7a6f60;border:1px solid #d9c39a}
-.history{margin-top:34px}
-.history h3{font-size:16px;color:#7a6f60;font-weight:600;margin:0 0 10px}
-.history ul{list-style:none;margin:0;padding:0}
-.history li{display:flex;justify-content:space-between;align-items:center;background:#fffdf8;border:1px solid #eadfc9;border-radius:12px;padding:12px 16px;margin:8px 0;font-size:15px}
-.history .del{border:0;background:none;color:#c4b294;font-size:14px;cursor:pointer;padding:4px 2px 4px 12px}
-.empty{color:#a99a83;font-size:14px;text-align:center;padding:14px 0}
-.foot{text-align:center;color:#a99a83;font-size:13.5px;line-height:2;margin-top:40px}
-.foot a{color:#b25f16;text-decoration:none}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+main{max-width:576px;margin:0 auto;padding:36px 20px 128px}
+.serif{font-family:'Songti SC','STSong','SimSun',serif}
+header{text-align:center}
+.dateline{color:var(--gray);font-size:14px;margin:0}
+h1{font-size:36px;letter-spacing:.22em;text-indent:.22em;margin:14px 0 10px;font-weight:700}
+.sub{color:var(--gray);letter-spacing:.3em;text-indent:.3em;font-size:15px;margin:0}
+.divider{display:flex;align-items:center;gap:12px;max-width:320px;margin:26px auto}
+.divider:before,.divider:after{content:'';flex:1;height:1px;background:var(--line)}
+.divider i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);display:block}
+.stats{color:var(--gray);font-size:14px;line-height:2;margin:0}
+.stats b{color:var(--gold);font-weight:650}
+section.practice{margin-top:52px;text-align:center}
+h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-weight:700}
+.verse{font-size:clamp(23px,6vw,30px);line-height:1.95;letter-spacing:.06em;margin:0}
+.verse .small{font-size:15px;color:var(--gray);letter-spacing:0}
+.note{color:var(--gray);font-size:14px;line-height:1.9;margin:16px auto 0;max-width:440px}
+.dots{display:flex;justify-content:center;gap:16px;margin-top:24px}
+.dot{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gray);font-size:16px;cursor:pointer;transition:all .2s}
+.dot.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+.hint{color:var(--gray);font-size:13.5px;margin:14px 0 0}
+.linkbtn{border:0;background:none;color:var(--gray);font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px;margin-top:2px}
+.toggle{display:flex;max-width:384px;margin:0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px}
+.toggle button{flex:1;border:0;background:transparent;padding:11px 0;border-radius:999px;font-size:16px;color:var(--gray);cursor:pointer}
+.toggle button.on{background:var(--red);color:#f7efe0;font-weight:650}
+.xinjing{max-width:448px;margin:8px auto 0;text-align:left}
+.xinjing h3{text-align:center;font-size:22px;letter-spacing:.14em;margin:10px 0 20px}
+.xinjing p{font-size:clamp(20px,5.2vw,24px);line-height:1.9;margin:0 0 18px}
+.countcard{max-width:384px;margin:30px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
+.countcard .lab{color:var(--gray);font-size:14px;margin:0}
+.countcard .num{font-size:48px;font-weight:700;line-height:1.25;margin:4px 0 16px}
+.countcard .num small{font-size:16px;color:var(--gray);font-weight:400;margin-left:4px}
+.bigbtn{display:block;width:100%;border:0;border-radius:999px;background:var(--red);color:#f7efe0;font-size:17px;padding:15px 0;cursor:pointer}
+.bigbtn:active{opacity:.85}
+.row2{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--gray);border-radius:999px;font-size:14px;padding:8px 20px;cursor:pointer}
+.pill:disabled{opacity:.4}
+.donebtn{display:block;margin:20px auto 0;border:1px solid var(--line);background:var(--card);color:var(--gray);border-radius:999px;font-size:15px;padding:11px 30px;cursor:pointer}
+.donebtn.on{background:#f3e5c3;border-color:var(--gold);color:var(--gold);font-weight:650}
+@media(prefers-color-scheme:dark){.donebtn.on{background:#3d3220}}
+.donebtn:disabled{opacity:.45}
+.finishcard{max-width:384px;margin:52px auto 0;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:26px 22px;text-align:center}
+.finishcard .t{font-size:19px;font-weight:650;margin:0 0 8px}
+.finishcard .d{color:var(--gray);font-size:14px;line-height:2;margin:0 0 18px}
+.history{margin-top:64px}
+.history h2{color:var(--ink);text-align:center}
+.daygroup{border-top:1px solid var(--line);padding:16px 2px 8px}
+.daygroup:first-of-type{border-top:0}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline}
+.dayhead .date{font-size:16px;font-weight:600}
+.dayhead .today{color:var(--gold);font-size:13px;margin-left:8px}
+.dayhead .sum{color:var(--gray);font-size:13px}
+.rec{display:flex;justify-content:space-between;align-items:center;color:var(--gray);font-size:14px;padding:7px 0}
+.rec .ops{display:flex;gap:8px;align-items:center}
+.rec button{border:0;background:none;color:var(--gray);font-size:13.5px;cursor:pointer;padding:4px 2px}
+.rec .confirm{background:var(--red);color:#f7efe0;border-radius:999px;padding:5px 14px}
+.rec .cancel{border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.empty{color:var(--gray);text-align:center;font-size:14.5px;line-height:2}
+.tools{text-align:center;margin-top:34px}
+.foot{text-align:center;color:var(--gray);font-size:13.5px;line-height:2.1;margin-top:44px}
+.foot a{color:var(--gold);text-decoration:none}
+.progressbar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.progressbar .inner{max-width:576px;margin:0 auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center}
+.progressbar .item{display:flex;align-items:center;gap:7px;color:var(--gray);font-size:14px}
+.progressbar .pt{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--gray);display:block}
+.progressbar .item.on{color:var(--ink);font-weight:600}
+.progressbar .item.on .pt{background:var(--gold);border-color:var(--gold)}
+.progressbar .total{color:var(--gray);font-size:14px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-  <div class="top">
-    <div class="lotus">🪷</div>
-    <h1>文殊心咒 · 心经</h1>
-    <p class="sub">皈依 → 四无量心 → 正行 → 回向<br>一页大字，照着诵即可。愿以此功德，利益一切众生。</p>
-  </div>
-  <p class="status" id="status"></p>
+  <header>
+    <p class="dateline" id="dateline"></p>
+    <h1 class="serif">文殊心咒</h1>
+    <p class="sub">皈依 · 发心 · 正行 · 回向</p>
+    <div class="divider"><i></i></div>
+    <p class="stats" id="stats" hidden></p>
+  </header>
 
-  <section class="card" id="card-guiyi">
-    <p class="step">第一步 · 皈依发心</p>
-    <h2>皈依（三遍）</h2>
-    <p class="verse">佛陀妙法众中尊<br>直至菩提我皈依<br>愿我所作诸功德<br>为利众生而成佛</p>
+  <section class="practice">
+    <h2>一、皈依（三遍）</h2>
+    <p class="verse serif">佛陀妙法众中尊<br>直至菩提我皈依<br>愿我所作诸功德<br>为利众生而成佛</p>
     <div class="dots" data-dots="guiyi"></div>
+    <p class="hint" data-hint="guiyi"></p>
+    <button type="button" class="linkbtn" data-all="guiyi">整段念完，直接点这里</button>
   </section>
 
-  <section class="card" id="card-wuliang">
-    <p class="step">第二步 · 发心</p>
-    <h2>四无量心（三遍）</h2>
-    <p class="verse small">愿一切众生具足乐及乐因<br>愿一切众生永离苦及苦因<br>愿一切众生不离无苦之乐<br>愿一切众生远离爱憎住平等舍</p>
-    <p class="note">慈、悲、喜、舍。自己也是众生的一份子，自利与利他，原是一件事。</p>
+  <section class="practice">
+    <h2>二、四无量心（三遍）</h2>
+    <p class="verse serif">愿一切众生具足乐及乐因<br>愿一切众生永离苦及苦因<br>愿一切众生不离无苦之乐<br>愿一切众生远离爱憎住平等舍</p>
     <div class="dots" data-dots="wuliang"></div>
+    <p class="hint" data-hint="wuliang"></p>
+    <button type="button" class="linkbtn" data-all="wuliang">整段念完，直接点这里</button>
   </section>
 
-  <section class="card" id="card-zhengxing">
-    <p class="step">第三步 · 正行念诵</p>
-    <h2>正行</h2>
+  <section class="practice">
+    <h2>三、正行念诵</h2>
     <div class="toggle">
-      <button type="button" id="tab-mantra" class="on">文殊心咒</button>
-      <button type="button" id="tab-xinjing">心经</button>
+      <button type="button" id="tab-mantra">文殊心咒</button>
+      <button type="button" id="tab-xinjing">《心经》</button>
     </div>
+    <p class="hint">今天念哪一部，自己选</p>
+
     <div id="pane-mantra">
-      <p class="mantra">南无大智文殊师利菩萨摩诃萨</p>
-      <p class="note" style="text-align:center">先念三遍或七遍，再念心咒，遍数随意。</p>
-      <p class="mantra" style="margin-top:18px">嗡 阿拉 巴杂 那帝</p>
-      <button type="button" class="countbtn" id="mantra-btn"><span class="n" id="mantra-n">0</span><span class="t">念一遍，点一下</span></button>
-      <button type="button" class="minus" id="mantra-minus">点错了，减一遍</button>
+      <p class="verse serif" style="margin-top:26px">南无大智文殊师利菩萨摩诃萨 <span class="small">（三遍或七遍）</span><br>
+      <span style="font-size:1.12em">嗡 阿拉 巴杂 那帝 帝 帝……</span> <span class="small">（随意，若干）</span></p>
     </div>
+
     <div id="pane-xinjing" hidden>
-      <p class="verse small">观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。舍利子，色不异空，空不异色；色即是空，空即是色。受想行识，亦复如是。舍利子，是诸法空相，不生不灭，不垢不净，不增不减。是故空中无色，无受想行识，无眼耳鼻舌身意，无色声香味触法，无眼界，乃至无意识界。无无明，亦无无明尽，乃至无老死，亦无老死尽。无苦集灭道，无智亦无得。以无所得故，菩提萨埵，依般若波罗蜜多故，心无挂碍；无挂碍故，无有恐怖，远离颠倒梦想，究竟涅槃。三世诸佛，依般若波罗蜜多故，得阿耨多罗三藐三菩提。故知般若波罗蜜多，是大神咒，是大明咒，是无上咒，是无等等咒，能除一切苦，真实不虚。故说般若波罗蜜多咒，即说咒曰：揭谛，揭谛，波罗揭谛，波罗僧揭谛，菩提萨婆诃。</p>
-      <button type="button" class="countbtn" id="xinjing-btn"><span class="n" id="xinjing-n">0</span><span class="t">念一遍，点一下</span></button>
-      <button type="button" class="minus" id="xinjing-minus">点错了，减一遍</button>
+      <div class="xinjing serif">
+        <h3>般若波罗蜜多心经</h3>
+        <p>观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。</p>
+        <p>舍利子，色不异空，空不异色；色即是空，空即是色。受想行识，亦复如是。</p>
+        <p>舍利子，是诸法空相，不生不灭，不垢不净，不增不减。</p>
+        <p>是故空中无色，无受想行识，无眼耳鼻舌身意，无色声香味触法，无眼界，乃至无意识界。</p>
+        <p>无无明，亦无无明尽，乃至无老死，亦无老死尽。无苦集灭道，无智亦无得。</p>
+        <p>以无所得故，菩提萨埵，依般若波罗蜜多故，心无挂碍；无挂碍故，无有恐怖，远离颠倒梦想，究竟涅槃。</p>
+        <p>三世诸佛，依般若波罗蜜多故，得阿耨多罗三藐三菩提。</p>
+        <p>故知般若波罗蜜多，是大神咒，是大明咒，是无上咒，是无等等咒，能除一切苦，真实不虚。</p>
+        <p>故说般若波罗蜜多咒，即说咒曰：揭谛，揭谛，波罗揭谛，波罗僧揭谛，菩提萨婆诃。</p>
+      </div>
+      <p class="hint">一遍或三遍均可</p>
     </div>
+
+    <div class="countcard">
+      <p class="lab" id="count-lab">心咒已念</p>
+      <p class="num"><span id="count-num">0</span><small>遍</small></p>
+      <button type="button" class="bigbtn" id="count-btn">念完一遍，点这里</button>
+      <div class="row2">
+        <button type="button" class="pill" id="count-minus">退一遍</button>
+        <button type="button" class="pill" id="count-clear">计数清零</button>
+      </div>
+    </div>
+    <button type="button" class="donebtn" id="zhengxing-done">正行念完，点这里</button>
   </section>
 
-  <section class="card" id="card-huixiang">
-    <p class="step">第四步 · 回向</p>
-    <h2>回向（三遍）</h2>
-    <p class="verse">以此功德愿证佛自性<br>降伏烦恼怨敌之过患<br>生老病死汹涌之波涛<br>愿渡众生解脱轮回海</p>
-    <p class="note">普遍回向之后，也可以特别回向给自己和家人。如一灯点亮其他灯火，自己的光不减，世界光明炽盛。</p>
+  <section class="practice">
+    <h2>四、回向（三遍）</h2>
+    <p class="verse serif">以此功德愿证佛自性<br>降伏烦恼怨敌之过患<br>生老病死汹涌之波涛<br>愿渡众生解脱轮回海</p>
+    <p class="note">普遍回向后，可特别回向给自己与家人，祈请文殊菩萨加持。如一灯点亮其他灯火，自己的光不减。</p>
     <div class="dots" data-dots="huixiang"></div>
+    <p class="hint" data-hint="huixiang"></p>
+    <button type="button" class="linkbtn" data-all="huixiang">整段念完，直接点这里</button>
   </section>
 
-  <div class="finish" id="finish" hidden>
-    <p class="msg">🙏 一次完整功课，已记下。</p>
-    <p class="note" id="finish-detail"></p>
-    <button type="button" class="btn" id="again">再诵一次</button>
-    <button type="button" class="btn ghost" id="share">分享给朋友</button>
-  </div>
-  <div class="finish" id="share-row">
-    <button type="button" class="btn ghost" id="share2">分享这一页，愿更多人受益</button>
+  <div class="finishcard" id="finish" hidden>
+    <p class="t">🙏 今日功课已完成</p>
+    <p class="d" id="finish-detail"></p>
+    <button type="button" class="bigbtn" id="again">再做一次功课</button>
+    <button type="button" class="linkbtn" id="undo">撤销这条记录</button>
   </div>
 
   <section class="history">
-    <h3>我的功课记录（只存在这台设备上）</h3>
-    <ul id="history-list"></ul>
-    <p class="empty" id="history-empty">还没有记录。诵完四步，这里会自动记下。</p>
+    <div class="divider"><i></i></div>
+    <h2>历史记录</h2>
+    <div id="history-list"></div>
+    <p class="empty" id="history-empty">还没有记录。<br>完成一次完整功课后，会记在这里。</p>
+    <div class="tools">
+      <button type="button" class="pill" id="share">分享这一页，愿更多人受益</button>
+      <button type="button" class="pill" id="export" hidden>导出我的记录</button>
+    </div>
+    <p class="hint" style="text-align:center">记录只存在你这台设备上，不用注册，不与任何人共享。</p>
   </section>
 
-  <p class="foot">范式依《日常课诵本》日常最小课诵：皈依 → 四无量心 → 正行 → 回向<br>
+  <p class="foot">范式依《日常课诵本》日常最小课诵<br>
   <a href="../index.html">橘子哥首页</a> · juzige.com/jing</p>
 </main>
+
+<div class="progressbar"><div class="inner">
+  <span class="item" data-prog="guiyi"><i class="pt"></i>皈依</span>
+  <span class="item" data-prog="wuliang"><i class="pt"></i>四无量心</span>
+  <span class="item" data-prog="zhengxing"><i class="pt"></i>正行</span>
+  <span class="item" data-prog="huixiang"><i class="pt"></i>回向</span>
+  <span class="total" id="prog-total">0 / 4</span>
+</div></div>
+
 <script>
 (function(){
-  var KEY='jing-records-v1', SKEY='jing-session-v1';
-  var state={guiyi:0,wuliang:0,huixiang:0,mantra:0,xinjing:0,mode:'mantra',recordedId:null};
+  var KEY='jing-records-v1',SKEY='jing-session-v2';
+  var NAMES={guiyi:'皈依',wuliang:'四无量心',huixiang:'回向'};
+  var state=fresh('mantra');
+  function fresh(mode){return{guiyi:0,wuliang:0,huixiang:0,mantra:0,xinjing:0,mode:mode,zhengxingDone:false,recordedId:null,suppress:false};}
+  function today(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+  function p2(n){return String(n).padStart(2,'0');}
   try{var s=JSON.parse(localStorage.getItem(SKEY));if(s&&s.date===today())state=Object.assign(state,s.state);}catch(e){}
-  function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
   function records(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
   function saveRecords(r){localStorage.setItem(KEY,JSON.stringify(r));}
   function saveSession(){localStorage.setItem(SKEY,JSON.stringify({date:today(),state:state}));}
+  function count(){return state.mode==='mantra'?state.mantra:state.xinjing;}
+  function setCount(n){if(state.mode==='mantra')state.mantra=Math.max(0,n);else state.xinjing=Math.max(0,n);}
 
   document.querySelectorAll('[data-dots]').forEach(function(box){
     var k=box.getAttribute('data-dots');
@@ -143,85 +214,161 @@ h2{font-size:21px;margin:0 0 16px;font-weight:650}
       box.appendChild(b);
     })(i);}
   });
-
+  document.querySelectorAll('[data-all]').forEach(function(b){
+    b.onclick=function(){state[b.getAttribute('data-all')]=3;render();};
+  });
   var tabM=document.getElementById('tab-mantra'),tabX=document.getElementById('tab-xinjing');
-  tabM.onclick=function(){state.mode='mantra';render();};
-  tabX.onclick=function(){state.mode='xinjing';render();};
-  document.getElementById('mantra-btn').onclick=function(){state.mantra++;render();};
-  document.getElementById('xinjing-btn').onclick=function(){state.xinjing++;render();};
-  document.getElementById('mantra-minus').onclick=function(){state.mantra=Math.max(0,state.mantra-1);render();};
-  document.getElementById('xinjing-minus').onclick=function(){state.xinjing=Math.max(0,state.xinjing-1);render();};
-  document.getElementById('again').onclick=function(){
-    state={guiyi:0,wuliang:0,huixiang:0,mantra:0,xinjing:0,mode:state.mode,recordedId:null};
-    render();window.scrollTo({top:0,behavior:'smooth'});
+  function setMode(m){if(state.mode!==m){state.mode=m;state.zhengxingDone=false;}render();}
+  tabM.onclick=function(){setMode('mantra');};
+  tabX.onclick=function(){setMode('xinjing');};
+  document.getElementById('count-btn').onclick=function(){setCount(count()+1);render();};
+  document.getElementById('count-minus').onclick=function(){setCount(count()-1);render();};
+  document.getElementById('count-clear').onclick=function(){setCount(0);render();};
+  document.getElementById('zhengxing-done').onclick=function(){
+    if(count()>0){state.zhengxingDone=!state.zhengxingDone;render();}
   };
-  function share(){
+  document.getElementById('again').onclick=function(){
+    state=fresh(state.mode);render();window.scrollTo({top:0,behavior:'smooth'});
+  };
+  document.getElementById('undo').onclick=function(){
+    if(state.recordedId){saveRecords(records().filter(function(x){return x.id!==state.recordedId;}));}
+    state.recordedId=null;state.suppress=true;render();
+  };
+  document.getElementById('share').onclick=function(){
     var data={title:'文殊心咒 · 心经｜日常功课',text:'皈依、四无量心、文殊心咒或心经、回向。一页大字，照着诵即可。愿以此功德，利益一切众生。',url:'https://juzige.com/jing/'};
     if(navigator.share){navigator.share(data).catch(function(){});}
     else if(navigator.clipboard){navigator.clipboard.writeText(data.url);alert('链接已复制：'+data.url);}
-  }
-  document.getElementById('share').onclick=share;
-  document.getElementById('share2').onclick=share;
+  };
+  document.getElementById('export').onclick=function(){
+    var blob=new Blob([JSON.stringify(records(),null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='功课记录-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);
+  };
 
-  function complete(){
-    return state.guiyi>=3&&state.wuliang>=3&&state.huixiang>=3&&(state.mantra>0||state.xinjing>0);
-  }
+  function partsDone(){return{guiyi:state.guiyi>=3,wuliang:state.wuliang>=3,zhengxing:state.zhengxingDone,huixiang:state.huixiang>=3};}
   function maybeRecord(){
-    if(!complete()||state.recordedId)return;
+    var p=partsDone();
+    if(!(p.guiyi&&p.wuliang&&p.zhengxing&&p.huixiang))return;
+    if(state.recordedId||state.suppress)return;
     var now=new Date();
-    var rec={id:'r'+now.getTime(),date:today(),
-      time:String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),
+    var rec={id:'r'+now.getTime(),date:today(),time:p2(now.getHours())+':'+p2(now.getMinutes()),
       mantra:state.mantra,xinjing:state.xinjing};
-    var r=records();r.unshift(rec);saveRecords(r);
-    state.recordedId=rec.id;
+    var r=records();r.unshift(rec);saveRecords(r);state.recordedId=rec.id;
   }
+  function streakOf(r){
+    var days={};r.forEach(function(x){days[x.date]=1;});
+    var d=new Date();if(!days[today()])d.setDate(d.getDate()-1);
+    var n=0;
+    while(true){var k=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+      if(days[k]){n++;d.setDate(d.getDate()-1);}else break;}
+    return n;
+  }
+  function fmtDate(ds){
+    var p=ds.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);
+    return (+p[1])+'月'+(+p[2])+'日 星期'+'日一二三四五六'[d.getDay()];
+  }
+
+  var confirming=null;
   function render(){
     maybeRecord();saveSession();
+    var r=records(),todayCount=r.filter(function(x){return x.date===today();}).length;
+    var now=new Date();
+    document.getElementById('dateline').textContent=
+      (now.getMonth()+1)+'月'+now.getDate()+'日 星期'+'日一二三四五六'[now.getDay()]+
+      ' · '+(todayCount?('今日已完成 '+todayCount+' 次'):'今日尚未完成');
+    var stats=document.getElementById('stats');
+    if(r.length){
+      var tm=r.reduce(function(a,x){return a+(x.mantra||0);},0);
+      var tx=r.reduce(function(a,x){return a+(x.xinjing||0);},0);
+      stats.hidden=false;
+      stats.innerHTML='连续 <b>'+streakOf(r)+'</b> 天 · 累计完成 <b>'+r.length+'</b> 次<br>'+
+        '心咒累计 <b>'+tm+'</b> 遍 · 心经累计 <b>'+tx+'</b> 遍';
+    }else stats.hidden=true;
+
     document.querySelectorAll('[data-dots]').forEach(function(box){
       var k=box.getAttribute('data-dots');
       Array.prototype.forEach.call(box.children,function(b,i){b.classList.toggle('on',state[k]>i);});
-      document.getElementById('card-'+k).classList.toggle('done',state[k]>=3);
     });
-    document.getElementById('card-zhengxing').classList.toggle('done',state.mantra>0||state.xinjing>0);
+    document.querySelectorAll('[data-hint]').forEach(function(el){
+      var k=el.getAttribute('data-hint');
+      el.textContent=state[k]>=3?(NAMES[k]+'已念满三遍'):('念完一遍点一个 · 已念 '+state[k]+' / 3 遍');
+    });
+    document.querySelectorAll('[data-all]').forEach(function(b){
+      b.hidden=state[b.getAttribute('data-all')]>=3;
+    });
+
     tabM.classList.toggle('on',state.mode==='mantra');
     tabX.classList.toggle('on',state.mode==='xinjing');
     document.getElementById('pane-mantra').hidden=state.mode!=='mantra';
     document.getElementById('pane-xinjing').hidden=state.mode!=='xinjing';
-    document.getElementById('mantra-n').textContent=state.mantra;
-    document.getElementById('xinjing-n').textContent=state.xinjing;
+    document.getElementById('count-lab').textContent=state.mode==='mantra'?'心咒已念':'心经已念';
+    document.getElementById('count-num').textContent=count();
+    document.getElementById('count-minus').disabled=count()===0;
+    document.getElementById('count-clear').disabled=count()===0;
+    var zd=document.getElementById('zhengxing-done');
+    zd.classList.toggle('on',state.zhengxingDone);
+    zd.disabled=!state.zhengxingDone&&count()===0;
+    zd.textContent=state.zhengxingDone?'正行已完成 · 点按撤销':
+      (count()===0?(state.mode==='mantra'?'念完一遍心咒后，点这里':'念完一遍心经后，点这里'):'正行念完，点这里');
 
-    var r=records(),todayCount=r.filter(function(x){return x.date===today()}).length;
-    var days={};r.forEach(function(x){days[x.date]=1});
-    var streak=0,d=new Date();
-    if(!days[today()])d.setDate(d.getDate()-1);
-    while(true){var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-      if(days[k]){streak++;d.setDate(d.getDate()-1);}else break;}
-    document.getElementById('status').innerHTML=
-      (todayCount?('今天已完成 <b>'+todayCount+'</b> 次'):'今天的功课，从皈依开始')+
-      (r.length?(' · 累计 <b>'+r.length+'</b> 次'+(streak>1?(' · 连续 <b>'+streak+'</b> 天'):'')):'');
+    var p=partsDone(),doneN=[p.guiyi,p.wuliang,p.zhengxing,p.huixiang].filter(Boolean).length;
+    document.querySelectorAll('[data-prog]').forEach(function(el){
+      el.classList.toggle('on',!!p[el.getAttribute('data-prog')]);
+    });
+    document.getElementById('prog-total').textContent=
+      state.recordedId?'已记录':(doneN===4?'四段齐了':doneN+' / 4');
 
     var fin=document.getElementById('finish');
     fin.hidden=!state.recordedId;
-    document.getElementById('share-row').hidden=!!state.recordedId;
     if(state.recordedId){
+      var rec=r.filter(function(x){return x.id===state.recordedId;})[0];
       var parts=[];
       if(state.mantra)parts.push('文殊心咒 '+state.mantra+' 遍');
       if(state.xinjing)parts.push('心经 '+state.xinjing+' 遍');
-      document.getElementById('finish-detail').textContent=parts.join(' · ');
+      document.getElementById('finish-detail').innerHTML=
+        (rec?rec.time+' 完成':'')+(parts.length?(' · '+parts.join(' · ')):'')+
+        '<br>连续 '+streakOf(r)+' 天 · 累计完成 '+r.length+' 次';
     }
-    var list=document.getElementById('history-list');list.innerHTML='';
+
     document.getElementById('history-empty').hidden=r.length>0;
-    r.slice(0,30).forEach(function(rec){
-      var li=document.createElement('li');
-      var parts=[];
-      if(rec.mantra)parts.push('心咒 '+rec.mantra+' 遍');
-      if(rec.xinjing)parts.push('心经 '+rec.xinjing+' 遍');
-      var left=document.createElement('span');
-      left.textContent=rec.date+' '+rec.time+' · '+parts.join(' · ');
-      var del=document.createElement('button');del.type='button';del.className='del';del.textContent='删除';
-      del.onclick=function(){saveRecords(records().filter(function(x){return x.id!==rec.id}));
-        if(state.recordedId===rec.id)state.recordedId=null;render();};
-      li.appendChild(left);li.appendChild(del);list.appendChild(li);
+    document.getElementById('export').hidden=r.length===0;
+    var list=document.getElementById('history-list');list.innerHTML='';
+    var groups={},order=[];
+    r.forEach(function(rec){if(!groups[rec.date]){groups[rec.date]=[];order.push(rec.date);}groups[rec.date].push(rec);});
+    order.slice(0,60).forEach(function(ds){
+      var g=groups[ds];
+      var div=document.createElement('div');div.className='daygroup';
+      var gm=g.reduce(function(a,x){return a+(x.mantra||0);},0);
+      var gx=g.reduce(function(a,x){return a+(x.xinjing||0);},0);
+      var head=document.createElement('div');head.className='dayhead';
+      head.innerHTML='<span class="date">'+fmtDate(ds)+(ds===today()?'<span class="today">今日</span>':'')+'</span>'+
+        '<span class="sum">'+g.length+' 次 · 心咒 '+gm+' 遍 · 心经 '+gx+' 遍</span>';
+      div.appendChild(head);
+      g.forEach(function(rec){
+        var row=document.createElement('div');row.className='rec';
+        var parts=[];
+        if(rec.mantra)parts.push('文殊心咒 '+rec.mantra+' 遍');
+        if(rec.xinjing)parts.push('心经 '+rec.xinjing+' 遍');
+        var left=document.createElement('span');
+        left.textContent=rec.time+' 完成'+(parts.length?(' · '+parts.join(' · ')):'');
+        row.appendChild(left);
+        var ops=document.createElement('span');ops.className='ops';
+        if(confirming===rec.id){
+          var c=document.createElement('button');c.type='button';c.className='confirm';c.textContent='确认删除';
+          c.onclick=function(){saveRecords(records().filter(function(x){return x.id!==rec.id;}));
+            if(state.recordedId===rec.id){state.recordedId=null;state.suppress=true;}
+            confirming=null;render();};
+          var x=document.createElement('button');x.type='button';x.className='cancel';x.textContent='取消';
+          x.onclick=function(){confirming=null;render();};
+          ops.appendChild(c);ops.appendChild(x);
+        }else{
+          var del=document.createElement('button');del.type='button';del.textContent='删除';
+          del.onclick=function(){confirming=rec.id;render();};
+          ops.appendChild(del);
+        }
+        row.appendChild(ops);div.appendChild(row);
+      });
+      list.appendChild(div);
     });
   }
   render();
