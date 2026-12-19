@@ -188,28 +188,28 @@
   <!-- 橘子精选 · 每日 Agent 案例 -->
   <section class="picks" id="panel-picks" aria-label="橘子精选" data-src="assets/picks.json">
     <div class="picks-head">
-      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 19 日</span></div>
+      <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2026 年 12 月 20 日</span></div>
       <p class="picks-sub">真实 Agent 案例 · 提示词拿走就能用</p>
     </div>
 
     <div class="pick" data-i="0">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">01</span>
-        <span class="pick-main"><span class="pick-name">一条线索从近10小时压到5分钟，每周攒250+合格名单</span></span>
+        <span class="pick-main"><span class="pick-name">本地跑 Qwen 写代码：约 100 tok/s，自称接近 Sonnet 4.5</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">获客销售 · N8N AGENT链</span> · 每周250+线索 / 回复率20–40%</p>
-        <p class="pick-intro">一位外联销售从业者搭建了 Agent 链：按目标条件寻找公司、研究公司与联系人、为线索打分并个性化外联，浏览器自动化处理 LinkedIn 重复动作，邮件流程查找并验证企业邮箱，回复、约会与 CRM 更新自动处理。据其报告，单条线索耗时从近 10 小时降到约 5 分钟，每周交付 250+ 合格线索，回复率 20–40%，成交量持平或更好；首聊仍由真人完成。</p>
+        <p class="pick-bmeta"><span class="pick-cat">本地模型 · QWEN 4</span> · 约100 tok/s / 8-bit量化</p>
+        <p class="pick-intro">一位用户在一台几千美元的电脑上本地运行 Qwen 4 作为编程 Agent，使用 8-bit 量化构建有一定复杂度的真实项目，报告生成速度约 100 tokens/秒，并称质量感觉大致接近 Sonnet 4.5。该说法为主观印象，帖子未提供基准测试、具体硬件、Agent 框架或项目细节，实际速度因机器而异。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">给我搭一个 n8n 工作流，每周为[我的业务和理想客户描述]生成并筛选线索。它应从[来源，如 LinkedIn 搜索导出、Apollo 或公司数据库]拉取公司和联系人，按这些标准过滤：[行业、规模、地点、职位]，为每条补全[邮箱、公司详情]，并把结果写入[Google 表格或 CRM]。当每周运行能产出一份干净的合格线索清单时完成；向这些联系人发送任何东西之前先问我。</pre>
+        <pre class="pick-prompt">在我的电脑上用[本地模型，如 Qwen]通过[Ollama 或 LM Studio]搭一套本地编程 Agent 工作流。然后在我的项目[项目路径]里，用它[描述一个真实任务，如加一个功能或修一个 bug]，并跑测试验证。当改动能工作、且你告诉我改了什么、本地模型表现与预期相比如何时，完成。删除文件或在系统级安装任何东西之前先问我。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/automate-lead-generation-and-qualification" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/run-a-local-coding-agent-on-qwen-4-for-real-projects" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Build me an n8n workflow that generates and qualifies leads weekly for [my business and ideal customer description]. It should pull companies and contacts from [sources such as LinkedIn search export, Apollo, or a company database], filter them against these criteria: [industry, size, location, role], enrich each with [email, company details], and write the results to [Google Sheet or CRM]. Finish when a weekly run produces a clean list of qualified leads, and ask me before anything is sent to those contacts.</pre>
+          <pre class="pick-prompt pick-prompt-en">Set up a local coding agent workflow on my computer using [local model, e.g. Qwen] served through [Ollama or LM Studio]. Then, in my project at [path to project], use it to [describe a real task, like add a feature or fix a bug] and run the tests to verify. You are done when the change works and you have told me what you changed and how the local model performed compared to expectations. Ask before deleting files or installing anything system-wide.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -217,21 +217,21 @@
     <div class="pick" data-i="1">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">02</span>
-        <span class="pick-main"><span class="pick-name">别再翻一堆 Markdown：让 Agent 给项目做一页讲解站</span></span>
+        <span class="pick-main"><span class="pick-name">一小时出 5 个 Blender 动作：待机、走、跑、挥手、跳</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">知识管理 · CLAUDE CODE</span> · Markdown文件夹 → 一页讲解站</p>
-        <p class="pick-intro">开发者 Hendrik Mans 建议让编程 Agent 为复杂项目生成一个面向人的讲解网站，替代代码库中成堆的 Markdown 笔记：架构、主要模块及其连接、数据流、如何运行与修改项目都放在一页里，配简单图示。原帖未提供提示词、工具、成本或实测结果，属于经验分享；作者称其为自己 Agentic 工程的头号技巧。</p>
+        <p class="pick-bmeta"><span class="pick-cat">内容创作 · CODEX + BLENDER</span> · 5个动作 / 约1小时</p>
+        <p class="pick-intro">一位评论者让 Codex 配合 Blender 制作动画：Codex 先检查 Blender 与所需 Python 是否安装，随后基于一个已绑骨的角色模型，生成待机、走、跑、挥手、跳五种循环动作，耗时约一小时并渲染了视频。过程中真人只出手纠正了一次扭曲的挥手手掌；该方法的前提是已有绑骨模型。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">通读[项目路径]的代码库，为新来的人做一个单页讲解网站。它应涵盖架构、主要模块及它们如何连接、数据如何流动、以及如何运行和修改这个项目，有帮助的地方配简单图示。保存为名为[文件夹名]的文件夹里的静态 HTML 文件，并告诉我如何打开它。</pre>
+        <pre class="pick-prompt">帮我做一个 Blender 动画：[描述场景和动作]，时长约[数字]秒。写好 Blender Python 脚本，能跑就跑，把项目存为[文件名]并附渲染预览。告诉我哪些部分需要我手动调整，覆盖任何现有文件之前先问我。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/generate-a-project-explainer-website-with-an-agent" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/create-blender-animations" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Read through the codebase in [path to project] and build a single-page explainer website for a human newcomer. It should cover the architecture, the main modules and how they connect, how data flows, and how to run and change the project, with simple diagrams where they help. Save it as static HTML files in a folder called [folder name] and tell me how to open it.</pre>
+          <pre class="pick-prompt pick-prompt-en">Help me create a Blender animation of [describe the scene and motion], about [number] seconds long. Write the Blender Python script, run it if you can, and save the project as [file name] along with a rendered preview. Tell me which parts need my manual adjustments, and ask before overwriting any existing files.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -239,21 +239,21 @@
     <div class="pick" data-i="2">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">03</span>
-        <span class="pick-main"><span class="pick-name">对话里订酒店：选房、看取消政策、再付款</span></span>
+        <span class="pick-main"><span class="pick-name">先做 Web 版再谈原生：Replit 把后端和数据库一起搭好</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">家庭出行 · GOOGLE AI MODE</span> · 对话选房 / 付款前看取消政策</p>
-        <p class="pick-intro">Google AI Mode 让美国用户对话式预订酒店：描述行程与偏好后获得带评价的选项，选定酒店后通过集成伙伴继续选房型、查看取消政策并用 Google Pay 付款。该功能正在美国以英文逐步上线，伙伴包括 Booking.com、Expedia、Hilton、Marriott、IHG 等；来源未报告用户实测结果，预订与客服由酒店或平台伙伴负责。</p>
+        <p class="pick-bmeta"><span class="pick-cat">做产品 · REPLIT AGENT</span> · Web版先行 / 后端+数据库</p>
+        <p class="pick-intro">一位开发者用 Replit Agent 为其社交平台构建了 Web 版，Agent 同时搭建了后端与数据库，效果足以让他考虑继续扩展。对于原生 App，他计划采用双项目方案：以现有 Replit Web 版为后端，用 Replit 配合 Expo 做前端、界面与 API 调用，后端改动由真人在两个项目间手动协调；他认为该同步环节和 Expo 助手的能力是主要弱点，原生方案尚属计划而非成品。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">帮我在[城市]找一家酒店，[入住日期]到[退房日期]，[人数]位客人，预算约每晚[价格]，必须满足：[如免费取消、靠近市中心]。比较 3 个选项，然后带我看我选的那家的房型和取消政策。付款前停下，把完整预订详情和总价给我确认。</pre>
+        <pre class="pick-prompt">给我做一个我项目的 Web 版：[描述它做什么、谁用]。包含[3 到 5 个核心功能]、干净的响应式布局和示例数据，让我能立刻试用。当它能在预览里跑起来、核心功能都工作时停下，然后告诉我把它变成 Expo 原生移动 App 还需要什么。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/book-hotels-through-conversation-in-google-ai-mode" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/build-a-web-app-version-of-a-project-with-replit-agent" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Help me find a hotel in [city] for [check-in date] to [check-out date], for [number] guests, with a budget of about [price] per night and these must-haves: [e.g. free cancellation, near downtown]. Compare 3 options, then walk me through room types and the cancellation policy for the one I choose. Stop before payment and show me the full booking details and total price so I can confirm.</pre>
+          <pre class="pick-prompt pick-prompt-en">Build a web app version of my project: [describe what it does and who uses it]. Include [3 to 5 core features], a clean responsive layout, and sample data so I can try it right away. Stop when it runs in the preview and the core features work, then tell me what would be needed to turn it into a native mobile app with Expo.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -261,21 +261,21 @@
     <div class="pick" data-i="3">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">04</span>
-        <span class="pick-main"><span class="pick-name">Agent 说「做完了」，截图一看全是错的</span></span>
+        <span class="pick-main"><span class="pick-name">手动喂数据做股票研究：只出一页摘要，不给买卖指令</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">本地Agent · HERMES MCP</span> · 错误率约高1–5个百分点</p>
-        <p class="pick-intro">一位用户在专用裸机上运行 Hermes 加 MCP 连接器处理项目工作，包括在 Blender 中为裁缝 Agent 做贴合与权重绘制。开工前先写 SOUL.md 并让 Agent 盘点工具与连接器；验收时分享模型截图，发现了 MCP 输出未报告的贴合与权重问题——Agent 报告成功而结果肉眼可见是错的。作者估计产出在多数项目上接近 Opus 5.5，错误率约高 1–5 个百分点。</p>
+        <p class="pick-bmeta"><span class="pick-cat">投资纪律 · CLAUDE</span> · 一页摘要 / 不给买卖指令</p>
+        <p class="pick-intro">一位投资者手动将券商数据粘贴给 Claude，用于阅读财报、比较同行估值和评估宏观因素影响，并希望找到能连接实时市场数据的 Agent 来做筛选、财报后监控与集中度检查。帖子未报告任何收益或结果；评论区有人建议自建券商连接或使用券商 API 产品，也有人警告不要给 Agent 直接的券商账户权限。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">用我在这台机器上设好的 MCP 连接器，帮我做[项目任务，如在 Blender 里给角色骨骼做贴合与权重绘制]。每个主要步骤后，给结果截一张图，对照[正确的样子，如抬臂时网格不拉伸]检查。一直做到检查通过，然后给我一份你改了什么、文件存在哪的简短摘要。删除或覆盖任何原始文件之前先给我看。</pre>
+        <pre class="pick-prompt">我粘贴进来的是[财报文本或持仓与券商数据]。总结关键结果，与[同行公司]比较估值，并简要说明[宏观因素，如利率]如何影响这些仓位。列出主要风险和你接下来想核查的事项。不要告诉我买或卖；给我一页我能用于自己决策的摘要。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/run-project-work-through-hermes-agent-with-mcp-connectors" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/research-stocks-with-claude-copying-broker-data-by-hand" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Using the MCP connectors I&#x27;ve set up on this machine, help me with [project task, e.g. fitting and weight painting a character rig in Blender]. After each major step, take a screenshot of the result and check it against [what correct looks like, e.g. no mesh stretching when the arm is raised]. Keep going until the check passes, then give me a short summary of what you changed and where the files are saved. Don&#x27;t delete or overwrite any original files without showing me first.</pre>
+          <pre class="pick-prompt pick-prompt-en">I&#x27;m pasting in [earnings report text or holdings and broker data]. Summarize the key results, compare valuations against [peer companies], and give me a short view on how [macro factor, e.g. interest rates] affects these positions. List the main risks and what you&#x27;d want to check next. Don&#x27;t tell me to buy or sell; give me a one-page summary I can use for my own decision.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -283,21 +283,21 @@
     <div class="pick" data-i="4">
       <button class="pick-head" type="button" aria-expanded="false">
         <span class="pick-no">05</span>
-        <span class="pick-main"><span class="pick-name">先拿模拟盘验信号：涨到1.35万又跌回1.08万</span></span>
+        <span class="pick-main"><span class="pick-name">清理电脑、做预算、排客户日程：删和发之前先批准</span></span>
         <span class="pick-arrow" aria-hidden="true">⌄</span>
       </button>
       <div class="pick-body" hidden>
-        <p class="pick-bmeta"><span class="pick-cat">交易纪律 · GEMINI 模拟盘</span> · £10k → £13.5k → £10.8k → £12k</p>
-        <p class="pick-intro">一位作者在 n8n 中自建选股流程，调用 GPT 与 Gemini API 及 Financial Modeling Prep 数据，按设定参数筛选股票并附新闻与财报上下文，信号记录在 Trading 212 模拟账户中跟踪、不使用真钱。模拟盘从 £10k 起步，2025 年 11 月峰值约 £13.5k，次年 3 月跌至约 £10.8k，发帖时约 £12.0k；作者称已暂停数月进行托管迁移与回测调整，运行时约每周一次。</p>
+        <p class="pick-bmeta"><span class="pick-cat">生活效率 · CLAUDE</span> · 删/发先批准 / 预算+排期</p>
+        <p class="pick-intro">一位评论者在使用 Cowork 与 Claude Code 完成论文等重度编辑工作后，开始让 Claude 处理更广的电脑任务，包括清理电脑、制作预算、安排客户会议与拍摄，以及在 DaVinci Resolve 中剪辑社交媒体短视频，由真人决定何时介入。作者称其对数字工作流帮助很大，但未提供具体数字，并坦承学习初期工作流曾出现跑偏。</p>
         <div class="pick-plabel">抄作业提示词 · 中文版</div>
-        <pre class="pick-prompt">给我做一个选股器，从[数据提供商，如 Financial Modeling Prep]拉基本面，用 LLM API 解释每只股票为什么通过筛选，并附近期新闻上下文。按[标准，如市值、增长、估值]筛选，把每个信号连同日期和价格记进 CSV，让我在模拟账户里跟踪、不用真钱。先跑一次，把前[数量]个结果连同理由给我看。</pre>
+        <pre class="pick-prompt">帮我整理[文件夹名，如 Documents 或 Downloads]里的工作：把文件分进清晰的文件夹，并列出你认为我可以删除的重复或旧文件。然后用[银行导出或表格文件]做一个简单的月度预算，按类别分组支出，并根据这些可用时间[我可用的日期和时段]起草一份[客户会议或拍摄]排期。在你向我展示确切计划并经我批准之前，不要删除任何文件，也不要给客户发送任何消息。</pre>
         <div class="pick-actions">
           <button class="pick-copy" type="button">复制提示词</button>
-          <a class="pick-src" href="https://agentusecases.ai/use-case/screen-stocks-with-an-ai-agent-in-a-paper-trading-account" target="_blank" rel="noopener">原文案例 →</a>
+          <a class="pick-src" href="https://agentusecases.ai/use-case/use-claude-for-computer-cleanup-budgeting-and-scheduling-cli" target="_blank" rel="noopener">原文案例 →</a>
         </div>
         <button class="pick-entoggle" type="button" aria-expanded="false">英文原版 ▾</button>
         <div class="pick-en" hidden>
-          <pre class="pick-prompt pick-prompt-en">Build me a stock screener that pulls fundamentals from [data provider, e.g. Financial Modeling Prep] and uses an LLM API to explain why each stock passed, with context from recent news. Screen for [criteria, e.g. market cap, growth, valuation] and log each signal with date and price to a CSV so I can track it in a paper-trading account, not real money. Run it once and show me the top [number] results with the reasoning.</pre>
+          <pre class="pick-prompt pick-prompt-en">Help me tidy up my work in [folder name, e.g. Documents or Downloads] by sorting files into clear folders and listing duplicates or old files you think I can delete. Then build a simple monthly budget from [bank export or spreadsheet file] with spending grouped by category, and draft a schedule of [client meetings or shoots] using these availability windows: [my available days and times]. Do not delete any files or send any messages to clients until you show me exactly what you plan to do and I approve it.</pre>
           <button class="pick-copyen" type="button">复制英文版</button>
         </div>
       </div>
@@ -628,7 +628,7 @@
 </script>
 <script>
 (function(){
-  var PICKS = [{"name": "一条线索从近10小时压到5分钟，每周攒250+合格名单", "intro": "一位外联销售从业者搭建了 Agent 链：按目标条件寻找公司、研究公司与联系人、为线索打分并个性化外联，浏览器自动化处理 LinkedIn 重复动作，邮件流程查找并验证企业邮箱，回复、约会与 CRM 更新自动处理。据其报告，单条线索耗时从近 10 小时降到约 5 分钟，每周交付 250+ 合格线索，回复率 20–40%，成交量持平或更好；首聊仍由真人完成。", "prompt": "给我搭一个 n8n 工作流，每周为[我的业务和理想客户描述]生成并筛选线索。它应从[来源，如 LinkedIn 搜索导出、Apollo 或公司数据库]拉取公司和联系人，按这些标准过滤：[行业、规模、地点、职位]，为每条补全[邮箱、公司详情]，并把结果写入[Google 表格或 CRM]。当每周运行能产出一份干净的合格线索清单时完成；向这些联系人发送任何东西之前先问我。", "promptEn": "Build me an n8n workflow that generates and qualifies leads weekly for [my business and ideal customer description]. It should pull companies and contacts from [sources such as LinkedIn search export, Apollo, or a company database], filter them against these criteria: [industry, size, location, role], enrich each with [email, company details], and write the results to [Google Sheet or CRM]. Finish when a weekly run produces a clean list of qualified leads, and ask me before anything is sent to those contacts.", "url": "https://agentusecases.ai/use-case/automate-lead-generation-and-qualification"}, {"name": "别再翻一堆 Markdown：让 Agent 给项目做一页讲解站", "intro": "开发者 Hendrik Mans 建议让编程 Agent 为复杂项目生成一个面向人的讲解网站，替代代码库中成堆的 Markdown 笔记：架构、主要模块及其连接、数据流、如何运行与修改项目都放在一页里，配简单图示。原帖未提供提示词、工具、成本或实测结果，属于经验分享；作者称其为自己 Agentic 工程的头号技巧。", "prompt": "通读[项目路径]的代码库，为新来的人做一个单页讲解网站。它应涵盖架构、主要模块及它们如何连接、数据如何流动、以及如何运行和修改这个项目，有帮助的地方配简单图示。保存为名为[文件夹名]的文件夹里的静态 HTML 文件，并告诉我如何打开它。", "promptEn": "Read through the codebase in [path to project] and build a single-page explainer website for a human newcomer. It should cover the architecture, the main modules and how they connect, how data flows, and how to run and change the project, with simple diagrams where they help. Save it as static HTML files in a folder called [folder name] and tell me how to open it.", "url": "https://agentusecases.ai/use-case/generate-a-project-explainer-website-with-an-agent"}, {"name": "对话里订酒店：选房、看取消政策、再付款", "intro": "Google AI Mode 让美国用户对话式预订酒店：描述行程与偏好后获得带评价的选项，选定酒店后通过集成伙伴继续选房型、查看取消政策并用 Google Pay 付款。该功能正在美国以英文逐步上线，伙伴包括 Booking.com、Expedia、Hilton、Marriott、IHG 等；来源未报告用户实测结果，预订与客服由酒店或平台伙伴负责。", "prompt": "帮我在[城市]找一家酒店，[入住日期]到[退房日期]，[人数]位客人，预算约每晚[价格]，必须满足：[如免费取消、靠近市中心]。比较 3 个选项，然后带我看我选的那家的房型和取消政策。付款前停下，把完整预订详情和总价给我确认。", "promptEn": "Help me find a hotel in [city] for [check-in date] to [check-out date], for [number] guests, with a budget of about [price] per night and these must-haves: [e.g. free cancellation, near downtown]. Compare 3 options, then walk me through room types and the cancellation policy for the one I choose. Stop before payment and show me the full booking details and total price so I can confirm.", "url": "https://agentusecases.ai/use-case/book-hotels-through-conversation-in-google-ai-mode"}, {"name": "Agent 说「做完了」，截图一看全是错的", "intro": "一位用户在专用裸机上运行 Hermes 加 MCP 连接器处理项目工作，包括在 Blender 中为裁缝 Agent 做贴合与权重绘制。开工前先写 SOUL.md 并让 Agent 盘点工具与连接器；验收时分享模型截图，发现了 MCP 输出未报告的贴合与权重问题——Agent 报告成功而结果肉眼可见是错的。作者估计产出在多数项目上接近 Opus 5.5，错误率约高 1–5 个百分点。", "prompt": "用我在这台机器上设好的 MCP 连接器，帮我做[项目任务，如在 Blender 里给角色骨骼做贴合与权重绘制]。每个主要步骤后，给结果截一张图，对照[正确的样子，如抬臂时网格不拉伸]检查。一直做到检查通过，然后给我一份你改了什么、文件存在哪的简短摘要。删除或覆盖任何原始文件之前先给我看。", "promptEn": "Using the MCP connectors I've set up on this machine, help me with [project task, e.g. fitting and weight painting a character rig in Blender]. After each major step, take a screenshot of the result and check it against [what correct looks like, e.g. no mesh stretching when the arm is raised]. Keep going until the check passes, then give me a short summary of what you changed and where the files are saved. Don't delete or overwrite any original files without showing me first.", "url": "https://agentusecases.ai/use-case/run-project-work-through-hermes-agent-with-mcp-connectors"}, {"name": "先拿模拟盘验信号：涨到1.35万又跌回1.08万", "intro": "一位作者在 n8n 中自建选股流程，调用 GPT 与 Gemini API 及 Financial Modeling Prep 数据，按设定参数筛选股票并附新闻与财报上下文，信号记录在 Trading 212 模拟账户中跟踪、不使用真钱。模拟盘从 £10k 起步，2025 年 11 月峰值约 £13.5k，次年 3 月跌至约 £10.8k，发帖时约 £12.0k；作者称已暂停数月进行托管迁移与回测调整，运行时约每周一次。", "prompt": "给我做一个选股器，从[数据提供商，如 Financial Modeling Prep]拉基本面，用 LLM API 解释每只股票为什么通过筛选，并附近期新闻上下文。按[标准，如市值、增长、估值]筛选，把每个信号连同日期和价格记进 CSV，让我在模拟账户里跟踪、不用真钱。先跑一次，把前[数量]个结果连同理由给我看。", "promptEn": "Build me a stock screener that pulls fundamentals from [data provider, e.g. Financial Modeling Prep] and uses an LLM API to explain why each stock passed, with context from recent news. Screen for [criteria, e.g. market cap, growth, valuation] and log each signal with date and price to a CSV so I can track it in a paper-trading account, not real money. Run it once and show me the top [number] results with the reasoning.", "url": "https://agentusecases.ai/use-case/screen-stocks-with-an-ai-agent-in-a-paper-trading-account"}];
+  var PICKS = [{"name": "本地跑 Qwen 写代码：约 100 tok/s，自称接近 Sonnet 4.5", "intro": "一位用户在一台几千美元的电脑上本地运行 Qwen 4 作为编程 Agent，使用 8-bit 量化构建有一定复杂度的真实项目，报告生成速度约 100 tokens/秒，并称质量感觉大致接近 Sonnet 4.5。该说法为主观印象，帖子未提供基准测试、具体硬件、Agent 框架或项目细节，实际速度因机器而异。", "prompt": "在我的电脑上用[本地模型，如 Qwen]通过[Ollama 或 LM Studio]搭一套本地编程 Agent 工作流。然后在我的项目[项目路径]里，用它[描述一个真实任务，如加一个功能或修一个 bug]，并跑测试验证。当改动能工作、且你告诉我改了什么、本地模型表现与预期相比如何时，完成。删除文件或在系统级安装任何东西之前先问我。", "promptEn": "Set up a local coding agent workflow on my computer using [local model, e.g. Qwen] served through [Ollama or LM Studio]. Then, in my project at [path to project], use it to [describe a real task, like add a feature or fix a bug] and run the tests to verify. You are done when the change works and you have told me what you changed and how the local model performed compared to expectations. Ask before deleting files or installing anything system-wide.", "url": "https://agentusecases.ai/use-case/run-a-local-coding-agent-on-qwen-4-for-real-projects"}, {"name": "一小时出 5 个 Blender 动作：待机、走、跑、挥手、跳", "intro": "一位评论者让 Codex 配合 Blender 制作动画：Codex 先检查 Blender 与所需 Python 是否安装，随后基于一个已绑骨的角色模型，生成待机、走、跑、挥手、跳五种循环动作，耗时约一小时并渲染了视频。过程中真人只出手纠正了一次扭曲的挥手手掌；该方法的前提是已有绑骨模型。", "prompt": "帮我做一个 Blender 动画：[描述场景和动作]，时长约[数字]秒。写好 Blender Python 脚本，能跑就跑，把项目存为[文件名]并附渲染预览。告诉我哪些部分需要我手动调整，覆盖任何现有文件之前先问我。", "promptEn": "Help me create a Blender animation of [describe the scene and motion], about [number] seconds long. Write the Blender Python script, run it if you can, and save the project as [file name] along with a rendered preview. Tell me which parts need my manual adjustments, and ask before overwriting any existing files.", "url": "https://agentusecases.ai/use-case/create-blender-animations"}, {"name": "先做 Web 版再谈原生：Replit 把后端和数据库一起搭好", "intro": "一位开发者用 Replit Agent 为其社交平台构建了 Web 版，Agent 同时搭建了后端与数据库，效果足以让他考虑继续扩展。对于原生 App，他计划采用双项目方案：以现有 Replit Web 版为后端，用 Replit 配合 Expo 做前端、界面与 API 调用，后端改动由真人在两个项目间手动协调；他认为该同步环节和 Expo 助手的能力是主要弱点，原生方案尚属计划而非成品。", "prompt": "给我做一个我项目的 Web 版：[描述它做什么、谁用]。包含[3 到 5 个核心功能]、干净的响应式布局和示例数据，让我能立刻试用。当它能在预览里跑起来、核心功能都工作时停下，然后告诉我把它变成 Expo 原生移动 App 还需要什么。", "promptEn": "Build a web app version of my project: [describe what it does and who uses it]. Include [3 to 5 core features], a clean responsive layout, and sample data so I can try it right away. Stop when it runs in the preview and the core features work, then tell me what would be needed to turn it into a native mobile app with Expo.", "url": "https://agentusecases.ai/use-case/build-a-web-app-version-of-a-project-with-replit-agent"}, {"name": "手动喂数据做股票研究：只出一页摘要，不给买卖指令", "intro": "一位投资者手动将券商数据粘贴给 Claude，用于阅读财报、比较同行估值和评估宏观因素影响，并希望找到能连接实时市场数据的 Agent 来做筛选、财报后监控与集中度检查。帖子未报告任何收益或结果；评论区有人建议自建券商连接或使用券商 API 产品，也有人警告不要给 Agent 直接的券商账户权限。", "prompt": "我粘贴进来的是[财报文本或持仓与券商数据]。总结关键结果，与[同行公司]比较估值，并简要说明[宏观因素，如利率]如何影响这些仓位。列出主要风险和你接下来想核查的事项。不要告诉我买或卖；给我一页我能用于自己决策的摘要。", "promptEn": "I'm pasting in [earnings report text or holdings and broker data]. Summarize the key results, compare valuations against [peer companies], and give me a short view on how [macro factor, e.g. interest rates] affects these positions. List the main risks and what you'd want to check next. Don't tell me to buy or sell; give me a one-page summary I can use for my own decision.", "url": "https://agentusecases.ai/use-case/research-stocks-with-claude-copying-broker-data-by-hand"}, {"name": "清理电脑、做预算、排客户日程：删和发之前先批准", "intro": "一位评论者在使用 Cowork 与 Claude Code 完成论文等重度编辑工作后，开始让 Claude 处理更广的电脑任务，包括清理电脑、制作预算、安排客户会议与拍摄，以及在 DaVinci Resolve 中剪辑社交媒体短视频，由真人决定何时介入。作者称其对数字工作流帮助很大，但未提供具体数字，并坦承学习初期工作流曾出现跑偏。", "prompt": "帮我整理[文件夹名，如 Documents 或 Downloads]里的工作：把文件分进清晰的文件夹，并列出你认为我可以删除的重复或旧文件。然后用[银行导出或表格文件]做一个简单的月度预算，按类别分组支出，并根据这些可用时间[我可用的日期和时段]起草一份[客户会议或拍摄]排期。在你向我展示确切计划并经我批准之前，不要删除任何文件，也不要给客户发送任何消息。", "promptEn": "Help me tidy up my work in [folder name, e.g. Documents or Downloads] by sorting files into clear folders and listing duplicates or old files you think I can delete. Then build a simple monthly budget from [bank export or spreadsheet file] with spending grouped by category, and draft a schedule of [client meetings or shoots] using these availability windows: [my available days and times]. Do not delete any files or send any messages to clients until you show me exactly what you plan to do and I approve it.", "url": "https://agentusecases.ai/use-case/use-claude-for-computer-cleanup-budgeting-and-scheduling-cli"}];
   (function(){
     var secEl = document.querySelector('.picks[data-src]');
     if (!secEl || !secEl.getAttribute('data-src') || !window.fetch) return;
