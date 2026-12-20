@@ -305,11 +305,24 @@
     <p class="picks-foot">来源 agentusecases.ai 每日收录 · 按「能省时间、能赚钱、今天就能抄作业」筛过，纯炫技的不要。</p>
   </section>
   <div class="feed">
-    <!-- 橘子电台 EP017 杨波讲座（最新） -->
+    <!-- 橘子电台 EP018 数字人（最新） -->
+    <article class="card">
+      <img class="cover" src="assets/cover-digital-human.webp" loading="eager" fetchpriority="high" decoding="async" alt="橘子电台封面：橘子哥对着麦克风念稿，声波传进屏幕里的数字人分身，Muse 吉祥物抱着橘子在旁">
+      <div class="cbody">
+        <div class="meta"><span class="badge">最新</span>橘子电台 · 2026 年 12 月 20 日</div>
+        <h2>数字人不像真人，问题多半不在脸</h2>
+        <p class="sum">脸已经很真了，可它一开口，你立刻知道这是 AI。oil-oil 把数字人整条链路实测了一遍：顺序不能乱，先文字、再语音、最后才是视频；用两百多期逐字稿训出自己的说话风格，六家声音复刻横评，再去掉那股「干声感」。拼的不是模型，是整条链路的耐心。</p>
+        <button class="playbtn" id="ep18-play" type="button">▶ 播放本集 · 3:54</button>
+        <audio id="ep18-audio" controls preload="none" style="display:none"></audio>
+        <div class="cfoot"><span class="who">看橘子哥 · 3 分 54 秒</span><a class="go" data-umami-event="article-click" data-umami-event-card="radio-ep18" href="radio/digital-human-voice.html">打开全文 →</a></div>
+      </div>
+    </article>
+
+    <!-- 橘子电台 EP017 杨波讲座 -->
     <article class="card">
       <img class="cover" src="assets/cover-yangbo.webp" loading="eager" fetchpriority="high" decoding="async" alt="橘子电台封面：橘子哥与少女、Muse 吉祥物一起看能力地图">
       <div class="cbody">
-        <div class="meta"><span class="badge">最新</span>橘子电台 · 2026 年 12 月 18 日</div>
+        <div class="meta">橘子电台 · 2026 年 12 月 18 日</div>
         <h2>一个14岁的孩子，2034年靠什么吃饭？</h2>
         <p class="sum">人大杨波教授在人大附中的家长讲座：孩子别跟 AI 竞争，要学会指挥 AI。知识贬值、判断升值，答案贬值、问题升值；三层能力框架之外，家长先管理好自己的焦虑。家里正好有个十四岁孩子的橘子哥，听得格外认真。</p>
         <div class="cfoot"><span class="who">看橘子哥 · 3 分 15 秒</span><a class="go" data-umami-event="article-click" data-umami-event-card="radio-ep17" href="radio/yangbo-ai-kids-2034.html">打开全文 →</a></div>
@@ -368,7 +381,7 @@
         <h2>他花几十万，给幼儿园装了个本地AI</h2>
         <p class="sum">幼儿园每天往家长群里发十几个视频，全班混在一起没法看。黄小木花几十万、一个多月，给园里装了套本地 AI：Mac mini 采集、群晖存储、本地模型按孩子人脸分诊，每周给每个娃剪一支专属集锦，数据不出园。最值得带走的，是他拆痛点、定合规、选工具的顺序。</p>
         <button class="playbtn" id="ep-play" type="button">▶ 播放本集 · 3:30</button>
-        <audio id="ep-latest" controls preload="none" style="display:none"></audio>
+        <audio id="ep13-audio" controls preload="none" style="display:none"></audio>
         <div class="cfoot"><span class="who">看橘子哥 · 3 分 30 秒</span><a class="go" data-umami-event="article-click" data-umami-event-card="radio-ep13" href="radio/kindergarten-local-ai.html">打开全文 →</a></div>
       </div>
     </article>
@@ -578,7 +591,8 @@
       document.body.appendChild(sc);
     });
   }
-  wirePlayer('ep-play', 'ep-latest', 'assets/ep-latest.js', 'EP_LATEST_B64', 'home-ep13');
+  wirePlayer('ep18-play', 'ep18-audio', 'assets/ep-latest.js', 'EP_LATEST_B64', 'home-ep18');
+  wirePlayer('ep-play', 'ep13-audio', 'assets/ep13-audio.js', 'EP13_B64', 'home-ep13');
   wirePlayer('ep7-play', 'ep7-audio', 'assets/ep7-audio.js', 'EP7_B64', 'home-ep7');
   wirePlayer('ep6-play', 'ep6-audio', 'assets/ep6-audio.js', 'EP6_B64', 'home-ep6');
   wirePlayer('ep4-play', 'ep4-audio', 'assets/ep4-audio.js', 'EP4_B64', 'home-ep4');

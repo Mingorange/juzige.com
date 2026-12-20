@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>橘子电台 · 数字人不像真人，问题多半不在脸｜看橘子哥</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<style>
+  :root{
+    --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7;
+    --orange:#F79343; --sage:#7A8B6F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  .site-nav{
+    position:fixed;top:22px;left:26px;z-index:10;
+    display:flex;align-items:center;gap:9px;
+    font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;
+    transition:opacity .25s ease;
+  }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--grey);font-weight:600;}
+  h1{font-size:clamp(28px,5.4vw,44px);font-weight:700;line-height:1.3;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:20px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .meta a{color:var(--grey);}
+  .cover{margin-top:34px;width:100%;height:auto;display:block;border-radius:14px;}
+  .player{
+    margin-top:30px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  }
+  .player .plabel{font-size:12px;letter-spacing:.22em;color:var(--grey);font-weight:600;margin-bottom:12px;}
+  .player audio{width:100%;display:block;}
+  .script{margin-top:44px;}
+  .script p{font-size:17px;line-height:1.95;margin-bottom:1.4em;color:var(--ink);}
+  .signoff{
+    margin-top:64px;padding-top:40px;border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .signoff svg{width:44px;height:44px;}
+  .signoff .colname{margin-top:14px;font-size:26px;font-weight:700;letter-spacing:.12em;}
+  .signoff .fm{margin-top:6px;font-size:12px;letter-spacing:.34em;color:var(--grey);font-weight:600;}
+  .signoff .tagline{margin-top:18px;font-size:15px;color:var(--grey);line-height:1.8;}
+  .signoff .src{margin-top:14px;font-size:13px;color:var(--grey);}
+  .signoff .src a{color:var(--grey);}
+  .backhome{margin-top:26px;display:inline-block;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .foot{
+    margin-top:70px;padding:26px 0 34px;border-top:1px solid var(--line);
+    text-align:center;font-size:11px;letter-spacing:.22em;color:#aeaeb2;
+  }
+
+  /* ---------- 文末分享 ---------- */
+  .share{margin:34px auto 0;max-width:560px;text-align:center;padding:26px 20px 4px;border-top:1px solid var(--line);}
+  .share .st{font-size:15px;font-weight:700;letter-spacing:.02em;}
+  .share .btns{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .share button{font:inherit;cursor:pointer;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:600;}
+  .share .primary{background:var(--orange);color:#fff;border:1px solid var(--orange);}
+  .share .ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .share .hint{margin-top:12px;font-size:13px;color:var(--grey);line-height:1.6;}
+  .share .qr{margin-top:16px;width:132px;height:132px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;}
+  .share .qrcap{font-size:12.5px;color:var(--grey);margin-top:7px;letter-spacing:.05em;}
+  #share-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);background:#1d1d1f;color:#fff;font-size:14px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;white-space:nowrap;}
+  #share-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+  .playbtn{margin-top:10px;display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:none;border-radius:999px;padding:12px 22px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .playbtn[disabled]{opacity:.6;cursor:wait;}
+</style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+</head>
+<body>
+  <a class="site-nav" href="../index.html"><span class="name">看橘子哥</span></a>
+  <main class="article">
+    <p class="kicker">橘子电台 · EP018</p>
+    <h1>数字人不像真人，问题多半不在脸</h1>
+    <p class="meta">2026 年 12 月 20 日 · 3 分 54 秒<br>本期来自 oil-oil 的<a href="https://www.youtube.com/watch?v=TSM8jZlrDWM" target="_blank" rel="noopener">《怎么做出逼真的AI数字人？全流程实战》</a>及配套长文<a href="https://book.oiloil.org/articles/ai-digital-human-guide" target="_blank" rel="noopener">《AI 数字人实战技巧》</a></p>
+    <img class="cover" src="../assets/cover-digital-human.webp" alt="橘子电台封面：橘子哥对着麦克风念稿，声波传进屏幕里的数字人分身，Muse 吉祥物抱着橘子在旁">
+    <div class="player"><div class="plabel">点击播放 · 橘子电台</div><audio controls preload="metadata" src="../assets/ep018-digital-human.mp3"></audio></div>
+    <div class="script">
+      <p>你有没有发现，数字人最假的地方，往往不是脸。</p>
+      <p>脸已经很真了，可它一开口，你立刻知道，这是 AI。为什么？</p>
+      <p>今天这期，来自 oil-oil 的实战分享。他在开发自己的产品时，把数字人整条链路系统测了一遍，得出一个结论：想让数字人像真人，换一个更贵的视频模型，远远不够。真正决定成败的，是三件事，文案、声音、画面，缺一不可。而且顺序不能乱，先文字，再语音，最后才是视频。前面一环没做好，后面换什么模型都补不回来。</p>
+      <p>先说文案。观众最先察觉不对劲的，其实是说话方式，不是嘴型。稿子满篇都是提纲腔，真人脸念出来，也像在背 AI 写的讲稿。他试过直接告诉模型「口语化一点」，没用。后来他换了个打法：把自己两百多期视频的逐字稿交给 AI，先统计他真实的说话习惯，常用什么开场、句子多长、哪些套话他从来不用；再留出一批真稿当考卷，不让 AI 偷看；然后让 AI 一轮一轮写稿、盲评、改稿，整整迭代了一夜。结果发现很多「以为自己常说的话」，一查数据根本不是那么回事。</p>
+      <p>这套方法普通人也能用：把你攒过的文章、口播稿、字幕放进一个文件夹，让 AI 先学你的真实表达，再留几篇当验收考卷，循环打分迭代。记住两个细节：初稿不要列提纲，就按语音输入那样一口气写；评分不能让写稿的同一个模型自评，要新开一个没看过上下文的来盲审，自评通常会虚高。</p>
+      <p>再说声音。他把六家主流的人声复刻方案，用同一段台词横评了一遍。结论很明确：中文口播，目前豆包语音复刻二点零最像真人，松弛感和停顿节奏最好，记得输出切到四十八千赫兹的无损格式。排第二的是 MiniMax 的高清版，可控参数最多。还有一个关键决定：配音和画面要拆开做。不要用数字人平台自带的克隆声凑合，先把人声合成到满意，再把成品音频交给画面工具去驱动口型。</p>
+      <p>最后是去掉「干声感」的三个处理，这也是最见功力、普通人最容易忽略的地方。第一，复刻声音时，用处理过的成片人声，不要用原始麦克风录音，底噪更干净，音调也更贴近本人。第二，句与句之间的停顿，压在零点二五到零点三六秒最像日常说话，超过零点六秒就有播报感。第三，补上真实的房间声场和环境底噪。合成声音一停顿就是死寂的真空，这正是它听起来假的原因；把房间的轻微回声和底噪补回去，立刻就像在同一个房间里录的。</p>
+      <p>所以你看，数字人像不像真人，拼的不是某一款模型，而是整条链路的耐心：先让它说人话，再让它有真人的声音，最后才轮到那张脸。</p>
+      <p>原视频<a href="https://www.youtube.com/watch?v=TSM8jZlrDWM" target="_blank" rel="noopener">《怎么做出逼真的AI数字人？全流程实战》</a>和作者的配套长文<a href="https://book.oiloil.org/articles/ai-digital-human-guide" target="_blank" rel="noopener">《AI 数字人实战技巧》</a>链接，都放在节目页里。这里是橘子电台，感谢你的收听，我们下期继续。</p>
+    </div>
+    <div class="signoff">
+      <div class="colname">橘子电台</div>
+      <div class="fm">JUZI FM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <p class="src">原文：<a href="https://www.youtube.com/watch?v=TSM8jZlrDWM" target="_blank" rel="noopener">oil-oil《怎么做出逼真的AI数字人？全流程实战》</a> · <a href="https://book.oiloil.org/articles/ai-digital-human-guide" target="_blank" rel="noopener">配套长文《AI 数字人实战技巧》</a></p>
+      <a class="backhome" href="../index.html">← 回橘子哥首页</a>
+    </div>
+    <p class="foot">看橘子哥 · JUZI FM</p>
+  </main>
+</body>
+</html>
