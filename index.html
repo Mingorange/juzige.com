@@ -305,11 +305,24 @@
     <p class="picks-foot">来源 agentusecases.ai 每日收录 · 按「能省时间、能赚钱、今天就能抄作业」筛过，纯炫技的不要。</p>
   </section>
   <div class="feed">
-    <!-- 橘子电台 EP019 孙宇晨访谈（最新） -->
+    <!-- 橘子电台 EP020 AI赚钱2027（最新） -->
+    <article class="card">
+      <img class="cover" src="assets/cover-ai-money-2027.webp" loading="eager" fetchpriority="high" decoding="async" alt="橘子电台封面：橘子哥在街边小店柜台把做好的报价单递给店主，笔记本旁有一盆结着金币果的小橘子树">
+      <div class="cbody">
+        <div class="meta"><span class="badge">最新</span>橘子电台 · 2026 年 12 月 20 日</div>
+        <h2>2027，普通人靠 AI 赚第一个一万美金</h2>
+        <p class="sum">没人想买 AI，人们只想把活儿干完。draven 的判断：差距本身就是生意，钱在无聊的活儿里——没人回的评价、深夜的报价单。第一个一万美金不用几千粉丝，八个客户就够。本地化、检查成品、放弃得快一点。</p>
+        <button class="playbtn" id="ep20-play" type="button">▶ 播放本集 · 7:14</button>
+        <audio id="ep20-audio" controls preload="none" style="display:none"></audio>
+        <div class="cfoot"><span class="who">看橘子哥 · 7 分 14 秒</span><a class="go" data-umami-event="article-click" data-umami-event-card="radio-ep20" href="radio/ai-money-2027.html">打开全文 →</a></div>
+      </div>
+    </article>
+
+    <!-- 橘子电台 EP019 孙宇晨访谈 -->
     <article class="card">
       <img class="cover" src="assets/cover-sun-ai-plateau.webp" loading="eager" fetchpriority="high" decoding="async" alt="橘子电台封面：橘子哥站在平台上望着低枝已被摘空的橘子树，身旁天平一端是发光的心、一端是齿轮">
       <div class="cbody">
-        <div class="meta"><span class="badge">最新</span>橘子电台 · 2026 年 12 月 20 日</div>
+        <div class="meta">橘子电台 · 2026 年 12 月 20 日</div>
         <h2>孙宇晨：AI 的低垂果实，已经摘完了</h2>
         <p class="sum">孙宇晨最新采访摘录：AI 吹的顶峰已经过了，进入平台期——低垂的果实摘完了，世界模型没数据矿可采，Agent 打电话订位比证明黎曼猜想还难。接下来拼的不是算力，是品味和判断力，谁买单也成了大考。</p>
         <button class="playbtn" id="ep19-play" type="button">▶ 播放本集 · 6:49</button>
@@ -604,7 +617,8 @@
       document.body.appendChild(sc);
     });
   }
-  wirePlayer('ep19-play', 'ep19-audio', 'assets/ep-latest.js', 'EP_LATEST_B64', 'home-ep19');
+  wirePlayer('ep20-play', 'ep20-audio', 'assets/ep-latest.js', 'EP_LATEST_B64', 'home-ep20');
+  wirePlayer('ep19-play', 'ep19-audio', 'assets/ep19-audio.js', 'EP19_B64', 'home-ep19');
   wirePlayer('ep18-play', 'ep18-audio', 'assets/ep18-audio.js', 'EP18_B64', 'home-ep18');
   wirePlayer('ep-play', 'ep13-audio', 'assets/ep13-audio.js', 'EP13_B64', 'home-ep13');
   wirePlayer('ep7-play', 'ep7-audio', 'assets/ep7-audio.js', 'EP7_B64', 'home-ep7');

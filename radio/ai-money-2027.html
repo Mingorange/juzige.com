@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>橘子电台 · 2027，普通人靠 AI 赚第一个一万美金｜看橘子哥</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<style>
+  :root{
+    --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7;
+    --orange:#F79343; --sage:#7A8B6F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  .site-nav{
+    position:fixed;top:22px;left:26px;z-index:10;
+    display:flex;align-items:center;gap:9px;
+    font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;
+    transition:opacity .25s ease;
+  }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--grey);font-weight:600;}
+  h1{font-size:clamp(28px,5.4vw,44px);font-weight:700;line-height:1.3;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:20px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .meta a{color:var(--grey);}
+  .cover{margin-top:34px;width:100%;height:auto;display:block;border-radius:14px;}
+  .player{
+    margin-top:30px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  }
+  .player .plabel{font-size:12px;letter-spacing:.22em;color:var(--grey);font-weight:600;margin-bottom:12px;}
+  .player audio{width:100%;display:block;}
+  .script{margin-top:44px;}
+  .script p{font-size:17px;line-height:1.95;margin-bottom:1.4em;color:var(--ink);}
+  .signoff{
+    margin-top:64px;padding-top:40px;border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .signoff svg{width:44px;height:44px;}
+  .signoff .colname{margin-top:14px;font-size:26px;font-weight:700;letter-spacing:.12em;}
+  .signoff .fm{margin-top:6px;font-size:12px;letter-spacing:.34em;color:var(--grey);font-weight:600;}
+  .signoff .tagline{margin-top:18px;font-size:15px;color:var(--grey);line-height:1.8;}
+  .signoff .src{margin-top:14px;font-size:13px;color:var(--grey);}
+  .signoff .src a{color:var(--grey);}
+  .backhome{margin-top:26px;display:inline-block;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .foot{
+    margin-top:70px;padding:26px 0 34px;border-top:1px solid var(--line);
+    text-align:center;font-size:11px;letter-spacing:.22em;color:#aeaeb2;
+  }
+
+  /* ---------- 文末分享 ---------- */
+  .share{margin:34px auto 0;max-width:560px;text-align:center;padding:26px 20px 4px;border-top:1px solid var(--line);}
+  .share .st{font-size:15px;font-weight:700;letter-spacing:.02em;}
+  .share .btns{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .share button{font:inherit;cursor:pointer;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:600;}
+  .share .primary{background:var(--orange);color:#fff;border:1px solid var(--orange);}
+  .share .ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .share .hint{margin-top:12px;font-size:13px;color:var(--grey);line-height:1.6;}
+  .share .qr{margin-top:16px;width:132px;height:132px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;}
+  .share .qrcap{font-size:12.5px;color:var(--grey);margin-top:7px;letter-spacing:.05em;}
+  #share-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);background:#1d1d1f;color:#fff;font-size:14px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;white-space:nowrap;}
+  #share-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+  .playbtn{margin-top:10px;display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:none;border-radius:999px;padding:12px 22px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .playbtn[disabled]{opacity:.6;cursor:wait;}
+</style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+</head>
+<body>
+  <a class="site-nav" href="../index.html"><span class="name">看橘子哥</span></a>
+  <main class="article">
+    <p class="kicker">橘子电台 · EP020</p>
+    <h1>2027，普通人靠 AI 赚第一个一万美金</h1>
+    <p class="meta">2026 年 12 月 20 日 · 7 分 14 秒<br>本期来自 draven（@dravenip）的长文<a href="https://x.com/dravenip/status/2134307388383453326" target="_blank" rel="noopener">《How people will make money with AI in 2027》</a></p>
+    <img class="cover" src="../assets/cover-ai-money-2027.webp" alt="橘子电台封面：橘子哥在街边小店柜台把做好的报价单递给店主，笔记本旁有一盆结着金币果的小橘子树">
+    <div class="player"><div class="plabel">点击播放 · 橘子电台</div><audio controls preload="metadata" src="../assets/ep020-ai-money-2027.mp3"></audio></div>
+    <div class="script">
+      <p>二零二七年，普通人怎么靠 AI 赚钱？今天这期，来自作者 draven 在 X 上的一篇长文。他先把话说透：关于 AI 和钱，现在有两种聊天。一种是基金大佬争论哪家公司值一万亿；另一种是有人晒收益截图，然后卖你一门课。几乎没人聊中间那部分：一个普通人，一台笔记本，几个小时空闲，想赚到自己的第一个一万美金。这期就聊这个。</p>
+      <p>他的第一个判断是：差距本身，就是生意。投资人 Elad Gil 说，现在有两个差距：人们不知道 AI 已经能做什么，用的比知道的还少。作者换了个角度：每次技术跑得比人快，就会出现一个站在中间的职业。有人给餐馆做第一批网站，有人帮小店开社交账号。没人记得他们的名字，但他们都收到了钱。</p>
+      <p>第二个判断有点扎心：没人想买 AI。他举了个实验：有机构给 AI 一千美金，让它自己创业，试了十五次，用了三家大模型，全部亏钱。它们能建网站、写广告、回邮件，缺的是一个已经信任它的客户。做东西变便宜了，让人相信你，还是原来那个价。实验里实物产品一件没卖掉，服务和文书类反而卖得动：有个建筑商花一百二十八美金，买了一份加急报告，就为了赶房屋许可。他买的不是人工智能，他想赶紧开工盖房。所以作者说，卖「智能体自动化」，你跟几千个人竞争；卖「你的报价单明早就能发出去」，你竞争的只是客户有多累。</p>
+      <p>数据也站在中间派这边。高盛调查了一千二百五十六家美国小企业：百分之七十六已经在用 AI，但只有百分之十四真正把 AI 融进了核心业务。中间那一大片人，是打开聊天框写一封邮件就关掉。工具他们有了，缺的是一个下午，有个懂行的人帮他们把 AI 放对位置。而且百分之七十三的人说，这种帮助对他们有用。</p>
+      <p>所以他二零二七年最稳的下注是：普通人的钱，在那些发帖都不好看的活儿里。三月以来没人回复的评价，深夜写报价单，三行字加歪照片的房源，录了没人整理成笔记的课程，没人回拨的客户电话。活儿越无聊，竞争越少。没人会为帮会计整理票据写爆款帖子。</p>
+      <p>本地化反而成了优势。AI 什么都知道，但它谁都不认识。你知道街口牙医最烦填表，知道本地客户怎么说话，知道餐馆哪个月是淡季，知道家族生意里要先问谁。几年前这让你做不大；到二零二七年，这可能正是别人没有的东西。</p>
+      <p>赚钱方式也要变。以前两天的活儿现在四十分钟干完，再按小时收费，就是惩罚你自己干得好。以后收的是成品的钱：固定价、给日期、先付一半。反过来，纯粹「用 AI 写东西」会一路贬值到接近零，因为客户自己也有 AI。价格能站住的，是你来决定该做什么，并且出事你负责。</p>
+      <p>还有一个新手艺：检查。Anthropic 做过测试：一千零五十三个人参与，中间悄悄塞进一条明显危险的命令让人批准，只有大约百分之十四的人发现。以后机器干的活，会比认真看的人多。谁敢在底部签上自己的名字，说「这份没问题」，谁就能收费。这不性感，但很难被复制。</p>
+      <p>一人公司也会长得很奇怪。大家都在谈一个人做出十亿美金的公司，他盯的是另一头：二零二七年会冒出一堆不上新闻的一人小生意。有人管二十家诊所的评价，有人给十五个承包商写报价。赚得不错，没办公室，家里人也说不清他到底干什么。这些活儿以前需要一个团队，所以不值得做；现在值得了。</p>
+      <p>第一个一万美金怎么凑？他给了笔账：三个三百五十美金的小活，一千零五十；五个九百美金的完整活，四千五；其中四个客户每月付三百七十五，付三个月，又是四千五。总共一万零五十美金，八个客户。你不需要几千个粉丝，你需要八个人。顺利的话，准备半年的业余时间。第一个客户通常最慢，问题可能要换两三次。</p>
+      <p>怎么拿到第一个客户？先免费把一部分活儿干了，再联系人家。五条评价，按他的语气回好；一条房源，重写好。然后发条短消息：我看到了，顺手给你做了这个，想要剩下的，周四给你。以前做个样品要一整天，所以只给大客户做；现在半小时，连面包房都值得做。</p>
+      <p>还有一条：放弃得快一点。如果发了五十条一对一写的消息，没人回，说明这个问题不疼，这周就换问题，别去设计更好的标志。以前抱着坏想法几个月还有道理，因为试下一个也要几个月；现在不用了。</p>
+      <p>他也说了担心的事。有些今天能收费的活儿会变得一文不值；自动消息会泛滥，认真写消息的人会替所有人买单，因为大家干脆不打开了；谁不检查就把 AI 的活儿交出去，就会烧掉客户，客户以后谁都不信。所以他反复回到三件事：检查成品，一对一给人写消息，客户的数据没经允许绝不喂给 AI。</p>
+      <p>最后收个尾。Elad 把世界分成百分之九十九和百分之一：大多数人用一点 AI，极少数人真正拿它干活。在旧金山，那百分之一是实验室和创始人；在你家这条街上，百分之一就是那个连坐三个晚上、把 AI 学明白的人。你不用打败大公司，你只要比街口的牙医早一年，并且讲得不让人觉得自己笨。二零二七年，对这样的人会是个好年。</p>
+      <p>原帖<a href="https://x.com/dravenip/status/2134307388383453326" target="_blank" rel="noopener">《How people will make money with AI in 2027》</a>链接放在节目页里。这里是橘子电台，感谢你的收听，我们下期继续。</p>
+    </div>
+    <div class="signoff">
+      <div class="colname">橘子电台</div>
+      <div class="fm">JUZI FM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <p class="src">原文：<a href="https://x.com/dravenip/status/2134307388383453326" target="_blank" rel="noopener">draven《How people will make money with AI in 2027》</a></p>
+      <a class="backhome" href="../index.html">← 回橘子哥首页</a>
+    </div>
+    <p class="foot">看橘子哥 · JUZI FM</p>
+  </main>
+</body>
+</html>
