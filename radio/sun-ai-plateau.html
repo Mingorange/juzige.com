@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>橘子电台 · 孙宇晨：AI 的低垂果实，已经摘完了｜看橘子哥</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<style>
+  :root{
+    --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7;
+    --orange:#F79343; --sage:#7A8B6F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  .site-nav{
+    position:fixed;top:22px;left:26px;z-index:10;
+    display:flex;align-items:center;gap:9px;
+    font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;
+    transition:opacity .25s ease;
+  }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--grey);font-weight:600;}
+  h1{font-size:clamp(28px,5.4vw,44px);font-weight:700;line-height:1.3;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:20px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .meta a{color:var(--grey);}
+  .cover{margin-top:34px;width:100%;height:auto;display:block;border-radius:14px;}
+  .player{
+    margin-top:30px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  }
+  .player .plabel{font-size:12px;letter-spacing:.22em;color:var(--grey);font-weight:600;margin-bottom:12px;}
+  .player audio{width:100%;display:block;}
+  .script{margin-top:44px;}
+  .script p{font-size:17px;line-height:1.95;margin-bottom:1.4em;color:var(--ink);}
+  .signoff{
+    margin-top:64px;padding-top:40px;border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .signoff svg{width:44px;height:44px;}
+  .signoff .colname{margin-top:14px;font-size:26px;font-weight:700;letter-spacing:.12em;}
+  .signoff .fm{margin-top:6px;font-size:12px;letter-spacing:.34em;color:var(--grey);font-weight:600;}
+  .signoff .tagline{margin-top:18px;font-size:15px;color:var(--grey);line-height:1.8;}
+  .signoff .src{margin-top:14px;font-size:13px;color:var(--grey);}
+  .signoff .src a{color:var(--grey);}
+  .backhome{margin-top:26px;display:inline-block;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .foot{
+    margin-top:70px;padding:26px 0 34px;border-top:1px solid var(--line);
+    text-align:center;font-size:11px;letter-spacing:.22em;color:#aeaeb2;
+  }
+
+  /* ---------- 文末分享 ---------- */
+  .share{margin:34px auto 0;max-width:560px;text-align:center;padding:26px 20px 4px;border-top:1px solid var(--line);}
+  .share .st{font-size:15px;font-weight:700;letter-spacing:.02em;}
+  .share .btns{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .share button{font:inherit;cursor:pointer;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:600;}
+  .share .primary{background:var(--orange);color:#fff;border:1px solid var(--orange);}
+  .share .ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .share .hint{margin-top:12px;font-size:13px;color:var(--grey);line-height:1.6;}
+  .share .qr{margin-top:16px;width:132px;height:132px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px;}
+  .share .qrcap{font-size:12.5px;color:var(--grey);margin-top:7px;letter-spacing:.05em;}
+  #share-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);background:#1d1d1f;color:#fff;font-size:14px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;white-space:nowrap;}
+  #share-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+  .playbtn{margin-top:10px;display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:none;border-radius:999px;padding:12px 22px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .playbtn[disabled]{opacity:.6;cursor:wait;}
+</style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+</head>
+<body>
+  <a class="site-nav" href="../index.html"><span class="name">看橘子哥</span></a>
+  <main class="article">
+    <p class="kicker">橘子电台 · EP019</p>
+    <h1>孙宇晨：AI 的低垂果实，已经摘完了</h1>
+    <p class="meta">2026 年 12 月 20 日 · 6 分 49 秒<br>本期摘录自 YouTube「8min ai」频道的<a href="https://www.youtube.com/watch?v=vqOTLgrroOk" target="_blank" rel="noopener">《孙宇晨最新采访》</a>（2026 年 12 月 2 日发布）</p>
+    <img class="cover" src="../assets/cover-sun-ai-plateau.webp" alt="橘子电台封面：橘子哥站在平台上望着低枝已被摘空的橘子树，身旁天平一端是发光的心、一端是齿轮">
+    <div class="player"><div class="plabel">点击播放 · 橘子电台</div><audio controls preload="metadata" src="../assets/ep019-sun-ai-plateau.mp3"></audio></div>
+    <div class="script">
+      <p>这一期是内部摘录，听的是孙宇晨的一次最新采访。主题就一个，AI 的泡沫，是不是已经见顶了。他的判断很直接，AI 吹的顶峰时期，已经过了，现在进入一个平台期，甚至瓶颈期。</p>
+      <p>为什么这么说。他有个很形象的比喻，低垂的果实，已经摘完了。甚至他说，如果黎曼猜想都被 AI 解决了，那就是一个高点。因为黎曼猜想都能攻破，说明在不涉及物理世界的事情上，AI 已经没有什么不能解决的了。写代码、搞数学、处理数据，这些能力，已经是终极兑现。你还能做出比证明黎曼猜想更惊艳的事吗？很难了。</p>
+      <p>那剩下的硬骨头在哪？第一，世界模型。之前大模型为什么做得这么顺？因为互联网二三十年、四十多年，给它积累了无穷无尽的数据，像一座富矿，可以直接开采。但世界模型没有矿可采。过去没有人拿着摄像头，去系统地采集人和空间的关系。所以这块，还早着呢。</p>
+      <p>第二，所有涉及物理实验的东西，都进入了深水区。AI 可以做简单创新，但可能被物理世界叫停。不像黎曼猜想，可以让 Agent 在那儿狂跑，跑个五天，直接暴力破解。</p>
+      <p>他还举了一个特别接地气的例子，AI 打电话订位。现在很多 Agent 能帮你打电话、订座位、安排事情。但你想想，打电话这个场景，对方接电话的是个人。他可能把你电话挂了，可能跟你沟通不顺畅。AI 只能提效，没办法决定结果。给不给你排位、怎么排、排多少，完全由那边接电话的服务员控制。所以他说，AI Agent 打电话取得突破的概率，甚至比证明黎曼猜想还低。因为黎曼猜想能不能证出来，AI 自己能决定；但订不订得到位，不由 AI 决定。这个信息不对称，而且高度不可控。</p>
+      <p>这些事全部加在一块，他用了个词，完美风暴。无论短中长，都难搞。不排除将来有下一个阶段的 AI 热潮，但得看 AI 能不能解决上面这些问题，再来一次新突破。他的判断是，比较难。因为 AI 能取得今天的成就，依赖的是前面四十多年互联网数据的积累。</p>
+      <p>接下来他谈到一个更现实的问题，谁买单。AI 还可以做非常多很有价值、但没人付费的事。比如有团队跟美国宇航局合作，把整个星空重新绘制了一版，确实不错，整个宇宙都能打出来。但可能烧掉三十亿美金的算力额度，打出来的全新星图，没收益。谁负责付费呢？对人类价值极大，但没人买单。</p>
+      <p>他说，随着头部 AI 公司陆续上市，所有人现在都想问一个问题。解决黎曼猜想很好，把星空重新打印出来很好，但谁给这个东西付钱？如果没别人付钱，肯定就是二级市场上买股票的人买单。所以 AI 现在，面临很多大考。</p>
+      <p>访谈后半段，聊到内容创作者和新人。他讲了一个关键区别，品味。有人问，为什么有的公司卡比别人多得多，训出来的模型却天壤之别。答案就是品味很关键。</p>
+      <p>他特别提到克劳德背后的团队。他们强调模型宪法，规定模型可以做什么、不可以做什么；讲究数据来源，哪些数据权重高、哪些权重低。而且他们是把 AI 当人一样训练的，教它怎么判断事物、怎么有自己的想法。这跟把 AI 当机器训练的思路，完全不一样。很多人笑他们装神弄鬼，不就是机器吗，没有灵魂，不需要培养品味。但结果是，这样培养出来的模型更像人，品味更好，判断力更好，表现就更好。</p>
+      <p>举个最简单的例子。你问 AI，我现在买了这只股票，明天市场是涨还是跌。能力不到的 AI 会说，现在买入，有很大概率赚钱，但也有极大概率亏钱，投资有风险，谨慎选择。说了等于没说。而判断力强的模型，最大程度上会给你一个明确判断，现在不行，不能买，或者可以做。</p>
+      <p>他说，这其实也是自媒体人的核心优势。大家都用 AI 生成内容，但生成也分判断力准和不准。你有你的判断，你录了视频，别人后面会看你说得准还是不准。你的品味、你的判断，能不能在后面始终得以验证，这才是护城河。</p>
+      <p>再往后，他谈到 AI 购物。购物不完全是比价。什么东西更适合你，你是不是真的需要，怎么用行家的眼光给你买到最好的，这里面涉及品味、价值观、判断力。以前的变现模式本质上是竞价排名，链接排前面就赚钱，平台还能说，我只是展示。但未来 AI 是导航员，你老给人导错路，消费者是要追究你责任的。品味好的 AI 和品味差的 AI，质量差距会拉得非常开。</p>
+      <p>最后他收了个尾。他说，我没有说要买股票，但是这个领域，我还是高度看好。如果后面真正到 Agent 之战、终局之战，模型的品味和判断力，还是会成为决定性因素。至于接口开不开放、协议开不开放，最后因为开源，都会拉齐。最后，还是得看模型品味。</p>
+      <p>好，这一期内部摘录就到这里。<a href="https://www.youtube.com/watch?v=vqOTLgrroOk" target="_blank" rel="noopener">原访谈《孙宇晨最新采访》链接放在节目页里</a>，想听原声可以去看。</p>
+      <p>这里是橘子电台，感谢你的收听，我们下期继续。</p>
+    </div>
+    <div class="signoff">
+      <div class="colname">橘子电台</div>
+      <div class="fm">JUZI FM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <p class="src">原文：<a href="https://www.youtube.com/watch?v=vqOTLgrroOk" target="_blank" rel="noopener">「8min ai」《孙宇晨最新采访》</a></p>
+      <a class="backhome" href="../index.html">← 回橘子哥首页</a>
+    </div>
+    <p class="foot">看橘子哥 · JUZI FM</p>
+  </main>
+</body>
+</html>
