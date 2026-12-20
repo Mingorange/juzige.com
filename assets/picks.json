@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "items": [
     {
       "no": 1,
-      "cat": "本地模型 · QWEN 4",
-      "chip": "约100 tok/s / 8-bit量化",
-      "name": "本地跑 Qwen 写代码：约 100 tok/s，自称接近 Sonnet 4.5",
-      "intro": "一位用户在一台几千美元的电脑上本地运行 Qwen 4 作为编程 Agent，使用 8-bit 量化构建有一定复杂度的真实项目，报告生成速度约 100 tokens/秒，并称质量感觉大致接近 Sonnet 4.5。该说法为主观印象，帖子未提供基准测试、具体硬件、Agent 框架或项目细节，实际速度因机器而异。",
-      "promptZh": "在我的电脑上用[本地模型，如 Qwen]通过[Ollama 或 LM Studio]搭一套本地编程 Agent 工作流。然后在我的项目[项目路径]里，用它[描述一个真实任务，如加一个功能或修一个 bug]，并跑测试验证。当改动能工作、且你告诉我改了什么、本地模型表现与预期相比如何时，完成。删除文件或在系统级安装任何东西之前先问我。",
-      "promptEn": "Set up a local coding agent workflow on my computer using [local model, e.g. Qwen] served through [Ollama or LM Studio]. Then, in my project at [path to project], use it to [describe a real task, like add a feature or fix a bug] and run the tests to verify. You are done when the change works and you have told me what you changed and how the local model performed compared to expectations. Ask before deleting files or installing anything system-wide.",
-      "url": "https://agentusecases.ai/use-case/run-a-local-coding-agent-on-qwen-4-for-real-projects"
+      "cat": "销售获客 · N8N + CLAUDE",
+      "chip": "48小时 → 约2分钟",
+      "name": "线索 0–100 打分：70 分以上直达销售，等待从 48 小时压到 2 分钟",
+      "intro": "一位自由职业者为客户搭建了 n8n 工作流：网页表单提交后，AI 按职位、公司规模与留言内容为线索打 0–100 分，70 分及以上转交销售、其余进入培育序列，并同步至 Google Sheets 与 Slack。据帖子称，线索资格审查延迟由 48 小时以上降至约 2 分钟；帖子未提供转化率或打分准确率数据。",
+      "promptZh": "搭一个 n8n 工作流：有人提交我的[网页表单或 CRM]时触发，用 AI 步骤按[我的打分标准，如公司规模、职位、预算、紧迫度]给线索打 0–100 分。[70]分及以上的转给[销售人员或频道]，其余进培育名单。每条线索和分数都记到[Google 表格]，并往[频道]发一条 Slack 消息。先用一条测试线索跑给我看结果再激活，未经我批准不要发送任何真实消息。",
+      "promptEn": "Build an n8n workflow that triggers when someone submits my [web form or CRM] and scores the lead 0-100 using an AI step based on [my scoring criteria, e.g. company size, role, budget, urgency]. Leads scoring [70] or higher should go to [sales rep or channel]; the rest go to a nurture list. Log every lead and score to [Google Sheet] and post a Slack message to [channel]. Run it on a test lead and show me the result before activating it, and don't send any real messages until I approve.",
+      "url": "https://agentusecases.ai/use-case/score-and-route-inbound-sales-leads-automatically"
     },
     {
       "no": 2,
-      "cat": "内容创作 · CODEX + BLENDER",
-      "chip": "5个动作 / 约1小时",
-      "name": "一小时出 5 个 Blender 动作：待机、走、跑、挥手、跳",
-      "intro": "一位评论者让 Codex 配合 Blender 制作动画：Codex 先检查 Blender 与所需 Python 是否安装，随后基于一个已绑骨的角色模型，生成待机、走、跑、挥手、跳五种循环动作，耗时约一小时并渲染了视频。过程中真人只出手纠正了一次扭曲的挥手手掌；该方法的前提是已有绑骨模型。",
-      "promptZh": "帮我做一个 Blender 动画：[描述场景和动作]，时长约[数字]秒。写好 Blender Python 脚本，能跑就跑，把项目存为[文件名]并附渲染预览。告诉我哪些部分需要我手动调整，覆盖任何现有文件之前先问我。",
-      "promptEn": "Help me create a Blender animation of [describe the scene and motion], about [number] seconds long. Write the Blender Python script, run it if you can, and save the project as [file name] along with a rendered preview. Tell me which parts need my manual adjustments, and ask before overwriting any existing files.",
-      "url": "https://agentusecases.ai/use-case/create-blender-animations"
+      "cat": "客户服务 · N8N + PINECONE",
+      "chip": "找文档 近1天 → 问答即出",
+      "name": "项目文档变问答库：原来找近一天，现在问一句出回复草稿",
+      "intro": "一位用户将工作 PDF 上传至表单，由 n8n 抽取可选中文本并生成向量存入 Pinecone，再以 RAG 聊天机器人回答问题、起草邮件回复，据称替代了原本通常耗时近一天的手动文档查找。帖子同时说明：自动接收、分类项目邮件并发送回复仍是未完成的计划，且该版本依赖可选中文本的 PDF、不支持 OCR。",
+      "promptZh": "搭一个 n8n AI Agent：读取发到[邮箱账号]的项目进度邮件，在用[来源，如项目文档或跟踪表导出]建的 Pinecone 索引里查当前状态，回复正确的状态和下一步。在它真正发送任何内容之前，先把[数字]封测试邮件的回复给我看，并请我批准是否切换到自动发送。加上兜底：看不懂的邮件转发给我。",
+      "promptEn": "Build an n8n AI agent that reads incoming project status emails sent to [email account], looks up the current status in a Pinecone index built from [source, e.g. project docs or tracker export], and replies with the right status and next step. Before it sends anything live, show me the reply for [number] test emails and ask me to approve switching to auto-send. Include a fallback that forwards unclear emails to me.",
+      "url": "https://agentusecases.ai/use-case/reply-to-project-status-emails-automatically"
     },
     {
       "no": 3,
-      "cat": "做产品 · REPLIT AGENT",
-      "chip": "Web版先行 / 后端+数据库",
-      "name": "先做 Web 版再谈原生：Replit 把后端和数据库一起搭好",
-      "intro": "一位开发者用 Replit Agent 为其社交平台构建了 Web 版，Agent 同时搭建了后端与数据库，效果足以让他考虑继续扩展。对于原生 App，他计划采用双项目方案：以现有 Replit Web 版为后端，用 Replit 配合 Expo 做前端、界面与 API 调用，后端改动由真人在两个项目间手动协调；他认为该同步环节和 Expo 助手的能力是主要弱点，原生方案尚属计划而非成品。",
-      "promptZh": "给我做一个我项目的 Web 版：[描述它做什么、谁用]。包含[3 到 5 个核心功能]、干净的响应式布局和示例数据，让我能立刻试用。当它能在预览里跑起来、核心功能都工作时停下，然后告诉我把它变成 Expo 原生移动 App 还需要什么。",
-      "promptEn": "Build a web app version of my project: [describe what it does and who uses it]. Include [3 to 5 core features], a clean responsive layout, and sample data so I can try it right away. Stop when it runs in the preview and the core features work, then tell me what would be needed to turn it into a native mobile app with Expo.",
-      "url": "https://agentusecases.ai/use-case/build-a-web-app-version-of-a-project-with-replit-agent"
+      "cat": "浏览器自动化 · PERPLEXITY COMET",
+      "chip": "登录态页面 / 提交前暂停",
+      "name": "浏览器 Agent 直接操作登录态页面：好用，但会半路停",
+      "intro": "多位评论者使用 Perplexity Comet 直接操作活网页，包括登录态站点，例如批量打开新闻标签、向 Amazon 购物车添加商品、填写 LinkedIn Sales Navigator 搜索字段。据帖子称，部分任务一次成功并能排障，但也有订票与发票转表格等失败案例；多位用户提醒其可靠性有限，可能比手动操作更慢或在复杂流程中途停止。",
+      "promptZh": "在我当前页面上，[描述重复任务，如把前[数字]条新闻开新标签、在[站点]填字段、或把[商品]加进购物车]。逐项做完后给我一份摘要。提交任何表单、发送任何消息或支付任何款项之前，先暂停给我看。",
+      "promptEn": "On my current page, [describe the repetitive task, e.g. open the top [number] stories in new tabs, fill in fields on [site], or add [items] to my cart]. Work through the list and give me a summary when done. Pause and show me before submitting any form, sending any message, or paying for anything.",
+      "url": "https://agentusecases.ai/use-case/automate-web-page-tasks-in-the-browser"
     },
     {
       "no": 4,
       "cat": "投资纪律 · CLAUDE",
-      "chip": "一页摘要 / 不给买卖指令",
-      "name": "手动喂数据做股票研究：只出一页摘要，不给买卖指令",
-      "intro": "一位投资者手动将券商数据粘贴给 Claude，用于阅读财报、比较同行估值和评估宏观因素影响，并希望找到能连接实时市场数据的 Agent 来做筛选、财报后监控与集中度检查。帖子未报告任何收益或结果；评论区有人建议自建券商连接或使用券商 API 产品，也有人警告不要给 Agent 直接的券商账户权限。",
-      "promptZh": "我粘贴进来的是[财报文本或持仓与券商数据]。总结关键结果，与[同行公司]比较估值，并简要说明[宏观因素，如利率]如何影响这些仓位。列出主要风险和你接下来想核查的事项。不要告诉我买或卖；给我一页我能用于自己决策的摘要。",
-      "promptEn": "I'm pasting in [earnings report text or holdings and broker data]. Summarize the key results, compare valuations against [peer companies], and give me a short view on how [macro factor, e.g. interest rates] affects these positions. List the main risks and what you'd want to check next. Don't tell me to buy or sell; give me a one-page summary I can use for my own decision.",
-      "url": "https://agentusecases.ai/use-case/research-stocks-with-claude-copying-broker-data-by-hand"
+      "chip": "$285K / DSCR 0.80 / 判 pass",
+      "name": "租房投资先算清再下手：月现金流 -$289，直接判 pass",
+      "intro": "一位用户开发了免费开源的 Claude Desktop 插件，可结合美联储房贷利率与 HUD 公平市场租金数据，对出租房交易进行 BRRRR、翻房与敏感性分析及并排比较。其示例中，休斯顿一套 28.5 万美元三居被算得 DSCR 0.80、月现金流为 -289 美元，结论为不通过。该工具仅覆盖美国，且不提供房产级可比成交与房源搜索。",
+      "promptZh": "帮我分析一处出租房：[地址或房源链接]。拉取[城市]当前租金、可比成交和税费的市场数据，然后按买入价[价格]、装修预算[金额]、融资条件[条件]跑 BRRRR 分析。再跑翻房分析和租金、装修成本的敏感性测试，最后给一页汇总表：现金回报率、权益，以及做或不做的建议。",
+      "promptEn": "Help me analyze a rental property at [address or listing link]. Pull current market data for rent, comparable sales and taxes in [city], then run a BRRRR analysis using a purchase price of [price], rehab budget of [amount] and financing terms of [terms]. Also run a flip analysis and a sensitivity test on rent and rehab cost, and finish with a one-page summary table of cash-on-cash return, equity and a go or no-go recommendation.",
+      "url": "https://agentusecases.ai/use-case/analyze-rental-deals-with-live-market-data"
     },
     {
       "no": 5,
-      "cat": "生活效率 · CLAUDE",
-      "chip": "删/发先批准 / 预算+排期",
-      "name": "清理电脑、做预算、排客户日程：删和发之前先批准",
-      "intro": "一位评论者在使用 Cowork 与 Claude Code 完成论文等重度编辑工作后，开始让 Claude 处理更广的电脑任务，包括清理电脑、制作预算、安排客户会议与拍摄，以及在 DaVinci Resolve 中剪辑社交媒体短视频，由真人决定何时介入。作者称其对数字工作流帮助很大，但未提供具体数字，并坦承学习初期工作流曾出现跑偏。",
-      "promptZh": "帮我整理[文件夹名，如 Documents 或 Downloads]里的工作：把文件分进清晰的文件夹，并列出你认为我可以删除的重复或旧文件。然后用[银行导出或表格文件]做一个简单的月度预算，按类别分组支出，并根据这些可用时间[我可用的日期和时段]起草一份[客户会议或拍摄]排期。在你向我展示确切计划并经我批准之前，不要删除任何文件，也不要给客户发送任何消息。",
-      "promptEn": "Help me tidy up my work in [folder name, e.g. Documents or Downloads] by sorting files into clear folders and listing duplicates or old files you think I can delete. Then build a simple monthly budget from [bank export or spreadsheet file] with spending grouped by category, and draft a schedule of [client meetings or shoots] using these availability windows: [my available days and times]. Do not delete any files or send any messages to clients until you show me exactly what you plan to do and I approve it.",
-      "url": "https://agentusecases.ai/use-case/use-claude-for-computer-cleanup-budgeting-and-scheduling-cli"
+      "cat": "额度管理 · CODEX",
+      "chip": "菜单栏看重置 / $29.99",
+      "name": "额度重置挂菜单栏：不用干活干一半去查还剩多少",
+      "intro": "一位评论者用 Codex 开发了 Mac 菜单栏应用 QuotaBuddy，可同时显示 Codex 与 Claude Code 的额度、重置时间与当前账号，并在用量接近耗尽时提醒。据帖子称，额度追踪、提醒与分析免费，自动切换账号等功能在 5 天试用后收费，一次性 29.99 美元、最多支持 3 台 Mac。",
+      "promptZh": "给我做一个 Mac 菜单栏应用，显示我用的[AI 工具，如 Codex 和 Claude Code]的用量限额何时重置。找出每个工具在本地或通过其公开接口暴露用量/重置信息的位置，在菜单栏下拉里给每个显示倒计时。当应用能构建运行、显示真实重置时间时停下，并告诉我如何设置登录时启动。",
+      "promptEn": "Build me a Mac menu bar app that shows when my usage limits reset for [AI tools I use, e.g. Codex and Claude Code]. Figure out where each tool exposes its usage or reset information locally or via its documented interface, and show a countdown for each in the menu bar dropdown. Stop when the app builds and runs showing real reset times, and tell me how to launch it at login.",
+      "url": "https://agentusecases.ai/use-case/build-a-menu-bar-app-showing-codex-and-claude-code-resets"
     }
   ]
 }
