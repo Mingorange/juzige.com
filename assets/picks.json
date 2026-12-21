@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "items": [
     {
       "no": 1,
-      "cat": "销售获客 · N8N + CLAUDE",
-      "chip": "48小时 → 约2分钟",
-      "name": "线索 0–100 打分：70 分以上直达销售，等待从 48 小时压到 2 分钟",
-      "intro": "一位自由职业者为客户搭建了 n8n 工作流：网页表单提交后，AI 按职位、公司规模与留言内容为线索打 0–100 分，70 分及以上转交销售、其余进入培育序列，并同步至 Google Sheets 与 Slack。据帖子称，线索资格审查延迟由 48 小时以上降至约 2 分钟；帖子未提供转化率或打分准确率数据。",
-      "promptZh": "搭一个 n8n 工作流：有人提交我的[网页表单或 CRM]时触发，用 AI 步骤按[我的打分标准，如公司规模、职位、预算、紧迫度]给线索打 0–100 分。[70]分及以上的转给[销售人员或频道]，其余进培育名单。每条线索和分数都记到[Google 表格]，并往[频道]发一条 Slack 消息。先用一条测试线索跑给我看结果再激活，未经我批准不要发送任何真实消息。",
-      "promptEn": "Build an n8n workflow that triggers when someone submits my [web form or CRM] and scores the lead 0-100 using an AI step based on [my scoring criteria, e.g. company size, role, budget, urgency]. Leads scoring [70] or higher should go to [sales rep or channel]; the rest go to a nurture list. Log every lead and score to [Google Sheet] and post a Slack message to [channel]. Run it on a test lead and show me the result before activating it, and don't send any real messages until I approve.",
-      "url": "https://agentusecases.ai/use-case/score-and-route-inbound-sales-leads-automatically"
+      "cat": "地产获客 · RELEVANCE AI + MAKE",
+      "chip": "5 个 Agent · 每周省几小时",
+      "name": "地产中介五件套：荐房、约看、电话确认、发帖、合同归档各一个 Agent",
+      "intro": "一位搭建者为地产中介搭了五个无代码 Agent：总管 Agent 读客户邮件并查询 Airtable 房源库回复推荐，看房请求同步 HubSpot 并由日历 Agent 预约，语音 Agent 提前一天致电确认，社媒帖经 Buffer 发布，合同经 DocuSign 归档至 Google Drive。据搭建者称，客户每周节省数小时、房源周转更快，但未给出具体数字，演示使用的是模拟中介与样本数据。",
+      "promptZh": "帮我为我的[地产或其他预约型生意]搭一个 Make 场景：从[Airtable 库或 CRM]读新线索，挑三个匹配的[房源或产品]，起草一封带看房预约链接的推荐邮件。每份草稿先给我看，等我批准后才能发出任何邮件、电话或社媒帖。完成标准：一条测试线索拿到草稿和预约链接。",
+      "promptEn": "Help me set up a Make scenario for my [real estate or other appointment-based business] that reads new leads from [Airtable base or CRM], picks three matching [listings or products], and drafts a recommendation email with a link to book a viewing. Show me each draft and wait for my approval before any email, call, or social post goes out. Finish when one test lead gets a draft and a booking link.",
+      "url": "https://agentusecases.ai/use-case/run-a-real-estate-agency-with-five-no-code-ai-agents"
     },
     {
       "no": 2,
-      "cat": "客户服务 · N8N + PINECONE",
-      "chip": "找文档 近1天 → 问答即出",
-      "name": "项目文档变问答库：原来找近一天，现在问一句出回复草稿",
-      "intro": "一位用户将工作 PDF 上传至表单，由 n8n 抽取可选中文本并生成向量存入 Pinecone，再以 RAG 聊天机器人回答问题、起草邮件回复，据称替代了原本通常耗时近一天的手动文档查找。帖子同时说明：自动接收、分类项目邮件并发送回复仍是未完成的计划，且该版本依赖可选中文本的 PDF、不支持 OCR。",
-      "promptZh": "搭一个 n8n AI Agent：读取发到[邮箱账号]的项目进度邮件，在用[来源，如项目文档或跟踪表导出]建的 Pinecone 索引里查当前状态，回复正确的状态和下一步。在它真正发送任何内容之前，先把[数字]封测试邮件的回复给我看，并请我批准是否切换到自动发送。加上兜底：看不懂的邮件转发给我。",
-      "promptEn": "Build an n8n AI agent that reads incoming project status emails sent to [email account], looks up the current status in a Pinecone index built from [source, e.g. project docs or tracker export], and replies with the right status and next step. Before it sends anything live, show me the reply for [number] test emails and ask me to approve switching to auto-send. Include a fallback that forwards unclear emails to me.",
-      "url": "https://agentusecases.ai/use-case/reply-to-project-status-emails-automatically"
+      "cat": "生活效率 · PERPLEXITY COMET",
+      "chip": "20 分钟交代 · 第 13 天签约",
+      "name": "租房猎手：每天清晨扫 5 个平台，第 13 天签下租约",
+      "intro": "一位租房者在 Mac mini 上定时运行 Perplexity Computer，每天清晨扫描 Zillow、Apartments.com、Zumper、Westside Rentals 与 Craigslist，按通勤距离筛选一居室，并自动向匹配房源的房东发消息，本人只看晨间摘要与实地看房。据其称，交代流程约 20 分钟，第 13 天签下租约；缺点是部分消息发给了已租出的过期房源。",
+      "promptZh": "在[租房网站，如 Zillow、Craigslist、Apartments.com]上找[城市或街区]、[预算]以内、满足[卧室数、宠物政策、其他硬条件]的公寓。跳过标记已租、待定或不可用的房源。每个好匹配起草一条简短询问消息，但先停下来把名单和草稿给我看，再决定发不发。最后给我一张表：价格、地址、链接和每条消息的状态。",
+      "promptEn": "Search [rental sites, e.g. Zillow, Craigslist, Apartments.com] for apartments in [city or neighborhoods] under [budget] with [bedrooms, pet policy, other must-haves]. Skip any listing marked rented, pending or unavailable. For each good match, draft a short inquiry message, but pause and show me the list and drafts before sending anything. Finish with a table of the listings with price, address, link and the status of each message.",
+      "url": "https://agentusecases.ai/use-case/hunt-for-an-apartment-across-rental-platforms-and-message-li"
     },
     {
       "no": 3,
-      "cat": "浏览器自动化 · PERPLEXITY COMET",
-      "chip": "登录态页面 / 提交前暂停",
-      "name": "浏览器 Agent 直接操作登录态页面：好用，但会半路停",
-      "intro": "多位评论者使用 Perplexity Comet 直接操作活网页，包括登录态站点，例如批量打开新闻标签、向 Amazon 购物车添加商品、填写 LinkedIn Sales Navigator 搜索字段。据帖子称，部分任务一次成功并能排障，但也有订票与发票转表格等失败案例；多位用户提醒其可靠性有限，可能比手动操作更慢或在复杂流程中途停止。",
-      "promptZh": "在我当前页面上，[描述重复任务，如把前[数字]条新闻开新标签、在[站点]填字段、或把[商品]加进购物车]。逐项做完后给我一份摘要。提交任何表单、发送任何消息或支付任何款项之前，先暂停给我看。",
-      "promptEn": "On my current page, [describe the repetitive task, e.g. open the top [number] stories in new tabs, fill in fields on [site], or add [items] to my cart]. Work through the list and give me a summary when done. Pause and show me before submitting any form, sending any message, or paying for anything.",
-      "url": "https://agentusecases.ai/use-case/automate-web-page-tasks-in-the-browser"
+      "cat": "客户服务 · MAKE",
+      "chip": "500 封/天 · 4 小时 → 12 分钟",
+      "name": "投诉邮件分诊：每天 500 封自动分类标情绪，负面才升级",
+      "intro": "一个 Make.com 工作流由邮箱或 webhook 触发，AI 模块逐封读取邮件，抽取投诉类型与客户情绪并写入 Google Sheets；配套打法还包括自动创建工单与发送 Slack 通知，升级阈值由搭建者设定。文中称该工作流每天处理 500 封投诉邮件，未提供准确率；「分诊时间由 4 小时降至 12 分钟」为文中另一团队的数据。作者建议至少用 20 个含错别字与残缺数据的用例测试。",
+      "promptZh": "搭一个 Make 场景：盯着[客服邮箱]的新邮件，用 AI 步骤把每封标成[分类清单]中的投诉类型，并标情绪为正面、中性或负面，写入[Google 表格]一行。负面投诉先起草[GitHub 仓库或工单工具]的工单和[Slack 频道]消息，给我看过再创建或发送。完成标准：五封测试邮件全部正确入表。",
+      "promptEn": "Build a Make scenario that watches [support inbox] for new emails, has an AI step label each as a complaint type from [list of categories] with a sentiment of positive, neutral, or negative, and adds a row to [Google Sheet]. For negative complaints, draft a ticket in [GitHub repo or ticket tool] and a [Slack channel] message, but show me both before creating or sending them. Finish when five test emails are logged correctly.",
+      "url": "https://agentusecases.ai/use-case/triage-customer-complaint-emails-and-log-sentiment-automatic"
     },
     {
       "no": 4,
-      "cat": "投资纪律 · CLAUDE",
-      "chip": "$285K / DSCR 0.80 / 判 pass",
-      "name": "租房投资先算清再下手：月现金流 -$289，直接判 pass",
-      "intro": "一位用户开发了免费开源的 Claude Desktop 插件，可结合美联储房贷利率与 HUD 公平市场租金数据，对出租房交易进行 BRRRR、翻房与敏感性分析及并排比较。其示例中，休斯顿一套 28.5 万美元三居被算得 DSCR 0.80、月现金流为 -289 美元，结论为不通过。该工具仅覆盖美国，且不提供房产级可比成交与房源搜索。",
-      "promptZh": "帮我分析一处出租房：[地址或房源链接]。拉取[城市]当前租金、可比成交和税费的市场数据，然后按买入价[价格]、装修预算[金额]、融资条件[条件]跑 BRRRR 分析。再跑翻房分析和租金、装修成本的敏感性测试，最后给一页汇总表：现金回报率、权益，以及做或不做的建议。",
-      "promptEn": "Help me analyze a rental property at [address or listing link]. Pull current market data for rent, comparable sales and taxes in [city], then run a BRRRR analysis using a purchase price of [price], rehab budget of [amount] and financing terms of [terms]. Also run a flip analysis and a sensitivity test on rent and rehab cost, and finish with a one-page summary table of cash-on-cash return, equity and a go or no-go recommendation.",
-      "url": "https://agentusecases.ai/use-case/analyze-rental-deals-with-live-market-data"
+      "cat": "视频创作 · CLAUDE CODE",
+      "chip": "三行滚动字幕 + AI 配音",
+      "name": "给电影烧硬字幕：字幕闪太快就改三行滚动，还顺手配了音",
+      "intro": "一位用户用 Claude Code 为 1995 年电影《Casper》烧录巴西葡萄牙语硬字幕，供不懂英语的邻居观看；字幕消失过快时改为三行滚动呈现，并接入 ElevenLabs API 为每个角色生成一致的配音。据其称配音效果不错；AI 还提出调整角色口型以匹配葡语，但因缺少所需 API 服务未继续。",
+      "promptZh": "我有一个视频文件在[文件路径]，想把[语言]字幕永久烧进去。先检查我有没有 ffmpeg 和字幕文件；没有字幕文件就转写音频、翻译成[语言]，存成单独的 .srt 文件让我先审。然后渲染一个新视频[输出文件名]，字幕硬烧进去，原片不动。最后抽查输出的几个时间点，告诉我文件在哪。",
+      "promptEn": "I have a video file at [file path] and want [language] subtitles burned permanently into it. Check whether I have ffmpeg and a subtitle file; if there is no subtitle file, create one by transcribing the audio and translating it into [language], and save it as a separate .srt file I can review. Then render a new video at [output file name] with the subtitles hard-coded, leaving the original untouched. Finish by checking a few timestamps in the output and telling me where the file is.",
+      "url": "https://agentusecases.ai/use-case/add-hard-coded-portuguese-subtitles-to-a-movie"
     },
     {
       "no": 5,
-      "cat": "额度管理 · CODEX",
-      "chip": "菜单栏看重置 / $29.99",
-      "name": "额度重置挂菜单栏：不用干活干一半去查还剩多少",
-      "intro": "一位评论者用 Codex 开发了 Mac 菜单栏应用 QuotaBuddy，可同时显示 Codex 与 Claude Code 的额度、重置时间与当前账号，并在用量接近耗尽时提醒。据帖子称，额度追踪、提醒与分析免费，自动切换账号等功能在 5 天试用后收费，一次性 29.99 美元、最多支持 3 台 Mac。",
-      "promptZh": "给我做一个 Mac 菜单栏应用，显示我用的[AI 工具，如 Codex 和 Claude Code]的用量限额何时重置。找出每个工具在本地或通过其公开接口暴露用量/重置信息的位置，在菜单栏下拉里给每个显示倒计时。当应用能构建运行、显示真实重置时间时停下，并告诉我如何设置登录时启动。",
-      "promptEn": "Build me a Mac menu bar app that shows when my usage limits reset for [AI tools I use, e.g. Codex and Claude Code]. Figure out where each tool exposes its usage or reset information locally or via its documented interface, and show a countdown for each in the menu bar dropdown. Stop when the app builds and runs showing real reset times, and tell me how to launch it at login.",
-      "url": "https://agentusecases.ai/use-case/build-a-menu-bar-app-showing-codex-and-claude-code-resets"
+      "cat": "财务运营 · CODEX",
+      "chip": "不确定的不猜 · 单独列队",
+      "name": "发票抽取入账：拿不准的工资税款一律跳过，单独列一张待审表",
+      "intro": "一位用户把 Codex 用作发票文件夹的复核员：Agent 抽取供应商、日期、金额、发票号并分类付款类型，明确跳过拿不准的项目、尤其是工资与税款，例外由人工复核。据其称结构化抽取效果够用，代价是结果故意不完整、模糊项仍需人审；其提示词要求每个文件必须出现在结果表或待审表之一，且不得改名或删除原文件。",
+      "promptZh": "读[文件夹路径]里的每个发票文件，写一张 CSV 表，每张发票一行：供应商、日期、金额、发票号、费用类型。看起来像工资或税款、或你拿不准的，一律不进主表，列到单独的 needs-review.csv 并注明原因。完成标准：每个文件都出现在两张表之一；不许改名或删除我的任何文件。",
+      "promptEn": "Read every invoice file in [folder path] and write a spreadsheet (CSV) with one row per invoice: vendor, date, amount, invoice number, and type of expense. Leave out anything that looks like a payroll or tax payment, or that you are unsure about, and list those in a separate file called needs-review.csv with a note on why. You are done when every file appears in one of the two lists; do not rename or delete any of my files.",
+      "url": "https://agentusecases.ai/use-case/extract-invoice-data-for-accounting-with-an-agent"
     }
   ]
 }
