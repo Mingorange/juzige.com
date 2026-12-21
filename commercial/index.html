@@ -62,14 +62,17 @@ footer .mail{color:#1d1d1f;font-weight:700}
 
 <main>
 <section>
+<div class="eyebrow" style="color:#F79343">Case 01 · Montreal condo</div>
 <h2>Proof first: a real Montreal condo</h2>
 <p class="lead">This vacant downtown condo was reimagined from its real listing photos — same rooms, same windows, same structure. Drag each slider to see the empty space become a home a buyer can picture living in.</p>
 
+<div style="max-width:960px;margin:30px auto 0"><video controls playsinline preload="metadata" poster="img/hero.jpg" style="width:100%;border-radius:18px;display:block;background:#000"><source src="condo-tour.mp4" type="video/mp4"></video><p class="note" style="margin-top:10px">60-second AI staging tour, built from the listing photos below.</p></div>
 <div class="ba-grid" id="baGrid"></div>
 
 <div class="gallery">
 <figure><img src="img/after-bathroom.jpg" alt="AI staged bathroom" loading="lazy"><figcaption>Bathroom<small>AI virtual staging</small></figcaption></figure>
 <figure><img src="img/after-dining-nook.jpg" alt="AI staged dining nook" loading="lazy"><figcaption>Dining nook<small>AI virtual staging</small></figcaption></figure>
+<figure><img src="img/after-second-bedroom.jpg" alt="AI staged second bedroom" loading="lazy"><figcaption>Second bedroom<small>AI virtual staging</small></figcaption></figure>
 <figure><img src="img/after-bedroom-corner.jpg" alt="AI staged bedroom corner" loading="lazy"><figcaption>Bedroom corner<small>AI virtual staging</small></figcaption></figure>
 </div>
 <p class="note">Before photos are the property's real listing photos, cropped and quality-restored only — structure, windows and proportions unchanged. After images are AI-generated virtual staging for illustration purposes. / Mise en scène virtuelle générée par IA, à titre illustratif.</p>
@@ -110,8 +113,7 @@ const pairs=[
  ["open-plan","Open-plan living, dining & kitchen","One vacant volume → a full home"],
  ["dining","Dining by the windows","Corner glass → the seat everyone wants"],
  ["primary-bedroom","Primary bedroom","Window wall → a calm retreat"],
- ["bedroom","Bedroom","Closet wall → a complete room"],
- ["second-bedroom","Second bedroom","Restyled for the next occupant"]
+ ["bedroom","Bedroom","Closet wall → a complete room"]
 ];
 const grid=document.getElementById('baGrid');
 pairs.forEach(([slug,name,sub])=>{
