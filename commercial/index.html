@@ -34,6 +34,14 @@ figure.ba{margin:0}
 .ba-knob{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#F79343;color:#1d1d1f;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.35)}
 .tag{position:absolute;top:14px;font-size:12px;font-weight:700;letter-spacing:.08em;background:rgba(0,0,0,.55);color:#fff;padding:5px 11px;border-radius:999px}
 .tag.l{left:14px}.tag.r{right:14px}
+
+.ba-ctl{display:flex;align-items:center;gap:16px;margin-top:14px}
+.ba-seg{display:inline-flex;border:1px solid #d8d2c8;border-radius:999px;overflow:hidden;background:#fff;flex:none}
+.ba-seg button{border:0;background:transparent;padding:9px 18px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#6e6e73;cursor:pointer}
+.ba-seg button.on{background:#1d1d1f;color:#fff}
+.ba-range{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:#1d1d1f;outline:none;cursor:pointer}
+.ba-range::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#1d1d1f;border:3px solid #F79343}
+.ba-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#1d1d1f;border:3px solid #F79343}
 figcaption{padding:12px 4px 0;font-weight:600}
 figcaption small{display:block;color:#6e6e73;font-weight:400}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:36px}
@@ -123,11 +131,17 @@ pairs.forEach(([slug,name,sub])=>{
    <img class="after" src="img/after-${slug}.jpg" alt="${name} after AI virtual staging" loading="lazy">
    <span class="tag l">BEFORE</span><span class="tag r">AFTER</span>
    <div class="ba-line"></div><div class="ba-knob">↔</div></div>
+  <div class="ba-ctl"><div class="ba-seg"><button data-m="before">Before</button><button data-m="split" class="on">Split</button><button data-m="after">After</button></div><input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
   <figcaption>${name}<small>${sub} · drag to compare</small></figcaption>`;
  grid.appendChild(f);
  const box=f.querySelector('.ba-box');
+ const range=f.querySelector('.ba-range'), segBtns=[...f.querySelectorAll('.ba-seg button')];
+ const setPos=v=>{v=Math.max(0,Math.min(100,v));box.style.setProperty('--pos',v+'%');range.value=v;
+   const m=v>=98?'before':v<=2?'after':'split';segBtns.forEach(b=>b.classList.toggle('on',b.dataset.m===m))};
+ segBtns.forEach(b=>b.addEventListener('click',()=>setPos(b.dataset.m==='before'?100:b.dataset.m==='after'?0:50)));
+ range.addEventListener('input',()=>setPos(+range.value));
  const move=e=>{const r=box.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
-   box.style.setProperty('--pos',Math.max(2,Math.min(98,x/r.width*100))+'%')};
+   setPos(x/r.width*100)};
  let down=false;
  box.addEventListener('pointerdown',e=>{down=true;box.setPointerCapture(e.pointerId);move(e)});
  box.addEventListener('pointermove',e=>{if(down)move(e)});
