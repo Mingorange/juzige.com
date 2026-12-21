@@ -59,13 +59,13 @@ footer{text-align:center;padding:84px 24px 96px}
 footer h2{margin-bottom:12px}footer p{color:#515154}
 footer .mail{color:#1d1d1f;font-weight:700}
 @media(max-width:820px){.ba-grid,.gallery,.cards,.steps{grid-template-columns:1fr}.hero{min-height:76vh}section{padding-top:52px}}
-</style></head><body>
+</style><script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script></head><body>
 
 <header class="hero"><div class="hero-in">
 <div class="eyebrow">700STUDIO · Montreal / Quebec</div>
 <h1>What if they could see not just the home, but the life waiting inside?</h1>
 <p>We stage the life, not just the rooms. AI virtual staging and cinematic property videos for homes — and for vacant office, retail, restaurant and industrial listings — built from your real photos, with the true layout untouched.</p>
-<a class="btn" href="mailto:ym@juzige.com?subject=Pilot%20listing%20—%20AI%20virtual%20staging%20video">Start with one listing</a>
+<a class="btn" data-umami-event="commercial-cta" href="mailto:ym@juzige.com?subject=Pilot%20listing%20—%20AI%20virtual%20staging%20video">Start with one listing</a>
 </div></header>
 
 <main>
@@ -115,7 +115,7 @@ footer .mail{color:#1d1d1f;font-weight:700}
 <footer>
 <h2>Have a vacant listing?</h2>
 <p>Send us the photos. We will show you what it could become.</p>
-<a class="btn" href="mailto:ym@juzige.com?subject=Pilot%20pricing%20—%20AI%20virtual%20staging%20video">Ask for pilot pricing</a>
+<a class="btn" data-umami-event="commercial-cta" href="mailto:ym@juzige.com?subject=Pilot%20pricing%20—%20AI%20virtual%20staging%20video">Ask for pilot pricing</a>
 <p style="margin-top:22px"><a class="mail" href="mailto:ym@juzige.com">ym@juzige.com</a> · 700STUDIO · Montreal / Quebec</p>
 </footer>
 
@@ -151,5 +151,13 @@ pairs.forEach(([slug,name,sub])=>{
  box.addEventListener('pointermove',e=>{if(down)move(e)});
  box.addEventListener('pointerup',()=>down=false);
 });
+</script>
+<script>
+(function(){
+  var to=new URLSearchParams(location.search).get('to');
+  function track(name,data){ if(window.umami&&umami.track) umami.track(name,data||{}); }
+  if(to){ var n=0,t=setInterval(function(){ if(window.umami&&umami.track){track('commercial-visit',{to:to});clearInterval(t);} else if(++n>20) clearInterval(t); },250); }
+  document.querySelectorAll('video').forEach(function(v,i){ var done=false; v.addEventListener('play',function(){ if(done)return; done=true; track('commercial-video-play',{format:i===0?'landscape':'vertical',to:to||''}); }); });
+})();
 </script>
 </body></html>
