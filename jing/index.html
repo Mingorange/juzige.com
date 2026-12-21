@@ -41,13 +41,13 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
 .xinjing{max-width:448px;margin:8px auto 0;text-align:left}
 .xinjing h3{text-align:center;font-size:22px;letter-spacing:.14em;margin:10px 0 20px}
 .xinjing p{font-size:clamp(20px,5.2vw,24px);line-height:1.9;margin:0 0 18px}
-.countcard{max-width:384px;margin:30px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
+.countcard{max-width:384px;margin:30px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 16px}
 .countcard .lab{color:var(--gray);font-size:14px;margin:0}
 .countcard .num{font-size:48px;font-weight:700;line-height:1.25;margin:4px 0 16px}
 .countcard .num small{font-size:16px;color:var(--gray);font-weight:400;margin-left:4px}
-.bigbtn{display:block;width:100%;border:0;border-radius:999px;background:var(--red);color:#f7efe0;font-size:17px;padding:15px 0;cursor:pointer}
+.bigbtn{display:block;width:100%;border:0;border-radius:999px;background:var(--red);color:#f7efe0;font-size:19px;padding:26px 0;cursor:pointer}
 .bigbtn:active{opacity:.85}
-.row2{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.row2{display:flex;justify-content:center;gap:12px;margin:0 0 16px}
 .pill{border:1px solid var(--line);background:var(--card);color:var(--gray);border-radius:999px;font-size:14px;padding:8px 20px;cursor:pointer}
 .pill:disabled{opacity:.4}
 .donebtn{display:block;margin:20px auto 0;border:1px solid var(--line);background:var(--card);color:var(--gray);border-radius:999px;font-size:15px;padding:11px 30px;cursor:pointer}
@@ -142,11 +142,11 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     <div class="countcard">
       <p class="lab" id="count-lab">心咒已念</p>
       <p class="num"><span id="count-num">0</span><small>遍</small></p>
-      <button type="button" class="bigbtn" id="count-btn">念完一遍，点这里</button>
       <div class="row2">
         <button type="button" class="pill" id="count-minus">退一遍</button>
         <button type="button" class="pill" id="count-clear">计数清零</button>
       </div>
+      <button type="button" class="bigbtn" id="count-btn">念完一遍，点这里</button>
     </div>
     <button type="button" class="donebtn" id="zhengxing-done">正行念完，点这里</button>
   </section>
