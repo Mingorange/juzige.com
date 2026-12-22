@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "items": [
     {
       "no": 1,
-      "cat": "地产获客 · RELEVANCE AI + MAKE",
-      "chip": "5 个 Agent · 每周省几小时",
-      "name": "地产中介五件套：荐房、约看、电话确认、发帖、合同归档各一个 Agent",
-      "intro": "一位搭建者为地产中介搭了五个无代码 Agent：总管 Agent 读客户邮件并查询 Airtable 房源库回复推荐，看房请求同步 HubSpot 并由日历 Agent 预约，语音 Agent 提前一天致电确认，社媒帖经 Buffer 发布，合同经 DocuSign 归档至 Google Drive。据搭建者称，客户每周节省数小时、房源周转更快，但未给出具体数字，演示使用的是模拟中介与样本数据。",
-      "promptZh": "帮我为我的[地产或其他预约型生意]搭一个 Make 场景：从[Airtable 库或 CRM]读新线索，挑三个匹配的[房源或产品]，起草一封带看房预约链接的推荐邮件。每份草稿先给我看，等我批准后才能发出任何邮件、电话或社媒帖。完成标准：一条测试线索拿到草稿和预约链接。",
-      "promptEn": "Help me set up a Make scenario for my [real estate or other appointment-based business] that reads new leads from [Airtable base or CRM], picks three matching [listings or products], and drafts a recommendation email with a link to book a viewing. Show me each draft and wait for my approval before any email, call, or social post goes out. Finish when one test lead gets a draft and a booking link.",
-      "url": "https://agentusecases.ai/use-case/run-a-real-estate-agency-with-five-no-code-ai-agents"
+      "cat": "派单管理 · SYMPHONY",
+      "chip": "多工单并行 · 手机回卡片",
+      "name": "把编码 Agent 当工单管：写一张票，它在沙箱里自己干，问题变卡片推给你",
+      "intro": "Symphony 是一个自托管工具：用户写下注明仓库与任务的工单并启动，它克隆仓库、在 bubblewrap 沙箱中运行编码 Agent，工单页实时显示执行步骤；Agent 的问题以可点选卡片形式推送，回复后同一会话继续，多张工单可并行。原文未提供效果数字；运行需要 git、bubblewrap 与一个已登录的编码 Agent。",
+      "promptZh": "我的项目在[仓库名或工单系统]里有一批任务。挑[3 个具体任务]，每个在独立分支或沙箱里做，给我一张状态清单：进行中、待审、被卡住。完成标准：每个任务都有改动摘要和测试结果；没给我看过 diff 之前不许合并任何东西。",
+      "promptEn": "I have a list of tasks for my project in [repo name or issue tracker]. Take [3 specific tasks], work on each one in its own isolated branch or sandbox, and give me a status list showing which are in progress, ready for review, or blocked. Finish when each task has a summary of changes and test results, and do not merge anything without showing me the diff first.",
+      "url": "https://agentusecases.ai/use-case/manage-sandboxed-coding-agents-like-tickets"
     },
     {
       "no": 2,
-      "cat": "生活效率 · PERPLEXITY COMET",
-      "chip": "20 分钟交代 · 第 13 天签约",
-      "name": "租房猎手：每天清晨扫 5 个平台，第 13 天签下租约",
-      "intro": "一位租房者在 Mac mini 上定时运行 Perplexity Computer，每天清晨扫描 Zillow、Apartments.com、Zumper、Westside Rentals 与 Craigslist，按通勤距离筛选一居室，并自动向匹配房源的房东发消息，本人只看晨间摘要与实地看房。据其称，交代流程约 20 分钟，第 13 天签下租约；缺点是部分消息发给了已租出的过期房源。",
-      "promptZh": "在[租房网站，如 Zillow、Craigslist、Apartments.com]上找[城市或街区]、[预算]以内、满足[卧室数、宠物政策、其他硬条件]的公寓。跳过标记已租、待定或不可用的房源。每个好匹配起草一条简短询问消息，但先停下来把名单和草稿给我看，再决定发不发。最后给我一张表：价格、地址、链接和每条消息的状态。",
-      "promptEn": "Search [rental sites, e.g. Zillow, Craigslist, Apartments.com] for apartments in [city or neighborhoods] under [budget] with [bedrooms, pet policy, other must-haves]. Skip any listing marked rented, pending or unavailable. For each good match, draft a short inquiry message, but pause and show me the list and drafts before sending anything. Finish with a table of the listings with price, address, link and the status of each message.",
-      "url": "https://agentusecases.ai/use-case/hunt-for-an-apartment-across-rental-platforms-and-message-li"
+      "cat": "本地执行 · CLAUDE COMPUTER USE",
+      "chip": "15–30 分钟 → 2–3 小时",
+      "name": "给 Agent 一台专用旧电脑：不用盯着主桌面，它一跑就是两三小时",
+      "intro": "一位用户将 Claude 的 computer-use 模式部署在一台单独受控的笔记本电脑上，通过共享 Cowork 项目访问。据其自述，给 Agent 一台可完全控制又不打扰主桌面的设备、并反复迭代指令后，单次运行时间从约 15–30 分钟延长到 2–3 小时；其同时表示该方式不适合所有人与项目，前期调指令需要投入。",
+      "promptZh": "这台专用笔记本交给你控制，去完成[一项重复任务，如更新共享盘里的周度客户报表]。只用[允许使用的应用或网站清单]一步步做，并记一份简短日志。做到[完成判据，如文件已保存且摘要已写]就停；发消息、提交表单或删除任何东西之前，先停下来给我看。",
+      "promptEn": "I'm giving you control of this dedicated laptop so you can finish [a recurring task, e.g. updating the weekly client report in our spreadsheet and saving it to the shared drive]. Work through it step by step using only [list apps or sites it may use], and keep a short log of what you did. Stop when [the finished result, e.g. the file is saved and a summary is written], and pause to show me before sending any message, submitting any form, or deleting anything.",
+      "url": "https://agentusecases.ai/use-case/run-claude-computer-use-on-a-dedicated-second-laptop"
     },
     {
       "no": 3,
-      "cat": "客户服务 · MAKE",
-      "chip": "500 封/天 · 4 小时 → 12 分钟",
-      "name": "投诉邮件分诊：每天 500 封自动分类标情绪，负面才升级",
-      "intro": "一个 Make.com 工作流由邮箱或 webhook 触发，AI 模块逐封读取邮件，抽取投诉类型与客户情绪并写入 Google Sheets；配套打法还包括自动创建工单与发送 Slack 通知，升级阈值由搭建者设定。文中称该工作流每天处理 500 封投诉邮件，未提供准确率；「分诊时间由 4 小时降至 12 分钟」为文中另一团队的数据。作者建议至少用 20 个含错别字与残缺数据的用例测试。",
-      "promptZh": "搭一个 Make 场景：盯着[客服邮箱]的新邮件，用 AI 步骤把每封标成[分类清单]中的投诉类型，并标情绪为正面、中性或负面，写入[Google 表格]一行。负面投诉先起草[GitHub 仓库或工单工具]的工单和[Slack 频道]消息，给我看过再创建或发送。完成标准：五封测试邮件全部正确入表。",
-      "promptEn": "Build a Make scenario that watches [support inbox] for new emails, has an AI step label each as a complaint type from [list of categories] with a sentiment of positive, neutral, or negative, and adds a row to [Google Sheet]. For negative complaints, draft a ticket in [GitHub repo or ticket tool] and a [Slack channel] message, but show me both before creating or sending them. Finish when five test emails are logged correctly.",
-      "url": "https://agentusecases.ai/use-case/triage-customer-complaint-emails-and-log-sentiment-automatic"
+      "cat": "攻坚成本 · MANUS",
+      "chip": "1000 积分烧光 · 还想再付 $39",
+      "name": "卡死的脚本换个 Agent 硬啃：啃动了，但 1000 免费积分一次烧光",
+      "intro": "一位用户将一个 Python 脚本项目交给 Manus，此前多个付费模型均未解决。据其称 Manus 成功推进了问题但未完全完成，代价是耗尽其全部 1000 个免费积分，并考虑再付 39 美元继续。原文未描述具体工作流。",
+      "promptZh": "我有个 Python 脚本在[文件或仓库链接]，因为[描述问题或报错]跑不通。帮我调试、运行验证，并说明你改了什么。大干之前先给我一个简短计划和约[数字]步的上限，到了上限就停下来汇报。完成标准：脚本能在[样本输入]上成功运行，我拿到修好的文件。",
+      "promptEn": "I have a Python script at [file or repo link] that is failing because [describe the problem or error]. Debug it, run it to verify it works, and explain what you changed. Before spending lots of effort, give me a short plan and a cap of about [number] steps, and check in if you hit that cap. The job is done when the script runs successfully on [sample input] and I have the fixed file.",
+      "url": "https://agentusecases.ai/use-case/solve-a-stuck-python-script-project-with-an-agent"
     },
     {
       "no": 4,
-      "cat": "视频创作 · CLAUDE CODE",
-      "chip": "三行滚动字幕 + AI 配音",
-      "name": "给电影烧硬字幕：字幕闪太快就改三行滚动，还顺手配了音",
-      "intro": "一位用户用 Claude Code 为 1995 年电影《Casper》烧录巴西葡萄牙语硬字幕，供不懂英语的邻居观看；字幕消失过快时改为三行滚动呈现，并接入 ElevenLabs API 为每个角色生成一致的配音。据其称配音效果不错；AI 还提出调整角色口型以匹配葡语，但因缺少所需 API 服务未继续。",
-      "promptZh": "我有一个视频文件在[文件路径]，想把[语言]字幕永久烧进去。先检查我有没有 ffmpeg 和字幕文件；没有字幕文件就转写音频、翻译成[语言]，存成单独的 .srt 文件让我先审。然后渲染一个新视频[输出文件名]，字幕硬烧进去，原片不动。最后抽查输出的几个时间点，告诉我文件在哪。",
-      "promptEn": "I have a video file at [file path] and want [language] subtitles burned permanently into it. Check whether I have ffmpeg and a subtitle file; if there is no subtitle file, create one by transcribing the audio and translating it into [language], and save it as a separate .srt file I can review. Then render a new video at [output file name] with the subtitles hard-coded, leaving the original untouched. Finish by checking a few timestamps in the output and telling me where the file is.",
-      "url": "https://agentusecases.ai/use-case/add-hard-coded-portuguese-subtitles-to-a-movie"
+      "cat": "客户拜访 · CLAUDE",
+      "chip": "技术不如人 · 拿下梦寐以求的岗",
+      "name": "见面前先让 Agent 研究对方：赢的不是技术，是把客户服务摆到最前面",
+      "intro": "一位求职者在面试一家托管服务商前，让 Claude 研究该公司并共同制定面试计划，决定主打客户服务能力与态度而非纯技术深度。据其称，他最终获得该岗位，尽管其他候选人技术更强。原文未交代研究与计划的具体内容。",
+      "promptZh": "我[日期]要去[公司]面试[职位]。先研究这家公司：做什么、客户是谁、近期动态、文化，参考这份职位描述：[粘贴职位描述]。然后给我一份面试作战计划：可能被问的问题、从我的背景[粘贴简短介绍]提炼的谈资、主打[优势，如客户服务]，再加五个值得反问他们的问题。最后给我一页纸速查，面试前能快速过一遍。",
+      "promptEn": "I have an interview for [job title] at [company] on [date]. Research the company: what they do, their customers, recent news, and their culture, using this job posting: [paste posting]. Then build me an interview game plan with likely questions, talking points drawn from my background [paste short summary], emphasis on [strength, e.g. customer service], and five smart questions to ask them. Finish with a one-page cheat sheet I can review right before the interview.",
+      "url": "https://agentusecases.ai/use-case/research-a-company-and-plan-interview-strategy"
     },
     {
       "no": 5,
-      "cat": "财务运营 · CODEX",
-      "chip": "不确定的不猜 · 单独列队",
-      "name": "发票抽取入账：拿不准的工资税款一律跳过，单独列一张待审表",
-      "intro": "一位用户把 Codex 用作发票文件夹的复核员：Agent 抽取供应商、日期、金额、发票号并分类付款类型，明确跳过拿不准的项目、尤其是工资与税款，例外由人工复核。据其称结构化抽取效果够用，代价是结果故意不完整、模糊项仍需人审；其提示词要求每个文件必须出现在结果表或待审表之一，且不得改名或删除原文件。",
-      "promptZh": "读[文件夹路径]里的每个发票文件，写一张 CSV 表，每张发票一行：供应商、日期、金额、发票号、费用类型。看起来像工资或税款、或你拿不准的，一律不进主表，列到单独的 needs-review.csv 并注明原因。完成标准：每个文件都出现在两张表之一；不许改名或删除我的任何文件。",
-      "promptEn": "Read every invoice file in [folder path] and write a spreadsheet (CSV) with one row per invoice: vendor, date, amount, invoice number, and type of expense. Leave out anything that looks like a payroll or tax payment, or that you are unsure about, and list those in a separate file called needs-review.csv with a note on why. You are done when every file appears in one of the two lists; do not rename or delete any of my files.",
-      "url": "https://agentusecases.ai/use-case/extract-invoice-data-for-accounting-with-an-agent"
+      "cat": "获客准备 · CODEX",
+      "chip": "每条带来源链接 + 置信度",
+      "name": "找公开联系人：只查不发，每条标来源和可信度",
+      "intro": "一位用户称其用 Codex CLI 在网上查找联系人信息、效果很好，但未提供工作流、数字或准确率。配套提示词要求只收集公开列出的联系方式、每条附来源链接并标注置信度，且不发送任何消息或提交表单。",
+      "promptZh": "上网查找[某人、某职位或某机构]公开列出的联系方式。收集[邮箱、电话或联系表单链接]，每条附来源 URL，并标注你有多确信它仍然有效。结果存到[文件名]，不要发送任何消息，也不要提交任何表单。",
+      "promptEn": "Find publicly listed contact information for [person, role or organization] by searching the web. Collect [email, phone, or contact form link] with the source URL for each, and mark how confident you are that it is current. Save the results to [file name], and don't send any messages or submit any forms.",
+      "url": "https://agentusecases.ai/use-case/find-contact-information-online"
     }
   ]
 }
