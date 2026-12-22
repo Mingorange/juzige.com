@@ -179,6 +179,16 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     <p class="hint" style="text-align:center">记录只存在你这台设备上，不用注册，不与任何人共享。</p>
   </section>
 
+  <section class="syncbox" style="margin:28px 0 8px;padding:16px;border:1px solid rgba(127,127,127,.25);border-radius:14px">
+    <div style="font-weight:700;margin-bottom:6px">同步码（可选）</div>
+    <p style="margin:0 0 10px;font-size:14px;opacity:.75">两台手机填同一个自定同步码（至少 8 位），功课与训练记录云端合并；不填则只存本机。</p>
+    <div style="display:flex;gap:8px">
+      <input id="sync-code" type="password" autocomplete="off" placeholder="自定同步码" style="flex:1;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(127,127,127,.4);font:inherit;background:transparent;color:inherit">
+      <button id="sync-save" type="button" style="min-height:44px;padding:8px 16px;border-radius:10px;font:inherit;font-weight:700">保存并同步</button>
+    </div>
+    <p id="sync-status" style="margin:8px 0 0;font-size:13px;opacity:.75"></p>
+  </section>
+
   <p class="foot">范式依《日常课诵本》日常最小课诵<br>
   <a href="../index.html">橘子哥首页</a> · juzige.com/jing</p>
 </main>
@@ -201,7 +211,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
   function p2(n){return String(n).padStart(2,'0');}
   try{var s=JSON.parse(localStorage.getItem(SKEY));if(s&&s.date===today())state=Object.assign(state,s.state);}catch(e){}
   function records(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
-  function saveRecords(r){localStorage.setItem(KEY,JSON.stringify(r));}
+  function saveRecords(r){localStorage.setItem(KEY,JSON.stringify(r));if(window.__jingSyncPush)window.__jingSyncPush();}
   function saveSession(){localStorage.setItem(SKEY,JSON.stringify({date:today(),state:state}));}
   function count(){return state.mode==='mantra'?state.mantra:state.xinjing;}
   function setCount(n){if(state.mode==='mantra')state.mantra=Math.max(0,n);else state.xinjing=Math.max(0,n);}
@@ -371,7 +381,32 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
       list.appendChild(div);
     });
   }
+
+  /* ---- sync code (optional cloud merge; no code = local only) ---- */
+  var SYNC_API='https://juzige-sync.700-eth.workers.dev';
+  function syncCode(){try{return localStorage.getItem('sync-code-v1')||'';}catch(e){return'';}}
+  function mergeJing(a,b){var byId={};(a||[]).concat(b||[]).forEach(function(r){if(!r||!r.id)return;var o=byId[r.id];if(!o||(r.mantra||0)+(r.xinjing||0)>=(o.mantra||0)+(o.xinjing||0))byId[r.id]=r;});return Object.values(byId).sort(function(x,y){return (y.date+y.time).localeCompare(x.date+x.time);});}
+  var syncTimer=null;
+  function syncPush(){var c=syncCode();if(c.length<8)return;clearTimeout(syncTimer);syncTimer=setTimeout(function(){
+    fetch(SYNC_API+'/sync/jing',{method:'PUT',headers:{'Content-Type':'application/json','X-Sync-Code':c},body:JSON.stringify(records())}).catch(function(){});
+  },800);}
+  function syncPull(done){var c=syncCode();var st=document.getElementById('sync-status');
+    if(c.length<8){if(st)st.textContent='未设置同步码，记录只存本机。';if(done)done();return;}
+    fetch(SYNC_API+'/sync/jing',{headers:{'X-Sync-Code':c}}).then(function(r){return r.json();}).then(function(cloud){
+      var merged=mergeJing(records(),Array.isArray(cloud)?cloud:[]);
+      localStorage.setItem(KEY,JSON.stringify(merged));
+      return fetch(SYNC_API+'/sync/jing',{method:'PUT',headers:{'Content-Type':'application/json','X-Sync-Code':c},body:JSON.stringify(merged)});
+    }).then(function(){if(st)st.textContent='已同步 ✓';render();if(done)done();})
+    .catch(function(){if(st)st.textContent='同步失败，记录仍在本机，稍后刷新重试。';if(done)done();});}
+  (function(){var inp=document.getElementById('sync-code');if(inp)inp.value=syncCode();
+    var btn=document.getElementById('sync-save');
+    if(btn)btn.onclick=function(){var v=(inp.value||'').trim();
+      if(v&&v.length<8){document.getElementById('sync-status').textContent='同步码至少 8 位。';return;}
+      try{if(v)localStorage.setItem('sync-code-v1',v);else localStorage.removeItem('sync-code-v1');}catch(e){}
+      syncPull();};})();
+  window.__jingSyncPush=syncPush;
   render();
+  syncPull();
 })();
 </script>
 </body>
