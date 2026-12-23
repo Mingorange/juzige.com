@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "items": [
     {
       "no": 1,
-      "cat": "派单管理 · SYMPHONY",
-      "chip": "多工单并行 · 手机回卡片",
-      "name": "把编码 Agent 当工单管：写一张票，它在沙箱里自己干，问题变卡片推给你",
-      "intro": "Symphony 是一个自托管工具：用户写下注明仓库与任务的工单并启动，它克隆仓库、在 bubblewrap 沙箱中运行编码 Agent，工单页实时显示执行步骤；Agent 的问题以可点选卡片形式推送，回复后同一会话继续，多张工单可并行。原文未提供效果数字；运行需要 git、bubblewrap 与一个已登录的编码 Agent。",
-      "promptZh": "我的项目在[仓库名或工单系统]里有一批任务。挑[3 个具体任务]，每个在独立分支或沙箱里做，给我一张状态清单：进行中、待审、被卡住。完成标准：每个任务都有改动摘要和测试结果；没给我看过 diff 之前不许合并任何东西。",
-      "promptEn": "I have a list of tasks for my project in [repo name or issue tracker]. Take [3 specific tasks], work on each one in its own isolated branch or sandbox, and give me a status list showing which are in progress, ready for review, or blocked. Finish when each task has a summary of changes and test results, and do not merge anything without showing me the diff first.",
-      "url": "https://agentusecases.ai/use-case/manage-sandboxed-coding-agents-like-tickets"
+      "cat": "获客跟进 · N8N",
+      "chip": "三轮对话 · 先测记忆",
+      "name": "搭会聊天的 SDR Agent，先栽在没记忆：每一轮都像第一次见面",
+      "intro": "一位用户用 n8n 搭建带邮件与 CRM 工具的 SDR 对话 Agent，测试发现对话历史无法保留、每轮都像重新开始，需另加记忆组件，人工审核也要靠外部渠道接入。原文未提供业务效果数字。",
+      "promptZh": "用 n8n 搭一个工作流：AI Agent 节点扮演[我的公司与产品]的 SDR，带通过[邮件服务商]发邮件、以及在[CRM]里查改联系人的工具。加一个以[邮箱地址或线程 ID]为键的记忆节点，让它跨回复保留对话历史。先用三轮对话测试、确认它记得前面的消息；发邮件保持草稿模式，或任何东西真正发出前先经我批准。",
+      "promptEn": "Build an n8n workflow with an AI Agent node acting as an SDR for [my company and offer], with tools to send email via [email provider] and look up and update contacts in [CRM]. Add a memory node keyed on [email address or thread ID] so the agent keeps conversation history across replies. Test with a three-message conversation and confirm earlier messages are remembered; keep email sending in draft mode or require my approval before anything is actually sent.",
+      "url": "https://agentusecases.ai/use-case/test-a-conversational-sdr-agent-in-n8n"
     },
     {
       "no": 2,
-      "cat": "本地执行 · CLAUDE COMPUTER USE",
-      "chip": "15–30 分钟 → 2–3 小时",
-      "name": "给 Agent 一台专用旧电脑：不用盯着主桌面，它一跑就是两三小时",
-      "intro": "一位用户将 Claude 的 computer-use 模式部署在一台单独受控的笔记本电脑上，通过共享 Cowork 项目访问。据其自述，给 Agent 一台可完全控制又不打扰主桌面的设备、并反复迭代指令后，单次运行时间从约 15–30 分钟延长到 2–3 小时；其同时表示该方式不适合所有人与项目，前期调指令需要投入。",
-      "promptZh": "这台专用笔记本交给你控制，去完成[一项重复任务，如更新共享盘里的周度客户报表]。只用[允许使用的应用或网站清单]一步步做，并记一份简短日志。做到[完成判据，如文件已保存且摘要已写]就停；发消息、提交表单或删除任何东西之前，先停下来给我看。",
-      "promptEn": "I'm giving you control of this dedicated laptop so you can finish [a recurring task, e.g. updating the weekly client report in our spreadsheet and saving it to the shared drive]. Work through it step by step using only [list apps or sites it may use], and keep a short log of what you did. Stop when [the finished result, e.g. the file is saved and a summary is written], and pause to show me before sending any message, submitting any form, or deleting anything.",
-      "url": "https://agentusecases.ai/use-case/run-claude-computer-use-on-a-dedicated-second-laptop"
+      "cat": "省流执行 · WEBBRAIN",
+      "chip": "本地模型 · 上下文 ≥16k",
+      "name": "浏览器 Agent 跑本地模型：页面活儿不出本机，贵活儿才上云",
+      "intro": "WebBrain 是开源浏览器 Agent 扩展，连接 Ollama、llama.cpp 等本地模型服务，通过无障碍树读取页面并点击、输入、导航；Ask、Act、Dev 模式限制权限，要紧动作按站点确认。原文未提供基准数字，并提醒上下文窗口需足够大。",
+      "promptZh": "用跑在[Ollama 或 llama.cpp]上的本地模型，在我的浏览器里打开[网站]，做[任务，如找到价格页并列出每个套餐及价格]。每一步动手前先告诉我，最后把结果给我一份短清单。提交任何表单、发送任何消息或购买任何东西之前，先停下给我看你要做什么。",
+      "promptEn": "Using a local model running through [Ollama or llama.cpp], open [website] in my browser and [task, e.g. find the pricing page and list every plan with its price]. Tell me each step before you take it, and finish by giving me the result as a short list. Pause and show me what you are about to do before submitting any form, sending any message, or buying anything.",
+      "url": "https://agentusecases.ai/use-case/automate-browser-tasks-with-a-local-llm-agent"
     },
     {
       "no": 3,
-      "cat": "攻坚成本 · MANUS",
-      "chip": "1000 积分烧光 · 还想再付 $39",
-      "name": "卡死的脚本换个 Agent 硬啃：啃动了，但 1000 免费积分一次烧光",
-      "intro": "一位用户将一个 Python 脚本项目交给 Manus，此前多个付费模型均未解决。据其称 Manus 成功推进了问题但未完全完成，代价是耗尽其全部 1000 个免费积分，并考虑再付 39 美元继续。原文未描述具体工作流。",
-      "promptZh": "我有个 Python 脚本在[文件或仓库链接]，因为[描述问题或报错]跑不通。帮我调试、运行验证，并说明你改了什么。大干之前先给我一个简短计划和约[数字]步的上限，到了上限就停下来汇报。完成标准：脚本能在[样本输入]上成功运行，我拿到修好的文件。",
-      "promptEn": "I have a Python script at [file or repo link] that is failing because [describe the problem or error]. Debug it, run it to verify it works, and explain what you changed. Before spending lots of effort, give me a short plan and a cap of about [number] steps, and check in if you hit that cap. The job is done when the script runs successfully on [sample input] and I have the fixed file.",
-      "url": "https://agentusecases.ai/use-case/solve-a-stuck-python-script-project-with-an-agent"
+      "cat": "投资研究 · ZAPIER AGENTS",
+      "chip": "约 10 个 Agent · 一夜变样",
+      "name": "查公开文件前一晚还好好的，第二天 Agent 自己改了流程",
+      "intro": "一位用户用 Zapier Agent 检索公开文件，前一晚在约 10 个公司专属 Agent 上运行可靠，次日因后端架构更新集体偏离指定流程；平台回滚后恢复，并出现 11 步动作上限。",
+      "promptZh": "从[来源，如 SEC EDGAR 或 Companies House]检索[公司或主题]在[日期范围]内的公开文件。抽出[具体信息，如风险因素、高管变动、营收数字]，给我一张表：每条发现附文件链接。覆盖全部匹配文件才算完成。哪一步没法照做，就告诉我你用了什么变通办法，不要悄悄替换。",
+      "promptEn": "Search public filings from [source, e.g. SEC EDGAR or Companies House] for [company or topic] covering [date range]. Pull out [specific details, e.g. risk factors, executive changes, revenue figures] and give me a table with each finding and a link to the filing. You're done when you've covered all matching filings. If you can't follow a step exactly, tell me what workaround you used rather than silently substituting.",
+      "url": "https://agentusecases.ai/use-case/search-public-filings-with-an-agent"
     },
     {
       "no": 4,
-      "cat": "客户拜访 · CLAUDE",
-      "chip": "技术不如人 · 拿下梦寐以求的岗",
-      "name": "见面前先让 Agent 研究对方：赢的不是技术，是把客户服务摆到最前面",
-      "intro": "一位求职者在面试一家托管服务商前，让 Claude 研究该公司并共同制定面试计划，决定主打客户服务能力与态度而非纯技术深度。据其称，他最终获得该岗位，尽管其他候选人技术更强。原文未交代研究与计划的具体内容。",
-      "promptZh": "我[日期]要去[公司]面试[职位]。先研究这家公司：做什么、客户是谁、近期动态、文化，参考这份职位描述：[粘贴职位描述]。然后给我一份面试作战计划：可能被问的问题、从我的背景[粘贴简短介绍]提炼的谈资、主打[优势，如客户服务]，再加五个值得反问他们的问题。最后给我一页纸速查，面试前能快速过一遍。",
-      "promptEn": "I have an interview for [job title] at [company] on [date]. Research the company: what they do, their customers, recent news, and their culture, using this job posting: [paste posting]. Then build me an interview game plan with likely questions, talking points drawn from my background [paste short summary], emphasis on [strength, e.g. customer service], and five smart questions to ask them. Finish with a one-page cheat sheet I can review right before the interview.",
-      "url": "https://agentusecases.ai/use-case/research-a-company-and-plan-interview-strategy"
+      "cat": "家庭出行 · CHATGPT AGENT",
+      "chip": "$20/月起 · 无实订数字",
+      "name": "让 Agent 比价订行程：能登录能付款，所以更要停在付款前",
+      "intro": "ChatGPT Agent Mode 可浏览网页、登录订票网站、比较机票与酒店价格并定制行程，甚至完成预订；该文为功能发布介绍，未包含真实预订案例或省钱数字。",
+      "promptZh": "为[人数]位旅客规划一趟[日期]去[目的地]的[天数]天行程，预算[金额]。在各订票网站比较机票、酒店和[游览或活动]，做一份带价格和链接的逐日行程。不要预订、不要填付款信息；先停下，把确切选项和总价给我批准。",
+      "promptEn": "Plan a [number]-day trip to [destination] for [number] travelers from [dates], with a budget of [amount]. Compare flights, hotels and [tours or activities] across booking sites, and build a day-by-day itinerary with prices and links. Do not book or enter payment details; stop and show me the exact choices and total cost for approval first.",
+      "url": "https://agentusecases.ai/use-case/browse-and-book-hotels-flights-and-tours-with-chatgpt-agent"
     },
     {
       "no": 5,
-      "cat": "获客准备 · CODEX",
-      "chip": "每条带来源链接 + 置信度",
-      "name": "找公开联系人：只查不发，每条标来源和可信度",
-      "intro": "一位用户称其用 Codex CLI 在网上查找联系人信息、效果很好，但未提供工作流、数字或准确率。配套提示词要求只收集公开列出的联系方式、每条附来源链接并标注置信度，且不发送任何消息或提交表单。",
-      "promptZh": "上网查找[某人、某职位或某机构]公开列出的联系方式。收集[邮箱、电话或联系表单链接]，每条附来源 URL，并标注你有多确信它仍然有效。结果存到[文件名]，不要发送任何消息，也不要提交任何表单。",
-      "promptEn": "Find publicly listed contact information for [person, role or organization] by searching the web. Collect [email, phone, or contact form link] with the source URL for each, and mark how confident you are that it is current. Save the results to [file name], and don't send any messages or submit any forms.",
-      "url": "https://agentusecases.ai/use-case/find-contact-information-online"
+      "cat": "知识管理 · HERMES AGENT",
+      "chip": "敲两下手机背 · 不解锁",
+      "name": "敲两下手机背，语音想法自己进看板：不解锁、不刷屏",
+      "intro": "一位用户用 iPhone 敲背触发锁屏快捷指令记录语音想法，经 iCloud 与 Syncthing 同步给 Hermes 转写并确认，最终归入 Obsidian 看板对应列；链路较绕、略有延迟。",
+      "promptZh": "我在 Telegram 发给你转写好的语音笔记时，先在那里确认收到，再把它变成我 Obsidian 库[vault 路径]看板上的一张卡片。放进合适的列，如[列名]，标题写清楚、带上笔记细节。卡片建好并回复我它的标题和所在列，才算完成。没问过我，不要删除或移动已有的卡片。",
+      "promptEn": "When I send you a transcribed voice note on Telegram, confirm receipt there, then turn it into a card on the Kanban board in my Obsidian vault at [vault path]. Put it in the right column, such as [column names], with a clear title and the details from the note. You are done when the card exists and you have replied with its title and column. Do not delete or move existing cards without asking me.",
+      "url": "https://agentusecases.ai/use-case/file-voice-notes-to-an-obsidian-kanban-board"
     }
   ]
 }
