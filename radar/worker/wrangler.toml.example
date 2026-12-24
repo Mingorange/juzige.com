@@ -1,0 +1,42 @@
+# Cloudflare Worker configuration template for juzige.com private Topic Radar.
+# Copy to `wrangler.toml` locally (DO NOT commit real IDs or secrets).
+#
+# Required secrets (set via `wrangler secret put <NAME>` — NEVER put in this file):
+#   - ACCESS_CODE_SALT   (random 32+ hex chars from scripts/hash-code.mjs)
+#   - ACCESS_CODE_HASH   (64-char hex PBKDF2-SHA256 digest, >= 100000 iterations)
+#   - TOKEN_SECRET       (random 64+ hex chars for HMAC-SHA256 session tokens)
+#
+# Optional secret/var overrides:
+#   - TOKEN_VERSION      (increment e.g. "1" -> "2" to immediately revoke all active tokens)
+
+name = "juzige-radar"
+main = "src/worker.mjs"
+compatibility_date = "2026-01-01"
+# Default deployment uses workers.dev without modifying DNS records.
+workers_dev = true
+
+# Optional: only if boss explicitly approves adding a custom DNS subdomain later:
+# workers_dev = false
+# routes = [
+#   { pattern = "radar-api.juzige.com/*", custom_domain = true }
+# ]
+
+[vars]
+# Replace <account> with your actual Cloudflare workers.dev subdomain after deployment,
+# and update BOTH <meta name="radar-api-base"> and CSP connect-src in radar/index.html to match.
+WORKER_ORIGIN = "https://juzige-radar.<account>.workers.dev"
+ALLOWED_ORIGIN = "https://juzige.com"
+PBKDF2_ITERATIONS = "120000"
+TOKEN_TTL_SECONDS = "604800"
+TOKEN_VERSION = "1"
+RATE_LIMIT_MAX_ATTEMPTS = "5"
+RATE_LIMIT_WINDOW_SECONDS = "900"
+
+[[kv_namespaces]]
+binding = "RADAR_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
+
+[triggers]
+# Daily at 23:00 UTC (07:00 Asia/Shanghai)
+crons = ["0 23 * * *"]
