@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "items": [
     {
       "no": 1,
-      "cat": "做产品 · CODEX",
-      "chip": "最快审核 4 小时",
-      "name": "纸上草图到 App Store 上架：Codex 写、ChatGPT 带你过审",
-      "intro": "一位作者把纸上与 Photoshop 草图用 ChatGPT 和 Codex 做成工作追踪 iOS App，经私有仓库、资深开发者审结构、TestFlight 小群测试后提交 App Store 审核，最快一轮 4 小时通过；短板是下载需 6 分钟以上。",
-      "promptZh": "在[文件夹]里做一个追踪我工作进度的 iOS App：[描述你要的字段和视图，如项目、状态、备注、截止日期]。先让它在模拟器里跑起来，数据存在设备上。跑通后，一步步带我准备 App Store Connect 需要的东西，包括图标、截图、隐私说明和版本信息；上传或提交任何东西之前先停下，让我逐步检查。",
-      "promptEn": "Build an iOS app in [folder] for tracking my work in progress: [describe the fields and views you want, e.g. projects, status, notes, due dates]. Make it run in the simulator with data stored on the device. When it works, walk me through preparing it for App Store Connect, including icons, screenshots, privacy details and version info, and stop before uploading or submitting anything so I can review each step.",
-      "url": "https://agentusecases.ai/use-case/build-and-submit-a-work-tracking-ios-app"
+      "cat": "知识管理 · CODEX",
+      "chip": "108 个书签 / 13 类 / 0 重复",
+      "name": "108 个书签一次理清：先备份、先批准，删完重启再验",
+      "intro": "一位用户让 Codex 重排 Chrome 与 Brave 书签：108 个 URL 分进 13 个分类、重复清零；Chrome 同步曾恢复已删旧文件夹，经界面删除并重启浏览器验证后未再出现，删除前需本人明确批准。",
+      "promptZh": "打开我在[Chrome、Brave 或两者]里的书签，把它们分进合理的分类，目标大约[数量]个文件夹。去掉重复 URL，然后给我一份各文件夹及其中书签数量的汇总。在改写或删除任何东西之前，先备份我当前的书签文件，并把计划好的分类给我看、等我批准。最后确认：我重启浏览器后，这套整理仍然在。",
+      "promptEn": "Open my bookmarks in [Chrome, Brave, or both] and sort them into sensible categories, aiming for around [number] folders. Remove duplicate URLs, then give me a summary of the folders and how many bookmarks are in each. Before you rewrite or delete anything, back up my current bookmarks file and show me the planned categories so I can approve them. Finish by confirming the organization still shows after I restart the browser.",
+      "url": "https://agentusecases.ai/use-case/organize-browser-bookmarks-into-categories"
     },
     {
       "no": 2,
-      "cat": "生活效率 · HERMES AGENT",
-      "chip": "语音进 · 语音出",
-      "name": "iPhone 快捷指令当对讲机：对 Agent 说话，它用 Siri 声音回你",
-      "intro": "一位用户用 iOS 快捷指令与 Hermes Agent 语音对话，回复由 iOS 文字转语音念出，用于任务进度、智能家居状态和晨间摘要，并作 Siri 的临时替代；原文未提供性能数字，评论指出延迟是瓶颈。",
-      "promptZh": "帮我设置一个 iOS 快捷指令：录下我的语音、把转写发给你，再用 iOS 文字转语音把你的回复念出来。给我确切步骤，以及配合[我的 Hermes 配置]要用的端点或 webhook 设置。然后把你的回复调成适合朗读的样式，用于这些场景：[日历、天气、待办]的晨间摘要、[智能家居设备]的状态、日常提问。执行任何动作（比如控制设备）之前，先跟我确认。",
-      "promptEn": "Help me set up an iOS Shortcut that records my voice, sends the transcript to you, and reads your reply aloud with iOS text-to-speech. Give me the exact steps and the endpoint or webhook settings to use with [my Hermes setup]. Then tune your replies for speech for these uses: a morning summary of [calendar, weather, tasks], the status of [home assistant devices], and general questions. Confirm with me before taking any action such as controlling a device.",
-      "url": "https://agentusecases.ai/use-case/talk-to-your-agent-by-voice-through-an-ios-shortcut"
+      "cat": "内容创作 · CLAUDE CODE",
+      "chip": "约 4 小时做出可玩游戏",
+      "name": "把一个梦做成能玩的网页游戏：4 小时边做边试玩",
+      "intro": "作者把梦中「玻璃人跳水」的想法交给 Claude Code，约 4 小时迭代设计与试玩后，做出可在浏览器游玩的游戏 Glass Divers 并上线；原帖未披露具体步骤与短板。",
+      "promptZh": "帮我把这个想法做成一个能在浏览器打开玩的网页游戏：[描述你的梦或游戏概念]。先提出一个简短设计，包括核心机制、操作方式和胜负条件，然后在一个文件夹里做出第一版可玩版本。运行它试玩、修掉你发现的 bug，直到我能从头玩到尾再停；然后告诉我怎么启动它，以及下一步你会改进什么。",
+      "promptEn": "Help me turn this idea into a playable web game I can open in my browser: [describe your dream or game concept]. Start by proposing a short design with the core mechanic, controls and win/lose conditions, then build a first playable version in a single folder. Play-test it by running it, fix any bugs you find, and stop when I can play from start to finish; then tell me how to launch it and what you would improve next.",
+      "url": "https://agentusecases.ai/use-case/turn-a-dream-into-a-playable-web-game"
     },
     {
       "no": 3,
-      "cat": "搞钱省钱 · CLAUDE CODE",
-      "chip": "1,600+ 封 · 15 站 2 分钟",
-      "name": "一天清掉 1,600 封邮件、顺手修好 4 个站：先分类给人看，再批量关",
-      "intro": "一位用户让 Claude Code 用邮件工具按类清理收件箱，一天内关闭 1,600 多封邮件，并顺报错邮件 SSH 检查 15 个站点（约 2 分钟），找出 4 个真有错的站、修改 6 个文件；其首次诊断曾判错，经人工纠正。",
-      "promptZh": "用[邮件接入方式，如 Gmail 导出或已连接的邮箱]帮我分诊约[数量]封邮件。搜索并分成[类别，如收据、通讯、告警、需回复]等组，把每组的数量和建议动作给我看。批量归档或删除任何东西之前，先停下、把你要关掉的清单确切给我看。然后，对我站点[站点清单]的报错告警，用只读方式 SSH 进[服务器信息]查日志，给我每个问题的诊断和建议修法。改服务器上任何东西之前先问我。",
-      "promptEn": "Help me triage my inbox of about [number] emails using [email access method, e.g. a Gmail export or connected mailbox]. Search and group them into categories like [categories, e.g. receipts, newsletters, alerts, needs reply], then show me the groups with counts and a proposed action for each. Before archiving or deleting anything in bulk, pause and show me exactly what you are about to close. Then, for any error alerts about my sites [site list], SSH into [server details] read-only, check the logs, and give me a diagnosis for each with a suggested fix. Ask before changing anything on a server.",
-      "url": "https://agentusecases.ai/use-case/triage-a-1-600-email-inbox-and-diagnose-site-errors"
+      "cat": "做产品 · CODEX",
+      "chip": "1 天做出 3D 展位搭建器",
+      "name": "一天做出公司展位搭建器：Blender 素材拖进网页拼",
+      "intro": "一位作者用 ChatGPT 规划、Codex 在 VS Code 里施工，一天把已有 Blender 展位素材做成 React 与 Three.js 的网页搭建器，GLB 导入顺畅；短板是图片未优化，部分用户加载需 10–20 秒。",
+      "promptZh": "为我的公司做一个内部 Web 应用，让人能在网格上拖放[元素清单，如墙面、横幅、桌子、屏幕]来设计[展会展位或类似布局]。包含保存、加载和导出为[图片或 PDF]。做到我能在本地运行、建一个示例布局并导出时停下，然后总结下一步该打磨什么。",
+      "promptEn": "Build an internal web app for my company that lets people design a [trade show booth or similar layout] by dragging and placing items like [list of elements, e.g. walls, banners, tables, screens] on a grid. Include save, load and export to [image or PDF]. Stop when I can run it locally, create a sample layout and export it, then summarize what to polish next.",
+      "url": "https://agentusecases.ai/use-case/build-a-company-booth-builder-web-app-in-a-day"
     },
     {
       "no": 4,
-      "cat": "家庭生活 · DOTS",
-      "chip": "无硬数字 · 只读起步",
-      "name": "把短信日历邮箱和菜谱都接给 Agent，顺带盯超市特价",
-      "intro": "一位用户把 Dot 连接到短信、语音留言、日历、邮箱与菜谱数据库，用于每日摘要并追踪常买食材的超市特价；原文未提供省钱数字或搭建细节，评论中有隐私方面的质疑。",
-      "promptZh": "连接我的短信、语音留言、日历和邮箱，每天给我一份需要注意事项的摘要。另外在[超市]追踪我常买的这些东西的特价：[物品清单]，任何一样打折就提醒我，带价格和截止日期。没先给我看，不要回复任何人，也不要买任何东西。",
-      "promptEn": "Connect to my texts, voicemails, calendar, and email and give me a daily digest of what needs attention. Also track sales at [grocery stores] for these items I buy: [item list], and alert me when any go on sale with price and end date. Don't reply to anyone or buy anything without showing me first.",
-      "url": "https://agentusecases.ai/use-case/track-grocery-sales-and-manage-messages-and-calendar"
+      "cat": "搞钱省钱 · GEMINI",
+      "chip": "每月 40 次上限撞墙",
+      "name": "Agent 抓各网站数字填损益表：好用，但每月只给 40 次",
+      "intro": "一位用户用 Agent 模式从多个网站抓取数据填入 Excel 制作损益表，效果满意，但撞上每月 40 次的使用上限；评论称团队版上限相同。",
+      "promptZh": "用 Agent 模式从这些网站抓取[列出数字，如月收入、广告支出、手续费]：[网站或后台清单]。把它们整理成一张可直接进 Excel 的表，按[月份或期间]的损益表组织，每行一个科目，并有一列标明来源。每个科目都填好或标为缺失时停下；登录任何账号或提交任何东西之前，先暂停。",
+      "promptEn": "Use agent mode to gather [list the figures, e.g. monthly revenue, ad spend, fees] from these sites: [list of websites or portals]. Put it all into one Excel-ready spreadsheet organized for a profit-and-loss statement for [month or period], with one row per line item and a column showing the source. Stop when every line item is filled or flagged as missing, and pause before logging into any account or submitting anything.",
+      "url": "https://agentusecases.ai/use-case/pull-website-data-into-excel-for-p-l-statements"
     },
     {
       "no": 5,
-      "cat": "多 Agent 协作 · CODEX",
-      "chip": "主线程派单 · 远程回报",
-      "name": "两个 Codex 自己商量着干活，你只跟主线程说话",
-      "intro": "一位用户用一个本地 Codex 主任务远程派单给其他机器上的 Codex 会话，由主任务协调并汇总回报；原文未提供具体完成案例或数字，评论指出派单记录可能只存在主会话中、压缩后会丢失。",
-      "promptZh": "我想让两个 Codex 线程一起做这个任务：[描述任务和仓库]。把一个线程设为[角色，如实现者]、另一个设为[角色，如评审者]，让它们在一个共享文件[路径]里交换记录，反复迭代到活干完、测试通过。完成后给我一份短汇总：各自做了什么、还有什么未决问题；没问过我，不要推送或合并任何东西。",
-      "promptEn": "I want two Codex threads to work together on this task: [describe task and repo]. Set up one thread as [role, e.g. implementer] and the other as [role, e.g. reviewer], have them exchange notes in a shared file [path], and let them iterate until the work is done and tests pass. When finished, give me one short summary of what each did and any open questions, and don't push or merge anything without asking me.",
-      "url": "https://agentusecases.ai/use-case/let-two-codex-agents-coordinate-a-task-and-report-back"
+      "cat": "做产品 · CLAUDE CODE",
+      "chip": "后台操作 · 不抢鼠标",
+      "name": "Agent 在后台操作 Windows 应用：不抢你的鼠标键盘",
+      "intro": "一位开发者为 Claude Code 做了 MCP 服务器 PC-Control，用窗口消息与 UI 自动化在后台操作 Windows 应用，不占用真实鼠标键盘，并只回传变化部分以省 token；短板是部分应用（如 Win11 画图）不响应、快捷键不支持。",
+      "promptZh": "为这台机器做一个 MCP 服务器，让你能通过 UI 自动化在后台操作 Windows 应用，不接管鼠标。在[应用名，如记事本或远程桌面会话]上测试，逐个应用报告哪些控件你能读、能点，哪些失败了。做到服务器能用、有一份简短的连接说明 README 和一份已知限制清单时停下。在应用里执行任何会保存、发送或删除数据的动作之前，先问我。",
+      "promptEn": "Build an MCP server for this machine that lets you operate Windows apps in the background through UI automation, with no mouse takeover. Test it on [app name, e.g. Notepad or a remote desktop session], and for each app report which controls you could read and click and which ones failed. Stop once you have a working server, a short README on how to connect it, and a list of known limitations. Ask me before running any action that would save, send, or delete data in an app.",
+      "url": "https://agentusecases.ai/use-case/operate-windows-apps-in-the-background-via-an-mcp-server"
     }
   ]
 }
