@@ -41,14 +41,17 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
 .xinjing{max-width:448px;margin:8px auto 0;text-align:left}
 .xinjing h3{text-align:center;font-size:22px;letter-spacing:.14em;margin:10px 0 20px}
 .xinjing p{font-size:clamp(20px,5.2vw,24px);line-height:1.9;margin:0 0 18px}
-.countcard{max-width:384px;margin:30px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 16px}
-.countcard .lab{color:var(--gray);font-size:14px;margin:0}
-.countcard .num{font-size:48px;font-weight:700;line-height:1.25;margin:4px 0 16px}
+.countcard{max-width:384px;margin:30px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 22px}
+.counttop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.countcard .lab{color:var(--gray);font-size:14px;margin:6px 0 0;letter-spacing:.14em}
+.countcard .num{font-size:56px;font-weight:700;line-height:1.2;margin:2px 0 20px}
 .countcard .num small{font-size:16px;color:var(--gray);font-weight:400;margin-left:4px}
-.bigbtn{display:block;width:100%;border:0;border-radius:999px;background:var(--red);color:#f7efe0;font-size:19px;padding:26px 0;cursor:pointer}
+.bigbtn{display:block;width:100%;height:120px;border:0;border-radius:999px;background:var(--red);color:#f7efe0;font-size:20px;font-weight:600;letter-spacing:.04em;padding:0;cursor:pointer}
 .bigbtn:active{opacity:.85}
-.row2{display:flex;justify-content:center;gap:12px;margin:0 0 16px}
+.finishcard .bigbtn{height:auto;padding:16px 0}
 .pill{border:1px solid var(--line);background:var(--card);color:var(--gray);border-radius:999px;font-size:14px;padding:8px 20px;cursor:pointer}
+.counttop .pill{font-size:13px;padding:6px 14px;flex:none}
+#count-clear{--hold:0%;background:linear-gradient(to right,color-mix(in srgb,var(--red) 28%,transparent) var(--hold),transparent var(--hold));-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
 .pill:disabled{opacity:.4}
 .donebtn{display:block;margin:20px auto 0;border:1px solid var(--line);background:var(--card);color:var(--gray);border-radius:999px;font-size:15px;padding:11px 30px;cursor:pointer}
 .donebtn.on{background:#f3e5c3;border-color:var(--gold);color:var(--gold);font-weight:650}
@@ -156,12 +159,12 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     </div>
 
     <div class="countcard">
-      <p class="lab" id="count-lab">心咒已念</p>
-      <p class="num"><span id="count-num">0</span><small>遍</small></p>
-      <div class="row2">
+      <div class="counttop">
         <button type="button" class="pill" id="count-minus">退一遍</button>
-        <button type="button" class="pill" id="count-clear">计数清零</button>
+        <p class="lab" id="count-lab">心咒已念</p>
+        <button type="button" class="pill" id="count-clear" title="长按 1 秒清零" aria-label="计数清零，长按 1 秒生效">计数清零</button>
       </div>
+      <p class="num"><span id="count-num">0</span><small>遍</small></p>
       <button type="button" class="bigbtn" id="count-btn">念完一遍，点这里</button>
     </div>
     <button type="button" class="donebtn" id="zhengxing-done">正行念完，点这里</button>
@@ -256,7 +259,19 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
   tabX.onclick=function(){setMode('xinjing');};
   document.getElementById('count-btn').onclick=function(){setCount(count()+1);render();};
   document.getElementById('count-minus').onclick=function(){setCount(count()-1);render();};
-  document.getElementById('count-clear').onclick=function(){setCount(0);render();};
+  (function(){ /* 清零防误触：长按满 1 秒才生效，短按不触发、不弹确认 */
+    var btn=document.getElementById('count-clear'),timer=null,raf=null,start=0;
+    function stop(){if(timer)clearTimeout(timer);if(raf)cancelAnimationFrame(raf);timer=raf=null;btn.style.setProperty('--hold','0%');}
+    function tick(){var p=Math.min(100,(Date.now()-start)/10);btn.style.setProperty('--hold',p+'%');if(p<100)raf=requestAnimationFrame(tick);}
+    function begin(e){if(btn.disabled||timer)return;if(e&&e.preventDefault)e.preventDefault();start=Date.now();tick();
+      timer=setTimeout(function(){stop();setCount(0);render();if(navigator.vibrate)navigator.vibrate(30);},1000);}
+    btn.addEventListener('pointerdown',begin);
+    ['pointerup','pointerleave','pointercancel'].forEach(function(t){btn.addEventListener(t,stop);});
+    btn.addEventListener('contextmenu',function(e){e.preventDefault();});
+    btn.addEventListener('click',function(e){e.preventDefault();});
+    btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){if(!e.repeat)begin(e);}});
+    btn.addEventListener('keyup',function(e){if(e.key==='Enter'||e.key===' ')stop();});
+  })();
   document.getElementById('zhengxing-done').onclick=function(){
     if(count()>0){state.zhengxingDone=!state.zhengxingDone;render();}
   };
