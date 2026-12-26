@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "items": [
     {
       "no": 1,
-      "cat": "知识管理 · CODEX",
-      "chip": "108 个书签 / 13 类 / 0 重复",
-      "name": "108 个书签一次理清：先备份、先批准，删完重启再验",
-      "intro": "一位用户让 Codex 重排 Chrome 与 Brave 书签：108 个 URL 分进 13 个分类、重复清零；Chrome 同步曾恢复已删旧文件夹，经界面删除并重启浏览器验证后未再出现，删除前需本人明确批准。",
-      "promptZh": "打开我在[Chrome、Brave 或两者]里的书签，把它们分进合理的分类，目标大约[数量]个文件夹。去掉重复 URL，然后给我一份各文件夹及其中书签数量的汇总。在改写或删除任何东西之前，先备份我当前的书签文件，并把计划好的分类给我看、等我批准。最后确认：我重启浏览器后，这套整理仍然在。",
-      "promptEn": "Open my bookmarks in [Chrome, Brave, or both] and sort them into sensible categories, aiming for around [number] folders. Remove duplicate URLs, then give me a summary of the folders and how many bookmarks are in each. Before you rewrite or delete anything, back up my current bookmarks file and show me the planned categories so I can approve them. Finish by confirming the organization still shows after I restart the browser.",
-      "url": "https://agentusecases.ai/use-case/organize-browser-bookmarks-into-categories"
+      "cat": "做产品 · CODEX",
+      "chip": "31 个真实档案 / 140–170 小时",
+      "name": "影视人脉平台真上线：31 个档案，靠的不是一句话是几百轮返工",
+      "intro": "一位电影学校经营者用 Codex 做成影视人脉平台 Production Guide，前学员维护档案、制作方按工种与地区筛选，已上线并有 31 个已发布档案；作者称累计投入约 140–170 小时、跨数月多轮测试返工，并非一句话生成。",
+      "promptZh": "为[社区或行业，如电影学校校友]做一个小型职业人脉 Web 应用，包含档案、技能、可搜索的名录，以及发送联系请求的方式。用[偏好的技术栈，或选一个简单的]，并用[文件夹]里的示例数据填充。做到我能在本地运行、注册、编辑档案并搜索到人时停下，并给我部署步骤。",
+      "promptEn": "Build a small professional-networking web app for [community or industry, e.g. film school alumni] with profiles, skills, a searchable directory and a way to send connection requests. Use [preferred stack, or choose a simple one] and seed it with sample data in [folder]. Stop when I can run it locally, sign up, edit a profile and search for people, and give me steps to deploy it.",
+      "url": "https://agentusecases.ai/use-case/build-a-film-industry-networking-platform-with-codex"
     },
     {
       "no": 2,
       "cat": "内容创作 · CLAUDE CODE",
-      "chip": "约 4 小时做出可玩游戏",
-      "name": "把一个梦做成能玩的网页游戏：4 小时边做边试玩",
-      "intro": "作者把梦中「玻璃人跳水」的想法交给 Claude Code，约 4 小时迭代设计与试玩后，做出可在浏览器游玩的游戏 Glass Divers 并上线；原帖未披露具体步骤与短板。",
-      "promptZh": "帮我把这个想法做成一个能在浏览器打开玩的网页游戏：[描述你的梦或游戏概念]。先提出一个简短设计，包括核心机制、操作方式和胜负条件，然后在一个文件夹里做出第一版可玩版本。运行它试玩、修掉你发现的 bug，直到我能从头玩到尾再停；然后告诉我怎么启动它，以及下一步你会改进什么。",
-      "promptEn": "Help me turn this idea into a playable web game I can open in my browser: [describe your dream or game concept]. Start by proposing a short design with the core mechanic, controls and win/lose conditions, then build a first playable version in a single folder. Play-test it by running it, fix any bugs you find, and stop when I can play from start to finish; then tell me how to launch it and what you would improve next.",
-      "url": "https://agentusecases.ai/use-case/turn-a-dream-into-a-playable-web-game"
+      "chip": "32+32 个 Agent / 约 15 分钟",
+      "name": "先写圣经和蓝图，再让 64 个 Agent 并行写完整本小说",
+      "intro": "Christopher Penn 把作家圣经与故事蓝图交给 Claude Code，先出总大纲与逐章计划，再启动 32 个 Agent 并行写章、32 个编辑 Agent 逐章编辑，约 15 分钟写完（顺序写约 8 小时）；原文未评价小说质量。",
+      "promptZh": "我在[文件路径]有一本[类型]小说的作家圣经和故事蓝图。先读它们，写一份约[数量]章的逐章大纲给我批准。我批准后，一章一章写成[文件夹]里的单独文件，保持人物、语气和时间线与圣经一致；所有章节都成稿、并给我一份简短的连贯性检查时停下。",
+      "promptEn": "I have a writer's bible and story blueprint for a [genre] novel in [path to files]. First read them and write a chapter-by-chapter outline of about [number] chapters for me to approve. After I approve, write the book one chapter at a time as separate files in [folder], keeping characters, tone and timeline consistent with the bible, and stop when every chapter is drafted and you've given me a short continuity check.",
+      "url": "https://agentusecases.ai/use-case/write-a-full-romance-novel-from-a-bible-and-blueprint"
     },
     {
       "no": 3,
       "cat": "做产品 · CODEX",
-      "chip": "1 天做出 3D 展位搭建器",
-      "name": "一天做出公司展位搭建器：Blender 素材拖进网页拼",
-      "intro": "一位作者用 ChatGPT 规划、Codex 在 VS Code 里施工，一天把已有 Blender 展位素材做成 React 与 Three.js 的网页搭建器，GLB 导入顺畅；短板是图片未优化，部分用户加载需 10–20 秒。",
-      "promptZh": "为我的公司做一个内部 Web 应用，让人能在网格上拖放[元素清单，如墙面、横幅、桌子、屏幕]来设计[展会展位或类似布局]。包含保存、加载和导出为[图片或 PDF]。做到我能在本地运行、建一个示例布局并导出时停下，然后总结下一步该打磨什么。",
-      "promptEn": "Build an internal web app for my company that lets people design a [trade show booth or similar layout] by dragging and placing items like [list of elements, e.g. walls, banners, tables, screens] on a grid. Include save, load and export to [image or PDF]. Stop when I can run it locally, create a sample layout and export it, then summarize what to polish next.",
-      "url": "https://agentusecases.ai/use-case/build-a-company-booth-builder-web-app-in-a-day"
+      "chip": "2 条提示词 / 约 1 天出 APK",
+      "name": "两条提示词出安卓 APK？底下垫着 9–10 个自写技能",
+      "intro": "一位用户称 Codex 两条提示词从零做出可安装的安卓 APK、约 1 天完成；其底子是约 9–10 个自定义技能（含 Android Studio 命令行构建与双 Agent 审代码），评论者质疑其生产可用性。",
+      "promptZh": "在[文件夹]里从零做一个安卓 App，功能如下：[描述你的 App 要做什么]。用标准现代配置，产出一个我能装到手机上的 debug APK。项目无报错构建成功时停下，告诉我 APK 在哪、怎么安装、先测什么。",
+      "promptEn": "Build an Android app from scratch in [folder] that does the following: [describe what your app should do]. Use a standard modern setup, and produce a debug APK I can install on my phone. Stop when the project builds without errors and tell me the APK location, how to install it and what to test first.",
+      "url": "https://agentusecases.ai/use-case/build-an-android-app-to-a-working-apk-in-two-prompts"
     },
     {
       "no": 4,
-      "cat": "搞钱省钱 · GEMINI",
-      "chip": "每月 40 次上限撞墙",
-      "name": "Agent 抓各网站数字填损益表：好用，但每月只给 40 次",
-      "intro": "一位用户用 Agent 模式从多个网站抓取数据填入 Excel 制作损益表，效果满意，但撞上每月 40 次的使用上限；评论称团队版上限相同。",
-      "promptZh": "用 Agent 模式从这些网站抓取[列出数字，如月收入、广告支出、手续费]：[网站或后台清单]。把它们整理成一张可直接进 Excel 的表，按[月份或期间]的损益表组织，每行一个科目，并有一列标明来源。每个科目都填好或标为缺失时停下；登录任何账号或提交任何东西之前，先暂停。",
-      "promptEn": "Use agent mode to gather [list the figures, e.g. monthly revenue, ad spend, fees] from these sites: [list of websites or portals]. Put it all into one Excel-ready spreadsheet organized for a profit-and-loss statement for [month or period], with one row per line item and a column showing the source. Stop when every line item is filled or flagged as missing, and pause before logging into any account or submitting anything.",
-      "url": "https://agentusecases.ai/use-case/pull-website-data-into-excel-for-p-l-statements"
+      "cat": "做产品 · CLAUDE CODE",
+      "chip": "4 条 DNS / 3 类邮件一次通",
+      "name": "App 的注册、找回密码、收据邮件，一条提示词全接通",
+      "intro": "一位开发者经 MailerSend MCP 让 Claude Code 加好发信域名的 4 条 DNS 记录，并一条提示词做出注册、密码重置、收据三类邮件模板接进 App，全部从自有域名送达；API 密钥由本人生成保管、不进聊天。",
+      "promptZh": "在[项目文件夹]里，用[邮件服务商，如 Resend 或 Postmark]和我的发信域名[域名]，为我的 App 接好交易邮件。做出与 App 风格一致的注册确认、密码重置和购买收据邮件，并接到代码里对应的事件上。把我需要为域名添加的 DNS 记录列出来，在你自己改任何 DNS 之前先给我看。发任何真实测试邮件之前，先暂停并跟我确认收件人。三类邮件都能成功发到[测试地址]时，你就完成了。",
+      "promptEn": "Set up transactional email for my app in [project folder] using [email provider, e.g. Resend or Postmark] with my sending domain [domain]. Build signup confirmation, password reset and purchase receipt emails that match my app's style, and wire them to the right events in the code. List the DNS records I need to add for the domain and show them to me before you change any DNS yourself. Before sending any real test email, pause and confirm the recipient with me. You're finished when all three emails send successfully to [test address].",
+      "url": "https://agentusecases.ai/use-case/set-up-transactional-email-for-an-app"
     },
     {
       "no": 5,
-      "cat": "做产品 · CLAUDE CODE",
-      "chip": "后台操作 · 不抢鼠标",
-      "name": "Agent 在后台操作 Windows 应用：不抢你的鼠标键盘",
-      "intro": "一位开发者为 Claude Code 做了 MCP 服务器 PC-Control，用窗口消息与 UI 自动化在后台操作 Windows 应用，不占用真实鼠标键盘，并只回传变化部分以省 token；短板是部分应用（如 Win11 画图）不响应、快捷键不支持。",
-      "promptZh": "为这台机器做一个 MCP 服务器，让你能通过 UI 自动化在后台操作 Windows 应用，不接管鼠标。在[应用名，如记事本或远程桌面会话]上测试，逐个应用报告哪些控件你能读、能点，哪些失败了。做到服务器能用、有一份简短的连接说明 README 和一份已知限制清单时停下。在应用里执行任何会保存、发送或删除数据的动作之前，先问我。",
-      "promptEn": "Build an MCP server for this machine that lets you operate Windows apps in the background through UI automation, with no mouse takeover. Test it on [app name, e.g. Notepad or a remote desktop session], and for each app report which controls you could read and click and which ones failed. Stop once you have a working server, a short README on how to connect it, and a list of known limitations. Ask me before running any action that would save, send, or delete data in an app.",
-      "url": "https://agentusecases.ai/use-case/operate-windows-apps-in-the-background-via-an-mcp-server"
+      "cat": "生活效率 · GEMINI",
+      "chip": "5 个文件夹 / 20 分钟 / 14% 额度",
+      "name": "让 Agent 理 Gmail 账单：5 个文件夹烧掉 14% 额度",
+      "intro": "一位用户用 Gemini Spark 在 Gmail 建 5 个文件夹、归档 6 封水电发票，约 20 分钟完成却用掉 14% 额度，且每一步都要人工批准，无法无人值守。",
+      "promptZh": "在我的 Gmail 里搜[时间段]来自[服务商名称，如电力、水务、宽带]的水电账单和发票。为每个服务商建一个文件夹（标签），把匹配的邮件移进去。建文件夹或移动邮件之前，先给我看计划和每个文件夹的邮件数量，不要删任何东西。最后给我一份简短清单，说明什么最后归到了哪里。",
+      "promptEn": "Search my Gmail for utility bills and invoices from [provider names, e.g. electric, water, internet] from [time period]. Create a folder (label) for each provider and move the matching emails into it. Before creating folders or moving messages, show me the plan and the number of emails in each, and don't delete anything. Finish with a short list of what ended up where.",
+      "url": "https://agentusecases.ai/use-case/sort-utility-bills-in-gmail-into-folders"
     }
   ]
 }
