@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>文殊心咒 · 心经｜日常功课</title>
-<meta name="description" content="皈依、四无量心、文殊心咒或心经、回向。一页大字，清晨照着诵。愿以此功德，利益一切众生。">
-<meta property="og:title" content="文殊心咒 · 心经｜日常功课">
-<meta property="og:description" content="皈依 → 四无量心 → 文殊心咒 / 心经 → 回向。一页大字，照着诵即可。">
+<title>文殊心咒 · 心经 · 心经咒｜日常功课</title>
+<meta name="description" content="皈依、四无量心、文殊心咒、心经或心经咒、回向。一页大字，清晨照着诵。愿以此功德，利益一切众生。">
+<meta property="og:title" content="文殊心咒 · 心经 · 心经咒｜日常功课">
+<meta property="og:description" content="皈依 → 四无量心 → 文殊心咒 / 心经 / 心经咒 → 回向。一页大字，照着诵即可。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://juzige.com/jing/">
 <style>
-:root{--paper:#faf5ea;--card:#fffdf6;--ink:#33302a;--red:#7a2e35;--gold:#b8862f;--gray:#8a7d6b;--line:#e6dcc4}
-@media(prefers-color-scheme:dark){:root{--paper:#211c16;--card:#2a241c;--ink:#ece2cf;--red:#c98a90;--gold:#d3a856;--gray:#a99a83;--line:#453b2d}}
+:root{--paper:#faf5ea;--card:#fffdf6;--ink:#33302a;--red:#7a2e35;--gold:#b8862f;--sage:#6f8f6a;--gray:#8a7d6b;--line:#e6dcc4}
+@media(prefers-color-scheme:dark){:root{--paper:#211c16;--card:#2a241c;--ink:#ece2cf;--red:#c98a90;--gold:#d3a856;--sage:#9db894;--gray:#a99a83;--line:#453b2d}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
 main{max-width:576px;margin:0 auto;padding:36px 20px 128px}
@@ -35,7 +35,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
 .dot.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
 .hint{color:var(--gray);font-size:13.5px;margin:14px 0 0}
 .linkbtn{border:0;background:none;color:var(--gray);font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px;margin-top:2px}
-.toggle{display:flex;max-width:384px;margin:0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px}
+.toggle{display:flex;max-width:448px;margin:0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px}
 .toggle button{flex:1;border:0;background:transparent;padding:11px 0;border-radius:999px;font-size:16px;color:var(--gray);cursor:pointer}
 .toggle button.on{background:var(--red);color:#f7efe0;font-weight:650}
 .xinjing{max-width:448px;margin:8px auto 0;text-align:left}
@@ -64,13 +64,15 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
 .history h2{color:var(--ink);text-align:center}
 .chart{margin:6px 0 30px}
 .chart h3{text-align:center;font-size:17px;letter-spacing:.14em;margin:0 0 12px;font-weight:700}
-.chart .legend{display:flex;justify-content:center;gap:26px;color:var(--gray);font-size:13.5px;margin-bottom:6px}
+.chart .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;color:var(--gray);font-size:13.5px;margin-bottom:6px}
 .chart .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
 .chart .legend .lm{background:var(--red)}
 .chart .legend .lx{background:var(--gold)}
+.chart .legend .lz{background:var(--sage)}
 .chart svg{display:block;width:100%;height:auto}
 .chart .bar-m{fill:var(--red)}
 .chart .bar-x{fill:var(--gold)}
+.chart .bar-z{fill:var(--sage)}
 .chart .grid{stroke:var(--line);stroke-dasharray:4 4}
 .chart .axis{stroke:var(--line)}
 .chart text{fill:var(--gray);font-size:11px}
@@ -134,6 +136,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     <div class="toggle">
       <button type="button" id="tab-mantra">文殊心咒</button>
       <button type="button" id="tab-xinjing">《心经》</button>
+      <button type="button" id="tab-xinjingzhou">心经咒</button>
     </div>
     <p class="hint">今天念哪一部，自己选</p>
 
@@ -156,6 +159,12 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
         <p>故说般若波罗蜜多咒，即说咒曰：揭谛，揭谛，波罗揭谛，波罗僧揭谛，菩提萨婆诃。</p>
       </div>
       <p class="hint">一遍或三遍均可</p>
+    </div>
+
+    <div id="pane-xinjingzhou" hidden>
+      <p class="verse serif" style="margin-top:26px"><span style="font-size:1.12em">揭谛，揭谛，波罗揭谛，<br>波罗僧揭谛，菩提萨婆诃。</span><br>
+      <span class="small">jiē dì，jiē dì，bō luó jiē dì，bō luó sēng jiē dì，pú tí sà pó hē</span></p>
+      <p class="hint">《心经》咒心，短念计数，随意若干</p>
     </div>
 
     <div class="countcard">
@@ -191,10 +200,10 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     <h2>历史记录</h2>
     <div class="chart" id="chart" hidden>
       <h3>每日遍数</h3>
-      <div class="legend"><span><i class="lm"></i>文殊心咒（左轴）</span><span><i class="lx"></i>心经（右轴）</span></div>
+      <div class="legend"><span><i class="lm"></i>文殊心咒（左轴）</span><span><i class="lz"></i>心经咒（左轴）</span><span><i class="lx"></i>心经（右轴）</span></div>
       <div id="chart-svg"></div>
       <p class="tip" id="chart-tip">点某一天，看当天数字</p>
-      <p class="note2">两把尺子不一样：心咒看左轴、心经看右轴，柱上是当天遍数</p>
+      <p class="note2">两把尺子不一样：心咒与心经咒看左轴、心经看右轴，柱上是当天遍数</p>
     </div>
     <div id="history-list"></div>
     <p class="empty" id="history-empty">还没有记录。<br>完成一次完整功课后，会记在这里。</p>
@@ -232,15 +241,15 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
   var KEY='jing-records-v1',SKEY='jing-session-v2';
   var NAMES={guiyi:'皈依',wuliang:'四无量心',huixiang:'回向'};
   var state=fresh('mantra');
-  function fresh(mode){return{guiyi:0,wuliang:0,huixiang:0,mantra:0,xinjing:0,mode:mode,zhengxingDone:false,recordedId:null,suppress:false};}
+  function fresh(mode){return{guiyi:0,wuliang:0,huixiang:0,mantra:0,xinjing:0,xinjingzhou:0,mode:mode,zhengxingDone:false,recordedId:null,suppress:false};}
   function today(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
   function p2(n){return String(n).padStart(2,'0');}
   try{var s=JSON.parse(localStorage.getItem(SKEY));if(s&&s.date===today())state=Object.assign(state,s.state);}catch(e){}
   function records(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
   function saveRecords(r){localStorage.setItem(KEY,JSON.stringify(r));if(window.__jingSyncPush)window.__jingSyncPush();}
   function saveSession(){localStorage.setItem(SKEY,JSON.stringify({date:today(),state:state}));}
-  function count(){return state.mode==='mantra'?state.mantra:state.xinjing;}
-  function setCount(n){if(state.mode==='mantra')state.mantra=Math.max(0,n);else state.xinjing=Math.max(0,n);}
+  function count(){return state[state.mode]||0;}
+  function setCount(n){state[state.mode]=Math.max(0,n);}
 
   document.querySelectorAll('[data-dots]').forEach(function(box){
     var k=box.getAttribute('data-dots');
@@ -253,10 +262,11 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
   document.querySelectorAll('[data-all]').forEach(function(b){
     b.onclick=function(){state[b.getAttribute('data-all')]=3;render();};
   });
-  var tabM=document.getElementById('tab-mantra'),tabX=document.getElementById('tab-xinjing');
+  var tabM=document.getElementById('tab-mantra'),tabX=document.getElementById('tab-xinjing'),tabZ=document.getElementById('tab-xinjingzhou');
   function setMode(m){if(state.mode!==m){state.mode=m;state.zhengxingDone=false;}render();}
   tabM.onclick=function(){setMode('mantra');};
   tabX.onclick=function(){setMode('xinjing');};
+  tabZ.onclick=function(){setMode('xinjingzhou');};
   document.getElementById('count-btn').onclick=function(){setCount(count()+1);render();};
   document.getElementById('count-minus').onclick=function(){setCount(count()-1);render();};
   (function(){ /* 清零防误触：长按满 1 秒才生效，短按不触发、不弹确认 */
@@ -283,7 +293,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     state.recordedId=null;state.suppress=true;render();
   };
   document.getElementById('share').onclick=function(){
-    var data={title:'文殊心咒 · 心经｜日常功课',text:'皈依、四无量心、文殊心咒或心经、回向。一页大字，照着诵即可。愿以此功德，利益一切众生。',url:'https://juzige.com/jing/'};
+    var data={title:'文殊心咒 · 心经 · 心经咒｜日常功课',text:'皈依、四无量心、文殊心咒、心经或心经咒、回向。一页大字，照着诵即可。愿以此功德，利益一切众生。',url:'https://juzige.com/jing/'};
     if(navigator.share){navigator.share(data).catch(function(){});}
     else if(navigator.clipboard){navigator.clipboard.writeText(data.url);alert('链接已复制：'+data.url);}
   };
@@ -300,7 +310,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     if(state.recordedId||state.suppress)return;
     var now=new Date();
     var rec={id:'r'+now.getTime(),date:today(),time:p2(now.getHours())+':'+p2(now.getMinutes()),
-      mantra:state.mantra,xinjing:state.xinjing};
+      mantra:state.mantra,xinjing:state.xinjing,xinjingzhou:state.xinjingzhou};
     var r=records();r.unshift(rec);saveRecords(r);state.recordedId=rec.id;
   }
   function streakOf(r){
@@ -327,20 +337,20 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     box.hidden=false;
     var byDay={};
     r.forEach(function(x){
-      if(!byDay[x.date])byDay[x.date]={m:0,x:0};
-      byDay[x.date].m+=x.mantra||0;byDay[x.date].x+=x.xinjing||0;
+      if(!byDay[x.date])byDay[x.date]={m:0,x:0,z:0};
+      byDay[x.date].m+=x.mantra||0;byDay[x.date].x+=x.xinjing||0;byDay[x.date].z+=x.xinjingzhou||0;
     });
     var days=[],d=new Date();d.setDate(d.getDate()-13);
     for(var i=0;i<14;i++){
       var k=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
-      var v=byDay[k]||{m:0,x:0};
-      days.push({date:k,label:(k===today()?'今日':(d.getMonth()+1)+'/'+d.getDate()),m:v.m,x:v.x});
+      var v=byDay[k]||{m:0,x:0,z:0};
+      days.push({date:k,label:(k===today()?'今日':(d.getMonth()+1)+'/'+d.getDate()),m:v.m,x:v.x,z:v.z});
       d.setDate(d.getDate()+1);
     }
-    var stepM=niceStep(Math.max.apply(null,days.map(function(v){return v.m;}))/3);
+    var stepM=niceStep(Math.max.apply(null,days.map(function(v){return Math.max(v.m,v.z);}))/3);
     var stepX=Math.max(1,niceStep(Math.max.apply(null,days.map(function(v){return v.x;}))/3));
     var maxM=stepM*3,maxX=stepX*3;
-    var W=560,H=300,L=46,R=38,T=26,B=32,PW=W-L-R,PH=H-T-B,gw=PW/14,bw=11;
+    var W=560,H=300,L=46,R=38,T=26,B=32,PW=W-L-R,PH=H-T-B,gw=PW/14,bw=9;
     var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="每日遍数图表">';
     for(var g=0;g<=3;g++){
       var y=T+PH-PH*g/3;
@@ -350,14 +360,16 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     }
     days.forEach(function(v,i){
       var cx=L+gw*i+gw/2;
-      var hm=PH*v.m/maxM,hx=PH*v.x/maxX,base=T+PH;
-      s+='<rect class="bar-m" x="'+(cx-bw-1)+'" y="'+(base-hm)+'" width="'+bw+'" height="'+hm+'" rx="2"/>';
-      s+='<rect class="bar-x" x="'+(cx+1)+'" y="'+(base-hx)+'" width="'+bw+'" height="'+hx+'" rx="2"/>';
-      s+='<text class="val" x="'+(cx-bw/2-1)+'" y="'+(base-hm-5)+'" text-anchor="middle">'+v.m+'</text>';
-      s+='<text class="val" x="'+(cx+bw/2+1)+'" y="'+(base-hx-5)+'" text-anchor="middle">'+v.x+'</text>';
+      var hm=PH*v.m/maxM,hz=PH*v.z/maxM,hx=PH*v.x/maxX,base=T+PH,x0=cx-(bw*3+2)/2;
+      s+='<rect class="bar-m" x="'+x0+'" y="'+(base-hm)+'" width="'+bw+'" height="'+hm+'" rx="2"/>';
+      s+='<rect class="bar-z" x="'+(x0+bw+1)+'" y="'+(base-hz)+'" width="'+bw+'" height="'+hz+'" rx="2"/>';
+      s+='<rect class="bar-x" x="'+(x0+2*bw+2)+'" y="'+(base-hx)+'" width="'+bw+'" height="'+hx+'" rx="2"/>';
+      s+='<text class="val" x="'+(x0+bw/2)+'" y="'+(base-hm-5)+'" text-anchor="middle">'+v.m+'</text>';
+      s+='<text class="val" x="'+(x0+bw+1+bw/2)+'" y="'+(base-hz-5)+'" text-anchor="middle">'+v.z+'</text>';
+      s+='<text class="val" x="'+(x0+2*bw+2+bw/2)+'" y="'+(base-hx-5)+'" text-anchor="middle">'+v.x+'</text>';
       s+='<text x="'+cx+'" y="'+(H-10)+'" text-anchor="middle">'+v.label+'</text>';
       s+='<rect class="hit" data-day="'+i+'" x="'+(L+gw*i)+'" y="'+T+'" width="'+gw+'" height="'+PH+'">'+
-        '<title>'+fmtDate(v.date)+' · 文殊心咒 '+v.m+' 遍 · 心经 '+v.x+' 遍</title></rect>';
+        '<title>'+fmtDate(v.date)+' · 文殊心咒 '+v.m+' 遍 · 心经咒 '+v.z+' 遍 · 心经 '+v.x+' 遍</title></rect>';
     });
     s+='</svg>';
     document.getElementById('chart-svg').innerHTML=s;
@@ -365,7 +377,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
       el.onclick=function(){
         var v=days[+el.getAttribute('data-day')];
         document.getElementById('chart-tip').textContent=
-          fmtDate(v.date)+' · 文殊心咒 '+v.m+' 遍 · 心经 '+v.x+' 遍';
+          fmtDate(v.date)+' · 文殊心咒 '+v.m+' 遍 · 心经咒 '+v.z+' 遍 · 心经 '+v.x+' 遍';
       };
     });
   }
@@ -382,9 +394,10 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     if(r.length){
       var tm=r.reduce(function(a,x){return a+(x.mantra||0);},0);
       var tx=r.reduce(function(a,x){return a+(x.xinjing||0);},0);
+      var tz=r.reduce(function(a,x){return a+(x.xinjingzhou||0);},0);
       stats.hidden=false;
       stats.innerHTML='连续 <b>'+streakOf(r)+'</b> 天 · 累计完成 <b>'+r.length+'</b> 次<br>'+
-        '心咒累计 <b>'+tm+'</b> 遍 · 心经累计 <b>'+tx+'</b> 遍';
+        '心咒累计 <b>'+tm+'</b> 遍 · 心经咒累计 <b>'+tz+'</b> 遍 · 心经累计 <b>'+tx+'</b> 遍';
     }else stats.hidden=true;
 
     document.querySelectorAll('[data-dots]').forEach(function(box){
@@ -401,9 +414,11 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
 
     tabM.classList.toggle('on',state.mode==='mantra');
     tabX.classList.toggle('on',state.mode==='xinjing');
+    tabZ.classList.toggle('on',state.mode==='xinjingzhou');
     document.getElementById('pane-mantra').hidden=state.mode!=='mantra';
     document.getElementById('pane-xinjing').hidden=state.mode!=='xinjing';
-    document.getElementById('count-lab').textContent=state.mode==='mantra'?'心咒已念':'心经已念';
+    document.getElementById('pane-xinjingzhou').hidden=state.mode!=='xinjingzhou';
+    document.getElementById('count-lab').textContent={mantra:'心咒已念',xinjing:'心经已念',xinjingzhou:'心经咒已念'}[state.mode];
     document.getElementById('count-num').textContent=count();
     document.getElementById('count-minus').disabled=count()===0;
     document.getElementById('count-clear').disabled=count()===0;
@@ -411,7 +426,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     zd.classList.toggle('on',state.zhengxingDone);
     zd.disabled=!state.zhengxingDone&&count()===0;
     zd.textContent=state.zhengxingDone?'正行已完成 · 点按撤销':
-      (count()===0?(state.mode==='mantra'?'念完一遍心咒后，点这里':'念完一遍心经后，点这里'):'正行念完，点这里');
+      (count()===0?({mantra:'念完一遍心咒后，点这里',xinjing:'念完一遍心经后，点这里',xinjingzhou:'念完一遍心经咒后，点这里'}[state.mode]):'正行念完，点这里');
 
     var p=partsDone(),doneN=[p.guiyi,p.wuliang,p.zhengxing,p.huixiang].filter(Boolean).length;
     document.querySelectorAll('[data-prog]').forEach(function(el){
@@ -426,6 +441,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
       var rec=r.filter(function(x){return x.id===state.recordedId;})[0];
       var parts=[];
       if(state.mantra)parts.push('文殊心咒 '+state.mantra+' 遍');
+      if(state.xinjingzhou)parts.push('心经咒 '+state.xinjingzhou+' 遍');
       if(state.xinjing)parts.push('心经 '+state.xinjing+' 遍');
       document.getElementById('finish-detail').innerHTML=
         (rec?rec.time+' 完成':'')+(parts.length?(' · '+parts.join(' · ')):'')+
@@ -443,14 +459,16 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
       var div=document.createElement('div');div.className='daygroup';
       var gm=g.reduce(function(a,x){return a+(x.mantra||0);},0);
       var gx=g.reduce(function(a,x){return a+(x.xinjing||0);},0);
+      var gz=g.reduce(function(a,x){return a+(x.xinjingzhou||0);},0);
       var head=document.createElement('div');head.className='dayhead';
       head.innerHTML='<span class="date">'+fmtDate(ds)+(ds===today()?'<span class="today">今日</span>':'')+'</span>'+
-        '<span class="sum">'+g.length+' 次 · 心咒 '+gm+' 遍 · 心经 '+gx+' 遍</span>';
+        '<span class="sum">'+g.length+' 次 · 心咒 '+gm+' 遍 · 心经咒 '+gz+' 遍 · 心经 '+gx+' 遍</span>';
       div.appendChild(head);
       g.forEach(function(rec){
         var row=document.createElement('div');row.className='rec';
         var parts=[];
         if(rec.mantra)parts.push('文殊心咒 '+rec.mantra+' 遍');
+        if(rec.xinjingzhou)parts.push('心经咒 '+rec.xinjingzhou+' 遍');
         if(rec.xinjing)parts.push('心经 '+rec.xinjing+' 遍');
         var left=document.createElement('span');
         left.textContent=rec.time+' 完成'+(parts.length?(' · '+parts.join(' · ')):'');
@@ -478,7 +496,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
   /* ---- sync code (optional cloud merge; no code = local only) ---- */
   var SYNC_API='https://juzige-sync.700-eth.workers.dev';
   function syncCode(){try{return localStorage.getItem('sync-code-v1')||'';}catch(e){return'';}}
-  function mergeJing(a,b){var byId={};(a||[]).concat(b||[]).forEach(function(r){if(!r||!r.id)return;var o=byId[r.id];if(!o||(r.mantra||0)+(r.xinjing||0)>=(o.mantra||0)+(o.xinjing||0))byId[r.id]=r;});return Object.values(byId).sort(function(x,y){return (y.date+y.time).localeCompare(x.date+x.time);});}
+  function mergeJing(a,b){var byId={};(a||[]).concat(b||[]).forEach(function(r){if(!r||!r.id)return;var o=byId[r.id];if(!o||(r.mantra||0)+(r.xinjing||0)+(r.xinjingzhou||0)>=(o.mantra||0)+(o.xinjing||0)+(o.xinjingzhou||0))byId[r.id]=r;});return Object.values(byId).sort(function(x,y){return (y.date+y.time).localeCompare(x.date+x.time);});}
   var syncTimer=null;
   function syncPush(){var c=syncCode();if(c.length<8)return;clearTimeout(syncTimer);syncTimer=setTimeout(function(){
     fetch(SYNC_API+'/sync/jing',{method:'PUT',headers:{'Content-Type':'application/json','X-Sync-Code':c},body:JSON.stringify(records())}).catch(function(){});
