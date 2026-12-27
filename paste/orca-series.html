@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公众号粘贴稿 · Orca 系列第 1 篇</title>
+<style>
+  body{margin:0;padding:24px 12px;background:#EDEAE3;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;}
+  .toolbar{max-width:677px;margin:0 auto 16px;background:#fff;border:1px solid #ddd6c7;border-radius:12px;padding:16px 18px;box-sizing:border-box;color:#444;line-height:1.8;font-size:14px;}
+  .toolbar button{appearance:none;border:0;border-radius:999px;background:#E8862E;color:#fff;font-size:15px;font-weight:700;padding:11px 22px;cursor:pointer;}
+  .toolbar .hint{margin-top:10px;color:#777;}
+  .toolbar img{width:100%;border-radius:8px;margin-top:12px;}
+  #toast{display:none;margin-top:10px;color:#5F7057;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button id="copyBtn" type="button">复制整篇文章</button>
+  <div class="hint">点按钮后，直接粘贴到公众号编辑器（标题单独填：我用了 11 个 AI，最后发现最累的不是干活，而是给它们传话）。<br>
+  1. 封面单独上传：右键保存下图，或用 <b>https://juzige.com/paste/assets/orca-cover.jpg</b><br>
+  2. 「阅读原文」链接填：<b>https://github.com/stablyai/orca</b><br>
+  3. 粘贴后检查 3 张正文图是否都带进来了；没带入的，在对应位置手动插入。<br>
+  按钮不好用时，手动选中下方文章全文复制也可以。</div>
+  <img src="https://juzige.com/paste/assets/orca-cover.jpg" alt="封面图">
+  <div id="toast">已复制，去公众号编辑器粘贴吧。</div>
+</div>
+
+<section id="article" style="max-width:677px;margin:0 auto;background:#FBF7EF;padding:34px 26px 30px;box-sizing:border-box;">
+<p style="margin:0 0 14px;text-align:center;font-size:12px;letter-spacing:4px;color:#7A8B6F;">Orca AI 教学系列 · 第 1 篇</p>
+<h1 style="margin:0;text-align:center;font-size:25px;font-weight:900;color:#1A1A1A;line-height:1.45;">我用了 11 个 AI，最后发现最累的不是干活，而是给它们传话</h1>
+<p style="margin:10px 0 0;text-align:center;font-size:14px;color:#8A8378;">为什么我想做一个 Orca AI 教学系列？因为我不想再给 AI 当“传话员”了</p>
+<p style="margin:16px auto 26px;width:64px;height:4px;background:#E8862E;border-radius:2px;font-size:0;line-height:0;">&nbsp;</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">你有没有过这种感觉：AI 明明帮你做了很多事，可你自己却没有轻松多少？</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">我有过。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">现在我的电脑里，陆续配置了 11 个 AI 工具和 Agent。它们各有擅长：有的适合分析和规划，有的适合写代码，有的能处理图片、视频。遇到问题，我尽量把任务交给更合适的那个。</p>
+<img src="https://juzige.com/paste/assets/orca-org.webp" style="display:block;width:100%;margin:6px auto 0;border-radius:10px;" alt="我的 Orca 机器人组织架构：老板只做需求与决策，GPT总监拆解派单，四个项目组并行干活">
+<p style="margin:8px 0 22px;text-align:center;font-size:13px;line-height:1.7;color:#8A8378;">我的 Orca 机器人组织架构：老板只做需求与决策，GPT总监拆解派单，四个项目组并行干活</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">比如 GPT 更像我的“总监”：先跟它讨论想法，梳理目标、拆分任务、列出步骤，再决定哪些活交给其他 Agent。Antigravity 则像团队里的“代码工程师”：我不懂编程，但只要把需求讲清楚，它就能帮我把不少软件想法做成能跑的东西。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">这套组合，确实让我做成了以前觉得自己做不到的事。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">但很快，新的麻烦来了。</p>
+<table style="width:100%;margin:36px 0 20px;border-collapse:collapse;"><tr>
+<td style="width:74px;vertical-align:top;padding-right:12px;border-right:2px solid #E8862E;"><span style="font-size:30px;font-weight:900;color:#E8862E;line-height:1;">01</span><br><span style="font-size:10px;letter-spacing:3px;color:#7A8B6F;">PART</span></td>
+<td style="vertical-align:middle;padding-left:14px;"><span style="font-size:19px;font-weight:800;color:#1A1A1A;">AI 多了，我成了团队里最忙的传话员</span><br><span style="font-size:11px;letter-spacing:2px;color:#A39A87;">THE MESSENGER</span></td>
+</tr></table>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">这些 AI 分散在不同的应用里。一个 Agent 做完分析，我要把结果复制给另一个；另一个提出问题，我再带回去问前一个。中间还要整理文件、解释背景、同步进度，生怕漏掉一句关键要求。</p>
+<img src="https://juzige.com/paste/assets/orca-messenger.webp" style="display:block;width:100%;margin:6px auto 0;border-radius:10px;" alt="每个 AI 都在干活，只有我在窗口之间来回搬运信息">
+<p style="margin:8px 0 22px;text-align:center;font-size:13px;line-height:1.7;color:#8A8378;">每个 AI 都在干活，只有我在窗口之间来回搬运信息</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">任务少的时候还能应付。任务一多，我就像夹在一群同事之间的传话员：<span style="border-bottom:2px solid #E8862E;font-weight:700;">每个人都在工作，只有我不停地搬运信息。</span></p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">更麻烦的是，传递过程中很容易丢上下文。前一个 Agent 已经知道的事，换到下一个环境又得重新解释；复制长段内容时，还可能漏掉限制条件。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">AI 的数量增加了，协作效率却不一定跟着增加。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">我慢慢意识到：接下来真正要解决的，不只是“再找一个更强的 AI”，而是怎么让多个 AI 在同一套工作流程里配合起来。</p>
+<table style="width:100%;margin:36px 0 20px;border-collapse:collapse;"><tr>
+<td style="width:74px;vertical-align:top;padding-right:12px;border-right:2px solid #E8862E;"><span style="font-size:30px;font-weight:900;color:#E8862E;line-height:1;">02</span><br><span style="font-size:10px;letter-spacing:3px;color:#7A8B6F;">PART</span></td>
+<td style="vertical-align:middle;padding-left:14px;"><span style="font-size:19px;font-weight:800;color:#1A1A1A;">Orca 吸引我的，是把 AI 工作放进一个地方</span><br><span style="font-size:11px;letter-spacing:2px;color:#A39A87;">ONE WORKBENCH</span></td>
+</tr></table>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">我最近开始研究 Orca。它不是一个新的大模型，也不是点一下就能替你干完所有活的万能按钮。更准确地说，它是一个把多种编码 Agent、终端、代码项目和任务组织到一起的工作环境，开源、免费，用你自己已有的 AI 订阅。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">对我来说，最有吸引力的是：我可以在一个地方管理不同的 Agent 和项目；需要并行推进时，把任务分开，让不同 Agent 在各自独立的工作区里处理，再集中查看进度和结果。这样我不用总在好几个窗口之间来回切换，也更容易知道每个任务走到了哪一步。</p>
+<img src="https://juzige.com/paste/assets/orca-workbench.webp" style="display:block;width:100%;margin:6px auto 0;border-radius:10px;" alt="理想状态：一个工作台，多个 Agent 各在自己的工位并行干活，进度一目了然">
+<p style="margin:8px 0 22px;text-align:center;font-size:13px;line-height:1.7;color:#8A8378;">理想状态：一个工作台，多个 Agent 各在自己的工位并行干活，进度一目了然</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">不过要说清楚：工具本身不会自动把所有 AI 变成一个无缝互通的“群聊”。不同 Agent 能做什么、能不能接入，取决于它们自己的运行方式和 Orca 当前支持的能力。Orca 更像一个工作台和协调层，<span style="border-bottom:2px solid #E8862E;font-weight:700;">最后的判断、任务边界和结果验收，还是需要人来把关。</span></p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">所以我想把真实的使用过程记录下来，而不是只做一篇“看起来很厉害”的工具介绍。</p>
+<table style="width:100%;margin:36px 0 20px;border-collapse:collapse;"><tr>
+<td style="width:74px;vertical-align:top;padding-right:12px;border-right:2px solid #E8862E;"><span style="font-size:30px;font-weight:900;color:#E8862E;line-height:1;">03</span><br><span style="font-size:10px;letter-spacing:3px;color:#7A8B6F;">PART</span></td>
+<td style="vertical-align:middle;padding-left:14px;"><span style="font-size:19px;font-weight:800;color:#1A1A1A;">我为什么想做这个系列</span><br><span style="font-size:11px;letter-spacing:2px;color:#A39A87;">WHY THIS SERIES</span></td>
+</tr></table>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">因为我知道，很多人和我一样：有想法，也愿意尝试 AI，但不一定会编程；电脑里已经装了好几个工具，却不知道怎么把它们串成一条顺手的工作流。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">我希望这个系列从实际问题出发，边学边做，讲清楚每一步为什么这样做、哪里容易卡住，以及最后到底有没有帮我省下时间。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">接下来我准备逐步分享：</p>
+<section style="margin:0 0 22px;padding:18px 20px 8px;border:1px solid #E3DCCB;border-radius:10px;background:#FFFDF7;">
+<p style="margin:0 0 10px;font-size:15.5px;line-height:1.8;color:#2B2B2B;"><span style="font-weight:900;color:#E8862E;">1.</span>&nbsp; Orca 是什么，适合解决哪些问题，又有哪些事它做不到</p>
+<p style="margin:0 0 10px;font-size:15.5px;line-height:1.8;color:#2B2B2B;"><span style="font-weight:900;color:#E8862E;">2.</span>&nbsp; 如何在自己的电脑上安装和完成基础设置</p>
+<p style="margin:0 0 10px;font-size:15.5px;line-height:1.8;color:#2B2B2B;"><span style="font-weight:900;color:#E8862E;">3.</span>&nbsp; 怎样接入日常使用的编码 Agent，整理项目和工作区</p>
+<p style="margin:0 0 10px;font-size:15.5px;line-height:1.8;color:#2B2B2B;"><span style="font-weight:900;color:#E8862E;">4.</span>&nbsp; 如何把一个大任务拆成适合多个 Agent 并行处理的小任务</p>
+<p style="margin:0 0 10px;font-size:15.5px;line-height:1.8;color:#2B2B2B;"><span style="font-weight:900;color:#E8862E;">5.</span>&nbsp; 怎么检查 Agent 的成果、发现问题，再把修改意见交回去</p>
+<p style="margin:0 0 10px;font-size:15.5px;line-height:1.8;color:#2B2B2B;"><span style="font-weight:900;color:#E8862E;">6.</span>&nbsp; 不懂编程的人，怎样从一个小项目开始试，而不是一上来就搭一套复杂系统</p>
+</section>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">我会尽量用自己的操作过程、真实项目和实际遇到的问题来讲。遇到没弄明白的地方，也会把过程和结论说清楚。</p>
+<table style="width:100%;margin:36px 0 20px;border-collapse:collapse;"><tr>
+<td style="width:74px;vertical-align:top;padding-right:12px;border-right:2px solid #E8862E;"><span style="font-size:30px;font-weight:900;color:#E8862E;line-height:1;">04</span><br><span style="font-size:10px;letter-spacing:3px;color:#7A8B6F;">PART</span></td>
+<td style="vertical-align:middle;padding-left:14px;"><span style="font-size:19px;font-weight:800;color:#1A1A1A;">我想验证的，不只是工具好不好用</span><br><span style="font-size:11px;letter-spacing:2px;color:#A39A87;">WHAT I AM TESTING</span></td>
+</tr></table>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">我更想验证的是：一个普通使用者，能不能通过合适的 AI 分工，把自己的想法一步步做出来；多 Agent 协作到底能不能减少重复沟通；以及什么情况下它真的值得用，什么情况下反而会增加复杂度。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">所以这个系列既是 Orca 的学习记录，也是我对 AI 工作方式的一次实践。<span style="border-bottom:2px solid #E8862E;font-weight:700;">我是橘子哥，你有想法，我通过 AI 帮你来落地</span>——这件事，我先在自己身上试。</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.9;color:#2B2B2B;letter-spacing:0.5px;">如果你也在尝试用 AI 做项目，或者总觉得自己每天都在不同工具之间搬运信息，欢迎关注这个系列。我们从最基础的配置开始，一步一步把它变成能解决实际问题的工作流。</p>
+<p style="margin:28px 0 0;padding-top:20px;border-top:1px solid #E3DCCB;text-align:center;font-size:15px;line-height:1.8;color:#2B2B2B;font-weight:700;">关注橘子哥，带你看目前最落地的 AI 运用案例。</p>
+</section>
+
+<script>
+const btn = document.getElementById('copyBtn');
+const toast = document.getElementById('toast');
+btn.addEventListener('click', async () => {
+  const article = document.getElementById('article');
+  const html = article.outerHTML;
+  const text = article.innerText;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html], {type: 'text/html'}),
+      'text/plain': new Blob([text], {type: 'text/plain'})
+    })]);
+    toast.style.display = 'block';
+  } catch (e) {
+    const range = document.createRange();
+    range.selectNodeContents(article);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    toast.textContent = '已选中并复制，去公众号编辑器粘贴吧。';
+    toast.style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>
