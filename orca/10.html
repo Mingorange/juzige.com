@@ -61,6 +61,14 @@
   .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
   .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
   .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+
+  .copyai{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .copyai .txt{flex:1 1 260px;}
+  .copyai .t{font-size:16px;font-weight:700;line-height:1.5;}
+  .copyai .d{font-size:14px;color:var(--grey);line-height:1.8;margin-top:4px;}
+  .copyai button{flex:none;border:none;cursor:pointer;background:var(--ink);color:#fff;font-size:15px;font-weight:700;padding:13px 22px;border-radius:999px;font-family:inherit;transition:opacity .2s ease,background .2s ease;}
+  .copyai button:hover{opacity:.85;}
+  .copyai button.done{background:var(--sage);}
 </style>
 </head>
 <body>
@@ -73,6 +81,14 @@
     <h1>人不在电脑前，活照样往前走</h1>
     <p class="meta">看橘子哥 · Orca AI 教学系列</p>
     <img class="hero" src="/orca/assets/cover-10.webp" alt="第 10 篇封面：人不在电脑前，活照样往前走">
+    <div class="copyai" data-copy-ai>
+      <div class="txt">
+        <p class="t">看不懂没关系，把这篇交给你的 AI</p>
+        <p class="d">点右边按钮，整篇连同提示词一起复制。粘贴给你的 AI，它会先用大白话讲清这篇解决什么问题，再一步步带你做。</p>
+      </div>
+      <button type="button" id="copyToAiBtn" data-umami-event="copy-to-ai">复制给我的 AI</button>
+    </div>
+
     <div class="body">
 <p>一位自由插画师要出门见客户，临走前让智能体把报价单里的三个项目单价核对一遍，再按新的总价重算一遍。从地铁上到客户公司楼下，她心里惦记：它做完了吗，还是早就停下来问了一个问题？</p>
 <p>完整教程第 6 步讲的是你不在电脑前时 Orca 怎么照看这些任务，标的时长是 15 分钟。按三件事来说：通知、手机、休眠与恢复。</p>
@@ -117,5 +133,20 @@
     </div>
     <div class="foot">JUZIGE.COM</div>
   </main>
+
+<script>
+(function(){
+  var btn=document.getElementById('copyToAiBtn');
+  if(!btn) return;
+  btn.addEventListener('click',function(){
+    var title=(document.querySelector('h1')||{}).innerText||document.title;
+    var body=(document.querySelector('.body')||{}).innerText||'';
+    var text='你是我的 AI 助手。下面是「看橘子哥」Orca AI 教学系列的一篇：《'+title.trim()+'》，原文链接：'+location.href+'\n\n请你：1）先用大白话告诉我这篇解决什么问题、我用不用得上；2）然后一步步带我操作，每做完一步等我确认，再讲下一步；3）所有术语都翻成人话，不要假设我会写代码。\n\n--- 原文开始 ---\n'+body.trim()+'\n--- 原文结束 ---';
+    function done(){btn.textContent='已复制，去粘贴给你的 AI ✓';btn.classList.add('done');setTimeout(function(){btn.textContent='复制给我的 AI';btn.classList.remove('done');},2600);}
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='复制失败，请长按全文复制';}document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fallback);}else{fallback();}
+  });
+})();
+</script>
 </body>
 </html>
