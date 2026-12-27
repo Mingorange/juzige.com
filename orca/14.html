@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新手常问的 12 个问题｜看橘子哥</title>
+<meta name="description" content="费用和智能体从哪来、不会代码能否用、电脑和手机怎么配合、工作区为何缺文件、权限与隐私怎么设，以及并行、休眠和恢复的边界。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 14 篇 / 共 14 篇</p>
+    <h1>新手常问的 12 个问题</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-14.webp" alt="第 14 篇封面：新手常问的 12 个问题">
+    <div class="body">
+<h2>决定要不要装</h2>
+<p><strong>Orca 自带 AI 吗？安装后还要另外付哪些钱？</strong></p>
+<p>Orca 本身免费，用 MIT 许可开源；它不自带模型，启动的是你电脑上已经装好、登录好的智能体，例如 Claude Code、Codex 或 Cursor CLI。智能体的登录、模型和费用由各家厂商管理，价格与额度以厂商当前说明为准。远程运行用的也是你自己的电脑或云账号，Orca 不销售主机。</p>
+<p><strong>完全不会写代码，能用 Orca 吗？</strong></p>
+<p>能安装，也能让智能体动手，但要愿意检查它改了什么，再决定收不收。Orca 官方把主要使用人群定位为已经靠写代码工作的人，默认用户会看改动对比；你不必亲手写代码，却需要能看懂或核对项目文件的变化。先用空的练习项目走一遍第 1 课，最容易知道自己是否适合。</p>
+<p><strong>电脑端支持哪些系统？手机能替代电脑吗？</strong></p>
+<p>电脑端有 macOS（Apple 芯片和 Intel）、Windows 和 Linux。手机端是 iOS、Android 的伴侣 App，目前为测试版：与电脑上的 Orca 配对后，可以查看工作区、回复消息、查看文件、向终端发送输入，也能处理少量操作和提交小改动。完整的编辑仍在桌面端，智能体也继续在电脑上跑，所以电脑和 Orca 都要保持运行。</p>
+<p><strong>终端里已经能跑 Claude Code，为什么还要用 Orca？</strong></p>
+<p>只用终端也能工作。Orca 增加的是多任务的组织：给同一仓库里的不同任务各建一个 Git 工作区，并排启动多个智能体，在侧边栏看谁在忙、谁在等你，再用改动对比检查结果。它还把浏览器和手机查看放在同一套界面里。平时一次只做一件事的话，继续用终端没有问题；任务开始互相等待、需要并行和逐个验收时，Orca 更省事。</p>
+<h2>项目改动怎么分开、怎么保护</h2>
+<p><strong>同一个项目能让几个 AI 同时改吗？新工作区为什么会缺依赖和 <code>.env</code>？</strong></p>
+<p>项目已经纳入 Git 时，可以为每件任务建一个工作区。每个工作区是同一仓库的独立 worktree，有自己的目录和分支；在各自目录里改文件，不会直接改到主线或其他工作区，之后再用提交和合并收进主线。普通文件夹工作区没有这层隔离，不能靠它并行改同一个项目。</p>
+<p>新工作区从选定的 Git 起点创建。被 Git 忽略的依赖目录、缓存和 <code>.env</code> 默认不会自动带过去。可以在项目设置里指定工作树共享路径，或用 <code>orca.yaml</code>、<code>.worktreeinclude</code> 指定要共享、复制的文件；第 5 篇有具体做法。</p>
+<p><strong>怎么限制 AI 不经确认就改文件？把项目放在空文件夹里够安全吗？</strong></p>
+<p>Orca 默认给支持的智能体附加跳过确认的参数，具体哪些动作仍会询问，取决于智能体自己的规则；官方默认值说明见 <a href="https://orca.dev/docs/agents/supported#permissions-default" target="_blank" rel="noopener">https://orca.dev/docs/agents/supported#permissions-default</a> ，本系列第 6 篇也讲了权限选项。到「设置 ▸ 智能体 ▸ 权限」把「完全访问」改成「请求批准」；旧界面没有这一档时，选「各智能体自己的设置」。权限修改只影响之后新启动的智能体。</p>
+<p>空项目只能减少项目文件被误改的风险，不会限制智能体访问进程有权限碰到的其他路径和网络。worktree 只隔离项目目录里的改动，不是安全沙箱。需要收紧自动执行时，改权限并检查智能体的规则；重要文件仍要备份，不要把空文件夹当成隔离措施。</p>
+<p><strong>Orca 会收集我的代码和对话吗？</strong></p>
+<p>按 Orca 官方对遥测的说明，匿名统计只包括本机随机 ID、版本和系统、打开 App、创建工作区的方式、用了哪些智能体、每日 token 总数和粗略错误类别等。它不发送文件内容、提示词、智能体或终端输出、仓库名、分支名、网址、路径和提交说明，也不收集账号、邮箱和 IP。可在「设置 ▸ 隐私与遥测」关闭「共享匿名使用数据」，或设置环境变量 <code>DO_NOT_TRACK=1</code>。</p>
+<p>这里说的是 Orca 自己的遥测。你交给智能体的内容会发送给对应厂商，按那家厂商的规则处理。</p>
+<h2>离开电脑后会发生什么</h2>
+<p><strong>关掉 Orca 窗口，正在跑的智能体会停吗？</strong></p>
+<p>关窗口、更新重启或 Orca 界面崩溃后，只要后台会话服务还活着，智能体就继续运行；重新打开 Orca，可以接回会话并看到离开期间的输出。</p>
+<p>「完全退出」会停止终端会话；后台服务自己终止、电脑重启或断电，也会让进程结束。工作区布局和最后保存的终端记录可以恢复，但被停掉的智能体不会自行接着跑。</p>
+<p><strong>电脑合盖或休眠时，任务会自己等回来吗？</strong></p>
+<p>不会。电脑睡了，智能体就暂停干活。Orca 的「设置 ▸ 智能体」有「防止电脑休眠」，可以设为一直不睡、只在智能体干活时不睡或关闭；Mac 合上盖子仍会休眠。任务不能中断时，把智能体放到另一台常开的机器上。</p>
+<h2>多开、省资源与随手使用</h2>
+<p><strong>同时开很多智能体会更快吗？有没有数量上限？</strong></p>
+<p>官方没有公布统一的数量上限，常见限制是电脑内存、各家账号或 API 用量，以及模型厂商的速率限制。开得越多，通常也会增加待验收改动的数量；实际速度取决于任务、智能体和电脑资源。可以先开两三个，确认自己看得过来。</p>
+<p><strong>Orca 越用越卡、内存占用变高，先关什么？</strong></p>
+<p>先关不用的工作区：每个工作区都会保留一批监视文件的进程。再把分屏里不再看的浏览器标签关掉，官方排查页把过多浏览器标签列为内存占用的一个来源。若工作区很多，可以在「设置 ▸ 实验性」开启「智能体睡眠」，让已经做完、又没人查看的智能体暂停，回到它的标签页时再接上。</p>
+<p><strong>只想随手问一句，也必须新建项目吗？</strong></p>
+<p>不用。浮动工作区不属于任何项目，可以开终端、智能体、浏览器和笔记，用完收起。按 <code>Cmd+Option+A</code> 打开或收起；Windows、Linux 用 <code>Ctrl+Alt+A</code>。没反应时，到「设置 ▸ 浮动工作区」确认「启用浮动工作区」已打开。需要改动某个项目的文件时，再回到该项目的工作区里操作。</p>
+<hr>
+<p>本文根据「Orca 新手教程」常见问题与 Wiki 改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/faq/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/faq/</a> 、<a href="https://orca.xiaoxiaodong.ai/wiki/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/wiki/</a> 。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/orca/13.html"><div class="dir">← 上一篇 · 第 13 篇</div><div class="pt">建一个自己的 Bot</div></a><a class="next" href="/orca/"><div class="dir">系列完 →</div><div class="pt">回目录再看一遍</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

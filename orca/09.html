@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>让 AI 看见网页，指着按钮让它改｜看橘子哥</title>
+<meta name="description" content="浏览器标签页和页面位置按工作区保存，网页就开在智能体旁边；哪里不对，直接点那个元素交给它，不用再描述「右边那个按钮」。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 9 篇 / 共 14 篇</p>
+    <h1>让 AI 看见网页，指着按钮让它改</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-09.webp" alt="第 9 篇封面：让 AI 看见网页，指着按钮让它改">
+    <div class="body">
+<p>你的个人网站首页在手机上有点挤：「查看作品」按钮和上面的标题贴得太近，你想让智能体把它往下挪一挪。可页面上有好几个按钮，用一句话描述位置，它未必能对上。</p>
+<p>与其反复形容，不如直接点给它看。完整教程第 5 步讲的是 Orca 的内置浏览器和设计模式，这篇标的时长是 10 分钟。</p>
+<h2>让浏览器跟工作区走</h2>
+<p>Orca 里有一个内置浏览器：有地址栏、前进后退和浏览历史，只是装在 Orca 的一个标签页里。打开方式有两种：</p>
+<ul>
+<li>点标签栏的「+」，选「新浏览器选项卡」，在地址栏输入网址。</li>
+<li>在右侧栏「资源管理器」里右键网页文件，选「在 Orca 浏览器中打开」。</li>
+</ul>
+<p>浏览器标签页按工作区保存，切换工作区后再回来，页面仍停在原来的滚动位置。这样多个工作区同时处理不同页面，不会看串。</p>
+<p>把浏览器的标签页拖到窗口一边，就能和对话并排——前一篇讲过分屏。改完刷新页面就能看到结果。刷新按钮上点右键有「重新加载」和「硬刷新」，改了样式却看不到变化时试一下硬刷新。</p>
+<p>如果要看手机上的显示效果，浏览器菜单里的「视口尺寸」能让这个标签页按指定宽高显示，不必把整个窗口拖窄。</p>
+<h2>指着元素交给它</h2>
+<p>官方把这个功能叫 Design Mode，教程站叫「设计模式」。App 里没有叫这个名字的按钮，它是浏览器工具栏上的一个图标，悬停时显示「注释、抓取或绘制」。点开后有三样工具：</p>
+<ul>
+<li><strong>注释</strong>：点页面上的一个元素，写一句想怎么改。可以连续点好几处，意见攒好后一次发给智能体。</li>
+<li><strong>抓取</strong>：点一下元素，把它的上下文复制下来，贴给智能体。</li>
+<li><strong>绘制</strong>：在页面截图上画圈、画箭头或写字，再把标好的图贴给它。</li>
+</ul>
+<p>工具条开着时，按 <code>A</code>、<code>G</code>、<code>D</code> 分别切换注释、抓取、绘制三样工具；用完后点最右边的 ×，或按 <code>Esc</code>。</p>
+<p>选「注释」，把鼠标移到那个按钮上，经过的元素会高亮。点一下，写下：</p>
+<p>「这个按钮现在和标题贴得太近，手机上看着挤。请让按钮下面多留出一些空白，其他元素不要动。」</p>
+<p>这样交过去的不是一句描述，而是被点中的那个元素本身。注释会带上页面地址和所选元素的信息；如果在发送菜单里勾选「包含页面详情」，还会附上 HTML、实际生效的样式和元素截图。以发送前显示的内容为准。</p>
+<p>改完后刷新页面，再点同一个按钮确认效果。</p>
+<h2>发送前检查内容</h2>
+<p>交给智能体的元素内容里可能带有页面上的文字、以及其他相关信息。如果页面里有真实的姓名、联系方式之类不该分享的内容，发送前先看一眼要发的内容。</p>
+<hr>
+<p>本文根据「Orca 新手教程」改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/guide/5-browser/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/guide/5-browser/</a> 。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/orca/08.html"><div class="dir">← 上一篇 · 第 8 篇</div><div class="pt">一行一行审它的改动</div></a><a class="next" href="/orca/10.html"><div class="dir">下一篇 · 第 10 篇 →</div><div class="pt">人不在电脑前，活照样往前走</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

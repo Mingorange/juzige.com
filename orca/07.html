@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聊天还是终端，窗口怎么摆｜看橘子哥</title>
+<meta name="description" content="聊天界面给你看对话，终端给你看它打印的一切，两种能互相切换接着聊；标签页拖到边上就分屏，智能体、文件和改动可以同时摆在眼前。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 7 篇 / 共 14 篇</p>
+    <h1>聊天还是终端，窗口怎么摆</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-07.webp" alt="第 7 篇封面：聊天还是终端，窗口怎么摆">
+    <div class="body">
+<p>你在维护一个开源项目的说明文档，让智能体帮你压短其中一章。它回了一句「检查了全部章节的标题」，你想确认它真的都看过：它读了哪些文件、跑了哪些命令，这些都在终端里。可日常对话时，终端满屏滚动的输出又不好读。</p>
+<p>「Orca 新手教程」完整教程第 3 步讲的就是这两种界面怎么选、怎么换、窗口怎么摆。这一步标的时长是 10 分钟。</p>
+<h2>两种界面各看什么</h2>
+<p>终端是智能体本来的样子：它是在终端里运行的程序，Orca 把这个终端放进了标签页。终端显示智能体打印的一切，连每行状态都在。</p>
+<p>聊天界面是 Orca 在它外面做的一层：上面是对话记录，下面是输入框，旁边还有几个控制智能体的按钮。它整理显示的是对话，包括消息、用到的工具、图片和文件链接。</p>
+<p>两种都是正式支持的方式。终端显示智能体打印的一切；聊天界面把对话、工具调用和附件整理成更易读的形式。</p>
+<h2>在哪里选默认</h2>
+<p>第一次装 Orca 时，引导里默认选的就是聊天界面。想改的话去「设置 ▸ 聊天界面」，「默认使用聊天界面」控制全局默认；「设置 ▸ 智能体」的「已安装」列表里，每个智能体那一行还有「聊天」和「CLI」的选择，可以让单个智能体和别的不一样。CLI 就是终端里的用法。</p>
+<p>有两点要注意：</p>
+<ul>
+<li>只有一部分智能体支持聊天界面，不支持的即使选了，打开仍是终端。</li>
+<li>这个设置只影响新打开的会话，已经开着的不会变。</li>
+</ul>
+<p>把默认换成聊天后，新开一个会话，输入：</p>
+<p>「中间那一章读着拖沓。帮我压到现在一半左右的长度，那两个例子留着，我说话的口气别改。动手之前，先告诉我你打算删哪几段、为什么。」</p>
+<h2>聊到一半换到另一边</h2>
+<p>想核对「全部章节是不是都看了」，不用重来。在聊天标签页上点右键，选「在终端中继续」，Orca 会另开一个终端里的智能体，把这段对话复制一份带过去。反过来，在支持的终端智能体标签页上右键，有「在聊天中继续」。</p>
+<p>已经关掉的对话也能接着来。打开右侧栏的「智能体会话历史」，在那条对话的菜单里选「在新聊天中恢复」或「在新终端中恢复」。两种方式都新开一个标签页，里面是原对话的副本，原来那条不受影响。</p>
+<p>官方也说明，这些操作取决于智能体、对话内容和运行机器，不是每条对话都有对应选项。</p>
+<h2>聊天界面的几个顺手功能</h2>
+<p>官方在 Chat UI 页列了几项常用功能：</p>
+<ul>
+<li><strong>叫停与附件</strong>：智能体干活时可以叫停，也可以附上文件和图片；输入 <code>/</code> 会列出斜杠命令和它认得的技能；它问问题时，问题会变成一张卡片，直接在卡片上回答。</li>
+<li><strong>它还在忙，你又想到一件事</strong>：照常输入回车，新消息会排在输入框上方，等当前这轮完成再发。排着的消息可以改、可以拖动调整顺序；等不及就点「立即发送」。</li>
+<li><strong>说错了一句，它已经照做</strong>：等它停下，把鼠标移到你发的那句话上，选「回溯到此处」。对话会退回到那一刻，这句话回到输入框里。注意文件默认不跟着退，能回退时会多出一个「同时回退工作区文件」选项，勾上才会撤掉之后的改动，包括你自己手改的。</li>
+<li><strong>想试另一种主意，又舍不得现在这个</strong>：在它的回复上选「从此回复创建分支」，旁边会新开一个聊天，带着到此为止的对话，原来那个不变。两边改的是同一个工作区里的文件，如果新主意要动文件，还是另开一个工作区更稳妥。</li>
+<li><strong>只想顺便问一句</strong>：「/btw」开头的问题会在旁边的支线聊天里回答，不打断它当前的工作。</li>
+</ul>
+<h2>终端里常用的三样</h2>
+<ul>
+<li><code>Cmd+F</code> 在滚过的内容里搜索，比如找「第七章」有没有出现过。</li>
+<li>点终端里的链接，会弹出小菜单，选在 Orca 浏览器里打开，或用系统浏览器打开。</li>
+<li>在终端里右键选「复制上下文」，会复制最近一段终端内容，方便贴到别处。</li>
+</ul>
+<p><code>Cmd+T</code> 可以再开一个终端标签页。这些键位是官方按 macOS 写的，其他系统上是什么、怎么改，在「设置 ▸ 快捷键」里看。</p>
+<h2>分屏：让几样东西同时在眼前</h2>
+<p>Orca 里每个标签页装一样东西：一个终端、一个打开的文件、一个网页、一份改动对比。标签页可以拖动，分屏靠的就是拖：</p>
+<ul>
+<li>拖到一块区域的右边缘，分成左右两块。</li>
+<li>拖到下边缘，分成上下两块。</li>
+<li>分出来的区域还能再分。官方举的例子是左边智能体、右上改动对比、右下网页；你也可以把聊天放左边、正在改的文件放右边。</li>
+</ul>
+<p>终端标签页本身也能拆：「向右拆分终端」「向下拆分终端」在它的标签页菜单里。</p>
+<p>标签页多了用键盘切换更快：macOS 用 <code>Cmd+Shift+[</code> 和 <code>Cmd+Shift+]</code> 切换上一个、下一个，Windows 和 Linux 对应 <code>Ctrl+Shift+[</code> 和 <code>Ctrl+Shift+]</code>；<code>Ctrl+Tab</code> 回到刚才用的标签页（各系统行为可能不同，以「设置 ▸ 快捷键」显示为准）。</p>
+<hr>
+<p>本文根据「Orca 新手教程」改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/guide/3-chat-terminal/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/guide/3-chat-terminal/</a> 。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/orca/06.html"><div class="dir">← 上一篇 · 第 6 篇</div><div class="pt">选哪个 AI，它现在在忙什么</div></a><a class="next" href="/orca/08.html"><div class="dir">下一篇 · 第 8 篇 →</div><div class="pt">一行一行审它的改动</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

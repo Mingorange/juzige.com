@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>选哪个 AI，它现在在忙什么｜看橘子哥</title>
+<meta name="description" content="怎么确认一个智能体能启动；侧边栏的状态图标各代表什么；默认的「不问就做」意味着什么、在哪儿改；退出后怎么拉回来，以及它怎么消耗你的额度。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 6 篇 / 共 14 篇</p>
+    <h1>选哪个 AI，它现在在忙什么</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-06.webp" alt="第 6 篇封面：选哪个 AI，它现在在忙什么">
+    <div class="body">
+<p>假设你给个人作品集网站改一段「关于我」：同一段文字，想让两个不同的智能体各改一版来比。两版分别放在两个工作区里，你关心的无非是：哪个智能体我这儿能用？它是在干活还是在等？它会不会越过我的意思乱改？</p>
+<p>完整教程第 2 步绕开官方文档里的术语，讲清这几件事。标的时长是 15 分钟。</p>
+<h2>先确认哪个智能体能跑起来</h2>
+<p>Orca 不带 AI。官方的说法是它配合任何能在终端里运行的智能体，因为选单做的就是启动一个终端程序。选单里预先配好了几十种，但预先配好不等于已经能用：对应程序要在你这台电脑上装好、登录过才启动得起来。完整名单见官方 Supported agents 页面。</p>
+<p>最常见的三个，官方各给了准备说明：</p>
+<ul>
+<li><strong>Claude Code</strong>：按官网说明安装，在任意终端登录一次，Orca 一般能自动识别。</li>
+<li><strong>Codex</strong>：按 OpenAI 文档安装，在终端登录。</li>
+<li><strong>Cursor CLI</strong>：按 Cursor 文档安装并登录，它用哪个模型由它自己的设置决定，Orca 不管。</li>
+</ul>
+<p>登录、模型和费用都由各厂商管理，价格与额度以厂商当前说明为准。</p>
+<p>两版分别放好后，给两个工作区各选一个不同的智能体，贴同一句要求，就能比较结果。做到一半想让另一个智能体接手，在智能体终端的右键菜单里选「交接给智能体」，Orca 会新开一个会话，把前面对话的要点带过去，原会话不受影响。想把某个智能体设为默认，见教程 How-to《换一个智能体，或者设个默认的》。</p>
+<h2>状态图标：它在忙还是在等你</h2>
+<p>标签页和侧边栏的工作区那一行，用的是同一套图标：</p>
+<ul>
+<li><strong>转圈</strong>：在忙。</li>
+<li><strong>琥珀色问号</strong>：在等你批准，或等你回答问题。</li>
+<li><strong>绿色对勾或绿点</strong>：完成了。</li>
+<li><strong>红点</strong>：被拦住、被打断，或者失败。</li>
+<li><strong>灰点</strong>：闲着。</li>
+<li><strong>完全没有图标</strong>：那是普通终端，里面不是 Orca 认识的智能体。</li>
+</ul>
+<p>问号和红点需要你处理；绿点表示任务结束，可以检查结果；转圈表示仍在运行；灰点表示闲置。</p>
+<p>从忙变成闲的那一刻，Orca 会发系统通知，窗口顶上的铃铛里也留着未读通知。所以不用守着窗口，等它来叫就行。</p>
+<h2>默认权限：不问就做，但可以被修改</h2>
+<p>官方在「启动默认值」一页写明：Orca 启动它支持的智能体时，默认会附上该智能体的「跳过确认」参数。同一份文档紧接着提醒：工作区是隔离的副本，不是安全沙箱。智能体仍然能碰到它的进程有权限访问的文件和网络——工作区以外的东西，技术上它照样读得到、改得到。</p>
+<p>具体哪些编辑或命令仍会触发询问，取决于智能体本身。默认设置下，多数操作不会先停下来问你。</p>
+<p>如果不希望智能体自行执行尚未确认的编辑或命令，或者不信任它处理这项任务，就把权限改为「请求批准」或「各智能体自己的设置」。官方的建议是：除非确实信任它和这件事，否则不要用全自动。</p>
+<p>改的地方在「设置 ▸ 智能体」（旧版中文界面叫「代理」），找到「权限」或「智能体权限」。常见选项：</p>
+<ul>
+<li><strong>请求批准</strong>：执行尚未获准的编辑或命令前先问。较新的界面有这个选项。</li>
+<li><strong>各智能体自己的设置</strong>：Orca 不附加任何参数，问不问由该智能体自身的配置决定。</li>
+<li><strong>替我批准</strong>：由 Orca 替你审核批准请求，受支持的智能体会放行安全操作。并非每个智能体都支持。</li>
+<li><strong>完全访问</strong>：从不询问。这是默认选项，官方文档里叫 Yolo。</li>
+</ul>
+<p>旧界面里没有「请求批准」时，按官方推荐选「各智能体自己的设置」。这些参数在启动时生效，已经在运行的智能体不会改变；改完要新开标签页或工作区。</p>
+<p>总开关管的是所有没有单独设过启动参数的智能体。你如果给某个智能体单独改过参数，Orca 把它当作有意的安排，不会用总开关覆盖。</p>
+<h2>退出、卡住与额度</h2>
+<p><strong>退出后重启</strong>：智能体退出时，标签页上会出现重新启动的按钮。如果反复启动不了，先开一个普通终端运行它的命令：在终端里也跑不起来，就是安装或登录的问题；在终端里正常、Orca 却找不到，再到「设置 ▸ 智能体」确认有没有检测到。</p>
+<p><strong>额度</strong>：每个智能体用的都是你自己账号的额度。Orca 能在状态栏显示还剩多少，但额度规则以各家官网为准。同时开多个智能体，消耗也会更快。</p>
+<p>给智能体立长期规矩、换默认智能体、看额度还剩多少，教程另有对应的 How-to，这里先不展开。</p>
+<hr>
+<p>本文根据「Orca 新手教程」改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/guide/2-agents/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/guide/2-agents/</a> ，权限部分参考 <a href="https://orca.xiaoxiaodong.ai/howto/ask-first/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/howto/ask-first/</a> 。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/orca/05.html"><div class="dir">← 上一篇 · 第 5 篇</div><div class="pt">工作区：一件事一份副本</div></a><a class="next" href="/orca/07.html"><div class="dir">下一篇 · 第 7 篇 →</div><div class="pt">聊天还是终端，窗口怎么摆</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

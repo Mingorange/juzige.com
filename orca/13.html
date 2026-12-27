@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>建一个自己的 Bot｜看橘子哥</title>
+<meta name="description" content="Bot 是有名字、有记忆、有固定差事的常驻智能体。怎么建第一个、用事项看进度、按差事而不是项目来分、用模板起步，以及让它能被别人叫到。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 13 篇 / 共 14 篇</p>
+    <h1>建一个自己的 Bot</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-13.webp" alt="第 13 篇封面：建一个自己的 Bot">
+    <div class="body">
+<p>一个人做设计接案，报价单、交付清单和回款日期放在工作文件夹里。每逢周五，他都要重新翻一遍，理出下周该催谁的尾款、哪个项目还缺交付物。这样的活重复，却要记住每个客户谈到哪一步、上次答应过什么。</p>
+<p>Orca 的 Bot 就是给这类长期差事用的：它有名字、用途和记忆，任务可以来自聊天、Slack、GitHub、Linear，也可以来自时间表。它背后仍是你装好、登录好的智能体。下面把建 Bot、记事项、按长期职责分派、从模板起步和让别人叫得动它串起来。</p>
+<h2>先说清楚 Bot 用的是谁的权限</h2>
+<p>Orca 官方在 Bots quickstart 里列了四条前提。Bot 不自带 AI，干活的是那台电脑上你装好、登录好的智能体，消耗你在该厂商的订阅额度；用聊天和时间表不用另登录 Orca 账号。它能做什么，取决于所在电脑、选定智能体和权限模式：</p>
+<ul>
+<li><strong>使用你的权限</strong>：Bot 用的是那台电脑上你选定智能体的账号和权限。它能访问哪些文件、命令和账户，以当前权限设置为准。</li>
+<li><strong>新对话沿用聊天权限</strong>：Bot 的新对话默认沿用聊天设置，Orca 的默认值是「完全访问」。想让它动手前先问，就在设置里换成「请求批准」。如果所选智能体不支持审批模式，使用它的 Bot 就无法切到这一档，官方建议换支持审批的智能体。</li>
+<li><strong>默认只有你叫得动它</strong>：「谁可以提问」里一开始是「仅你」。往里加人，等于让对方用你的权限和你的电脑做事，只加你放心让他坐到你键盘前的人。</li>
+<li><strong>电脑要醒着、连着网</strong>：电脑睡了，Bot 就不干活。</li>
+</ul>
+<p>用 Claude Code 或 Codex 的 Bot 还会做两件小事：白天每隔几小时看一圈有没有在等你处理的通知，夜里整理一次记忆。这两样也计入用量，可在 Bot 设置中的「巡视」和「记忆维护」里调整或关闭。</p>
+<h2>建第一个 Bot</h2>
+<p>在侧边栏「Bots」一栏点「+」，选「新建 bot」：</p>
+<ul>
+<li>从空白开始：起名字、选头像，在「它是谁，负责做什么」的框里用一句话写差事（不写也行，之后在聊天里告诉它），看一眼它在哪台电脑、用哪个智能体，不对就换。点「创建」之前什么都不会建出来。</li>
+<li>想从现成的差事开始：选「浏览模板」。</li>
+</ul>
+<p>空白 Bot 会先跟你打招呼，问第一件要做什么。回它一件新差事里的只读小事：</p>
+<p>「我接案的工作文件夹里有报价单、交付清单和回款日期。现在先别改任何文件，只帮我列出来：哪些项目已经交付但还没回款，哪些项目下周该提醒客户？」</p>
+<p>官方描述的过程是：它先看这件差事需要什么，当场做一小块给你看，再把自己负责什么记进记忆。以后每件事新开一个聊天，也不用从头交代。</p>
+<h2>用事项看哪件在等你</h2>
+<p>事情多了，全堆在一个聊天里，过两天就记不起哪件交给谁、做到哪一步。Orca 把聊天和事项分开：聊天用来说话，事项用来跟踪多件工作的负责人、状态和下一步。</p>
+<p>事项里，「需要你」只是其中一种状态。Bot 需要你拿主意时可以标成「需要你」，等外部回音时标成「等待」，还在推进的保持进行中。每天打开 Orca 先看哪些事项需要你处理。</p>
+<h2>一个 Bot 管几摊事</h2>
+<p>假设一位自由职业者起初给每个客户都单独建了一个 Bot，报价、改稿、催款各养一个。用了一个月，他发现付款周期、文件命名和沟通语气总要重复交代，于是改成按长期差事分：一个负责接案与报价，一个负责交付与归档，一个负责回款跟进。</p>
+<p>一位叫 Phil 的作者把 Bot 看成部门经理：一个经理管一条长期的线，线下可以有多个项目。他的建议是六到八个，最好不超过十个。这是他的个人管理建议，不是 Orca 的产品限制。可以按长期的活来分 Bot，不按单个项目来分；同一类项目先交给同一个，已经教过的规矩才能接着用。等事情真的多到忙不过来，再拆。</p>
+<h2>从模板起步</h2>
+<p>开了三四个工作区以后，常常忘了哪个做完了没人看、哪个早就没用了。这种「隔一阵理一遍」的事，Orca 已经写好了模板。</p>
+<p>模板是一份写好的差事说明，自带的时间表一开始是关着的。你告诉它看哪里、再亲手打开时间表，它才按时跑。比如每个工作日早上把一份清单放进聊天里等你看。</p>
+<h2>让别人在 Slack 里叫得动它</h2>
+<p>Bot 只有你能叫时，同事有事还得先来找你。把同事直接加进「谁可以提问」，就能省掉中间这一趟。</p>
+<p>做法：先按前面讲的把 Bot 的权限改成动手前要批准，再加人。谁可以这样叫它，由你决定。连接器要逐个配置；Slack、GitHub、Linear 等可能需要登录或管理员授权，权限范围也不完全相同，具体以连接器教程和授权页为准。</p>
+<hr>
+<p>本文根据「Orca 新手教程」多篇 How-to 改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/howto/first-bot/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/howto/first-bot/</a> 、bot-items、bot-many-projects、bot-templates、bot-connectors。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/orca/12.html"><div class="dir">← 上一篇 · 第 12 篇</div><div class="pt">在另一台电脑上跑，给一句话定时间表</div></a><a class="next" href="/orca/14.html"><div class="dir">下一篇 · 第 14 篇 →</div><div class="pt">新手常问的 12 个问题</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

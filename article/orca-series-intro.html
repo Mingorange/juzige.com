@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我用了 11 个 AI，最后发现最累的不是干活，而是给它们传话｜看橘子哥</title>
+<meta name="description" content="电脑里配了 11 个 AI 工具和 Agent，各有擅长，可我却成了团队里最忙的传话员。为什么我想做一个 Orca AI 教学系列？因为我想把多个 AI 放进同一套工作流程。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 开篇</p>
+    <h1>我用了 11 个 AI，最后发现最累的不是干活，而是给它们传话</h1>
+    <p class="meta">看橘子哥 · 2026 年 12 月 27 日</p>
+    <img class="hero" src="/paste/assets/orca-cover.jpg" alt="封面：11 个 AI，我成了传话员——橘子哥被一群小机器人围着递纸条">
+    <div class="body">
+<p>你有没有过这种感觉：AI 明明帮你做了很多事，可你自己却没有轻松多少？</p>
+<p>我有过。</p>
+<p>现在我的电脑里，陆续配置了 11 个 AI 工具和 Agent。它们各有擅长：有的适合分析和规划，有的适合写代码，有的能处理图片、视频。遇到问题，我尽量把任务交给更合适的那个。</p>
+<img class="shot" src="/paste/assets/orca-org.webp" alt="我的 Orca 机器人组织架构：老板只做需求与决策，GPT总监拆解派单，四个项目组并行干活" loading="lazy">
+<p class="cap">我的 Orca 机器人组织架构：老板只做需求与决策，GPT 总监拆解派单，四个项目组并行干活</p>
+<p>比如 GPT 更像我的&quot;总监&quot;：先跟它讨论想法，梳理目标、拆分任务、列出步骤，再决定哪些活交给其他 Agent。Antigravity 则像团队里的&quot;代码工程师&quot;：我不懂编程，但只要把需求讲清楚，它就能帮我把不少软件想法做成能跑的东西。</p>
+<p>这套组合，确实让我做成了以前觉得自己做不到的事。</p>
+<p>但很快，新的麻烦来了。</p>
+<h2>AI 多了，我成了团队里最忙的传话员</h2>
+<img class="shot" src="/paste/assets/orca-messenger.webp" alt="橘子哥抱着文件在两排 AI 工位之间奔跑传话" loading="lazy">
+<p class="cap">每个 AI 都在干活，只有我在窗口之间来回搬运信息</p>
+<p>这些 AI 分散在不同的应用里。一个 Agent 做完分析，我要把结果复制给另一个；另一个提出问题，我再带回去问前一个。中间还要整理文件、解释背景、同步进度，生怕漏掉一句关键要求。</p>
+<p>任务少的时候还能应付。任务一多，我就像夹在一群同事之间的传话员：每个人都在工作，只有我不停地搬运信息。</p>
+<p>更麻烦的是，传递过程中很容易丢上下文。前一个 Agent 已经知道的事，换到下一个环境又得重新解释；复制长段内容时，还可能漏掉限制条件。</p>
+<p>AI 的数量增加了，协作效率却不一定跟着增加。</p>
+<p>我慢慢意识到：接下来真正要解决的，不只是&quot;再找一个更强的 AI&quot;，而是怎么让多个 AI 在同一套工作流程里配合起来。</p>
+<h2>Orca 吸引我的，是把 AI 工作放进一个地方</h2>
+<img class="shot" src="/paste/assets/orca-workbench.webp" alt="理想状态：一个工作台，多个 Agent 各在自己的工位并行干活，进度一目了然" loading="lazy">
+<p class="cap">理想状态：一个工作台，多个 Agent 各在自己的工位并行干活，进度一目了然</p>
+<p>我最近开始研究 Orca。它不是一个新的大模型，也不是点一下就能替你干完所有活的万能按钮。更准确地说，它是一个把多种编码 Agent、终端、代码项目和任务组织到一起的工作环境，开源、免费，用你自己已有的 AI 订阅。</p>
+<p>对我来说，最有吸引力的是：我可以在一个地方管理不同的 Agent 和项目；需要并行推进时，把任务分开，让不同 Agent 在各自独立的工作区里处理，再集中查看进度和结果。这样我不用总在好几个窗口之间来回切换，也更容易知道每个任务走到了哪一步。</p>
+<p>不过要说清楚：工具本身不会自动把所有 AI 变成一个无缝互通的&quot;群聊&quot;。不同 Agent 能做什么、能不能接入，取决于它们自己的运行方式和 Orca 当前支持的能力。Orca 更像一个工作台和协调层，最后的判断、任务边界和结果验收，还是需要人来把关。</p>
+<p>所以我想把真实的使用过程记录下来，而不是只做一篇&quot;看起来很厉害&quot;的工具介绍。</p>
+<h2>我为什么想做这个系列</h2>
+<p>因为我知道，很多人和我一样：有想法，也愿意尝试 AI，但不一定会编程；电脑里已经装了好几个工具，却不知道怎么把它们串成一条顺手的工作流。</p>
+<p>我希望这个系列从实际问题出发，边学边做，讲清楚每一步为什么这样做、哪里容易卡住，以及最后到底有没有帮我省下时间。</p>
+<p>接下来我准备逐步分享：</p>
+<ul>
+<li>Orca 是什么，适合解决哪些问题，又有哪些事它做不到</li>
+<li>如何在自己的电脑上安装和完成基础设置</li>
+<li>怎样接入日常使用的编码 Agent，整理项目和工作区</li>
+<li>如何把一个大任务拆成适合多个 Agent 并行处理的小任务</li>
+<li>怎么检查 Agent 的成果、发现问题，再把修改意见交回去</li>
+<li>不懂编程的人，怎样从一个小项目开始试，而不是一上来就搭一套复杂系统</li>
+</ul>
+<p>我会尽量用自己的操作过程、真实项目和实际遇到的问题来讲。遇到没弄明白的地方，也会把过程和结论说清楚。</p>
+<h2>我想验证的，不只是工具好不好用</h2>
+<p>我更想验证的是：一个普通使用者，能不能通过合适的 AI 分工，把自己的想法一步步做出来；多 Agent 协作到底能不能减少重复沟通；以及什么情况下它真的值得用，什么情况下反而会增加复杂度。</p>
+<p>所以这个系列既是 Orca 的学习记录，也是我对 AI 工作方式的一次实践。我是橘子哥，你有想法，我通过 AI 帮你来落地——这件事，我先在自己身上试。</p>
+<p>如果你也在尝试用 AI 做项目，或者总觉得自己每天都在不同工具之间搬运信息，欢迎关注这个系列。我们从最基础的配置开始，一步一步把它变成能解决实际问题的工作流。</p>
+<p>关注橘子哥，带你看目前最落地的 AI 运用案例。</p>
+      <p>Orca 是开源项目，项目主页在这里：<a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">github.com/stablyai/orca</a></p>
+    </div>
+    <a class="seriesbox" href="/orca/">
+      <div class="st">ORCA AI 教学系列 · 全部 14 篇</div>
+      <div class="sh">从安装开工，到让多个 AI 并行干活</div>
+      <div class="ss">14 篇图文教程已经整理成学习目录：工作区隔离、逐行审改动、手机远程盯进度、同一件事让三个 AI 各做一遍……一篇一篇跟着学。</div>
+      <div class="sgo">进入系列目录 →</div>
+    </a>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

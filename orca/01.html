@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同时叫三个 AI 干活，它们为什么老打架｜看橘子哥</title>
+<meta name="description" content="两个 AI 对着同一个文件夹改，可能互相覆盖。Orca 给每件任务一份单独的项目副本，几个 AI 可以同时改，互不覆盖。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 1 篇 / 共 14 篇</p>
+    <h1>同时叫三个 AI 干活，它们为什么老打架</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-01.webp" alt="第 1 篇封面：同时叫三个 AI 干活，它们为什么老打架">
+    <div class="body">
+<p>先看一个例子，出自「Orca 新手教程」：客户一次发来三件事，换页头电话、给报名表单加提交提示、换首页大图。</p>
+<p>这类小改动交给 AI 很合适。可一个项目只开一个 AI 的话，改完电话才能轮到表单，表单改完才轮到大图。</p>
+<p>有人会开两个 AI 窗口，对着同一个文件夹同时改。如果两个 AI 同时改到同一个文件或同一处内容，就可能互相覆盖。之后还得查清各自改了什么，花的时间比排队还多。</p>
+<h2>先判断：你用不用得上</h2>
+<p>Orca 官方对适用人群写得很直接：它是给已经靠写代码工作、想用 AI 提高产出的人设计的，默认你会看改动对比，也在意每一次提交。如果你希望完全不接触项目文件，Orca 可能不适合。</p>
+<p>不会写代码也能装、能用，前提是你能检查 AI 改了什么，再决定接不接受。</p>
+<p>教程列出的使用场景包括：</p>
+<ul>
+<li>让三个 AI 同时做同一件事，挑最好的一版；</li>
+<li>交出去之前，逐行看过 AI 的改动；</li>
+<li>已经在用 Claude Code、Codex 或 Cursor CLI，想在 Orca 里并排启动和查看它们；</li>
+<li>让 AI 在另一台机器上运行。</li>
+</ul>
+<p>如果你通常一次只跑一个任务，下面讲的副本隔离和并行管理，用处就有限。</p>
+<h2>工作区怎样隔开改动</h2>
+<p>Orca 是一个开源的桌面 App。它给每件任务建一份单独的项目副本，叫「工作区」，每个工作区里各跑一个 AI。</p>
+<p>工作区背后是 Git 的 worktree。Git 用来管理项目的版本和改动；worktree 会为同一个仓库建立独立的工作目录。在一个工作区里改的文件，不会出现在别的工作区里。</p>
+<p>放回开头的例子：把客户项目加进 Orca，建三个工作区，分别处理电话、表单和大图，各交给一个 AI。</p>
+<p>侧边栏上标着每个 AI 的状态：正在干活、停下来等你回复，或者已经做完。做完的那个，打开改动对比，可以看到它改了哪几行。没问题就收下，另外两个还在做也不影响。</p>
+<h2>并行以后还要处理的事</h2>
+<p>多开几个终端窗口，也能同时跑几个 AI。重度用户更夫在他的 Orca 入门长文里提到，开了以后还会接连碰到四个问题：</p>
+<ul>
+<li>新副本里缺依赖或配置文件，跑不起来；</li>
+<li>窗口一多，不知道哪个在等你；</li>
+<li>改动一多，验收跟不上；</li>
+<li>只用一家的 AI，额度用完就得停。</li>
+</ul>
+<p>更夫也提醒，AI 写得比人读得快，并行的任务越多，等你检查的改动也越多。刚开始可以先开两三个。</p>
+<p>这四个问题，系列后面几篇会分别讲：工作区怎么带上依赖，状态怎么看，改动怎么验收，智能体怎么换。</p>
+<h2>成本、Git 和运行位置</h2>
+<p><strong>费用。</strong> Orca 不带模型，也不带 AI 助手。它启动的是你电脑上已经装好、登录好的智能体，比如 Claude Code、Codex。订阅由你自己付，价格和额度以各家官网为准。Orca 本身免费，用 MIT 许可开源。</p>
+<p><strong>Git。</strong> 每个工作区都是一个真正的 Git worktree。你仍可以在终端里照常使用 Git 命令。</p>
+<p><strong>运行位置。</strong> 默认情况下，Orca 和智能体都在你自己的电脑上运行。如果配置了远程机器，用的是你自己管理的机器和云账号，Orca 不提供主机。</p>
+<h2>安装前要准备什么</h2>
+<p>Orca 有 macOS（Apple 芯片和 Intel）、Windows 和 Linux 版本，下载地址是 <a href="https://orca.dev/download" target="_blank" rel="noopener">orca.dev/download</a>。</p>
+<p>手机上有 iOS 和 Android 的伴侣 App，目前是测试版。它和电脑上的 Orca 配对，可以看进度，在 AI 等你时回复一句。活仍在电脑上干，所以电脑和 Orca 都要开着。</p>
+<p>另外需要准备至少一个能在终端里运行的智能体，例如 Claude Code、Codex 或 Cursor CLI。Orca 的选单里预先配好了几十种，完整名单见官方文档的 Supported agents 页面。</p>
+<p>下一篇跟着第 1 课安装 Orca，再用练习项目做一张名片网页，预计约 20 分钟。</p>
+<hr>
+<p>本文根据「Orca 新手教程」改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/guide/0-what/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/guide/0-what/</a> 。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/article/orca-series-intro.html"><div class="dir">← 系列开篇</div><div class="pt">我用了 11 个 AI，最后发现最累的不是干活，而是给它们传话</div></a><a class="next" href="/orca/02.html"><div class="dir">下一篇 · 第 2 篇 →</div><div class="pt">二十分钟，让第一个 AI 在 Orca 里开工</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

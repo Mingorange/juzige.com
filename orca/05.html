@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工作区：一件事一份副本｜看橘子哥</title>
+<meta name="description" content="工作区是项目的一份副本，有自己的文件夹和分支。搞懂它怎么隔离改动、新副本为什么缺依赖、工作区多了怎么整理、什么时候能安全删除。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 5 篇 / 共 14 篇</p>
+    <h1>工作区：一件事一份副本</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-05.webp" alt="第 5 篇封面：工作区：一件事一份副本">
+    <div class="body">
+<p>前面两篇用名片走完了三课，这一篇开始进入完整教程。第一个要弄明白的概念是工作区：一件事一份副本，背后到底怎么回事，什么时候建、怎么删。</p>
+<p>教程第 1 步标的时长是 15 分钟，前提是已经做过新手三课，Orca 里有一个项目。</p>
+<h2>隔离是怎么做到的</h2>
+<p>工作区在 Git 里对应的是 worktree。同一个 Git 仓库，可以在硬盘上同时展开成几份独立的工作目录，每份目录各自检出一条分支，互不干扰。</p>
+<p>把概念对到界面上：</p>
+<ul>
+<li>每个项目有一个基准分支，<code>origin/main</code> 是常见默认值，具体以项目设置为准。</li>
+<li>每个工作区有一个起点，新副本照着那一刻的仓库状态创建。</li>
+<li>每个工作区有自己的分支和自己的文件夹，也就有自己的智能体终端。</li>
+<li>在一个工作区里改文件，不会直接改到主线或其他工作区。改动要经过提交、合并，才会进主线。</li>
+</ul>
+<p>这只隔离项目工作目录里的改动，不限制智能体进程访问工作区之外的文件和网络。权限设置回到第 2 篇那一段。</p>
+<p>打个比方：一个项目正在改官网的文案，同时还想重做首页布局。两件事放在同一个文件夹里，布局改到一半页面是乱的，文案就没法先发布。给两件事各建一个工作区，文案那边改完可以先提交、先上线，布局这边继续慢慢试。</p>
+<h2>建一个工作区，后台在做什么</h2>
+<p>在侧边栏项目名旁边的「+」里新建工作区，弹出一个对话框：</p>
+<ul>
+<li><strong>名字</strong>：可以留空，Orca 会用海洋生物的名字来命名。之后双击侧边栏标题也能改。</li>
+<li><strong>起点</strong>：默认就是基准分支。官方还支持从另一个本地分支、某次具体提交、远程已有分支开始。想让试验从半成品继续，就从那条分支再分一个出来。</li>
+<li><strong>智能体</strong>：用默认的，或在选单里挑一个。</li>
+</ul>
+<p>点「创建」后对话框立刻关闭，副本在后台准备。侧边栏会出现一行带进度的条目，标签页显示准备到了哪一步；完成后自动换成终端。等待中可以切去别处，也能取消；失败了会写明原因并提供重试按钮。</p>
+<p>同名工作区起冲突也会失败。名字和分支名一般在创建时自动生成，想自己指定，展开「高级」填「分支名称」即可。在那里还能设置「上级工作区」，把新工作区挂在同一项目的另一个工作区下面；官方说明这只影响侧边栏的排列顺序，不改 Git 的分支和历史。</p>
+<h2>新工作区为什么缺文件</h2>
+<p>新工作区按所选起点创建，Git 忽略的东西不会自动带过去。最常见的两类是依赖和 <code>.env</code>：</p>
+<ul>
+<li>依赖的安装目录通常由包管理器根据项目清单重新生成，因此常被 Git 忽略；具体以项目配置为准。</li>
+<li><code>.env</code> 放的是本机配置，常含密钥和密码，所以也故意不纳入版本控制。</li>
+</ul>
+<p>结果就是：原来的文件夹里一切正常，新建的工作区里一打开就报缺少模块，或者找不到配置。官方给了三种把东西带过去的办法，可以搭配使用：</p>
+<ul>
+<li><strong>项目设置</strong>：在设置里找到这个项目，「工作树共享路径」中逐条添加。这是个人设置，不随项目走。</li>
+<li><strong><code>orca.yaml</code></strong>：在项目根目录的文件里列出要共享的文件夹。新工作区里对应路径会链接回主文件夹，几份共用同一份。适合依赖这类又大又能重装的目录。</li>
+<li><strong><code>.worktreeinclude</code></strong>：在项目根目录列出要给每个新工作区各复制一份的文件。各用各的副本，改动不互相影响。适合 <code>.env</code>。</li>
+</ul>
+<h2>工作区多了怎么办</h2>
+<p>默认侧边栏按项目分组，项目下面列工作区。工作区一多，官方提供了几种整理方式：</p>
+<ul>
+<li>顶部筛选框输入几个字即可缩小范围；旁边的菜单能临时隐藏休眠的、主线上等类别。</li>
+<li>常用的固定在所属项目最上方。</li>
+<li>右键菜单有归档、休眠、删除。</li>
+<li>按住 <code>Cmd</code>（Windows、Linux 为 <code>Ctrl</code>）逐个点选，或按住 <code>Shift</code> 选中一段，右键操作对选中的全部生效。</li>
+</ul>
+<p>想快速跳转，用 <code>Cmd+K</code>（Windows、Linux 为 <code>Ctrl+K</code>）输入名字。</p>
+<h2>删除前先想清楚</h2>
+<p>教程把工作区的一生归纳为五段：建、干活、看改动、交出去、归档或删除。</p>
+<p>删除通常会把工作区的文件夹和分支一起删掉，删之前有确认框。单个删除可以右键选「删除」，或把鼠标停在上面按 <code>Cmd+Shift+Backspace</code>（Windows、Linux 为 <code>Ctrl+Shift+Backspace</code>）。</p>
+<p>但有几个细节值得分清：</p>
+<ul>
+<li><strong>文件夹一定会被删</strong>，里面的未提交改动也随之丢失。确认框如果提示有未提交的更改会丢失，先点取消，进去确认是什么。</li>
+<li><strong>已合并的分支</strong>一般会一并删除。</li>
+<li><strong>有未合并提交的分支</strong>：Orca/Git 可能保留分支并给出提示。批量删除时，提示里会列出被保留的分支，确认确实不要的可以勾选强制删除；文件夹不会回来，留下的只是分支和上面的提交。</li>
+<li>已提交的内容是否还能找回，取决于分支是否被保留、改动是否已经合并。</li>
+</ul>
+<p>所以删除前把工作区过一遍：改动已经提交并合并的，放心删；试过确定不要的，删掉；还有想留的改动未提交、或已提交未合并的，先收好。</p>
+<p>确认要留的改动已经提交或合并后，再删除工作区；批量删除时留意未合并分支的提示。</p>
+<p>本系列第 4 篇讲过改动对比，合并、推送和开 PR 见完整教程第 4 步。</p>
+<hr>
+<p>本文根据「Orca 新手教程」改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/guide/1-workspaces/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/guide/1-workspaces/</a> ，补充参考 <a href="https://orca.xiaoxiaodong.ai/howto/missing-files/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/howto/missing-files/</a> 和 <a href="https://orca.xiaoxiaodong.ai/howto/clean-up/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/howto/clean-up/</a> 。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/orca/04.html"><div class="dir">← 上一篇 · 第 4 篇</div><div class="pt">AI 说改好了，先别急着信</div></a><a class="next" href="/orca/06.html"><div class="dir">下一篇 · 第 6 篇 →</div><div class="pt">选哪个 AI，它现在在忙什么</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

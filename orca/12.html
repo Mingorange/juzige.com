@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在另一台电脑上跑，给一句话定时间表｜看橘子哥</title>
+<meta name="description" content="任务能不能不靠你的笔记本一直开着？按重复的时间自动跑？让多个智能体分工、或从聊天软件里叫起来？四类能力的适用场景和前置条件。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 12 篇 / 共 14 篇</p>
+    <h1>在另一台电脑上跑，给一句话定时间表</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-12.webp" alt="第 12 篇封面：在另一台电脑上跑，给一句话定时间表">
+    <div class="body">
+<p>用顺 Orca 以后，会遇到几种超出单机单窗口的需求：电脑合上任务就停、重复的检查每次都要手动想起来、任务多到要分工、人在外面想发条消息就开工。</p>
+<p>完整教程第 7 步是一张地图，告诉你怎么按需选路，以及每条路之前该想清楚什么。读约 10 分钟。</p>
+<h2>机器常开的问题：把运行位置挪走</h2>
+<p>笔记本合盖就睡，是任务中断最常见的原因。官方给出的办法里，多数人会用两种：</p>
+<ul>
+<li><strong>远程 Orca 服务器</strong>：找一台一直开着的电脑也装上 Orca。在它的「设置 ▸ 远程 Orca 服务器」里点「共享此电脑」→「创建链接」，在自己的笔记本上「添加服务器」并贴上访问链接。笔记本只负责显示和输入，计算和文件都留在那台机器上。此功能目前为测试版。</li>
+<li><strong>SSH</strong>：目标机器本来就有 SSH 服务（例如租用的 Linux 主机），不必装 Orca。把它加进 Orca，新建工作区时在「运行于」里选择它。</li>
+</ul>
+<p>安全要点：</p>
+<ul>
+<li>访问链接是那台电脑的钥匙，按密码保管，只交给要配对的设备。</li>
+<li>两台机器之间走自己掌控的私有网络（官方推荐 Tailscale，或家庭局域网），不要把 Orca 端口直接暴露到公网。</li>
+<li>智能体和它的登录状态要装在真正干活的机器上，笔记本上登录过不算。那台机器得一直开机联网。</li>
+<li>Orca 不提供主机，远程机器都是你自己的。</li>
+</ul>
+<h2>什么时候值得用自动化</h2>
+<p>自动化是「一句提示词 + 一个时间表」：每小时、每天、工作日、每周或更细的规则，到点由 Orca 自动启动一个智能体执行这句话。侧边栏的「自动化」页面列出所有规则和最近一次结果。</p>
+<p>适合的是重复、不急、结果可以回头再看的事，例如每天汇总一次待办、每周检查一次链接是否失效。即时且需要你盯着的事，还是当场交代更合适。</p>
+<p>到点时你通常不在电脑前，因此官方建议：第一条自动化建好后先保持停用，写好提示词并手动运行一次确认结果，再启用。桌面 App 里的做法是建完立刻点「暂停」，用「立即运行」试一次，满意后再点「恢复」。教程还建议第一条规则先写成只读任务（「列出来」「总结一下」），不要一上来就让它改文件。自动化存在哪台机器上，就由哪台机器到点执行。</p>
+<h2>用编排协调多个智能体</h2>
+<p>Orca 提供命令行 <code>orca</code>（Linux 上是 <code>orca-ide</code>），把界面里的操作变成命令，智能体也能调用，并配有技能说明。</p>
+<p>在此基础上，「编排」让一个智能体当协调者：把大任务拆成若干子任务，分派给不同的智能体，可以在各自工作区里执行；完成后向协调者汇报，遇到问题也先请示协调者。它适合需要分清职责、追踪进度，或子任务之间有先后依赖的场合。如果只是几个智能体各做一份，开几个工作区就够了。</p>
+<p>边界要注意：编排目前是实验功能，需要先在设置里开启；被派出的智能体遇到需批准的操作时会停下，默认只有人类能点击允许，它并不是「派出去就不用管」。同一套命令还包含测试版的 Computer use，让智能体操作桌面上的其他程序，需要你在系统里亲自授予权限。</p>
+<h2>用 Bot 从别处发起任务</h2>
+<p>Bot 是有名字、有记忆、有固定职责的常驻智能体。它住在某台电脑的某个文件夹里，使用你在那台机器上装好并登录的智能体；任务可以来自 Orca 聊天、Slack、GitHub、Linear，也可以来自时间表。在侧边栏「Bots」栏点「+」，选「新建 bot」。</p>
+<p>它与自动化的差别在于触发方式：自动化按时间触发，Bot 还可以被消息和事件叫起来。两者都会在无人盯着时执行，所以权限要先收紧。</p>
+<p>官方的 Bot 安全说明（<a href="https://orca.dev/docs/bots/security" target="_blank" rel="noopener">https://orca.dev/docs/bots/security</a> ）列出的要点：</p>
+<ul>
+<li><strong>用的是你的权限</strong>：它能访问你的文件、命令和账户；接入 GitHub 后会以你的身份评论和推送。</li>
+<li><strong>新对话默认完全访问</strong>：除非改过设置，Bot 的新对话会直接执行命令和改文件。要让别人也能叫它，或让它读取外部邮件、消息，先在设置里改成「请求批准」。如果所选智能体不支持「请求批准」，用它运行的 Bot 就无法切到这一档；官方建议改用支持权限审批的智能体。</li>
+<li><strong>默认只有你能叫它</strong>：「谁可以提问」里默认是「仅你」。加入别人，就是让对方用你的权限和你的电脑做事，只加放心让他坐到你键盘前的人。</li>
+<li><strong>离线暂存</strong>：电脑离线时，Slack、GitHub、Linear 的请求由 Orca Cloud 暂存，最长一天；部分消息内容在送达后也可能短暂保留。</li>
+<li><strong>外部内容可能被利用</strong>：别人写的邮件、消息、文件里可能藏着诱导它的话，官方直言模型是可能被骗的。</li>
+<li><strong>电脑需要在线</strong>：Bot 所在电脑要醒着、连着网，才能接收并执行请求。</li>
+</ul>
+<p>不知道自己需要哪条，就先不用开。一台电脑、几个工作区、看过再收，已经能满足大部分日常任务；遇到实际需求时，再回来查对应的做法。每开一条新路，先想两个问题：它现在够得着哪里，谁叫得动它。</p>
+<hr>
+<p>本文根据「Orca 新手教程」改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/guide/7-further/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/guide/7-further/</a> ，Bot 安全参考 <a href="https://orca.dev/docs/bots/security" target="_blank" rel="noopener">https://orca.dev/docs/bots/security</a> 。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/orca/11.html"><div class="dir">← 上一篇 · 第 11 篇</div><div class="pt">同一件事，让三个 AI 各做一遍</div></a><a class="next" href="/orca/13.html"><div class="dir">下一篇 · 第 13 篇 →</div><div class="pt">建一个自己的 Bot</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

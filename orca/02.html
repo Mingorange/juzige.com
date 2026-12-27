@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二十分钟，让第一个 AI 在 Orca 里开工｜看橘子哥</title>
+<meta name="description" content="装好 Orca，建一个练习项目，用一句话让 AI 做出一张名片网页，在 Orca 自带的浏览器里检查，再存成第一个版本。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 2 篇 / 共 14 篇</p>
+    <h1>二十分钟，让第一个 AI 在 Orca 里开工</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-02.webp" alt="第 2 篇封面：二十分钟，让第一个 AI 在 Orca 里开工">
+    <div class="body">
+<p>这篇做一张名片网页：你在 Orca 里给智能体一句需求，它在项目文件夹里写出网页文件，你在旁边打开检查。「Orca 新手教程」第 1 课标的时长是 20 分钟，后面两篇也接着用这张名片。</p>
+<p>智能体指的是能自己读写文件、运行命令的 AI，比如 Claude Code、Codex。</p>
+<h2>第一步：准备和权限选择</h2>
+<p><strong>装好自己的智能体。</strong> Orca 不带 AI，它启动的是你电脑上已经装好、登录好的智能体。以 Claude Code 和 Codex 为例，官方的要求是照各自的文档安装，然后在任意终端里登录一次，Orca 一般就能识别出来。其他智能体的名单见官方的 Supported agents 页面。</p>
+<p><strong>安装 Orca。</strong> 到 <a href="https://orca.dev/download" target="_blank" rel="noopener">orca.dev/download</a> 下载对应系统的版本，macOS、Windows、Linux 都有。第一次打开时，它会请求访问主目录，用来添加项目。</p>
+<p><strong>首次设置里看两处。</strong></p>
+<ul>
+<li>问「你希望如何使用智能体？」时，选标着「推荐」的「聊天界面」，用法和聊天软件一样。</li>
+<li>「选择默认智能体」里，装好的智能体列在「在系统中已检测」下面，一般已经选中。旧版中文界面把智能体写作「代理」。</li>
+</ul>
+<p>界面是英文的话，到 Settings ▸ Appearance ▸ Language 换成中文，按钮名才对得上。</p>
+<p><strong>决定要不要让它先问你。</strong> 默认智能体列表下面有一个「Yolo 模式」开关，默认开着。开着时，Orca 会给它支持的智能体加上「跳过确认」的启动参数，建文件、改文件、跑命令通常不再先问你。具体哪些动作仍会询问，由各个智能体自己的规则决定。</p>
+<p>要注意的是，Orca 的工作区只是项目的一份单独副本，不是安全沙箱。智能体能碰到的范围，是它的进程有权限访问的文件和网络，不只是当前项目。新建一个空项目练习，只能保证项目里没有你在乎的文件，限制不了它的访问范围。</p>
+<p>所以有两种选法：</p>
+<ul>
+<li><strong>想先看它每一步做什么</strong>：到「设置 ▸ 智能体」，把「权限」从「完全访问」换成「请求批准」。菜单里没有这一档的是旧版界面，选「各智能体自己的设置」。这个设置只对之后新启动的智能体生效。</li>
+<li><strong>保留默认的完全访问</strong>：只在你信任这个智能体、也清楚它要做什么的时候这样用。重要文件另外留一份备份，哪一档权限都替代不了备份。</li>
+</ul>
+<h2>第二步：做出名片</h2>
+<p><strong>新建练习项目。</strong> Orca 里的项目就是一个文件夹。点左侧栏顶部的「添加项目」（带加号的文件夹图标），选「创建新项目…」。刚走完设置时，可能已经弹出了「添加项目」对话框，在「其他添加方式」下面点「创建新项目」也一样。</p>
+<p>名称填 <code>my-card</code>，其他不用改，点「创建项目」。提示「项目已创建」后，侧边栏会出现 <code>my-card</code>，并自动打开。</p>
+<p>这个文件夹由 Git 管理。Git 可以把你提交过的状态存成版本，之后能回到这些版本。Orca 的工作区功能也依赖它。</p>
+<p><strong>给出需求。</strong> 眼前是智能体的对话框就直接输入；如果是空终端，点标签栏上的「+」，选你的智能体。教程给了一段现成的需求，名字和联系方式先用编的：</p>
+<p>「帮我在这个文件夹里做一张个人名片网页，文件叫 index.html，不要依赖别的文件。上面放我的名字（先写『林小满』）、一句介绍（『喜欢把复杂的事讲简单』），还有三个联系方式，内容你先编。做好了告诉我你建了哪些文件。」</p>
+<p>按这条需求，目标是只生成一个 <code>index.html</code>，样式写在同一个文件里。如果它多建了文件，看完它的说明再决定留不留。</p>
+<h2>第三步：检查和保存</h2>
+<p><strong>在 Orca 里打开。</strong> 点「切换右侧边栏」打开右侧栏，在顶部的小图标里选「资源管理器」，就能看到项目里的文件。在 <code>index.html</code> 上点右键，选「在 Orca 浏览器中打开」，名片会显示在 Orca 自带的浏览器里。</p>
+<p>哪里不满意，就回到对话里说一句，比如「介绍那一行字大一点」。它改完后，在浏览器里重新加载页面就能看到变化。</p>
+<p><strong>提交一个版本。</strong> 名片满意了，在对话里说：</p>
+<p>「把现在这一版存进 Git，提交一次，说明写『第一版名片』。」</p>
+<p>「提交」就是把当前状态存成一个版本。先提交，下一篇创建的工作区就能从这版开始；未提交的修改不会自动带过去。</p>
+<p><strong>可选练习：</strong> Orca 是虎鲸的意思。可以让它在名片角落画一头小小的虎鲸，满意的话再提交一次。</p>
+<h2>卡住时先查这几处</h2>
+<ul>
+<li><strong>一个智能体都没检测到</strong>：在设置那一步点你想用的智能体，旁边会出现「安装说明」。还不行就开一个普通终端，直接运行智能体的命令。那里也跑不起来，问题出在智能体自己的安装或登录，和 Orca 无关。</li>
+<li><strong>提示「创建项目需要 Git」</strong>：电脑里没有 Git。到 git-scm.com 按系统安装，重新打开 Orca 再建。</li>
+<li><strong>提示没有配置 Git 作者身份</strong>：Git 存版本时要记录是谁存的。在终端里运行提示中的两条命令：<code>git config --global user.name</code> 加你的名字，<code>git config --global user.email</code> 加你的邮箱。</li>
+<li><strong>右键菜单里没有「在 Orca 浏览器中打开」，或者打开是空白</strong>：确认点的是 <code>index.html</code> 文件，不是文件夹。如果智能体换了文件名或放进了子文件夹，问它名片是哪个文件。还是打不开，让它给出完整路径，用平常的浏览器打开。</li>
+<li><strong>标签上出现琥珀色问号</strong>：它在等你，可能是问问题，也可能是在请你批准下一步。看它问什么，回答后它会接着做。</li>
+</ul>
+<p>想直接用已有的文件夹，可以在「添加项目」里选「浏览文件夹…」。完成后，下一篇会再加一个智能体，让两个智能体同时改这张名片。</p>
+<hr>
+<p>本文根据「Orca 新手教程」改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/start/1-first-agent/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/start/1-first-agent/</a> ，权限部分参考 <a href="https://orca.xiaoxiaodong.ai/howto/ask-first/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/howto/ask-first/</a> 。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/orca/01.html"><div class="dir">← 上一篇 · 第 1 篇</div><div class="pt">同时叫三个 AI 干活，它们为什么老打架</div></a><a class="next" href="/orca/03.html"><div class="dir">下一篇 · 第 3 篇 →</div><div class="pt">两个 AI 同时改，谁也盖不掉谁</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 说改好了，先别急着信｜看橘子哥</title>
+<meta name="description" content="打开改动对比，看它改了哪几行；不满意就在那一行留意见发回去，满意了自己提交，用不上的工作区别忘了删。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 4 篇 / 共 14 篇</p>
+    <h1>AI 说改好了，先别急着信</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-04.webp" alt="第 4 篇封面：AI 说改好了，先别急着信">
+    <div class="body">
+<p>两个智能体都说做完了，两张名片也打开看过，样子没毛病。但网页看着正常，不代表它只改了该改的地方：加深色模式的那个，有没有顺手改了你那句介绍？加「三件事」的那个，有没有动上面的联系方式？只盯着页面是看不出来的。</p>
+<p>「Orca 新手教程」第 3 课的重心就是验收：看改动，提意见，收下，再清掉不用的。教程标的时长是 15 分钟。</p>
+<p>教程还引用了 Orca 联合创始人 Jinjing Liang 的一次经历：出门前让智能体修一个问题，它先说做了九成，一天半后再问，变成了四成。智能体报告的进度是估算；要核实它改了什么，应检查改动对比，也要留意已提交的更改。</p>
+<h2>打开改动对比</h2>
+<p>用 <code>Cmd+K</code>（Windows、Linux 是 <code>Ctrl+K</code>）跳到加了「三件事」的那个工作区。在右侧栏点「源代码控制」，「更改」下面列出它动过的文件。</p>
+<p>列表里通常只有 <code>index.html</code>。如果多出别的文件，那更需要看清楚。</p>
+<p>点一下 <code>index.html</code>，旁边打开的就是改动对比：修改前后的内容并排放着，绿色是新增的行，红色是删掉的行。每个工作区的对比只跟它出发时的版本比，所以这里只反映这一个智能体做的事，不会混进另一个。文件多时点「查看全部」，可以在一页里往下看。</p>
+<p>从上往下看一遍，新增的「我最近在做的三件事」应该是绿色那段。上面名字、介绍、联系方式如果没有颜色，说明没被动过。</p>
+<h2>在那一行上留意见</h2>
+<p>假设你觉得标题太长、三条写得啰嗦，不用回到对话里描述是哪个标题，直接指着那一行说：</p>
+<ul>
+<li>鼠标移到标题所在的行，行号旁边会出现一个「+」，点它。</li>
+<li>在小框里写下意见，点「添加备注」，例如：「标题改成『最近在忙』。下面三条每条压到十五个字以内，别的地方不要动。」</li>
+</ul>
+<p>这条批注会钉在那一行上。别处还想改，继续在对应行上留。官方建议攒成一批再发：一次攒齐再发，能减少来回补充意见的次数；改完仍要重新检查。</p>
+<p>写完后，改动对比上方会有一个按钮，写着类似「发送 1 条备注」。点开后如果要先选发送哪些，选「所有未发送的笔记」，再在「发送注释至」里选这个工作区的智能体。Orca 会把备注和对应的行一起发给它。</p>
+<p>侧边栏那一行重新转圈。等它变回绿点，再打开改动对比：标题那一行已经变了。发出去的备注会从行上消失，所以核对时直接看这一行现在的内容。</p>
+<p>如果想换个角度挑毛病，还可以让另一个智能体来审这份改动，系列后面会讲到。</p>
+<h2>满意了就提交</h2>
+<p>看完没有意见，就可以收下。还是在「源代码控制」里：</p>
+<ul>
+<li>点「全部暂存」。暂存的意思是「这次要保存的就是这些文件」；改动涉及多个文件时，也可以只选其中几个。</li>
+<li>在提交说明的输入框里写一句清楚的话，例如「加上『最近在忙』三件事」。</li>
+<li>按钮会变成「提交」，点下去。</li>
+</ul>
+<p>这就是上一篇让智能体替你做过的动作，现在你自己完成了。「更改」列表会清空，这一版提交到了当前工作区的分支里，后续可以从 Git 历史查看。</p>
+<p>之后跳到 <code>dark-mode</code> 工作区，用同样的方法看一遍它的改动。</p>
+<h2>用不上的工作区怎么删</h2>
+<p>两份看下来，总有一份没那么想要。在侧边栏右键那个工作区，选「删除」。对话框会写明要删掉什么：这个工作区的文件夹，以及里面尚未提交的改动。删除工作区时，Orca 会一并删除已合并的分支；有未合并提交的分支会保留下来。</p>
+<p>确认名字是你要删的那个。删完如果提示分支保留了下来，说明那条分支上有还没合并的提交，Orca 替你留着。</p>
+<p>要保留的改动，先提交，再删工作区。没提交的改动只存在那个文件夹里，文件夹删了就找不回来。</p>
+<p>删掉一行后，<code>my-card</code> 和留下的工作区都不受影响。你收下的那一版目前存在它自己的分支上，<code>my-card</code> 里的名片还是第一版。要并回主线叫「合并」，通常的走法是推送到 GitHub、开一个 PR，完整教程第 4 步会讲这条路。</p>
+<h2>卡住时先查这几处</h2>
+<ul>
+<li><strong>「源代码控制」里是空的</strong>：确认你看的是那两个新建的工作区，不是 <code>my-card</code> 原来那一行。如果智能体做完自己提交了，改动会列在「已提交的更改」里，点开也能看。</li>
+<li><strong>智能体改过了，改动对比没变</strong>：点对比工具栏上的刷新图标。找不到刷新图标时，关掉这个标签页，回「源代码控制」再点一次文件。</li>
+<li><strong>鼠标移上去，行号旁不出现「+」</strong>：要停在改动对比的某一行上，不是文件列表上。另一个办法是点一下那一行，再按 <code>Cmd+Shift+A</code>（Windows、Linux 是 <code>Ctrl+Shift+A</code>，以界面提示为准）。</li>
+</ul>
+<p>三篇新手课到这里走完一遍：一句话让它做，多个工作区同时做，最后自己验收。后面几篇进入完整教程，把工作区、智能体、改动对比这些逐个讲透。</p>
+<hr>
+<p>本文根据「Orca 新手教程」改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/start/3-check-and-keep/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/start/3-check-and-keep/</a> 。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/orca/03.html"><div class="dir">← 上一篇 · 第 3 篇</div><div class="pt">两个 AI 同时改，谁也盖不掉谁</div></a><a class="next" href="/orca/05.html"><div class="dir">下一篇 · 第 5 篇 →</div><div class="pt">工作区：一件事一份副本</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>两个 AI 同时改，谁也盖不掉谁｜看橘子哥</title>
+<meta name="description" content="给每件事单独建一个工作区，两个智能体在各自的副本里同时改，互不影响。再看懂侧边栏的几种状态记号，用快捷键切换。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  .kicker a{color:var(--sage);text-decoration:none;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  .shot{width:100%;height:auto;display:block;border-radius:12px;margin:16px 0 8px;border:1px solid var(--line);}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-bottom:14px;line-height:1.7;}
+  .seriesbox{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink);margin:36px 0 0;transition:border-color .2s ease;}
+  .seriesbox:hover{border-color:var(--orange);}
+  .seriesbox .st{font-size:12px;letter-spacing:.22em;color:var(--sage);font-weight:700;margin-bottom:8px;}
+  .seriesbox .sh{font-size:19px;font-weight:800;line-height:1.5;}
+  .seriesbox .ss{font-size:14.5px;color:var(--grey);line-height:1.75;margin-top:8px;}
+  .seriesbox .sgo{font-size:15px;color:var(--orange);font-weight:700;margin-top:12px;}
+  .pagenav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
+  .pagenav a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);}
+  .pagenav a:hover{border-color:var(--orange);}
+  .pagenav .dir{font-size:12px;letter-spacing:.18em;color:var(--grey);font-weight:600;margin-bottom:6px;}
+  .pagenav .pt{font-size:15px;font-weight:700;line-height:1.55;}
+  .pagenav .next{text-align:right;}
+  .toclink{text-align:center;margin-top:22px;}
+  .toclink a{font-size:15px;color:var(--orange);font-weight:700;text-decoration:none;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker"><a href="/orca/">ORCA AI 教学系列</a> · 第 3 篇 / 共 14 篇</p>
+    <h1>两个 AI 同时改，谁也盖不掉谁</h1>
+    <p class="meta">看橘子哥 · Orca AI 教学系列</p>
+    <img class="hero" src="/orca/assets/cover-03.webp" alt="第 3 篇封面：两个 AI 同时改，谁也盖不掉谁">
+    <div class="body">
+<p>上一篇做完名片，现在想加两样东西：一个深色模式，一个小段「我最近在做的三件事」。</p>
+<p>交给一个智能体，只能等第一件做完再说第二件。把两件事同时交给两个智能体，如果它们改的是同一个 <code>index.html</code>，又可能互相覆盖，最后少了什么说不清。</p>
+<p>「Orca 新手教程」第 2 课的做法是：一件事一个工作区，每个智能体改自己那份副本。这一篇跟着做一遍，教程标的时长是 15 分钟。</p>
+<h2>为什么各改各的就不会碰</h2>
+<p>工作区是给一件事单独准备的项目副本，有自己的文件夹，背后是 Git 的 worktree，还有一条自己的分支。在各自工作区里改文件，不会直接改到主线或其他工作区；改动要经过提交和合并，才会影响别处。</p>
+<p>副本是从已经提交的版本里复制出来的。所以上一篇最后那次提交不能省，没有它，新工作区里不会带上名片。</p>
+<h2>建两个工作区</h2>
+<p>在侧边栏的 <code>my-card</code> 下建第一个：</p>
+<ul>
+<li>点侧边栏顶部的加号，按钮叫「新工作区」。弹出的对话框标题是「创建工作树」，界面里「工作树」和「工作区」指的是同一个东西。</li>
+<li>「项目」选 <code>my-card</code>，「创建来源」填工作区名字 <code>dark-mode</code>。</li>
+<li>「智能体」一栏是上一篇选的默认智能体，不用动，点「创建」。</li>
+</ul>
+<p>对话框关掉后，副本在后台创建。侧边栏 <code>my-card</code> 下会多出 <code>dark-mode</code>，准备好后智能体就在里面。对它说：</p>
+<p>「给这张名片加一个深色模式：右上角放一个小按钮，点一下就在亮色和深色之间切换，下次打开还记得我选的是哪个。只改 index.html。」</p>
+<p>不用等它做完，照同样的步骤再建一个，这次名字留空。不留名字时，Orca 会用海洋生物给工作区起名。在新工作区里说第二件事：</p>
+<p>「名片下面我想多一小段，标题叫『我最近在做的三件事』。列三条，每条一句话，内容你先替我编，样子跟上面的部分保持一致。」</p>
+<h2>怎么判断什么时候需要你</h2>
+<p>侧边栏里每个工作区前面有一个状态图标，官方定义是：</p>
+<ul>
+<li><strong>转圈</strong>：正在忙。</li>
+<li><strong>琥珀色问号</strong>：停下来在等你，可能要你批准，也可能问了问题。</li>
+<li><strong>绿点</strong>：做完了。</li>
+<li><strong>红点</strong>：卡住了、被打断或失败了。</li>
+<li><strong>灰点</strong>：闲着。</li>
+</ul>
+<p>问号表示需要你回复或批准；绿点表示任务结束，可以检查结果；红点表示任务卡住、被打断或失败了，需要查看原因。</p>
+<p>智能体从忙变闲那一刻，Orca 会弹系统通知、响一声，并在工作区上做记号。窗口顶部的铃铛收着未读通知，点一条就跳到对应的工作区。</p>
+<h2>完成后怎么验收</h2>
+<p>macOS 按 <code>Cmd+K</code>，Windows 和 Linux 按 <code>Ctrl+K</code>（很早安装的版本可能还是 <code>Cmd+J</code> 或 <code>Ctrl+Shift+J</code>），会弹出跳转面板。输入工作区名字的前几个字母，回车，就切过去了。</p>
+<p>Orca 会保存各工作区的标签页和布局，切回时可以接着上次的界面查看。两个都变成绿点后，在各自右侧栏的「资源管理器」里右键 <code>index.html</code>，选「在 Orca 浏览器中打开」。</p>
+<p>如果两项任务都按预期完成，会看到三张不一样的名片：<code>dark-mode</code> 那张多了切换深色的按钮，海洋生物命名的那张多了「我最近在做的三件事」，而原来的 <code>my-card</code> 里还是第一版，没有变。结果和预期不同时，先看智能体的说明和改动对比。两份改动都只是提议，还没有被收下。</p>
+<p>想多练一次，可以再开第三个工作区，让它把名片换成你喜欢的颜色，再用跳转面板来回切换。</p>
+<h2>卡住时先查这几处</h2>
+<ul>
+<li><strong>新工作区里没有名片</strong>：多半是上一篇最后那次提交没做成。回到 <code>my-card</code> 那一行，让智能体「把现在这一版提交到 Git」，提交成功后重新建工作区。</li>
+<li><strong>一直显示准备中，或者报错</strong>：标签页里会显示准备进度，失败时会写原因，旁边有重试按钮。名字和已有的工作区重复也会失败，换一个名字再建。</li>
+<li><strong>侧边栏那一行前面没有任何记号</strong>：说明标签页里跑的是普通终端，不是 Orca 认识的智能体。从 Orca 的智能体选择框里启动它。</li>
+<li><strong>做完了没收到通知</strong>：先检查系统有没有允许 Orca 发通知，再看 Orca 通知设置里有没有关掉这类提醒。</li>
+<li><strong>按了快捷键没反应</strong>：快捷键可能被改过或被别的程序占用。侧边栏顶上的「搜索」按钮打开的是同一个跳转面板。</li>
+<li><strong>两个一起跑会不会更费额度</strong>：会。每个智能体用的都是你自己的订阅额度，两个同时跑消耗更快，具体规则以各家官网为准。</li>
+</ul>
+<p>下一篇打开改动对比，看看智能体到底改了哪几行，再决定收不收。</p>
+<hr>
+<p>本文根据「Orca 新手教程」改写，原作者 小小东，原文：<a href="https://orca.xiaoxiaodong.ai/start/2-two-at-once/" target="_blank" rel="noopener">https://orca.xiaoxiaodong.ai/start/2-two-at-once/</a> 。该站是非官方学习站，功能和用法以 Orca 官方文档 <a href="https://orca.dev/docs" target="_blank" rel="noopener">orca.dev/docs</a> 为准。</p>
+    </div>
+    <nav class="pagenav"><a href="/orca/02.html"><div class="dir">← 上一篇 · 第 2 篇</div><div class="pt">二十分钟，让第一个 AI 在 Orca 里开工</div></a><a class="next" href="/orca/04.html"><div class="dir">下一篇 · 第 4 篇 →</div><div class="pt">AI 说改好了，先别急着信</div></a></nav>
+    <p class="toclink"><a href="/orca/">← 回系列目录（全部 14 篇）</a></p>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>
