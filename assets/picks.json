@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "items": [
     {
       "no": 1,
-      "cat": "做产品 · CODEX",
-      "chip": "31 个真实档案 / 140–170 小时",
-      "name": "影视人脉平台真上线：31 个档案，靠的不是一句话是几百轮返工",
-      "intro": "一位电影学校经营者用 Codex 做成影视人脉平台 Production Guide，前学员维护档案、制作方按工种与地区筛选，已上线并有 31 个已发布档案；作者称累计投入约 140–170 小时、跨数月多轮测试返工，并非一句话生成。",
-      "promptZh": "为[社区或行业，如电影学校校友]做一个小型职业人脉 Web 应用，包含档案、技能、可搜索的名录，以及发送联系请求的方式。用[偏好的技术栈，或选一个简单的]，并用[文件夹]里的示例数据填充。做到我能在本地运行、注册、编辑档案并搜索到人时停下，并给我部署步骤。",
-      "promptEn": "Build a small professional-networking web app for [community or industry, e.g. film school alumni] with profiles, skills, a searchable directory and a way to send connection requests. Use [preferred stack, or choose a simple one] and seed it with sample data in [folder]. Stop when I can run it locally, sign up, edit a profile and search for people, and give me steps to deploy it.",
-      "url": "https://agentusecases.ai/use-case/build-a-film-industry-networking-platform-with-codex"
+      "cat": "知识管理 · ZAPIER AGENTS",
+      "chip": "打标签触发 / 终稿仍人写",
+      "name": "给文章打个标签，摘要草稿自己进 Notion",
+      "intro": "一位用户把 Readwise 划线存入 Zapier Table，给文章打上特定标签后，Zapier Agent 读原文并对照划线，把摘要草稿写进 Notion 数据库；文风靠一页 Notion 知识源校准，终稿仍由人写完。",
+      "promptZh": "创建一个 Zapier Agent，当我在 Readwise Reader 里给一篇文章加上标签[标签名]时触发。它要读这篇文章和我的划线，写一份[长度]的摘要，反映我划出的要点，并加进我的 Notion 数据库[数据库名]。Notion 条目里要包含标题、链接和标签。当一篇带标签的测试文章能生成正确的 Notion 页面时你就完成了；第一次保存之前，先把草稿给我看。",
+      "promptEn": "Create a Zapier Agent that triggers when I add the tag [tag name] to an article in Readwise Reader. It should read the article and my highlights, then draft a summary of [length] that reflects the points I highlighted and add it to my Notion database [database name]. Include the title, link and tags in the Notion entry. You're done when a test article with the tag produces a correct Notion page, and show me the draft before the first save.",
+      "url": "https://agentusecases.ai/use-case/turn-tagged-readwise-articles-into-notion-summaries"
     },
     {
       "no": 2,
-      "cat": "内容创作 · CLAUDE CODE",
-      "chip": "32+32 个 Agent / 约 15 分钟",
-      "name": "先写圣经和蓝图，再让 64 个 Agent 并行写完整本小说",
-      "intro": "Christopher Penn 把作家圣经与故事蓝图交给 Claude Code，先出总大纲与逐章计划，再启动 32 个 Agent 并行写章、32 个编辑 Agent 逐章编辑，约 15 分钟写完（顺序写约 8 小时）；原文未评价小说质量。",
-      "promptZh": "我在[文件路径]有一本[类型]小说的作家圣经和故事蓝图。先读它们，写一份约[数量]章的逐章大纲给我批准。我批准后，一章一章写成[文件夹]里的单独文件，保持人物、语气和时间线与圣经一致；所有章节都成稿、并给我一份简短的连贯性检查时停下。",
-      "promptEn": "I have a writer's bible and story blueprint for a [genre] novel in [path to files]. First read them and write a chapter-by-chapter outline of about [number] chapters for me to approve. After I approve, write the book one chapter at a time as separate files in [folder], keeping characters, tone and timeline consistent with the bible, and stop when every chapter is drafted and you've given me a short continuity check.",
-      "url": "https://agentusecases.ai/use-case/write-a-full-romance-novel-from-a-bible-and-blueprint"
+      "cat": "研究核查 · CLAUDE CODE",
+      "chip": "确认 / 可能 / 无据 三档标注",
+      "name": "竞品情报工具最难的不是搜，是别把话说满",
+      "intro": "一位作者自建竞品情报工具 Vallience 自动搜集与评估证据；他称难点不在搜索，而在校准来源权重、去重和避免无根据的确定性，系统经长时间调校仍在改进。",
+      "promptZh": "给我做一个小工具，研究[竞品名称或名单]的[问题，如定价、功能、近期发布]，通过搜索[来源或搜索词]收集带来源链接的证据。它要去掉重复来源、按可靠性给来源加权（一手来源压过博客帖文和传闻），并把每条说法标为已确认、可能或无据，而不是把一切都说得斩钉截铁。最后在[一个竞品]上跑一遍，把报告给我看以便我核查。",
+      "promptEn": "Build me a small tool that researches [competitor name or list] on [question, e.g. pricing, features, recent launches] by searching [sources or search terms] and collecting evidence with source links. It should remove duplicate sources, weight sources by reliability (primary sources over blog posts and rumors), and label each claim as confirmed, likely, or unsupported rather than stating everything with certainty. Finish by running it on [one competitor] and showing me the report so I can check it.",
+      "url": "https://agentusecases.ai/use-case/build-a-competitor-intelligence-tool-for-evidence-search"
     },
     {
       "no": 3,
-      "cat": "做产品 · CODEX",
-      "chip": "2 条提示词 / 约 1 天出 APK",
-      "name": "两条提示词出安卓 APK？底下垫着 9–10 个自写技能",
-      "intro": "一位用户称 Codex 两条提示词从零做出可安装的安卓 APK、约 1 天完成；其底子是约 9–10 个自定义技能（含 Android Studio 命令行构建与双 Agent 审代码），评论者质疑其生产可用性。",
-      "promptZh": "在[文件夹]里从零做一个安卓 App，功能如下：[描述你的 App 要做什么]。用标准现代配置，产出一个我能装到手机上的 debug APK。项目无报错构建成功时停下，告诉我 APK 在哪、怎么安装、先测什么。",
-      "promptEn": "Build an Android app from scratch in [folder] that does the following: [describe what your app should do]. Use a standard modern setup, and produce a debug APK I can install on my phone. Stop when the project builds without errors and tell me the APK location, how to install it and what to test first.",
-      "url": "https://agentusecases.ai/use-case/build-an-android-app-to-a-working-apk-in-two-prompts"
+      "cat": "生活效率 · OPENCLAW",
+      "chip": "早 8 点来电 / 盯回复提醒",
+      "name": "早上 Agent 打电话汇报，还替你盯着等回复的邮件",
+      "intro": "一位用户用 OpenClaw 每天 8 点查天气、日历与新闻后打电话口头汇报，并盯着邮箱里特定的回复或确认信、到达即电话提醒；原文未给出硬指标，只称订阅套餐成本低于按量付费。",
+      "promptZh": "每天[时间，如早上 8 点]，查[我的城市]的天气、我的日历，以及[主题]的头条新闻，然后打电话到[电话号码]给我读一份简短摘要。同时盯着我的邮箱里[我正在等的特定回复或确认信]，到了就提醒我，或者到[截止时间]还没到也提醒我。在替我发任何消息或做任何购买之前，先把你打算做的事给我看，等我点头。",
+      "promptEn": "Every day at [time, e.g. 8am], check the weather for [my city], my calendar, and top news on [topics], then call me at [phone number] and read a short summary. Also watch my email for [specific replies or confirmations I'm waiting on] and remind me when they arrive or if they haven't by [deadline]. Before sending any message or making any purchase on my behalf, show me what you plan to do and wait for my okay.",
+      "url": "https://agentusecases.ai/use-case/get-a-morning-phone-call-briefing-and-email-follow-up-remind"
     },
     {
       "no": 4,
-      "cat": "做产品 · CLAUDE CODE",
-      "chip": "4 条 DNS / 3 类邮件一次通",
-      "name": "App 的注册、找回密码、收据邮件，一条提示词全接通",
-      "intro": "一位开发者经 MailerSend MCP 让 Claude Code 加好发信域名的 4 条 DNS 记录，并一条提示词做出注册、密码重置、收据三类邮件模板接进 App，全部从自有域名送达；API 密钥由本人生成保管、不进聊天。",
-      "promptZh": "在[项目文件夹]里，用[邮件服务商，如 Resend 或 Postmark]和我的发信域名[域名]，为我的 App 接好交易邮件。做出与 App 风格一致的注册确认、密码重置和购买收据邮件，并接到代码里对应的事件上。把我需要为域名添加的 DNS 记录列出来，在你自己改任何 DNS 之前先给我看。发任何真实测试邮件之前，先暂停并跟我确认收件人。三类邮件都能成功发到[测试地址]时，你就完成了。",
-      "promptEn": "Set up transactional email for my app in [project folder] using [email provider, e.g. Resend or Postmark] with my sending domain [domain]. Build signup confirmation, password reset and purchase receipt emails that match my app's style, and wire them to the right events in the code. List the DNS records I need to add for the domain and show them to me before you change any DNS yourself. Before sending any real test email, pause and confirm the recipient with me. You're finished when all three emails send successfully to [test address].",
-      "url": "https://agentusecases.ai/use-case/set-up-transactional-email-for-an-app"
+      "cat": "地产数据 · CLAUDE + MCP",
+      "chip": "150 套 / 约 $0.09–0.15",
+      "name": "150 套房源扫一遍：低于中位价又挂得久的，单独拎出来",
+      "intro": "一篇教程演示用 Claude 加 MCP 抓取工具拉取最多 150 套 Redfin 在售房源，计算每平方英尺中位价，标出低于中位至少 15% 且挂牌较久的候选；示例为 142 套、中位 312 美元、标出 6 套，属演示而非真实记录，每次拉取约 0.09–0.15 美元。",
+      "promptZh": "这是一份[城市或邮编]最多[150]套在售房源的清单，含价格、面积和挂牌天数：[粘贴数据或附上文件]。计算每平方英尺的中位价，然后标出低于该中位价、且挂牌超过[60]天的房源。给我一张标出房源的排名表，附上它们看起来像急售卖家的理由，并注明你不得不跳过的、数据缺失的房源。",
+      "promptEn": "Here is a list of up to [150] active real estate listings in [city or zip code] with price, square footage, and days on market: [paste data or attach file]. Calculate the median price per square foot, then flag listings priced below that median that have been on the market more than [60] days. Give me a ranked table of the flagged listings with the reasons they look like motivated sellers, and note any listings with missing data you had to skip.",
+      "url": "https://agentusecases.ai/use-case/source-motivated-seller-real-estate-deals-from-redfin-listin"
     },
     {
       "no": 5,
-      "cat": "生活效率 · GEMINI",
-      "chip": "5 个文件夹 / 20 分钟 / 14% 额度",
-      "name": "让 Agent 理 Gmail 账单：5 个文件夹烧掉 14% 额度",
-      "intro": "一位用户用 Gemini Spark 在 Gmail 建 5 个文件夹、归档 6 封水电发票，约 20 分钟完成却用掉 14% 额度，且每一步都要人工批准，无法无人值守。",
-      "promptZh": "在我的 Gmail 里搜[时间段]来自[服务商名称，如电力、水务、宽带]的水电账单和发票。为每个服务商建一个文件夹（标签），把匹配的邮件移进去。建文件夹或移动邮件之前，先给我看计划和每个文件夹的邮件数量，不要删任何东西。最后给我一份简短清单，说明什么最后归到了哪里。",
-      "promptEn": "Search my Gmail for utility bills and invoices from [provider names, e.g. electric, water, internet] from [time period]. Create a folder (label) for each provider and move the matching emails into it. Before creating folders or moving messages, show me the plan and the number of emails in each, and don't delete anything. Finish with a short list of what ended up where.",
-      "url": "https://agentusecases.ai/use-case/sort-utility-bills-in-gmail-into-folders"
+      "cat": "后台运维 · OPENCLAW + COWORK",
+      "chip": "约 30 分钟研究 / $20–80/月",
+      "name": "慢活丢给一台不睡觉的 Mac mini，夜里自己跑完",
+      "intro": "一位作者在一台常开的无头 Mac mini 上跑 OpenClaw，处理销售报告、库存检查和约 30 分钟的研究任务，Cowork 负责即时任务；以前要等一周的报告改为夜里跑完，月 API 开销约 20–80 美元，但会卡在登录屏与权限弹窗需远程处理。",
+      "promptZh": "替我处理这些慢的后台活：[来自某数据源的每周销售报告]、[按阈值或供应商清单做的库存检查]，以及一份关于[主题]、可能要花约 30 分钟的研究。每一件做完后，把结果存成一份简短文档放进[文件夹]，并在我准备好时发消息给我，附上最重要的三条发现。不要在没先给我看的情况下，把任何东西发给别人或改动我系统里的任何数据。",
+      "promptEn": "Handle these slow background jobs for me: [weekly sales report from source], [inventory check against threshold or supplier list], and research on [topic] that may take about 30 minutes. For each one, save the finished result as a short document in [folder] and message me when it is ready with the three most important findings. Do not send anything to other people or change any data in my systems without showing me first.",
+      "url": "https://agentusecases.ai/use-case/run-slow-background-reports-and-research-on-a-mac-mini"
     }
   ]
 }
