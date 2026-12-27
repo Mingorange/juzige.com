@@ -69,6 +69,9 @@
   .copyai button{flex:none;border:none;cursor:pointer;background:var(--ink);color:#fff;font-size:15px;font-weight:700;padding:13px 22px;border-radius:999px;font-family:inherit;transition:opacity .2s ease,background .2s ease;}
   .copyai button:hover{opacity:.85;}
   .copyai button.done{background:var(--sage);}
+  .demovideo{margin-top:28px;text-align:center;}
+  .demovideo video{width:min(420px,100%);border-radius:20px;background:#1d1d1f;box-shadow:0 20px 50px rgba(29,29,31,.16);}
+  .demovideo .vcap{margin-top:14px;font-size:14px;color:var(--grey);line-height:1.8;}
 </style>
 </head>
 <body>
@@ -89,6 +92,11 @@
       <button type="button" id="copyToAiBtn" data-umami-event="copy-to-ai">复制给我的 AI</button>
     </div>
 
+    
+    <div class="demovideo">
+      <video controls playsinline preload="metadata" poster="/orca/assets/orca-01-poster.jpg" src="/orca/assets/orca-01-demo.mp4"></video>
+      <p class="vcap">先看 63 秒小片：三个 AI 同时干活，不用排队。看完再读下面全文。</p>
+    </div>
     <div class="body">
 <p>先看一个例子，出自「Orca 新手教程」：客户一次发来三件事，换页头电话、给报名表单加提交提示、换首页大图。</p>
 <p>这类小改动交给 AI 很合适。可一个项目只开一个 AI 的话，改完电话才能轮到表单，表单改完才轮到大图。</p>
