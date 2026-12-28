@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "items": [
     {
       "no": 1,
-      "cat": "知识管理 · ZAPIER AGENTS",
-      "chip": "打标签触发 / 终稿仍人写",
-      "name": "给文章打个标签，摘要草稿自己进 Notion",
-      "intro": "一位用户把 Readwise 划线存入 Zapier Table，给文章打上特定标签后，Zapier Agent 读原文并对照划线，把摘要草稿写进 Notion 数据库；文风靠一页 Notion 知识源校准，终稿仍由人写完。",
-      "promptZh": "创建一个 Zapier Agent，当我在 Readwise Reader 里给一篇文章加上标签[标签名]时触发。它要读这篇文章和我的划线，写一份[长度]的摘要，反映我划出的要点，并加进我的 Notion 数据库[数据库名]。Notion 条目里要包含标题、链接和标签。当一篇带标签的测试文章能生成正确的 Notion 页面时你就完成了；第一次保存之前，先把草稿给我看。",
-      "promptEn": "Create a Zapier Agent that triggers when I add the tag [tag name] to an article in Readwise Reader. It should read the article and my highlights, then draft a summary of [length] that reflects the points I highlighted and add it to my Notion database [database name]. Include the title, link and tags in the Notion entry. You're done when a test article with the tag produces a correct Notion page, and show me the draft before the first save.",
-      "url": "https://agentusecases.ai/use-case/turn-tagged-readwise-articles-into-notion-summaries"
+      "cat": "地产数据 · MAPLESTATS MCP",
+      "chip": "205 个官方源 / 53 题 92%",
+      "name": "加拿大数据只查官方源：每个数字带表号和链接",
+      "intro": "MapleStats 把 AI 接到加拿大官方数据源（页面现列 205 个源、515 个工具），取数时附表号、时期与许可，并可回源复核；作者自报 53 题基准准确率从 8% 提到 92%，产品仍是 beta，站点提醒文字答案仍可能出错、须对源核对。",
+      "promptZh": "我需要[加拿大地区或城市]在[时间段]关于[主题，如失业率或平均租金]的准确统计。只看 Statistics Canada 或 CMHC 等官方来源，每个数字都给我表名、发布日期和链接。如果找不到官方数字，就直说，不要估算；把这些问题都答完就停：[列出你的问题]。",
+      "promptEn": "I need accurate statistics about [topic, e.g. unemployment rate or average rent] for [Canadian region or city] and [time period]. Look only at official sources such as Statistics Canada or CMHC, and give me each figure with the table name, release date, and a link. If you cannot find an official number, say so instead of estimating, and stop once you have answered all of these questions: [list your questions].",
+      "url": "https://agentusecases.ai/use-case/answer-canadian-statistics-questions-from-official-data-sour"
     },
     {
       "no": 2,
-      "cat": "研究核查 · CLAUDE CODE",
-      "chip": "确认 / 可能 / 无据 三档标注",
-      "name": "竞品情报工具最难的不是搜，是别把话说满",
-      "intro": "一位作者自建竞品情报工具 Vallience 自动搜集与评估证据；他称难点不在搜索，而在校准来源权重、去重和避免无根据的确定性，系统经长时间调校仍在改进。",
-      "promptZh": "给我做一个小工具，研究[竞品名称或名单]的[问题，如定价、功能、近期发布]，通过搜索[来源或搜索词]收集带来源链接的证据。它要去掉重复来源、按可靠性给来源加权（一手来源压过博客帖文和传闻），并把每条说法标为已确认、可能或无据，而不是把一切都说得斩钉截铁。最后在[一个竞品]上跑一遍，把报告给我看以便我核查。",
-      "promptEn": "Build me a small tool that researches [competitor name or list] on [question, e.g. pricing, features, recent launches] by searching [sources or search terms] and collecting evidence with source links. It should remove duplicate sources, weight sources by reliability (primary sources over blog posts and rumors), and label each claim as confirmed, likely, or unsupported rather than stating everything with certainty. Finish by running it on [one competitor] and showing me the report so I can check it.",
-      "url": "https://agentusecases.ai/use-case/build-a-competitor-intelligence-tool-for-evidence-search"
+      "cat": "研究采集 · CLAUDE CODE + BROWSER USE",
+      "chip": "网页采集 / 直接出 CSV 表",
+      "name": "重复查网页这件事，交给浏览器 Agent 出表",
+      "intro": "一位用户把 Claude Code 接上 Browser Use 与 Chrome，用一句高层指令让浏览器 Agent 自行导航、提取并把网页数据整理成表；他称对自己的求职调研够用、比手动收集快，原文未给硬数字与详细搭建步骤。",
+      "promptZh": "用浏览器工具访问[网站或搜索页清单]，为[主题或查询]收集[数据字段，如产品名、价格、评分、链接]。把结果做成表，存为 CSV 到[文件路径]，并标注你读不了的页面或拿不准的值。覆盖[数量]条或全部所列来源后就停，把表给我看。",
+      "promptEn": "Use a browser tool to visit [list of websites or search pages] and collect [data fields, e.g. product name, price, rating, link] for [topic or query]. Put the results in a table, save it as a CSV at [file path], and note any pages you could not read or values you were unsure about. Stop once you have covered [number] items or all listed sources, and show me the table.",
+      "url": "https://agentusecases.ai/use-case/automate-repetitive-web-research-into-tables"
     },
     {
       "no": 3,
-      "cat": "生活效率 · OPENCLAW",
-      "chip": "早 8 点来电 / 盯回复提醒",
-      "name": "早上 Agent 打电话汇报，还替你盯着等回复的邮件",
-      "intro": "一位用户用 OpenClaw 每天 8 点查天气、日历与新闻后打电话口头汇报，并盯着邮箱里特定的回复或确认信、到达即电话提醒；原文未给出硬指标，只称订阅套餐成本低于按量付费。",
-      "promptZh": "每天[时间，如早上 8 点]，查[我的城市]的天气、我的日历，以及[主题]的头条新闻，然后打电话到[电话号码]给我读一份简短摘要。同时盯着我的邮箱里[我正在等的特定回复或确认信]，到了就提醒我，或者到[截止时间]还没到也提醒我。在替我发任何消息或做任何购买之前，先把你打算做的事给我看，等我点头。",
-      "promptEn": "Every day at [time, e.g. 8am], check the weather for [my city], my calendar, and top news on [topics], then call me at [phone number] and read a short summary. Also watch my email for [specific replies or confirmations I'm waiting on] and remind me when they arrive or if they haven't by [deadline]. Before sending any message or making any purchase on my behalf, show me what you plan to do and wait for my okay.",
-      "url": "https://agentusecases.ai/use-case/get-a-morning-phone-call-briefing-and-email-follow-up-remind"
+      "cat": "开发运维 · OPENCLAW",
+      "chip": "每 10 分钟一轮 / 一次只领一件",
+      "name": "夜里自己领 Issue、写完开 PR，早上排队等你审",
+      "intro": "一位作者在 Mac 上用 OpenClaw 定时任务每 10 分钟领一个标好标签的 GitHub Issue，实现、跑测试、开 PR 并回写状态标签；他称早上 PR 排队待审，但未给出成功率，并提醒本地测试环境是搭建难点。",
+      "promptZh": "每天夜里[时间，如凌晨 1 点]，看我的 GitHub 仓库[所有者/仓库]里开放的 Issue，挑一个没标签、没人在做的。在新分支上实现改动、跑测试，开一个关联该 Issue 的 PR。PR 开好后把 Issue 改标为[ai-completed]就停；不要合并任何东西，每轮只碰一个 Issue。",
+      "promptEn": "Every night at [time, e.g. 1:00 AM], look at the open issues in my GitHub repo [owner/repo] and pick one that has no label and no one working on it. Implement the change on a new branch, run the tests, and open a pull request that links the issue. When the PR is open, relabel the issue [ai-completed] and stop, and do not merge anything or touch more than one issue per run.",
+      "url": "https://agentusecases.ai/use-case/process-github-issues-into-pull-requests-overnight"
     },
     {
       "no": 4,
-      "cat": "地产数据 · CLAUDE + MCP",
-      "chip": "150 套 / 约 $0.09–0.15",
-      "name": "150 套房源扫一遍：低于中位价又挂得久的，单独拎出来",
-      "intro": "一篇教程演示用 Claude 加 MCP 抓取工具拉取最多 150 套 Redfin 在售房源，计算每平方英尺中位价，标出低于中位至少 15% 且挂牌较久的候选；示例为 142 套、中位 312 美元、标出 6 套，属演示而非真实记录，每次拉取约 0.09–0.15 美元。",
-      "promptZh": "这是一份[城市或邮编]最多[150]套在售房源的清单，含价格、面积和挂牌天数：[粘贴数据或附上文件]。计算每平方英尺的中位价，然后标出低于该中位价、且挂牌超过[60]天的房源。给我一张标出房源的排名表，附上它们看起来像急售卖家的理由，并注明你不得不跳过的、数据缺失的房源。",
-      "promptEn": "Here is a list of up to [150] active real estate listings in [city or zip code] with price, square footage, and days on market: [paste data or attach file]. Calculate the median price per square foot, then flag listings priced below that median that have been on the market more than [60] days. Give me a ranked table of the flagged listings with the reasons they look like motivated sellers, and note any listings with missing data you had to skip.",
-      "url": "https://agentusecases.ai/use-case/source-motivated-seller-real-estate-deals-from-redfin-listin"
+      "cat": "账号安全 · META MUSE",
+      "chip": "批量清理 / 账号被封",
+      "name": "让 Agent 批量清 Facebook 时间线，结果账号被封",
+      "intro": "一位用户让 Muse 批量清理 Facebook 时间线后账号因可疑活动被封，他认为清理是触发因素之一（因果未证实）；站点提醒批量自动改动可能被判定为盗号行为，帖中无恢复数据。",
+      "promptZh": "查看我的 Facebook 时间线，把符合[条件，如 2018 年之前、含他人被标记照片]的旧帖列为待删除候选。不要删除或改动任何东西。把清单给我看、等我批准，并且小批、按正常人速度操作，别触发账号限制。",
+      "promptEn": "Review my Facebook timeline and list old posts that match [criteria, e.g. before 2018, contain tagged photos of others] as candidates for removal. Do not delete or change anything. Show me the list and wait for my approval, and work in small batches at a normal human pace so I don't trigger account limits.",
+      "url": "https://agentusecases.ai/use-case/clean-up-a-facebook-timeline-ended-in-suspension"
     },
     {
       "no": 5,
-      "cat": "后台运维 · OPENCLAW + COWORK",
-      "chip": "约 30 分钟研究 / $20–80/月",
-      "name": "慢活丢给一台不睡觉的 Mac mini，夜里自己跑完",
-      "intro": "一位作者在一台常开的无头 Mac mini 上跑 OpenClaw，处理销售报告、库存检查和约 30 分钟的研究任务，Cowork 负责即时任务；以前要等一周的报告改为夜里跑完，月 API 开销约 20–80 美元，但会卡在登录屏与权限弹窗需远程处理。",
-      "promptZh": "替我处理这些慢的后台活：[来自某数据源的每周销售报告]、[按阈值或供应商清单做的库存检查]，以及一份关于[主题]、可能要花约 30 分钟的研究。每一件做完后，把结果存成一份简短文档放进[文件夹]，并在我准备好时发消息给我，附上最重要的三条发现。不要在没先给我看的情况下，把任何东西发给别人或改动我系统里的任何数据。",
-      "promptEn": "Handle these slow background jobs for me: [weekly sales report from source], [inventory check against threshold or supplier list], and research on [topic] that may take about 30 minutes. For each one, save the finished result as a short document in [folder] and message me when it is ready with the three most important findings. Do not send anything to other people or change any data in my systems without showing me first.",
-      "url": "https://agentusecases.ai/use-case/run-slow-background-reports-and-research-on-a-mac-mini"
+      "cat": "生活效率 · CLAUDE COWORK",
+      "chip": "搭建 1–2 小时 / 每周省约 1 小时",
+      "name": "任务全靠文件夹搬家：早上 9:30 清单自己排好",
+      "intro": "一位用户在 Claude Cowork 里用子文件夹加一份 CLAUDE.md 规则文件管理任务，定时生成晨间优先清单并做傍晚 check-in；她估计每周省约 1 小时，搭建花 1–2 小时，缺点是不汇报任务系统就失效。",
+      "promptZh": "在我的文件夹[任务文件夹路径]里搭一个简单的任务系统。建好[如 Inbox、Today、Waiting、Done]子文件夹，写一份 CLAUDE.md 说明任务在它们之间搬动的规矩，并每天早上根据文件夹里的内容生成一份按优先级排的待办清单。文件夹和 CLAUDE.md 都建好、且你给我看过第一份每日清单，就算完成；在搬动或删除任何现有文件之前，先把计划给我看、等我批准。",
+      "promptEn": "Set up a simple task system in my folder [path to a folder for tasks]. Create subfolders for [e.g. Inbox, Today, Waiting, Done], write a CLAUDE.md that explains the rules for moving tasks between them, and each morning generate a prioritised to-do list from what's in the folders. Finished when the folders and CLAUDE.md exist and you've shown me a first daily to-do list; before moving or deleting any existing files, show me the plan and wait for my approval.",
+      "url": "https://agentusecases.ai/use-case/run-a-task-system-with-daily-to-dos-and-reminders"
     }
   ]
 }
