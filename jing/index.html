@@ -138,7 +138,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
       <button type="button" id="tab-xinjing">《心经》</button>
       <button type="button" id="tab-xinjingzhou">心经咒</button>
     </div>
-    <p class="hint">今天念哪一部，自己选</p>
+    <p class="hint">三种可以都念，切换不丢，遍数各自累积</p>
 
     <div id="pane-mantra">
       <p class="verse serif" style="margin-top:26px">南无大智文殊师利菩萨摩诃萨 <span class="small">（三遍或七遍）</span><br>
@@ -249,6 +249,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
   function saveRecords(r){localStorage.setItem(KEY,JSON.stringify(r));if(window.__jingSyncPush)window.__jingSyncPush();}
   function saveSession(){localStorage.setItem(SKEY,JSON.stringify({date:today(),state:state}));}
   function count(){return state[state.mode]||0;}
+  function totalCount(){return (state.mantra||0)+(state.xinjing||0)+(state.xinjingzhou||0);}
   function setCount(n){state[state.mode]=Math.max(0,n);}
 
   document.querySelectorAll('[data-dots]').forEach(function(box){
@@ -263,7 +264,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     b.onclick=function(){state[b.getAttribute('data-all')]=3;render();};
   });
   var tabM=document.getElementById('tab-mantra'),tabX=document.getElementById('tab-xinjing'),tabZ=document.getElementById('tab-xinjingzhou');
-  function setMode(m){if(state.mode!==m){state.mode=m;state.zhengxingDone=false;}render();}
+  function setMode(m){state.mode=m;render();}
   tabM.onclick=function(){setMode('mantra');};
   tabX.onclick=function(){setMode('xinjing');};
   tabZ.onclick=function(){setMode('xinjingzhou');};
@@ -283,7 +284,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     btn.addEventListener('keyup',function(e){if(e.key==='Enter'||e.key===' ')stop();});
   })();
   document.getElementById('zhengxing-done').onclick=function(){
-    if(count()>0){state.zhengxingDone=!state.zhengxingDone;render();}
+    if(totalCount()>0){state.zhengxingDone=!state.zhengxingDone;render();}
   };
   document.getElementById('again').onclick=function(){
     state=fresh(state.mode);render();window.scrollTo({top:0,behavior:'smooth'});
@@ -303,14 +304,22 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     a.download='功课记录-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);
   };
 
-  function partsDone(){return{guiyi:state.guiyi>=3,wuliang:state.wuliang>=3,zhengxing:state.zhengxingDone,huixiang:state.huixiang>=3};}
+  function partsDone(){return{guiyi:state.guiyi>=3,wuliang:state.wuliang>=3,zhengxing:state.zhengxingDone&&totalCount()>0,huixiang:state.huixiang>=3};}
   function maybeRecord(){
     var p=partsDone();
     if(!(p.guiyi&&p.wuliang&&p.zhengxing&&p.huixiang))return;
-    if(state.recordedId||state.suppress)return;
+    if(state.suppress)return;
+    if(state.recordedId){
+      var rr=records(),ex=rr.filter(function(x){return x.id===state.recordedId;})[0];
+      if(ex&&(ex.mantra!==state.mantra||ex.xinjing!==state.xinjing||ex.xinjingzhou!==state.xinjingzhou)){
+        ex.mantra=state.mantra;ex.xinjing=state.xinjing;ex.xinjingzhou=state.xinjingzhou;
+        ex.updatedAt=Date.now();saveRecords(rr);
+      }
+      return;
+    }
     var now=new Date();
     var rec={id:'r'+now.getTime(),date:today(),time:p2(now.getHours())+':'+p2(now.getMinutes()),
-      mantra:state.mantra,xinjing:state.xinjing,xinjingzhou:state.xinjingzhou};
+      mantra:state.mantra,xinjing:state.xinjing,xinjingzhou:state.xinjingzhou,updatedAt:now.getTime()};
     var r=records();r.unshift(rec);saveRecords(r);state.recordedId=rec.id;
   }
   function streakOf(r){
@@ -424,9 +433,9 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
     document.getElementById('count-clear').disabled=count()===0;
     var zd=document.getElementById('zhengxing-done');
     zd.classList.toggle('on',state.zhengxingDone);
-    zd.disabled=!state.zhengxingDone&&count()===0;
-    zd.textContent=state.zhengxingDone?'正行已完成 · 点按撤销':
-      (count()===0?({mantra:'念完一遍心咒后，点这里',xinjing:'念完一遍心经后，点这里',xinjingzhou:'念完一遍心经咒后，点这里'}[state.mode]):'正行念完，点这里');
+    zd.disabled=!state.zhengxingDone&&totalCount()===0;
+    zd.textContent=state.zhengxingDone?'正行已完成 · 还可切换继续念 · 点按撤销':
+      (totalCount()===0?'念完任意一种一遍后，点这里':'正行念完，点这里');
 
     var p=partsDone(),doneN=[p.guiyi,p.wuliang,p.zhengxing,p.huixiang].filter(Boolean).length;
     document.querySelectorAll('[data-prog]').forEach(function(el){
@@ -496,7 +505,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
   /* ---- sync code (optional cloud merge; no code = local only) ---- */
   var SYNC_API='https://juzige-sync.700-eth.workers.dev';
   function syncCode(){try{return localStorage.getItem('sync-code-v1')||'';}catch(e){return'';}}
-  function mergeJing(a,b){var byId={};(a||[]).concat(b||[]).forEach(function(r){if(!r||!r.id)return;var o=byId[r.id];if(!o||(r.mantra||0)+(r.xinjing||0)+(r.xinjingzhou||0)>=(o.mantra||0)+(o.xinjing||0)+(o.xinjingzhou||0))byId[r.id]=r;});return Object.values(byId).sort(function(x,y){return (y.date+y.time).localeCompare(x.date+x.time);});}
+  function mergeJing(a,b){var byId={};(a||[]).concat(b||[]).forEach(function(r){if(!r||!r.id)return;var o=byId[r.id];if(!o||(r.updatedAt||0)>(o.updatedAt||0)||((r.updatedAt||0)===(o.updatedAt||0)&&(r.mantra||0)+(r.xinjing||0)+(r.xinjingzhou||0)>=(o.mantra||0)+(o.xinjing||0)+(o.xinjingzhou||0)))byId[r.id]=r;});return Object.values(byId).sort(function(x,y){return (y.date+y.time).localeCompare(x.date+x.time);});}
   var syncTimer=null;
   function syncPush(){var c=syncCode();if(c.length<8)return;clearTimeout(syncTimer);syncTimer=setTimeout(function(){
     fetch(SYNC_API+'/sync/jing',{method:'PUT',headers:{'Content-Type':'application/json','X-Sync-Code':c},body:JSON.stringify(records())}).catch(function(){});
