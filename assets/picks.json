@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "items": [
     {
       "no": 1,
-      "cat": "地产数据 · MAPLESTATS MCP",
-      "chip": "205 个官方源 / 53 题 92%",
-      "name": "加拿大数据只查官方源：每个数字带表号和链接",
-      "intro": "MapleStats 把 AI 接到加拿大官方数据源（页面现列 205 个源、515 个工具），取数时附表号、时期与许可，并可回源复核；作者自报 53 题基准准确率从 8% 提到 92%，产品仍是 beta，站点提醒文字答案仍可能出错、须对源核对。",
-      "promptZh": "我需要[加拿大地区或城市]在[时间段]关于[主题，如失业率或平均租金]的准确统计。只看 Statistics Canada 或 CMHC 等官方来源，每个数字都给我表名、发布日期和链接。如果找不到官方数字，就直说，不要估算；把这些问题都答完就停：[列出你的问题]。",
-      "promptEn": "I need accurate statistics about [topic, e.g. unemployment rate or average rent] for [Canadian region or city] and [time period]. Look only at official sources such as Statistics Canada or CMHC, and give me each figure with the table name, release date, and a link. If you cannot find an official number, say so instead of estimating, and stop once you have answered all of these questions: [list your questions].",
-      "url": "https://agentusecases.ai/use-case/answer-canadian-statistics-questions-from-official-data-sour"
+      "cat": "内容创作 · GEMINI NEON",
+      "chip": "0 次手动剪辑 / 双版一次出",
+      "name": "拍完一条命令上传，剪辑、配动画、出双版全自动",
+      "intro": "一位 Google Cloud 工程师把拍摄素材一条命令上传，Gemini Neon 在 Antigravity 里自动对齐音画、按逐字稿剪掉卡壳、生成与讲话同步的动画，并按带时间戳的看板批注重渲；成片含封面图、16:9 横版与 9:16 竖屏，补录纯音频可垫在动画后、不用重拍。原文未给耗时与成本。",
+      "promptZh": "帮我做一条关于[主题]、给[受众]看的短视频和一篇配套博客。先写脚本、逐镜分镜和博客正文，再用现有工具生成视频素材。生成任何东西之前，先把脚本和分镜给我批准；最后交付成片和一篇可直接发布的博客草稿。",
+      "promptEn": "Help me produce a short video and a matching blog post about [topic] for [audience]. Draft a script, a shot-by-shot storyboard, and the blog text, then generate the video assets with the tools available. Show me the script and storyboard for approval before generating anything, and finish with a video plus a publish-ready blog draft.",
+      "url": "https://agentusecases.ai/use-case/produce-videos-through-an-ai-driven-video-production-pipelin"
     },
     {
       "no": 2,
-      "cat": "研究采集 · CLAUDE CODE + BROWSER USE",
-      "chip": "网页采集 / 直接出 CSV 表",
-      "name": "重复查网页这件事，交给浏览器 Agent 出表",
-      "intro": "一位用户把 Claude Code 接上 Browser Use 与 Chrome，用一句高层指令让浏览器 Agent 自行导航、提取并把网页数据整理成表；他称对自己的求职调研够用、比手动收集快，原文未给硬数字与详细搭建步骤。",
-      "promptZh": "用浏览器工具访问[网站或搜索页清单]，为[主题或查询]收集[数据字段，如产品名、价格、评分、链接]。把结果做成表，存为 CSV 到[文件路径]，并标注你读不了的页面或拿不准的值。覆盖[数量]条或全部所列来源后就停，把表给我看。",
-      "promptEn": "Use a browser tool to visit [list of websites or search pages] and collect [data fields, e.g. product name, price, rating, link] for [topic or query]. Put the results in a table, save it as a CSV at [file path], and note any pages you could not read or values you were unsure about. Stop once you have covered [number] items or all listed sources, and show me the table.",
-      "url": "https://agentusecases.ai/use-case/automate-repetitive-web-research-into-tables"
+      "cat": "开发派单 · OPENCLAW",
+      "chip": "0:30–7:00 / 6 小时+自主编码",
+      "name": "你睡觉的 6 个半小时，Agent 在夜里跑编码和实验",
+      "intro": "一位用户让 OpenClaw 在凌晨 0:30 到早上 7:00 管理编码 Agent 干活，因 Agent 白天全程观察他的工作、掌握项目上下文，夜里能连续自主编码 6 小时以上；另一位用户则用夜间定时任务派子 Agent 跑实验，早上把结果整理成决策记录。",
+      "promptZh": "设一个每晚[时间，如凌晨 0:30]运行的定时任务，在我睡觉时推进[项目或仓库]。它应从[我的任务清单或待办池]里挑最重要的几项启动编码 Agent；遇到开放问题就跑一个小实验，写一份简短决策记录，写清试了什么、结果如何、建议是什么。全部在[早上 7 点]前整理成晨间摘要；未经我批准，不许合并、部署或删除任何东西。",
+      "promptEn": "Set up a nightly job at [time, e.g. 12:30 AM] that works on [project or repo] while I sleep. It should start coding agents on the top items from [my task list or backlog], and for any open question it should run a small experiment and write a short decision record covering what was tried, the result, and a recommendation. Have it all ready as a morning summary by [7 AM], and do not merge, deploy, or delete anything without my approval.",
+      "url": "https://agentusecases.ai/use-case/run-coding-agents-and-experiments-overnight-while-asleep"
     },
     {
       "no": 3,
-      "cat": "开发运维 · OPENCLAW",
-      "chip": "每 10 分钟一轮 / 一次只领一件",
-      "name": "夜里自己领 Issue、写完开 PR，早上排队等你审",
-      "intro": "一位作者在 Mac 上用 OpenClaw 定时任务每 10 分钟领一个标好标签的 GitHub Issue，实现、跑测试、开 PR 并回写状态标签；他称早上 PR 排队待审，但未给出成功率，并提醒本地测试环境是搭建难点。",
-      "promptZh": "每天夜里[时间，如凌晨 1 点]，看我的 GitHub 仓库[所有者/仓库]里开放的 Issue，挑一个没标签、没人在做的。在新分支上实现改动、跑测试，开一个关联该 Issue 的 PR。PR 开好后把 Issue 改标为[ai-completed]就停；不要合并任何东西，每轮只碰一个 Issue。",
-      "promptEn": "Every night at [time, e.g. 1:00 AM], look at the open issues in my GitHub repo [owner/repo] and pick one that has no label and no one working on it. Implement the change on a new branch, run the tests, and open a pull request that links the issue. When the PR is open, relabel the issue [ai-completed] and stop, and do not merge anything or touch more than one issue per run.",
-      "url": "https://agentusecases.ai/use-case/process-github-issues-into-pull-requests-overnight"
+      "cat": "知识管理 · META MUSE",
+      "chip": "5 帖 / 每天 8 点",
+      "name": "一句话，定下每天早上 8 点的 5 帖选题雷达",
+      "intro": "一位用户一句话让 Muse 每天早上 8 点从其 Threads 与 Instagram 信息流挑 5 条最好的 AI Agent 帖子做晨报，Muse 当场建好定时任务并送达第一份；她评价报告偏泛，原因是自己很少用这些应用、可读源头太少。",
+      "promptZh": "每天早上[8 点，我的时区]，翻一遍我的[Threads 和 Instagram]信息流，挑出关于[主题，如 AI Agent]最好的[5]条帖子。给我一份简短摘要，每条一句话总结加链接，优先有新想法的帖子、不要泛新闻。把这设成 recurring 定时任务，现在先跑一次让我看格式；在改动我账号上的任何东西之前先问我。",
+      "promptEn": "Every morning at [8am, my time zone], look through my [Threads and Instagram] feeds and pick the [5] best posts about [topic, e.g. AI agents]. Send me a short digest with a one-line summary of each post and a link, favoring posts with new ideas over general news. Set this up as a recurring scheduled task, run it once now so I can see the format, and ask me before changing anything on my accounts.",
+      "url": "https://agentusecases.ai/use-case/get-a-daily-digest-of-top-ai-agent-posts-from-social-feeds"
     },
     {
       "no": 4,
-      "cat": "账号安全 · META MUSE",
-      "chip": "批量清理 / 账号被封",
-      "name": "让 Agent 批量清 Facebook 时间线，结果账号被封",
-      "intro": "一位用户让 Muse 批量清理 Facebook 时间线后账号因可疑活动被封，他认为清理是触发因素之一（因果未证实）；站点提醒批量自动改动可能被判定为盗号行为，帖中无恢复数据。",
-      "promptZh": "查看我的 Facebook 时间线，把符合[条件，如 2018 年之前、含他人被标记照片]的旧帖列为待删除候选。不要删除或改动任何东西。把清单给我看、等我批准，并且小批、按正常人速度操作，别触发账号限制。",
-      "promptEn": "Review my Facebook timeline and list old posts that match [criteria, e.g. before 2018, contain tagged photos of others] as candidates for removal. Do not delete or change anything. Show me the list and wait for my approval, and work in small batches at a normal human pace so I don't trigger account limits.",
-      "url": "https://agentusecases.ai/use-case/clean-up-a-facebook-timeline-ended-in-suspension"
+      "cat": "搞钱省钱 · CHATGPT AGENT",
+      "chip": "碎屏 iPad / 卖了 $60",
+      "name": "碎屏 iPad 本要扔掉，Agent 查价上架卖了 $60",
+      "intro": "一位用户把碎屏 iPad 的两张照片（含带型号的设置页）和运费说明交给 ChatGPT Agent，它查同类 listing 定价并完成上架，最终卖了 $60；用户称 Agent 通常能完成约 90%，其余需人工搭把手。",
+      "promptZh": "我想卖我的[物品，如碎屏 iPad]，附上[数量]张照片和这些细节：[成色、配件、发货地与运送方式]。去[交易平台，如 eBay]查同类已成交和在售 listing，然后写一份完整的上架草稿：标题、如实描述、建议售价或起拍价、运费设置。把成品草稿给我看，发布任何东西之前先停下。",
+      "promptEn": "I want to sell my [item, e.g. iPad with a cracked screen] and I am attaching [number] photos plus these details: [condition, accessories, shipping location and method]. Research similar sold and active listings on [marketplace, e.g. eBay], then draft a complete listing with a title, honest description, suggested starting price or bid, and shipping settings. Show me the finished draft and pause before you publish anything.",
+      "url": "https://agentusecases.ai/use-case/list-a-broken-ipad-for-sale-with-optimal-pricing"
     },
     {
       "no": 5,
-      "cat": "生活效率 · CLAUDE COWORK",
-      "chip": "搭建 1–2 小时 / 每周省约 1 小时",
-      "name": "任务全靠文件夹搬家：早上 9:30 清单自己排好",
-      "intro": "一位用户在 Claude Cowork 里用子文件夹加一份 CLAUDE.md 规则文件管理任务，定时生成晨间优先清单并做傍晚 check-in；她估计每周省约 1 小时，搭建花 1–2 小时，缺点是不汇报任务系统就失效。",
-      "promptZh": "在我的文件夹[任务文件夹路径]里搭一个简单的任务系统。建好[如 Inbox、Today、Waiting、Done]子文件夹，写一份 CLAUDE.md 说明任务在它们之间搬动的规矩，并每天早上根据文件夹里的内容生成一份按优先级排的待办清单。文件夹和 CLAUDE.md 都建好、且你给我看过第一份每日清单，就算完成；在搬动或删除任何现有文件之前，先把计划给我看、等我批准。",
-      "promptEn": "Set up a simple task system in my folder [path to a folder for tasks]. Create subfolders for [e.g. Inbox, Today, Waiting, Done], write a CLAUDE.md that explains the rules for moving tasks between them, and each morning generate a prioritised to-do list from what's in the folders. Finished when the folders and CLAUDE.md exist and you've shown me a first daily to-do list; before moving or deleting any existing files, show me the plan and wait for my approval.",
-      "url": "https://agentusecases.ai/use-case/run-a-task-system-with-daily-to-dos-and-reminders"
+      "cat": "生活效率 · CLAUDE CODE",
+      "chip": "约 2 分钟装好 / 不抢键盘",
+      "name": "让 Agent 用你已登录的 Chrome 干活，还不抢你的键盘",
+      "intro": "一位作者开源了 macOS 工具 agent-chrome（MIT 协议）：复制一份已登录的 Chrome 个人资料，在不抢焦点的后台窗口里供 Claude Code 操作，约 2 分钟装好；限制包括仅 macOS、新登录不同步、密码管理器扩展禁用，且复制窗口保存的密码会经 Chrome 同步回 Google 账号。",
+      "promptZh": "帮我搭一个办法，让你能操作我已经登录好的 Chrome（在[macOS]上），但不接管我的键盘和鼠标。找一个能做这件事的开源工具或方案，讲清它怎么工作、需要什么权限，我批准后才安装。等你能在我的 Chrome 里打开[一个我已登录的网站]、读到[具体页面或数据]，而我还能照常工作，就算完成。任何会提交表单、发消息或改动账号的点击，点之前先停下来问我。",
+      "promptEn": "Help me set up a way for you to operate my already signed-in Chrome on [macOS] without taking over my keyboard and mouse. Look for an open-source tool or approach that does this, explain how it works and what access it needs, and install it only after I approve. You're done when you can open [a site I'm logged into] in my Chrome and read [specific page or data] while I keep working. Pause and ask me before any click that submits a form, sends a message, or changes an account.",
+      "url": "https://agentusecases.ai/use-case/let-claude-code-browse-in-your-signed-in-chrome"
     }
   ]
 }
