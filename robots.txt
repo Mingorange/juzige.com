@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /invest/
+
+Sitemap: https://juzige.com/sitemap.xml

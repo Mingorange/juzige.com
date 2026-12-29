@@ -1,0 +1,10 @@
+# 看橘子哥 (juzige.com)
+
+> 我是橘子哥，你有想法，我通过 AI 帮你来落地。AI 走访手记、橘子电台、互动知识馆、Orca AI 教学系列，以及北美商业地产 AI 视频服务。
+
+## 主要页面
+- [主页](https://juzige.com/): AI 经验分享、橘子精选、今日羊毛
+- [Orca AI 教学系列](https://juzige.com/orca/): 不想再给 AI 当传话员，14 篇从安装到多 Agent 并行
+- [700STUDIO Commercial](https://juzige.com/commercial/): AI virtual staging and cinematic property videos for commercial listings in Montreal / Quebec
+- [日常功课](https://juzige.com/jing/): 皈依、四无量心、文殊心咒、心经、回向，一页大字照着诵
+- [橘子电台](https://juzige.com/radio/): AI 与投资晨播、节目存档
