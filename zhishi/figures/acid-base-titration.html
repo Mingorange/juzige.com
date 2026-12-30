@@ -382,10 +382,11 @@ stage.addEventListener("keydown",function(e){
 });
 update(false);
 </script>
-<!-- kg-fix-v1: sticky interaction bar + hint, injected 2026-12-30 -->
+
+<!-- kg-fix-v2: sticky interaction bar (dynamic sliders) + hint, 2026-12-30 -->
 <style>
 .iso-page{margin-top:20px!important}
-body{padding-bottom:132px}
+body{padding-bottom:140px}
 .kg-hint{display:inline-block;margin:0 0 14px;padding:7px 14px;border-radius:999px;background:#fdf1e3;border:1px solid #f3d9bd;color:#9a5a1e;font-size:13.5px;font-weight:600}
 .kg-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:9999;width:min(1060px,96vw);background:rgba(255,254,251,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #e7ddc9;border-radius:18px;box-shadow:0 12px 36px rgba(29,29,31,.16);padding:10px 12px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 .kg-bar .kg-bar-top{display:flex;align-items:center;gap:8px}
@@ -396,7 +397,8 @@ body{padding-bottom:132px}
 .kg-bar button:hover{border-color:#F79343}
 .kg-bar button.kg-on{background:#F79343;border-color:#F79343;color:#fff}
 .kg-bar .kg-sliders{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
-.kg-bar .kg-sl{display:flex;align-items:center;gap:8px;flex:1;min-width:200px;font-size:12.5px;color:#6e6e73;font-weight:600}
+.kg-bar .kg-sliders:empty{display:none}
+.kg-bar .kg-sl{display:flex;align-items:center;gap:8px;flex:1;min-width:190px;font-size:13px;color:#6e6e73;font-weight:700}
 .kg-bar input[type=range]{flex:1;accent-color:#F79343;height:28px;cursor:pointer}
 @media (max-width:640px){.kg-bar button{padding:7px 11px;font-size:12.5px}.kg-bar .kg-bar-label{display:none}}
 </style>
@@ -409,30 +411,42 @@ body{padding-bottom:132px}
     if(nav){var hint=document.createElement('div');hint.className='kg-hint';
       hint.textContent='这一页可以动手玩：用屏幕底部的操作条点步骤、拖滑杆，图会跟着变';
       nav.insertAdjacentElement('afterend',hint);}
-    var all=[].slice.call(document.querySelectorAll('button')).filter(function(b){
-      return b.getBoundingClientRect().width>0 && !b.closest('.kg-bar')});
+    var all=[].slice.call(document.querySelectorAll('button')).filter(function(b){return b.getBoundingClientRect().width>0});
     var steps=all.filter(function(b){return /^\s*\d+\s*[·.、]/.test(b.innerText||'')});
     var actions=all.filter(function(b){return steps.indexOf(b)<0 && /播放|暂停|重置|滴|开始|试一试|挑战|检查|提交|换一|随机|下一步|上一步/.test(b.innerText||'')});
     var chosen=steps.slice(0,8).concat(actions.slice(0,3));
     if(!chosen.length)chosen=all.slice(0,8);
-    var sliders=[].slice.call(document.querySelectorAll('input[type=range]')).filter(function(e){return e.getBoundingClientRect().width>0});
-    if(!chosen.length && !sliders.length)return;
     var bar=document.createElement('div');bar.className='kg-bar';
     var top=document.createElement('div');top.className='kg-bar-top';
     var lab=document.createElement('span');lab.className='kg-bar-label';lab.textContent='动手玩';top.appendChild(lab);
     var btns=document.createElement('div');btns.className='kg-btns';top.appendChild(btns);bar.appendChild(top);
+    var row=document.createElement('div');row.className='kg-sliders';bar.appendChild(row);
     var proxies=chosen.map(function(orig){
       var b=document.createElement('button');b.type='button';
       b.textContent=(orig.innerText||'按钮').trim().replace(/\s+/g,' ');
-      b.addEventListener('click',function(){orig.click();setTimeout(sync,60)});
+      b.addEventListener('click',function(){orig.click();setTimeout(function(){sync();rescan()},80)});
       btns.appendChild(b);return {orig:orig,proxy:b};
     });
-    if(sliders.length){
-      var row=document.createElement('div');row.className='kg-sliders';
-      sliders.slice(0,3).forEach(function(orig,i){
+    var sliderProxies=[], sliderSig='';
+    function labelFor(orig,i){
+      var id=orig.id||'';
+      var m=id.match(/(?:^|[-_])([a-zA-Z])$/);
+      if(orig.getAttribute('aria-label'))return orig.getAttribute('aria-label');
+      if(m)return m[1];
+      var head=orig.closest('.qd-srow,div');
+      var t=head?head.querySelector('span,label'):null;
+      if(t&&t.innerText.trim()&&t.innerText.trim().length<=12)return t.innerText.trim();
+      return '滑杆'+(i+1);
+    }
+    function rescan(){
+      var sliders=[].slice.call(document.querySelectorAll('input[type=range]'))
+        .filter(function(e){return !e.closest('.kg-bar')&&e.getBoundingClientRect().width>0}).slice(0,3);
+      var sig=sliders.map(function(e){return e.id+'|'+e.min+'|'+e.max}).join(',');
+      if(sig===sliderSig)return; sliderSig=sig;
+      row.innerHTML=''; sliderProxies=[];
+      sliders.forEach(function(orig,i){
         var wrap=document.createElement('label');wrap.className='kg-sl';
-        var name=orig.getAttribute('aria-label')||orig.title||('滑杆'+(sliders.length>1?(i+1):''));
-        wrap.appendChild(document.createTextNode(name));
+        wrap.appendChild(document.createTextNode(labelFor(orig,i)));
         var r=document.createElement('input');r.type='range';
         r.min=orig.min;r.max=orig.max;r.step=orig.step||'any';r.value=orig.value;
         r.addEventListener('input',function(){
@@ -442,21 +456,21 @@ body{padding-bottom:132px}
         });
         orig.addEventListener('input',function(){r.value=orig.value});
         wrap.appendChild(r);row.appendChild(wrap);
-        proxies.push({orig:orig,proxy:r,isRange:true});
+        sliderProxies.push({orig:orig,proxy:r});
       });
-      bar.appendChild(row);
     }
     document.body.appendChild(bar);
     function sync(){
       proxies.forEach(function(p){
-        if(p.isRange){if(document.activeElement!==p.proxy)p.proxy.value=p.orig.value;return}
         var t=(p.orig.innerText||'').trim().replace(/\s+/g,' ');
         if(t&&p.proxy.textContent!==t)p.proxy.textContent=t;
         var on=/active|selected|current|\bon\b/.test(p.orig.className||'')||p.orig.getAttribute('aria-pressed')==='true'||p.orig.getAttribute('aria-current')==='true';
         p.proxy.classList.toggle('kg-on',!!on);
       });
+      sliderProxies.forEach(function(p){if(document.activeElement!==p.proxy)p.proxy.value=p.orig.value});
     }
-    sync();setInterval(sync,700);
+    rescan();sync();
+    setInterval(function(){rescan();sync()},700);
   });
 })();
 </script>
