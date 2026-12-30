@@ -383,7 +383,7 @@ stage.addEventListener("keydown",function(e){
 update(false);
 </script>
 
-<!-- kg-fix-v3: sticky interaction bar (dynamic sliders, identity rescan, step placeholder) + hint, 2026-12-30 -->
+<!-- kg-fix-v4: sticky bar, live slider value, drag scrolls its figure into view + hint, 2026-12-30 -->
 <style>
 .iso-page{margin-top:20px!important}
 body{padding-bottom:140px}
@@ -399,6 +399,7 @@ body{padding-bottom:140px}
 .kg-bar .kg-sliders{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 .kg-bar .kg-sliders:empty{display:none}
 .kg-bar .kg-placeholder{font-size:13px;color:#9a5a1e;font-weight:600;padding:4px 2px}
+.kg-bar .kg-val{flex:none;min-width:34px;text-align:right;color:#F79343;font-weight:800;font-variant-numeric:tabular-nums}
 .kg-bar .kg-sl{display:flex;align-items:center;gap:8px;flex:1;min-width:190px;font-size:13px;color:#6e6e73;font-weight:700}
 .kg-bar input[type=range]{flex:1;accent-color:#F79343;height:28px;cursor:pointer}
 @media (max-width:640px){.kg-bar button{padding:7px 11px;font-size:12.5px}.kg-bar .kg-bar-label{display:none}}
@@ -458,14 +459,26 @@ body{padding-bottom:140px}
         wrap.appendChild(document.createTextNode(labelFor(orig,i)));
         var r=document.createElement('input');r.type='range';
         r.min=orig.min;r.max=orig.max;r.step=orig.step||'any';r.value=orig.value;
+        var val=document.createElement('span');val.className='kg-val';val.textContent=orig.value;
+        function showFig(){
+          var n=orig,fig=null;
+          for(var k=0;k<4&&n;k++){n=n.parentElement;if(!n)break;
+            var cands=n.querySelectorAll('svg,canvas');
+            for(var j=0;j<cands.length;j++){var rr=cands[j].getBoundingClientRect();
+              if(rr.height>50&&Math.abs(rr.top-orig.getBoundingClientRect().top)<700){fig=cands[j];break}}
+            if(fig)break;}
+          if(fig){var fr=fig.getBoundingClientRect();
+            if(fr.bottom<80||fr.top>innerHeight-160)fig.scrollIntoView({behavior:'smooth',block:'center'});}
+        }
+        r.addEventListener('pointerdown',showFig);
         r.addEventListener('input',function(){
-          orig.value=r.value;
+          orig.value=r.value;val.textContent=r.value;
           orig.dispatchEvent(new Event('input',{bubbles:true}));
           orig.dispatchEvent(new Event('change',{bubbles:true}));
         });
-        orig.addEventListener('input',function(){r.value=orig.value});
-        wrap.appendChild(r);row.appendChild(wrap);
-        sliderProxies.push({orig:orig,proxy:r});
+        orig.addEventListener('input',function(){r.value=orig.value;val.textContent=orig.value});
+        wrap.appendChild(r);wrap.appendChild(val);row.appendChild(wrap);
+        sliderProxies.push({orig:orig,proxy:r,val:val});
       });
     }
     document.body.appendChild(bar);
@@ -476,7 +489,7 @@ body{padding-bottom:140px}
         var on=/active|selected|current|\bon\b/.test(p.orig.className||'')||p.orig.getAttribute('aria-pressed')==='true'||p.orig.getAttribute('aria-current')==='true';
         p.proxy.classList.toggle('kg-on',!!on);
       });
-      sliderProxies.forEach(function(p){if(document.activeElement!==p.proxy)p.proxy.value=p.orig.value});
+      sliderProxies.forEach(function(p){if(document.activeElement!==p.proxy)p.proxy.value=p.orig.value;if(p.val&&p.val.textContent!==String(p.orig.value))p.val.textContent=p.orig.value});
     }
     rescan();sync();
     setInterval(function(){if(!bar.isConnected)document.body.appendChild(bar);rescan();sync()},500);
