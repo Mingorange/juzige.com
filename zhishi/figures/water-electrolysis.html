@@ -1,0 +1,370 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><title>电解水实验 · 交互式等距插图</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(740px,100% - 32px);margin:64px auto 96px}
+/* 平板断点：iPad 竖屏 768px 起放宽版心；iPad 横屏/桌面 1100px 起再放宽，阅读行宽设上限 */
+@media (min-width:768px){
+.iso-page{width:min(940px,100% - 48px)}
+.iso-plate{padding-left:32px;padding-right:32px}
+}
+@media (min-width:1100px){
+.iso-page{width:min(1080px,100% - 64px)}
+}
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.quiz{margin:22px auto 8px;max-width:640px;padding:16px;border:1px solid var(--anatomy-faint);border-radius:12px;background:var(--anatomy-card)}
+.quiz-title{font-size:15px;font-weight:700;color:var(--anatomy-strong);margin-bottom:10px}
+.quiz-q{font-size:14px;color:var(--anatomy-strong);margin:10px 0 8px}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);background:var(--anatomy-page);border:1px solid var(--anatomy-lo);border-radius:8px;padding:6px 14px;cursor:pointer}
+.quiz-opt.right{border-color:#30a46c;background:#e6f6ea;color:#1f7a48;font-weight:700}
+.quiz-opt.wrong{border-color:#e5484d;background:#ffecec;color:#e5484d}
+.quiz-why{font-size:13px;color:var(--anatomy-text);margin:8px 0 4px;display:none}
+</style></head><body class="iso" data-theme="light"><main class="iso-page"><style>.kg-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 20px;font-size:14px}.kg-nav a{color:var(--anatomy-muted,#6e6e73);text-decoration:none;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kg-nav a:hover{text-decoration:underline;color:var(--anatomy-text,#1d1d1f)}.kg-nav .kg-home{flex:none;font-weight:600}.kg-nav .kg-next{text-align:right}</style><nav class="kg-nav"><a class="kg-prev" href="common-salts.html" title="上一个：三大常见盐的俗称陷阱">← 上一个 · 三大常见盐的俗称陷阱</a><a class="kg-home" href="../index.html">返回知识馆</a><a class="kg-next" href="acid-rain-greenhouse.html" title="下一个：酸雨与温室效应">下一个 · 酸雨与温室效应 →</a></nav>
+<header class="fx-pagehead"><h1>电解水实验</h1><p>合闸通电，两极冒泡赛跑：负极的氢气跑得是正极氧气的 2 倍——亲手验一验，记住「负氢」</p></header>
+<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 23</span><span class="iso-plate-corner" data-corner="title">电解水实验</span><span class="iso-plate-corner" data-corner="hint">点合闸通电 · 看气泡赛跑 · 集满后检验气体</span><span class="iso-plate-corner" data-corner="readout" data-readout>未通电 · 两管都装满水</span></div><div class="iso-stage" id="fx-stage" tabindex="0" role="group" aria-label="电解水实验：合闸通电看两极气泡赛跑，集满后检验氢气和氧气"><div class="fx-tip" id="fx-tip"></div><path class="iso-halo" d="M159.9 357.9L160.3 356L161.4 354.2L163.2 352.5L165.7 351L310.2 278.7L313.2 277.5L316.6 276.6L320.3 276L324.1 275.8L328 276L331.7 276.6L335 277.5L338 278.7L574.3 396.9L576.8 398.4L578.6 400.1L579.7 401.9L580.1 403.8L579.7 405.7L578.6 407.6L576.8 409.3L574.3 410.8L429.8 483L426.8 484.3L423.4 485.2L419.7 485.7L415.9 485.9L412 485.7L408.3 485.2L405 484.3L402 483L165.7 364.9L163.2 363.4L161.4 361.7L160.3 359.9Z"/><g class="iso-solid"><path class="iso-fill" d="M314.4 287.7L315.4 286.2L317.2 285L319.7 284.1L322.6 283.6L325.7 283.6L328.6 284.1L331.1 285L332.9 286.2L333.8 287.7L333.8 316.4L332.9 317.9L331.1 319.2L328.6 320.1L325.7 320.5L322.6 320.5L319.7 320.1L317.2 319.2L315.4 317.9L314.4 316.4Z"/><path class="iso-top" d="M331.1 319.2L328.6 320.1L325.7 320.5L322.6 320.5L319.7 320.1L317.2 319.2L315.4 317.9L314.4 316.4L314.4 314.9L315.4 313.4L317.2 312.2L319.7 311.3L322.6 310.8L325.7 310.8L328.6 311.3L331.1 312.2L332.9 313.4L333.8 314.9L333.8 316.4L332.9 317.9Z"/><path class="iso-line iso-crease" data-tone="faint" d="M333.8 316.4L332.9 317.9L331.1 319.2L328.6 320.1L325.7 320.5L322.6 320.5L319.7 320.1L317.2 319.2L315.4 317.9L314.4 316.4"/><path class="iso-line iso-edge" data-tone="lo" d="M314.4 316.4L314.4 314.9L315.4 313.4L317.2 312.2L319.7 311.3L322.6 310.8L325.7 310.8L328.6 311.3L331.1 312.2L332.9 313.4L333.8 314.9L333.8 316.4"/></g><g class="iso-solid"><path class="iso-fill" d="M545.2 403L546.1 401.6L547.9 400.3L550.4 399.4L553.3 399L556.4 399L559.3 399.4L561.8 400.3L563.6 401.6L564.6 403L564.6 431.8L563.6 433.3L561.8 434.5L559.3 435.4L556.4 435.9L553.3 435.9L550.4 435.4L547.9 434.5L546.1 433.3L545.2 431.8Z"/><path class="iso-top" d="M561.8 434.5L559.3 435.4L556.4 435.9L553.3 435.9L550.4 435.4L547.9 434.5L546.1 433.3L545.2 431.8L545.2 430.3L546.1 428.8L547.9 427.6L550.4 426.7L553.3 426.2L556.4 426.2L559.3 426.7L561.8 427.6L563.6 428.8L564.6 430.3L564.6 431.8L563.6 433.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M564.6 431.8L563.6 433.3L561.8 434.5L559.3 435.4L556.4 435.9L553.3 435.9L550.4 435.4L547.9 434.5L546.1 433.3L545.2 431.8"/><path class="iso-line iso-edge" data-tone="lo" d="M545.2 431.8L545.2 430.3L546.1 428.8L547.9 427.6L550.4 426.7L553.3 426.2L556.4 426.2L559.3 426.7L561.8 427.6L563.6 428.8L564.6 430.3L564.6 431.8"/></g><g class="iso-solid"><path class="iso-fill" d="M175.4 357.2L176.4 355.7L178.2 354.5L180.7 353.6L183.6 353.1L186.7 353.1L189.6 353.6L192.1 354.5L193.9 355.7L194.8 357.2L194.8 384.4L194.8 386L193.9 387.4L192.1 388.7L189.6 389.6L186.7 390L183.6 390L180.7 389.6L178.2 388.7L176.4 387.4L175.4 386Z"/><path class="iso-top" d="M192.1 388.7L189.6 389.6L186.7 390L183.6 390L180.7 389.6L178.2 388.7L176.4 387.4L175.4 386L175.4 384.4L176.4 383L178.2 381.7L180.7 380.8L183.6 380.3L186.7 380.3L189.6 380.8L192.1 381.7L193.9 383L194.8 384.4L194.8 386L193.9 387.4Z"/><path class="iso-line iso-crease" data-tone="faint" d="M194.8 386L193.9 387.4L192.1 388.7L189.6 389.6L186.7 390L183.6 390L180.7 389.6L178.2 388.7L176.4 387.4L175.4 386"/><path class="iso-line iso-edge" data-tone="lo" d="M175.4 386L175.4 384.4L176.4 383L178.2 381.7L180.7 380.8L183.6 380.3L186.7 380.3L189.6 380.8L192.1 381.7L193.9 383L194.8 384.4L194.8 386"/></g><g class="iso-solid"><path class="iso-fill" d="M406.2 472.6L407.1 471.1L408.9 469.8L411.4 468.9L414.3 468.5L417.4 468.5L420.3 468.9L422.8 469.8L424.6 471.1L425.6 472.6L425.6 501.3L424.6 502.8L422.8 504L420.3 504.9L417.4 505.4L414.3 505.4L411.4 504.9L408.9 504L407.1 502.8L406.2 501.3Z"/><path class="iso-top" d="M422.8 504L420.3 504.9L417.4 505.4L414.3 505.4L411.4 504.9L408.9 504L407.1 502.8L406.2 501.3L406.2 499.8L407.1 498.3L408.9 497.1L411.4 496.2L414.3 495.7L417.4 495.7L420.3 496.2L422.8 497.1L424.6 498.3L425.6 499.8L425.6 501.3L424.6 502.8Z"/><path class="iso-line iso-crease" data-tone="faint" d="M425.6 501.3L424.6 502.8L422.8 504L420.3 504.9L417.4 505.4L414.3 505.4L411.4 504.9L408.9 504L407.1 502.8L406.2 501.3"/><path class="iso-line iso-edge" data-tone="lo" d="M406.2 501.3L406.2 499.8L407.1 498.3L408.9 497.1L411.4 496.2L414.3 495.7L417.4 495.7L420.3 496.2L422.8 497.1L424.6 498.3L425.6 499.8L425.6 501.3"/></g><g class="iso-solid"><path class="iso-fill" d="M159.9 286.4L160.3 284.5L161.4 282.7L163.2 281L165.7 279.5L310.2 207.2L313.2 206L316.6 205.1L320.3 204.5L324.1 204.3L328 204.5L331.7 205.1L335 206L338 207.2L574.3 325.4L576.8 326.8L578.6 328.5L579.7 330.4L580.1 332.3L579.7 334.2L578.6 336.1L576.8 337.8L574.3 339.3L429.8 411.5L426.8 412.8L423.4 413.7L419.7 414.2L415.9 414.4L412 414.2L408.3 413.7L405 412.8L402 411.5L165.7 293.4L163.2 291.9L161.4 290.2L160.3 288.4Z"/><path class="iso-top" d="M574.3 325.4L576.8 326.8L578.6 328.5L579.7 330.4L580.1 332.3L579.7 334.2L578.6 336.1L576.8 337.8L574.3 339.3L429.8 411.5L426.8 412.8L423.4 413.7L419.7 414.2L415.9 414.4L412 414.2L408.3 413.7L405 412.8L402 411.5L165.7 293.4L163.2 291.9L161.4 290.2L160.3 288.4L159.9 286.4L160.3 284.5L161.4 282.7L163.2 281L165.7 279.5L310.2 207.2L313.2 206L316.6 205.1L320.3 204.5L324.1 204.3L328 204.5L331.7 205.1L335 206L338 207.2Z"/><path class="iso-line iso-crease" data-tone="faint" d="M580.1 332.3L579.7 334.2L578.6 336.1L576.8 337.8L574.3 339.3L429.8 411.5L426.8 412.8L423.4 413.7L419.7 414.2L415.9 414.4L412 414.2L408.3 413.7L405 412.8L402 411.5L165.7 293.4L163.2 291.9L161.4 290.2L160.3 288.4L159.9 286.4"/><path class="iso-line iso-bevel" data-tone="faint" d="M580.1 332.3L577.4 334L576.4 335.6L574.8 337.1L572.6 338.5L428.2 410.7L425.5 411.8L422.5 412.6L419.2 413.1L415.9 413.2L412.5 413.1L409.3 412.6L406.3 411.8L403.6 410.7L167.4 292.6L165.2 291.2L163.6 289.7L162.6 288.1L159.9 286.4"/><path class="iso-line iso-edge" data-tone="mid" d="M159.9 286.4L160.3 284.5L161.4 282.7L163.2 281L165.7 279.5L310.2 207.2L313.2 206L316.6 205.1L320.3 204.5L324.1 204.3L328 204.5L331.7 205.1L335 206L338 207.2L574.3 325.4L576.8 326.8L578.6 328.5L579.7 330.4L580.1 332.3"/></g><path class="iso-line" data-tone="faint" d="M566 302.3L567 302.9L567.7 303.6L568.2 304.3L568.3 305.1L568.2 305.8L567.7 306.6L567 307.3L566 307.8L421.4 380.1L420.2 380.6L418.9 381L417.4 381.2L415.9 381.3L414.3 381.2L412.9 381L411.5 380.6L410.3 380.1L174 262L173 261.4L172.3 260.7L171.8 260L171.7 259.2L171.8 258.4L172.3 257.7L173 257L174 256.4L318.6 184.1L319.8 183.6L321.1 183.3L322.6 183.1L324.1 183L325.7 183.1L327.1 183.3L328.5 183.6L329.7 184.1Z"/><text class="iso-face-text" data-tone="faint" transform="matrix(1.39 0.695 -1.39 0.695 264.353 292.232)" font-size="5" text-anchor="start">电解水实验台</text><g class="iso-solid"><path class="iso-fill" d="M214.8 240.9L214.9 240.1L215.4 239.4L216.1 238.7L217.1 238.1L292.2 200.6L293.3 200.1L294.7 199.7L296.2 199.5L297.7 199.4L299.2 199.5L300.7 199.7L302.1 200.1L303.3 200.6L392.2 245.1L393.2 245.6L393.9 246.3L394.4 247.1L394.5 247.8L394.5 252.9L394.4 253.7L393.9 254.4L393.2 255.1L392.2 255.7L317.2 293.3L316 293.7L314.6 294.1L313.2 294.3L311.6 294.4L310.1 294.3L308.6 294.1L307.2 293.7L306.1 293.3L217.1 248.8L216.1 248.2L215.4 247.5L214.9 246.8L214.8 246Z"/><path class="iso-shade" data-shade="0" d="M394.5 252.9L394.4 253.7L394.4 248.6L394.5 247.8ZM394.4 253.7L393.9 254.4L393.9 249.3L394.4 248.6ZM393.9 254.4L393.2 255.1L393.2 250L393.9 249.3ZM393.2 255.1L392.2 255.7L392.2 250.6L393.2 250ZM392.2 255.7L317.2 293.3L317.2 288.1L392.2 250.6ZM317.2 293.3L316 293.7L316 288.6L317.2 288.1Z"/><path class="iso-shade" data-shade="1" d="M316 293.7L314.6 294.1L314.6 289L316 288.6ZM314.6 294.1L313.2 294.3L313.2 289.2L314.6 289ZM313.2 294.3L311.6 294.4L311.6 289.3L313.2 289.2Z"/><path class="iso-shade" data-shade="2" d="M311.6 294.4L310.1 294.3L310.1 289.2L311.6 289.3ZM310.1 294.3L308.6 294.1L308.6 289L310.1 289.2ZM308.6 294.1L307.2 293.7L307.2 288.6L308.6 289Z"/><path class="iso-shade" data-shade="3" d="M307.2 293.7L306.1 293.3L306.1 288.1L307.2 288.6ZM306.1 293.3L217.1 248.8L217.1 243.7L306.1 288.1ZM217.1 248.8L216.1 248.2L216.1 243.1L217.1 243.7ZM216.1 248.2L215.4 247.5L215.4 242.4L216.1 243.1ZM215.4 247.5L214.9 246.8L214.9 241.6L215.4 242.4ZM214.9 246.8L214.8 246L214.8 240.9L214.9 241.6Z"/><path class="iso-top" d="M392.2 245.1L393.2 245.6L393.9 246.3L394.4 247.1L394.5 247.8L394.4 248.6L393.9 249.3L393.2 250L392.2 250.6L317.2 288.1L316 288.6L314.6 289L313.2 289.2L311.6 289.3L310.1 289.2L308.6 289L307.2 288.6L306.1 288.1L217.1 243.7L216.1 243.1L215.4 242.4L214.9 241.6L214.8 240.9L214.9 240.1L215.4 239.4L216.1 238.7L217.1 238.1L292.2 200.6L293.3 200.1L294.7 199.7L296.2 199.5L297.7 199.4L299.2 199.5L300.7 199.7L302.1 200.1L303.3 200.6Z"/><path class="iso-line iso-crease" data-tone="faint" d="M394.5 247.8L394.4 248.6L393.9 249.3L393.2 250L392.2 250.6L317.2 288.1L316 288.6L314.6 289L313.2 289.2L311.6 289.3L310.1 289.2L308.6 289L307.2 288.6L306.1 288.1L217.1 243.7L216.1 243.1L215.4 242.4L214.9 241.6L214.8 240.9"/><path class="iso-line iso-bevel" data-tone="faint" d="M394.5 247.8L392.1 248.4L391.8 248.9L391.3 249.4L390.5 249.8L315.6 287.3L314.7 287.7L313.7 287.9L312.7 288.1L311.6 288.1L310.5 288.1L309.5 287.9L308.6 287.7L307.6 287.3L218.8 242.9L218.1 242.4L217.6 241.9L217.3 241.4L214.8 240.9"/><path class="iso-line iso-edge" data-tone="lo" d="M214.8 240.9L214.9 240.1L215.4 239.4L216.1 238.7L217.1 238.1L292.2 200.6L293.3 200.1L294.7 199.7L296.2 199.5L297.7 199.4L299.2 199.5L300.7 199.7L302.1 200.1L303.3 200.6L392.2 245.1L393.2 245.6L393.9 246.3L394.4 247.1L394.5 247.8M394.5 252.9L394.4 253.7L393.9 254.4L393.2 255.1L392.2 255.7L317.2 293.3L316 293.7L314.6 294.1L313.2 294.3L311.6 294.4L310.1 294.3L308.6 294.1L307.2 293.7L306.1 293.3L217.1 248.8L216.1 248.2L215.4 247.5L214.9 246.8L214.8 246M394.5 247.8L394.5 252.9M214.8 240.9L214.8 246"/></g><g class="fx-part" data-tip="tank"><polygon points="297.7,207.1 389.5,252.9 389.5,198.5 297.7,152.6" fill="rgba(150,195,235,.07)" stroke="#8fb8dd" stroke-width="1.1"/><polygon points="297.7,207.1 219.9,246 219.9,191.5 297.7,152.6" fill="rgba(150,195,235,.07)" stroke="#8fb8dd" stroke-width="1.1"/><polygon points="297.7,170.4 381.1,212.1 311.6,246.8 228.2,205.1" fill="rgba(120,180,235,.32)" stroke="none"/><polygon points="228.2,239.2 311.6,280.9 311.6,246.8 228.2,205.1" fill="rgba(120,180,235,.20)" stroke="none"/><polygon points="381.1,246.1 311.6,280.9 311.6,246.8 381.1,212.1" fill="rgba(120,180,235,.14)" stroke="none"/></g><g class="iso-solid"><path class="iso-fill" d="M291.4 88.4L291.7 87.7L292.4 87.1L293.6 86.7L294.9 86.6L296.3 86.7L297.4 87.1L298.2 87.7L298.5 88.4L298.5 197.3L298.2 198L297.4 198.6L296.3 199L294.9 199.1L293.6 199L292.4 198.6L291.7 198L291.4 197.3Z"/><path class="iso-shade" data-shade="0" d="M297.4 198.6L296.3 199L296.3 90L297.4 89.6ZM298.5 197.3L298.2 198L298.2 89.1L298.5 88.4ZM298.2 198L297.4 198.6L297.4 89.6L298.2 89.1Z"/><path class="iso-shade" data-shade="1" d="M296.3 199L294.9 199.1L294.9 90.1L296.3 90Z"/><path class="iso-shade" data-shade="2" d="M294.9 199.1L293.6 199L293.6 90L294.9 90.1Z"/><path class="iso-shade" data-shade="3" d="M293.6 199L292.4 198.6L292.4 89.6L293.6 90ZM292.4 198.6L291.7 198L291.7 89.1L292.4 89.6ZM291.7 198L291.4 197.3L291.4 88.4L291.7 89.1Z"/><path class="iso-top" d="M297.4 89.6L296.3 90L294.9 90.1L293.6 90L292.4 89.6L291.7 89.1L291.4 88.4L291.7 87.7L292.4 87.1L293.6 86.7L294.9 86.6L296.3 86.7L297.4 87.1L298.2 87.7L298.5 88.4L298.2 89.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M298.5 88.4L298.2 89.1L297.4 89.6L296.3 90L294.9 90.1L293.6 90L292.4 89.6L291.7 89.1L291.4 88.4"/><path class="iso-line iso-edge" data-tone="mid" d="M291.4 88.4L291.7 87.7L292.4 87.1L293.6 86.7L294.9 86.6L296.3 86.7L297.4 87.1L298.2 87.7L298.5 88.4M298.5 197.3L298.2 198L297.4 198.6L296.3 199L294.9 199.1L293.6 199L292.4 198.6L291.7 198L291.4 197.3M291.4 88.4L291.4 197.3M298.5 88.4L298.5 197.3"/></g><path class="iso-line" data-tone="mid" d="M294.9 91.8 L336.6 160.5"/><line x1="289.4" y1="139.7" x2="289.4" y2="144.8" stroke="#6a6a6e" stroke-width="3" stroke-linecap="round"/><circle cx="289.4" cy="139.7" r="2.4" fill="#9a9aa0"/><line x1="328.3" y1="159.1" x2="328.3" y2="164.2" stroke="#6a6a6e" stroke-width="3" stroke-linecap="round"/><circle cx="328.3" cy="159.1" r="2.4" fill="#9a9aa0"/><g class="fx-part" data-tip="tubeh"><polygon points="280.3,203.3 298.4,212.3 298.4,147.6 280.3,138.6" fill="rgba(150,195,235,.10)" stroke="#8fb8dd" stroke-width="1.1"/><ellipse cx="289.4" cy="207.8" rx="9" ry="3.4" fill="none" stroke="#8fb8dd" stroke-width="1.1"/><ellipse cx="289.4" cy="143.1" rx="9" ry="3.4" fill="rgba(150,195,235,.16)" stroke="#8fb8dd" stroke-width="1.1"/><polygon id="we-ht-liq" points="280.3,206.7 298.4,215.7 298.4,151 280.3,142" fill="rgba(120,180,235,.30)" stroke="none"/><polygon id="we-ht-gas" points="280.3,142 298.4,151 298.4,152 280.3,143" fill="rgba(140,205,250,.22)" stroke="none"/><ellipse id="we-ht-top" cx="289.4" cy="146.5" rx="9" ry="3.4" fill="rgba(120,180,235,.42)" stroke="none"/><line x1="280.3" y1="142" x2="284.8" y2="144.2" stroke="#7fa8cc" stroke-width="1.2"/><text x="273.4" y="138.5" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">0</text><line x1="280.3" y1="147.1" x2="282.8" y2="148.3" stroke="#7fa8cc" stroke-width="0.7"/><line x1="280.3" y1="152.2" x2="284.8" y2="154.4" stroke="#7fa8cc" stroke-width="1.2"/><text x="273.4" y="148.7" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">10</text><line x1="280.3" y1="157.3" x2="282.8" y2="158.5" stroke="#7fa8cc" stroke-width="0.7"/><line x1="280.3" y1="162.4" x2="284.8" y2="164.6" stroke="#7fa8cc" stroke-width="1.2"/><text x="273.4" y="158.9" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">20</text><line x1="280.3" y1="167.5" x2="282.8" y2="168.8" stroke="#7fa8cc" stroke-width="0.7"/><line x1="280.3" y1="172.6" x2="284.8" y2="174.8" stroke="#7fa8cc" stroke-width="1.2"/><text x="273.4" y="169.1" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">30</text><line x1="280.3" y1="177.7" x2="282.8" y2="179" stroke="#7fa8cc" stroke-width="0.7"/><line x1="280.3" y1="182.8" x2="284.8" y2="185" stroke="#7fa8cc" stroke-width="1.2"/><text x="273.4" y="179.3" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">40</text><line x1="280.3" y1="187.9" x2="282.8" y2="189.2" stroke="#7fa8cc" stroke-width="0.7"/><line x1="280.3" y1="193" x2="284.8" y2="195.3" stroke="#7fa8cc" stroke-width="1.2"/><text x="273.4" y="189.6" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">50</text></g><text x="289.4" y="128.6" text-anchor="middle" font-size="10.5" fill="#3a3a3e" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="700">H₂ 氢气</text><g class="fx-part" data-tip="tubeo"><polygon points="319.3,222.7 337.3,231.7 337.3,167.1 319.3,158" fill="rgba(150,195,235,.10)" stroke="#8fb8dd" stroke-width="1.1"/><ellipse cx="328.3" cy="227.2" rx="9" ry="3.4" fill="none" stroke="#8fb8dd" stroke-width="1.1"/><ellipse cx="328.3" cy="162.5" rx="9" ry="3.4" fill="rgba(150,195,235,.16)" stroke="#8fb8dd" stroke-width="1.1"/><polygon id="we-ot-liq" points="319.3,226.1 337.3,235.2 337.3,170.5 319.3,161.4" fill="rgba(120,180,235,.30)" stroke="none"/><polygon id="we-ot-gas" points="319.3,161.4 337.3,170.5 337.3,171.5 319.3,162.4" fill="rgba(255,205,130,.20)" stroke="none"/><ellipse id="we-ot-top" cx="328.3" cy="165.9" rx="9" ry="3.4" fill="rgba(120,180,235,.42)" stroke="none"/><line x1="319.3" y1="161.4" x2="323.7" y2="163.6" stroke="#7fa8cc" stroke-width="1.2"/><text x="312.3" y="157.9" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">0</text><line x1="319.3" y1="166.5" x2="321.8" y2="167.8" stroke="#7fa8cc" stroke-width="0.7"/><line x1="319.3" y1="171.6" x2="323.7" y2="173.9" stroke="#7fa8cc" stroke-width="1.2"/><text x="312.3" y="168.2" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">10</text><line x1="319.3" y1="176.7" x2="321.8" y2="178" stroke="#7fa8cc" stroke-width="0.7"/><line x1="319.3" y1="181.9" x2="323.7" y2="184.1" stroke="#7fa8cc" stroke-width="1.2"/><text x="312.3" y="178.4" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">20</text><line x1="319.3" y1="187" x2="321.8" y2="188.2" stroke="#7fa8cc" stroke-width="0.7"/><line x1="319.3" y1="192.1" x2="323.7" y2="194.3" stroke="#7fa8cc" stroke-width="1.2"/><text x="312.3" y="188.6" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">30</text><line x1="319.3" y1="197.2" x2="321.8" y2="198.4" stroke="#7fa8cc" stroke-width="0.7"/><line x1="319.3" y1="202.3" x2="323.7" y2="204.5" stroke="#7fa8cc" stroke-width="1.2"/><text x="312.3" y="198.8" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">40</text><line x1="319.3" y1="207.4" x2="321.8" y2="208.6" stroke="#7fa8cc" stroke-width="0.7"/><line x1="319.3" y1="212.5" x2="323.7" y2="214.7" stroke="#7fa8cc" stroke-width="1.2"/><text x="312.3" y="209" text-anchor="middle" font-size="7.5" fill="#7fa8cc" font-family="ui-sans-serif,system-ui,sans-serif">50</text></g><text x="328.3" y="148.1" text-anchor="middle" font-size="10.5" fill="#3a3a3e" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="700">O₂ 氧气</text><g class="iso-solid"><path class="iso-fill" d="M285 197.6L285.4 196.7L286.3 196L287.7 195.6L289.4 195.4L291 195.6L292.4 196L293.4 196.7L293.7 197.6L293.7 235L293.4 235.8L292.4 236.5L291 237L289.4 237.2L287.7 237L286.3 236.5L285.4 235.8L285 235Z"/><path class="iso-shade" data-shade="0" d="M292.4 236.5L291 237L291 199.6L292.4 199.1ZM293.7 235L293.4 235.8L293.4 198.4L293.7 197.6ZM293.4 235.8L292.4 236.5L292.4 199.1L293.4 198.4Z"/><path class="iso-shade" data-shade="1" d="M291 237L289.4 237.2L289.4 199.7L291 199.6Z"/><path class="iso-shade" data-shade="2" d="M289.4 237.2L287.7 237L287.7 199.6L289.4 199.7Z"/><path class="iso-shade" data-shade="3" d="M287.7 237L286.3 236.5L286.3 199.1L287.7 199.6ZM286.3 236.5L285.4 235.8L285.4 198.4L286.3 199.1ZM285.4 235.8L285 235L285 197.6L285.4 198.4Z"/><path class="iso-top" d="M292.4 199.1L291 199.6L289.4 199.7L287.7 199.6L286.3 199.1L285.4 198.4L285 197.6L285.4 196.7L286.3 196L287.7 195.6L289.4 195.4L291 195.6L292.4 196L293.4 196.7L293.7 197.6L293.4 198.4Z"/><path class="iso-line iso-crease" data-tone="faint" d="M293.7 197.6L293.4 198.4L292.4 199.1L291 199.6L289.4 199.7L287.7 199.6L286.3 199.1L285.4 198.4L285 197.6"/><path class="iso-line iso-edge" data-tone="lo" d="M285 197.6L285.4 196.7L286.3 196L287.7 195.6L289.4 195.4L291 195.6L292.4 196L293.4 196.7L293.7 197.6M293.7 235L293.4 235.8L292.4 236.5L291 237L289.4 237.2L287.7 237L286.3 236.5L285.4 235.8L285 235M285 197.6L285 235M293.7 197.6L293.7 235"/></g><circle cx="289.4" cy="204.4" r="2.6" fill="#5a5a5e"/><g class="iso-solid"><path class="iso-fill" d="M324 217L324.3 216.2L325.2 215.5L326.6 215L328.3 214.9L330 215L331.4 215.5L332.3 216.2L332.6 217L332.6 254.5L332.3 255.3L331.4 256L330 256.5L328.3 256.6L326.6 256.5L325.2 256L324.3 255.3L324 254.5Z"/><path class="iso-shade" data-shade="0" d="M331.4 256L330 256.5L330 219L331.4 218.5ZM332.6 254.5L332.3 255.3L332.3 217.8L332.6 217ZM332.3 255.3L331.4 256L331.4 218.5L332.3 217.8Z"/><path class="iso-shade" data-shade="1" d="M330 256.5L328.3 256.6L328.3 219.2L330 219Z"/><path class="iso-shade" data-shade="2" d="M328.3 256.6L326.6 256.5L326.6 219L328.3 219.2Z"/><path class="iso-shade" data-shade="3" d="M326.6 256.5L325.2 256L325.2 218.5L326.6 219ZM325.2 256L324.3 255.3L324.3 217.8L325.2 218.5ZM324.3 255.3L324 254.5L324 217L324.3 217.8Z"/><path class="iso-top" d="M331.4 218.5L330 219L328.3 219.2L326.6 219L325.2 218.5L324.3 217.8L324 217L324.3 216.2L325.2 215.5L326.6 215L328.3 214.9L330 215L331.4 215.5L332.3 216.2L332.6 217L332.3 217.8Z"/><path class="iso-line iso-crease" data-tone="faint" d="M332.6 217L332.3 217.8L331.4 218.5L330 219L328.3 219.2L326.6 219L325.2 218.5L324.3 217.8L324 217"/><path class="iso-line iso-edge" data-tone="lo" d="M324 217L324.3 216.2L325.2 215.5L326.6 215L328.3 214.9L330 215L331.4 215.5L332.3 216.2L332.6 217M332.6 254.5L332.3 255.3L331.4 256L330 256.5L328.3 256.6L326.6 256.5L325.2 256L324.3 255.3L324 254.5M324 217L324 254.5M332.6 217L332.6 254.5"/></g><circle cx="328.3" cy="223.8" r="2.6" fill="#5a5a5e"/><text x="243.5" y="256.2" text-anchor="middle" font-size="9.5" fill="#3a3a3e" font-family="ui-sans-serif,system-ui,sans-serif">负极 −（阴极）</text><text x="282.4" y="275.7" text-anchor="middle" font-size="9.5" fill="#3a3a3e" font-family="ui-sans-serif,system-ui,sans-serif">正极 +（阳极）</text><text x="265" y="247.1" text-anchor="middle" font-size="8.5" fill="#57575a" font-family="ui-sans-serif,system-ui,sans-serif">水 + 少量 NaOH（增强导电性）</text><polygon points="219.9,246 311.6,291.9 311.6,237.4 219.9,191.5" fill="rgba(150,195,235,.06)" stroke="#8fb8dd" stroke-width="1.1"/><g class="fx-part" data-tip="battery"><g class="iso-solid"><path class="iso-fill" d="M383.8 289.6L384 288.6L384.6 287.7L385.5 286.8L386.7 286.1L425.6 266.6L427.1 266L428.8 265.6L430.6 265.3L432.6 265.2L434.5 265.3L436.3 265.6L438 266L439.5 266.6L492.3 293L493.6 293.8L494.5 294.6L495 295.6L495.2 296.5L495.2 320.4L495 321.3L494.5 322.2L493.6 323.1L492.3 323.8L453.4 343.3L451.9 343.9L450.2 344.4L448.4 344.6L446.5 344.7L444.5 344.6L442.7 344.4L441 343.9L439.5 343.3L386.7 316.9L385.5 316.1L384.6 315.3L384 314.4L383.8 313.4Z"/><path class="iso-shade" data-shade="0" d="M495.2 320.4L495 321.3L495 297.5L495.2 296.5ZM495 321.3L494.5 322.2L494.5 298.4L495 297.5ZM494.5 322.2L493.6 323.1L493.6 299.3L494.5 298.4ZM493.6 323.1L492.3 323.8L492.3 300L493.6 299.3ZM492.3 323.8L453.4 343.3L453.4 319.5L492.3 300ZM453.4 343.3L451.9 343.9L451.9 320.1L453.4 319.5Z"/><path class="iso-shade" data-shade="1" d="M451.9 343.9L450.2 344.4L450.2 320.5L451.9 320.1ZM450.2 344.4L448.4 344.6L448.4 320.8L450.2 320.5ZM448.4 344.6L446.5 344.7L446.5 320.9L448.4 320.8Z"/><path class="iso-shade" data-shade="2" d="M446.5 344.7L444.5 344.6L444.5 320.8L446.5 320.9ZM444.5 344.6L442.7 344.4L442.7 320.5L444.5 320.8ZM442.7 344.4L441 343.9L441 320.1L442.7 320.5Z"/><path class="iso-shade" data-shade="3" d="M441 343.9L439.5 343.3L439.5 319.5L441 320.1ZM439.5 343.3L386.7 316.9L386.7 293L439.5 319.5ZM386.7 316.9L385.5 316.1L385.5 292.3L386.7 293ZM385.5 316.1L384.6 315.3L384.6 291.5L385.5 292.3ZM384.6 315.3L384 314.4L384 290.5L384.6 291.5ZM384 314.4L383.8 313.4L383.8 289.6L384 290.5Z"/><path class="iso-top" d="M492.3 293L493.6 293.8L494.5 294.6L495 295.6L495.2 296.5L495 297.5L494.5 298.4L493.6 299.3L492.3 300L453.4 319.5L451.9 320.1L450.2 320.5L448.4 320.8L446.5 320.9L444.5 320.8L442.7 320.5L441 320.1L439.5 319.5L386.7 293L385.5 292.3L384.6 291.5L384 290.5L383.8 289.6L384 288.6L384.6 287.7L385.5 286.8L386.7 286.1L425.6 266.6L427.1 266L428.8 265.6L430.6 265.3L432.6 265.2L434.5 265.3L436.3 265.6L438 266L439.5 266.6Z"/><path class="iso-line iso-crease" data-tone="faint" d="M495.2 296.5L495 297.5L494.5 298.4L493.6 299.3L492.3 300L453.4 319.5L451.9 320.1L450.2 320.5L448.4 320.8L446.5 320.9L444.5 320.8L442.7 320.5L441 320.1L439.5 319.5L386.7 293L385.5 292.3L384.6 291.5L384 290.5L383.8 289.6"/><path class="iso-line iso-bevel" data-tone="faint" d="M495.2 296.5L492.7 297.3L492.3 298L491.6 298.6L490.6 299.2L451.8 318.6L450.6 319.1L449.3 319.4L447.9 319.6L446.5 319.7L445 319.6L443.6 319.4L442.3 319.1L441.1 318.6L388.4 292.3L387.4 291.6L386.7 291L386.3 290.3L383.8 289.6"/><path class="iso-line iso-edge" data-tone="mid" d="M383.8 289.6L384 288.6L384.6 287.7L385.5 286.8L386.7 286.1L425.6 266.6L427.1 266L428.8 265.6L430.6 265.3L432.6 265.2L434.5 265.3L436.3 265.6L438 266L439.5 266.6L492.3 293L493.6 293.8L494.5 294.6L495 295.6L495.2 296.5M495.2 320.4L495 321.3L494.5 322.2L493.6 323.1L492.3 323.8L453.4 343.3L451.9 343.9L450.2 344.4L448.4 344.6L446.5 344.7L444.5 344.6L442.7 344.4L441 343.9L439.5 343.3L386.7 316.9L385.5 316.1L384.6 315.3L384 314.4L383.8 313.4M495.2 296.5L495.2 320.4M383.8 289.6L383.8 313.4"/></g><path class="iso-line" data-tone="faint" d="M486.8 295.8L487 296L487.2 296.1L487.3 296.3L487.3 296.5L487.3 296.7L487.2 296.9L487 297.1L486.8 297.2L447.8 316.7L447.5 316.8L447.2 316.9L446.8 317L446.5 317L446.1 317L445.7 316.9L445.4 316.8L445.1 316.7L392.2 290.3L392 290.1L391.8 290L391.7 289.8L391.7 289.6L391.7 289.4L391.8 289.2L392 289L392.2 288.9L431.2 269.4L431.5 269.3L431.8 269.2L432.2 269.1L432.6 269.1L432.9 269.1L433.3 269.2L433.6 269.3L433.9 269.4Z"/><g class="iso-solid"><path class="iso-fill" d="M430.2 246.1L430.6 245.1L431.7 244.3L433.4 243.7L435.3 243.6L437.3 243.7L438.9 244.3L440.1 245.1L440.4 246.1L440.4 278.5L440.1 279.4L438.9 280.3L437.3 280.8L435.3 281L433.4 280.8L431.7 280.3L430.6 279.4L430.2 278.5Z"/><path class="iso-shade" data-shade="0" d="M438.9 280.3L437.3 280.8L437.3 248.5L438.9 247.9ZM440.4 278.5L440.1 279.4L440.1 247.1L440.4 246.1ZM440.1 279.4L438.9 280.3L438.9 247.9L440.1 247.1Z"/><path class="iso-shade" data-shade="1" d="M437.3 280.8L435.3 281L435.3 248.7L437.3 248.5Z"/><path class="iso-shade" data-shade="2" d="M435.3 281L433.4 280.8L433.4 248.5L435.3 248.7Z"/><path class="iso-shade" data-shade="3" d="M433.4 280.8L431.7 280.3L431.7 247.9L433.4 248.5ZM431.7 280.3L430.6 279.4L430.6 247.1L431.7 247.9ZM430.6 279.4L430.2 278.5L430.2 246.1L430.6 247.1Z"/><path class="iso-top" d="M438.9 247.9L437.3 248.5L435.3 248.7L433.4 248.5L431.7 247.9L430.6 247.1L430.2 246.1L430.6 245.1L431.7 244.3L433.4 243.7L435.3 243.6L437.3 243.7L438.9 244.3L440.1 245.1L440.4 246.1L440.1 247.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M440.4 246.1L440.1 247.1L438.9 247.9L437.3 248.5L435.3 248.7L433.4 248.5L431.7 247.9L430.6 247.1L430.2 246.1"/><path class="iso-line iso-edge" data-tone="lo" d="M430.2 246.1L430.6 245.1L431.7 244.3L433.4 243.7L435.3 243.6L437.3 243.7L438.9 244.3L440.1 245.1L440.4 246.1M440.4 278.5L440.1 279.4L438.9 280.3L437.3 280.8L435.3 281L433.4 280.8L431.7 280.3L430.6 279.4L430.2 278.5M430.2 246.1L430.2 278.5M440.4 246.1L440.4 278.5"/></g><g class="iso-solid"><path class="iso-fill" d="M402.4 260L402.8 259L403.9 258.2L405.6 257.6L407.5 257.5L409.5 257.6L411.1 258.2L412.3 259L412.6 260L412.6 292.4L412.3 293.3L411.1 294.2L409.5 294.7L407.5 294.9L405.6 294.7L403.9 294.2L402.8 293.3L402.4 292.4Z"/><path class="iso-shade" data-shade="0" d="M411.1 294.2L409.5 294.7L409.5 262.4L411.1 261.8ZM412.6 292.4L412.3 293.3L412.3 261L412.6 260ZM412.3 293.3L411.1 294.2L411.1 261.8L412.3 261Z"/><path class="iso-shade" data-shade="1" d="M409.5 294.7L407.5 294.9L407.5 262.6L409.5 262.4Z"/><path class="iso-shade" data-shade="2" d="M407.5 294.9L405.6 294.7L405.6 262.4L407.5 262.6Z"/><path class="iso-shade" data-shade="3" d="M405.6 294.7L403.9 294.2L403.9 261.8L405.6 262.4ZM403.9 294.2L402.8 293.3L402.8 261L403.9 261.8ZM402.8 293.3L402.4 292.4L402.4 260L402.8 261Z"/><path class="iso-top" d="M411.1 261.8L409.5 262.4L407.5 262.6L405.6 262.4L403.9 261.8L402.8 261L402.4 260L402.8 259L403.9 258.2L405.6 257.6L407.5 257.5L409.5 257.6L411.1 258.2L412.3 259L412.6 260L412.3 261Z"/><path class="iso-line iso-crease" data-tone="faint" d="M412.6 260L412.3 261L411.1 261.8L409.5 262.4L407.5 262.6L405.6 262.4L403.9 261.8L402.8 261L402.4 260"/><path class="iso-line iso-edge" data-tone="lo" d="M402.4 260L402.8 259L403.9 258.2L405.6 257.6L407.5 257.5L409.5 257.6L411.1 258.2L412.3 259L412.6 260M412.6 292.4L412.3 293.3L411.1 294.2L409.5 294.7L407.5 294.9L405.6 294.7L403.9 294.2L402.8 293.3L402.4 292.4M402.4 260L402.4 292.4M412.6 260L412.6 292.4"/></g><circle cx="435.3" cy="269.9" r="3" fill="#d43d3d"/><circle cx="407.5" cy="283.8" r="3" fill="#3a3a3e"/><text x="435.3" y="262.3" text-anchor="middle" font-size="10" fill="#d43d3d" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="700">+</text><text x="407.5" y="276.2" text-anchor="middle" font-size="10" fill="#3a3a3e" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="700">−</text><circle id="we-led" cx="475.6" cy="293.4" r="2.8" fill="#b9b9be" stroke="#8a8a8e" stroke-width="1"/><text x="412.4" y="318.5" text-anchor="middle" font-size="9.5" fill="#3a3a3e" font-family="ui-sans-serif,system-ui,sans-serif">直流电源</text></g><g class="fx-part" data-tip="switch"><g class="iso-solid"><path class="iso-fill" d="M428.6 268.4L428.8 267.9L429.1 267.5L429.8 267L443.7 260.1L444.5 259.8L445.4 259.6L446.5 259.5L447.5 259.6L448.4 259.8L449.2 260.1L468.7 269.8L469.3 270.2L469.7 270.7L469.8 271.2L469.8 299.3L469.7 299.8L469.3 300.3L468.7 300.7L454.8 307.6L454 308L453 308.2L452 308.2L451 308.2L450 308L449.2 307.6L429.8 297.9L429.1 297.5L428.8 297L428.6 296.5Z"/><path class="iso-shade" data-shade="0" d="M469.8 299.3L469.7 299.8L469.7 271.7L469.8 271.2ZM469.7 299.8L469.3 300.3L469.3 272.2L469.7 271.7ZM469.3 300.3L468.7 300.7L468.7 272.6L469.3 272.2ZM468.7 300.7L454.8 307.6L454.8 279.6L468.7 272.6ZM454.8 307.6L454 308L454 279.9L454.8 279.6Z"/><path class="iso-shade" data-shade="1" d="M454 308L453 308.2L453 280.1L454 279.9ZM453 308.2L452 308.2L452 280.1L453 280.1Z"/><path class="iso-shade" data-shade="2" d="M452 308.2L451 308.2L451 280.1L452 280.1ZM451 308.2L450 308L450 279.9L451 280.1Z"/><path class="iso-shade" data-shade="3" d="M450 308L449.2 307.6L449.2 279.6L450 279.9ZM449.2 307.6L429.8 297.9L429.8 269.8L449.2 279.6ZM429.8 297.9L429.1 297.5L429.1 269.4L429.8 269.8ZM429.1 297.5L428.8 297L428.8 268.9L429.1 269.4ZM428.8 297L428.6 296.5L428.6 268.4L428.8 268.9Z"/><path class="iso-top" d="M468.7 269.8L469.3 270.2L469.7 270.7L469.8 271.2L469.7 271.7L469.3 272.2L468.7 272.6L454.8 279.6L454 279.9L453 280.1L452 280.1L451 280.1L450 279.9L449.2 279.6L429.8 269.8L429.1 269.4L428.8 268.9L428.6 268.4L428.8 267.9L429.1 267.5L429.8 267L443.7 260.1L444.5 259.8L445.4 259.6L446.5 259.5L447.5 259.6L448.4 259.8L449.2 260.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M469.8 271.2L469.7 271.7L469.3 272.2L468.7 272.6L454.8 279.6L454 279.9L453 280.1L452 280.1L451 280.1L450 279.9L449.2 279.6L429.8 269.8L429.1 269.4L428.8 268.9L428.6 268.4"/><path class="iso-line iso-bevel" data-tone="faint" d="M469.8 271.2L467.8 271.5L467.6 271.7L467.2 272L453.5 278.8L453 279L452.5 279.1L452 279.1L451.5 279.1L451 279L450.5 278.8L431.3 269.2L430.9 268.9L430.7 268.7L428.6 268.4"/><path class="iso-line iso-edge" data-tone="lo" d="M428.6 268.4L428.8 267.9L429.1 267.5L429.8 267L443.7 260.1L444.5 259.8L445.4 259.6L446.5 259.5L447.5 259.6L448.4 259.8L449.2 260.1L468.7 269.8L469.3 270.2L469.7 270.7L469.8 271.2M469.8 299.3L469.7 299.8L469.3 300.3L468.7 300.7L454.8 307.6L454 308L453 308.2L452 308.2L451 308.2L450 308L449.2 307.6L429.8 297.9L429.1 297.5L428.8 297L428.6 296.5M469.8 271.2L469.8 299.3M428.6 268.4L428.6 296.5"/></g><g class="iso-solid"><path class="iso-fill" d="M459.5 272.4L460.1 271.8L461.1 271.5L462.4 271.5L463.4 271.8L464 272.4L464 304.5L463.4 305L462.4 305.3L461.1 305.3L460.1 305L459.5 304.5Z"/><path class="iso-shade" data-shade="0" d="M464 304.5L463.4 305L463.4 273.5L464 273Z"/><path class="iso-shade" data-shade="1" d="M463.4 305L462.4 305.3L462.4 273.8L463.4 273.5Z"/><path class="iso-shade" data-shade="2" d="M462.4 305.3L461.1 305.3L461.1 273.8L462.4 273.8ZM461.1 305.3L460.1 305L460.1 273.5L461.1 273.8Z"/><path class="iso-shade" data-shade="3" d="M460.1 305L459.5 304.5L459.5 273L460.1 273.5Z"/><path class="iso-top" d="M463.4 273.5L462.4 273.8L461.1 273.8L460.1 273.5L459.5 273L459.5 272.4L460.1 271.8L461.1 271.5L462.4 271.5L463.4 271.8L464 272.4L464 273Z"/><path class="iso-line iso-crease" data-tone="faint" d="M464 273L463.4 273.5L462.4 273.8L461.1 273.8L460.1 273.5L459.5 273"/><path class="iso-line iso-edge" data-tone="mid" d="M459.5 273L459.5 272.4L460.1 271.8L461.1 271.5L462.4 271.5L463.4 271.8L464 272.4L464 273M464 304.5L463.4 305L462.4 305.3L461.1 305.3L460.1 305L459.5 304.5M459.5 273L459.5 304.5M464 273L464 304.5"/></g><line id="we-lever" x1="442.3" y1="289.7" x2="459" y2="291.7" stroke="#3a3a3e" stroke-width="3.2" stroke-linecap="round"/><circle cx="442.3" cy="289.7" r="2.2" fill="#8a8a8e"/></g><!--PV 442.3 289.7--><path d="M285.2 238.8 L258.8 253.7 L264.4 271.2 L328.3 306 L386.7 305.3 L407.5 287.2" fill="none" stroke="#3a3a3e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M332.5 254.1 L364.4 239.8 L408.9 251.8 L442.3 270.8 L435.3 273.3" fill="none" stroke="#b03a3a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="285.2" cy="238.8" r="2.2" fill="#3a3a3e"/><circle cx="332.5" cy="254.1" r="2.2" fill="#b03a3a"/><circle id="we-bh-0" cx="289.4" cy="202.7" r="1.1" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-1" cx="289.4" cy="202.7" r="1.5" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-2" cx="289.4" cy="202.7" r="1.8" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-3" cx="289.4" cy="202.7" r="2.2" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-4" cx="289.4" cy="202.7" r="1.1" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-5" cx="289.4" cy="202.7" r="1.5" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-6" cx="289.4" cy="202.7" r="1.8" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-7" cx="289.4" cy="202.7" r="2.2" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-8" cx="289.4" cy="202.7" r="1.1" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-9" cx="289.4" cy="202.7" r="1.5" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-10" cx="289.4" cy="202.7" r="1.8" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bh-11" cx="289.4" cy="202.7" r="2.2" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-0" cx="328.3" cy="222.1" r="1.1" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-1" cx="328.3" cy="222.1" r="1.5" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-2" cx="328.3" cy="222.1" r="1.8" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-3" cx="328.3" cy="222.1" r="2.2" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-4" cx="328.3" cy="222.1" r="1.1" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-5" cx="328.3" cy="222.1" r="1.5" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-6" cx="328.3" cy="222.1" r="1.8" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-7" cx="328.3" cy="222.1" r="2.2" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-8" cx="328.3" cy="222.1" r="1.1" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-9" cx="328.3" cy="222.1" r="1.5" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-10" cx="328.3" cy="222.1" r="1.8" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><circle id="we-bo-11" cx="328.3" cy="222.1" r="2.2" fill="rgba(255,255,255,.8)" stroke="rgba(140,180,220,.8)" stroke-width="0.8" opacity="0"/><g id="we-flame" transform="translate(289.4 132.9) scale(0.75)" opacity="0"><path d="M0 0 C-10 -9 -8 -22 0 -34 C8 -22 10 -9 0 0 Z" fill="#ff9a3c" opacity=".92"/><path d="M0 -3 C-6 -10 -5 -18 0 -25 C5 -18 6 -10 0 -3 Z" fill="#ffc53d"/><path d="M0 -6 C-3 -10 -2.5 -15 0 -19 C2.5 -15 3 -10 0 -6 Z" fill="#fff3b0"/></g><text id="we-pop" opacity="0" x="289.4" y="112.4" text-anchor="middle" font-size="13" fill="#e5484d" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="700">噗！</text><g id="we-splint" style="display:none"><line x1="360.3" y1="145.6" x2="335.2" y2="159.8" stroke="#8a5a2b" stroke-width="3.6" stroke-linecap="round"/><circle id="we-ember" cx="335.2" cy="159.8" r="2.6" fill="#ff7b2f" opacity="0"/><g id="we-flare" transform="translate(335.2 158.1)" opacity="0"><path d="M0 0 C-8 -7 -6 -17 0 -26 C6 -17 8 -7 0 0 Z" fill="#ff9a3c" opacity=".95"/><path d="M0 -3 C-4 -8 -3.5 -14 0 -19 C3.5 -14 4 -8 0 -3 Z" fill="#fff3b0"/></g></g></div></div><figcaption class="iso-legend"><span class="iso-keys"><span class="iso-key"><svg class="iso-swatch" data-mark="blue" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>水 · 排水法收集气体</span><span class="iso-key"><svg class="iso-swatch" data-mark="bub" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>气泡 = 正在生成的 H₂ / O₂</span><span class="iso-key"><svg class="iso-swatch" data-mark="gas" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>两管水位差 = 体积比 2:1</span></span><span class="iso-caption">电解水：负极出氢气、正极出氧气，体积比 H₂:O₂ = 2:1。检验：氢气点燃「噗」地爆鸣，氧气使带火星的木条复燃。</span></figcaption></figure>
+<div class="fx-steps"><button class="fx-stepbtn active" data-step="0">1 · 认识装置</button><button class="fx-stepbtn" data-step="1">2 · 合闸通电</button><button class="fx-stepbtn" data-step="2">3 · 气泡赛跑 · 2:1</button><button class="fx-stepbtn" data-step="3">4 · 检验气体</button><button class="fx-stepbtn" data-step="4">5 · 避坑与记忆</button></div><div class="fx-steptext" id="fx-steptext"></div>
+<div class="fx-controls"><button class="fx-btn primary" id="we-power">合闸通电</button><button class="fx-btn" id="we-test-h2" disabled>检验左管（H₂）</button><button class="fx-btn" id="we-test-o2" disabled>检验右管（O₂）</button><button class="fx-btn" id="we-reset">重置</button></div>
+
+<div class="fx-readline" id="fx-readline"></div>
+<div class="fx-msg" id="fx-msg"></div>
+<div class="fx-eq">2H₂O —通电→ 2H₂↑ + O₂↑　　阴极：2H⁺ + 2e⁻ = H₂↑　　阳极：4OH⁻ − 4e⁻ = 2H₂O + O₂↑</div>
+<div class="fx-note">避坑：纯水导电性很差，实验时一定要加少量稀硫酸或 NaOH；「负氢」= 接电源负极的一极收集氢气。</div>
+<div class="quiz" id="quiz"><div class="quiz-title">小测验</div><div id="quiz-body"></div></div></main><script type="module">var STEPS=[{"t":"1 · 认识装置","html":"水槽里是<b>加了少量 NaOH 的水</b>；两支<b>带刻度的试管</b>倒扣在电极上，管里预先装满水。点一点各部件，看它的说明书。"},{"t":"2 · 合闸通电","html":"点<b>「合闸通电」</b>：电流通过水，两极立刻冒出细小气泡——这是<b>水被电解</b>的证据，气体正在把试管里的水顶下来。"},{"t":"3 · 气泡赛跑 · 2:1","html":"仔细看赛跑：<b>负极的气泡明显更快</b>。左管（H₂）水位下降速度是右管（O₂）的<b> 2 倍</b>——体积比稳定在 H₂:O₂ = <b>2:1</b>。"},{"t":"4 · 检验气体","html":"集够气后点<b>检验</b>：左管气体管口向下点火——「<b>噗</b>」地轻爆鸣 → <b>氢气</b>；右管伸入<b>带火星的木条</b>——木条<b>复燃</b> → <b>氧气</b>。"},{"t":"5 · 避坑与记忆","html":"纯水导电太差，实验要加少量<b>稀硫酸或 NaOH</b>；记「<b>负氢</b>」：接电源<b>负极</b>的管收集<b>氢气</b>。方程式：<b>2H₂O —通电→ 2H₂↑ + O₂↑</b>。"}];
+var TIPS={"tank":["水槽","装满水，加少量 NaOH 或稀硫酸增强导电性。试管倒扣在电极上，用排水法收集气体。"],"tubeh":["左管 · 刻度试管","倒扣在负极（阴极）上，收集氢气 H₂。管壁刻度 0–50 mL，水位下降多少，就是多少毫升气体。"],"tubeo":["右管 · 刻度试管","倒扣在正极（阳极）上，收集氧气 O₂。同样是 50 mL，它的刻度涨得只有左管一半快。"],"battery":["直流电源","提供直流电。红色 + 接右管（正极），黑色 − 接左管（负极）——记「负氢」。"],"switch":["闸刀开关","合上就通电、打开就断电。点页面下方的「合闸通电」按钮控制它。"]};
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var VMAX=50, RATE=6, ZIT=56, ZM=20;
+var vH=0, vO=0, power=false, lastTs=0, testedH=false, testedO=false;
+var TST=null; // {kind:'h'|'o', t:0} 检验动画计时
+var BAKE={"ht":{"ox":289.4,"oy":241.8,"dx":1.4,"dy":0.7,"ex":0,"ey":-1.7},"ot":{"ox":328.3,"oy":261.3,"dx":1.4,"dy":0.7,"ex":0,"ey":-1.7}};
+var SPX=289.4, SPYH=190.7; // 备用
+var RX=9, RY=3.4;
+// 气泡池
+var bubH=[], bubO=[], spH=0, spO=0;
+for(var i=0;i<12;i++){
+  bubH.push({el:$("we-bh-"+i), p:1, spd:0.9+Math.random()*0.5, off:(Math.random()-0.5)*8, on:false});
+  bubO.push({el:$("we-bo-"+i), p:1, spd:0.9+Math.random()*0.5, off:(Math.random()-0.5)*8, on:false});
+}
+function pos(e, off, z){
+  return [e.ox + off*e.dx + z*e.ex, e.oy + off*e.dy + z*e.ey];
+}
+function poly(idp, zL){
+  var B=BAKE[idp];
+  function px(off,z){ return [B.ox+off*B.dx+z*B.ex, B.oy+off*B.dy+z*B.ey]; }
+  function fp(p){ return p[0].toFixed(1)+","+p[1].toFixed(1); }
+  var a=px(-TR,18), b=px(TR,18), c=px(TR,zL), d=px(-TR,zL);
+  $("we-"+idp+"-liq").setAttribute("points", fp(a)+" "+fp(b)+" "+fp(c)+" "+fp(d));
+  var zg=Math.max(zL, ZIT-0.6);
+  var e=px(-TR,zg), g=px(TR,zg), h=px(TR,ZIT-0.6), i2=px(-TR,ZIT-0.6);
+  $("we-"+idp+"-gas").setAttribute("points", fp(e)+" "+fp(g)+" "+fp(h)+" "+fp(i2));
+  var q=px(0,zL), top=$("we-"+idp+"-top");
+  top.setAttribute("cx", q[0].toFixed(1)); top.setAttribute("cy", q[1].toFixed(1));
+}
+var TR=6.5;
+function update(){
+  var zLh=ZIT-0.6*vH, zLo=ZIT-0.6*vO;
+  poly("ht",zLh); poly("ot",zLo);
+  var ratio = vO>0.05 ? "2 : 1" : "—";
+  $("fx-readline").textContent="左管（负极 · H₂）："+vH.toFixed(1)+" mL　|　右管（正极 · O₂）："+vO.toFixed(1)+" mL　|　体积比 H₂:O₂ = "+ratio;
+  var ro=document.querySelector("[data-readout]");
+  if(ro) ro.textContent=power?("电解中 · H₂ "+vH.toFixed(1)+" mL · O₂ "+vO.toFixed(1)+" mL"):"待机 · 点「合闸通电」开始电解";
+  $("we-test-h2").disabled = !(vH>=5 && !TST);
+  $("we-test-o2").disabled = !(vO>=5 && !TST);
+}
+function setPower(on){
+  if(power===on) return;
+  power=on;
+  $("we-power").textContent=on?"断电（电解中）":"合闸通电";
+  $("we-led").setAttribute("fill", on?"#30a46c":"#b9b9be");
+  $("we-lever").setAttribute("transform", on?"rotate(-24 442.3 289.7)":"");
+  if(on) msg(""); else msg("已断电，气泡停止。");
+}
+function msg(s){ $("fx-msg").textContent=s; }
+function spawnTick(pool, e, dt, interval, zTop){
+  for(var i=0;i<pool.length;i++){
+    var b=pool[i];
+    if(b.on){
+      b.p+=dt*b.spd*(reduceMotion?0.4:1);
+      var z=22+b.p*(zTop-22);
+      if(b.p>=1){ b.on=false; b.el.setAttribute("opacity","0"); continue; }
+      var p=pos(e,b.off,z);
+      b.el.setAttribute("cx",p[0]); b.el.setAttribute("cy",p[1]); b.el.setAttribute("opacity","0.85");
+    }
+  }
+  return pool;
+}
+var tickT=0;
+function tick(ts){
+  if(!lastTs) lastTs=ts;
+  var dt=Math.min(0.1,(ts-lastTs)/1000); lastTs=ts; tickT+=dt;
+  if(power){
+    vH=Math.min(VMAX, vH+RATE*dt);
+    vO=Math.min(VMAX, vO+RATE*dt/2);
+    spH+=dt; spO+=dt;
+    if(vH>=VMAX){
+      setPower(false);
+      msg("左管已经集满 50 mL！点「检验左管」验一验是不是氢气。");
+    }
+  }
+  if(TST){
+    TST.t+=dt;
+    if(TST.t>=1.6){
+      if(TST.kind==="h"){ vH=0; $("we-flame").setAttribute("opacity","0"); $("we-pop").setAttribute("opacity","0"); msg("左管气体「噗」地爆鸣——它是氢气 H₂。管里水又涨回来了，再通电可以重来。"); }
+      else { vO=0; $("we-splint").style.display="none"; $("we-flare").setAttribute("opacity","0"); msg("带火星的木条在右管口复燃——它是氧气 O₂。"); }
+      TST=null;
+    }
+  }
+  var zLh=ZIT-0.6*vH, zLo=ZIT-0.6*vO;
+  if(power){
+    var acc=reduceMotion?0.36:0.13, acco=reduceMotion?0.72:0.26;
+    if(spH>=acc){ spH=0; var b=nextBub(bubH); if(b){b.on=true;b.p=0;} }
+    if(spO>=acco){ spO=0; var bo=nextBub(bubO); if(bo){bo.on=true;bo.p=0;} }
+  }
+  spawnTick(bubH, BAKE.ht, dt, 0, zLh);
+  spawnTick(bubO, BAKE.ot, dt, 0, zLo);
+  update();
+  requestAnimationFrame(tick);
+}
+function nextBub(pool){ for(var i=0;i<pool.length;i++) if(!pool[i].on) return pool[i]; return null; }
+$("we-power").addEventListener("click",function(){ setPower(!power); });
+$("we-reset").addEventListener("click",function(){ setPower(false); vH=0; vO=0; TST=null; $("we-flame").setAttribute("opacity","0"); $("we-pop").setAttribute("opacity","0"); $("we-splint").style.display="none"; $("we-flare").setAttribute("opacity","0"); msg("已重置，两管重新装满水。"); update(); });
+$("we-test-h2").addEventListener("click",function(){
+  if(vH<5||TST) return;
+  setPower(false); TST={kind:"h",t:0};
+  $("we-flame").setAttribute("opacity","1"); $("we-pop").setAttribute("opacity","1");
+  msg("把左管取出、管口向下，点火——");
+});
+$("we-test-o2").addEventListener("click",function(){
+  if(vO<5||TST) return;
+  setPower(false); TST={kind:"o",t:0};
+  $("we-splint").style.display=""; $("we-ember").setAttribute("opacity","1");
+  $("we-flare").setAttribute("opacity","1");
+  msg("把带火星的木条伸到右管口——");
+});
+function onStep(i){
+  if(i===1||i===2) setPower(true);
+  if(i===3 && vH<10 && !TST){ vH=30; vO=15; update(); msg("已帮你集好一管气：点「检验左管（H₂）」和「检验右管（O₂）」试试手感！"); }
+}
+document.addEventListener("keydown",function(e){
+  if(e.key>="1"&&e.key<="5") holdStep(+e.key-1);
+});
+// 测验
+var QUIZ=[
+  {q:"电解水时，与电源负极相连的试管里收集到的气体是？",
+   opts:["氧气 O₂","氢气 H₂","空气"],
+   ans:1, why:"记住「负氢」：连电源负极的极（阴极）收集氢气，体积是氧气的 2 倍。"},
+  {q:"检验右管气体（疑似氧气）应该怎么做？",
+   opts:["把带火星的木条伸到管口，看是否复燃","点火听有没有爆鸣声","通入澄清石灰水看变浑"],
+   ans:0, why:"氧气能支持燃烧，使带火星的木条复燃；点燃爆鸣是检验氢气的，澄清石灰水是检验二氧化碳的。"},
+];
+(function buildQuiz(){
+  var host=$("quiz-body"); if(!host) return;
+  QUIZ.forEach(function(item){
+    var d=document.createElement("div");
+    d.innerHTML='<div class="quiz-q">'+item.q+'</div><div class="quiz-opts"></div><div class="quiz-why"></div>';
+    var opts=d.querySelector(".quiz-opts"), why=d.querySelector(".quiz-why"), done=false;
+    item.opts.forEach(function(op,oi){
+      var b=document.createElement("button"); b.className="quiz-opt"; b.textContent=op;
+      b.addEventListener("click",function(){
+        if(done) return; done=true;
+        b.classList.add(oi===item.ans?"right":"wrong");
+        if(oi!==item.ans) opts.children[item.ans].classList.add("right");
+        why.textContent=(oi===item.ans?"\u2713 答对了！":"\u2717 答错了。")+item.why; why.style.display="block";
+      });
+      opts.appendChild(b);
+    });
+    host.appendChild(d);
+  });
+})();
+$("we-power").textContent="合闸通电";
+$("we-led").setAttribute("fill","#b9b9be");
+update();
+renderStep(0);
+requestAnimationFrame(tick);
+
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var __step=0,__hold=-1;
+function renderStep(i){
+  __step=i;
+  var btns=document.querySelectorAll(".fx-stepbtn");
+  btns.forEach(function(b,j){b.classList.toggle("active",i===j);});
+  var s=STEPS[i];
+  $("fx-steptext").innerHTML="<b>"+s.t.replace(/^\d+\s*[·、]\s*/,"")+"</b>　"+s.html;
+  if(typeof onStep==="function")onStep(i);
+}
+function holdStep(i){__hold=i;renderStep(i);}
+function releaseHold(){__hold=-1;}
+document.querySelectorAll(".fx-stepbtn").forEach(function(b){
+  b.addEventListener("click",function(){holdStep(+b.dataset.step);});
+});
+(function initTips(){
+  var tip=$("fx-tip"),stage=$("fx-stage");
+  if(!tip||!stage||typeof TIPS==="undefined")return;
+  function show(id,x,y){
+    var t=TIPS[id];if(!t)return;
+    tip.innerHTML="<b>"+t[0]+"</b><span>"+t[1]+"</span>";
+    tip.style.display="block";
+    var r=stage.getBoundingClientRect();
+    tip.style.left=Math.min(r.width-250,Math.max(8,x-r.left+14))+"px";
+    tip.style.top=Math.max(8,y-r.top-10)+"px";
+  }
+  document.querySelectorAll(".fx-part").forEach(function(el){
+    el.addEventListener("pointerenter",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointermove",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointerleave",function(){tip.style.display="none";});
+    el.addEventListener("click",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+  });
+})();
+</script></body></html>

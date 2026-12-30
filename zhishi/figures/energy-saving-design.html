@@ -1,0 +1,429 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><title>跨学科实践：为节约能源设计方案 · 交互式等距插图</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(740px,100% - 32px);margin:64px auto 96px}
+/* 平板断点：iPad 竖屏 768px 起放宽版心；iPad 横屏/桌面 1100px 起再放宽，阅读行宽设上限 */
+@media (min-width:768px){
+.iso-page{width:min(940px,100% - 48px)}
+.iso-plate{padding-left:32px;padding-right:32px}
+}
+@media (min-width:1100px){
+.iso-page{width:min(1080px,100% - 64px)}
+}
+
+
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.fx-slider{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;color:var(--anatomy-strong);margin:6px 0}
+.fx-slider input{width:min(300px,52vw);accent-color:#e5484d}
+.fx-slider b{font-variant-numeric:tabular-nums;min-width:64px;text-align:left}
+.fx-subhead{max-width:640px;margin:26px auto 8px;font-size:15px;font-weight:700;color:var(--anatomy-strong);text-align:center}
+.fx-micro{display:block;margin:0 auto;max-width:520px;width:100%}
+.fx-map{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
+#ms-state{background:#fff7ed;border:1px solid #f5a524;border-radius:10px;max-width:640px;margin-left:auto;margin-right:auto;padding:10px 16px}
+.quiz-qwrap{max-width:640px;margin:10px auto;padding:12px 16px;background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:10px}
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--anatomy-strong);margin-bottom:8px}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;padding:7px 14px;border-radius:18px;border:1px solid var(--anatomy-lo);background:var(--anatomy-card);color:var(--anatomy-text);cursor:pointer}
+.quiz-opt.right{border-color:#30a46c;background:#e8f7ef;color:#1c7a4d}
+.quiz-opt.wrong{border-color:#e5484d;background:#fdeeee;color:#b3272e}
+.quiz-why{font-size:12.5px;color:var(--anatomy-muted);margin-top:8px;line-height:1.6}
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.fx-controls .fx-readline,.fx-controls .fx-msg{flex:1 1 100%}
+.rd-btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.fx-btn.on{background:#e6f6ea;border-color:#30a46c;color:#1f7a48;font-weight:700}
+.spot{opacity:.6;transition:opacity .3s}
+.spot.on{opacity:1}
+.ct-plan{max-width:640px;margin:14px auto 0;padding:12px 16px;border:1px dashed var(--anatomy-lo);border-radius:10px;text-align:center;font-size:14px;line-height:1.7;color:var(--anatomy-text);background:var(--anatomy-card)}
+.ct-plan.done{border:1px solid #30a46c;background:#e6f6ea;color:#1f7a48;text-align:left}
+.ct-plan.done b{color:#1f7a48}
+.quiz{margin:22px 0 8px;padding:16px;border:1px solid var(--anatomy-faint);border-radius:12px;background:var(--anatomy-card)}
+.quiz-title{font-size:15px;font-weight:700;color:var(--anatomy-strong);margin-bottom:10px}
+.quiz-q{font-size:14px;color:var(--anatomy-strong);margin:10px 0 8px}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);background:var(--anatomy-page);border:1px solid var(--anatomy-lo);border-radius:8px;padding:6px 14px;cursor:pointer}
+.quiz-opt.right{border-color:#30a46c;background:#e6f6ea;color:#1f7a48;font-weight:700}
+.quiz-opt.wrong{border-color:#e5484d;background:#ffecec;color:#e5484d}
+.quiz-why{font-size:13px;color:var(--anatomy-text);margin:8px 0 4px}
+</style></head><body class="iso" data-theme="light"><main class="iso-page"><style>.kg-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 20px;font-size:14px}.kg-nav a{color:var(--anatomy-muted,#6e6e73);text-decoration:none;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kg-nav a:hover{text-decoration:underline;color:var(--anatomy-text,#1d1d1f)}.kg-nav .kg-home{flex:none;font-weight:600}.kg-nav .kg-next{text-align:right}</style><nav class="kg-nav"><a class="kg-prev" href="mechanical-energy-conversion.html" title="上一个：机械能及其转化">← 上一个 · 机械能及其转化</a><a class="kg-home" href="../index.html">返回知识馆</a><a class="kg-next" href="acid-base-titration.html" title="下一个：酸碱中和滴定">下一个 · 酸碱中和滴定 →</a></nav>
+<header class="fx-pagehead"><h1>跨学科实践：为节约能源设计方案</h1><p>一间屋子，四处改造：月用电从 300 度一路降下来</p></header>
+<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 224</span><span class="iso-plate-corner" data-corner="title">跨学科实践：为节约能源设计方案</span><span class="iso-plate-corner" data-corner="hint">点四处改造开关 · 生成我的节能方案</span><span class="iso-plate-corner" data-corner="readout" data-readout>月用电 300 度 · 电费约 180 元 · 已省 0 度</span></div><div class="iso-stage" id="fx-stage" tabindex="0" role="group" aria-label="为节约能源设计方案：给一间屋子做节能改造，点灯、空调、窗户、保温四处开关，月用电与电费实时下降，最后生成节能方案清单，下方有小测验"><div class="fx-tip" id="fx-tip"></div><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 740 520" role="img" aria-label="一间屋子的节能改造：换 LED 灯、空调设 26 度、双层玻璃窗、墙体保温四处开关，每改一处月用电下降">
+<rect x="14" y="14" width="712" height="492" rx="10" fill="#fbfbfa" stroke="#d4d4d6"/>
+<text x="370" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#333336" font-family="ui-sans-serif,system-ui,sans-serif">给这间屋子做节能改造：四处动手，月用电一路下降</text>
+<polygon points="120,120 370,55 620,120" fill="#e8590c" opacity="0.9"/>
+<rect x="140" y="120" width="460" height="250" fill="#fff8e6" stroke="#868e96" stroke-width="2"/>
+<line x1="370" y1="120" x2="370" y2="370" stroke="#868e96" stroke-width="1.5"/>
+<rect x="240" y="290" width="60" height="80" fill="#868e96"/>
+<g class="spot fx-part" id="sp224-g-ins" data-tip="ins">
+<rect x="128" y="108" width="484" height="274" fill="rgba(0,0,0,0)"/>
+<rect id="sp224-ins" x="128" y="108" width="484" height="274" fill="none" stroke="#30a46c" stroke-width="3" stroke-dasharray="8 6" style="display:none"/>
+<text id="sp224-ins-t" x="618" y="255" font-size="13" font-weight="700" fill="#30a46c" font-family="ui-sans-serif,system-ui,sans-serif" style="display:none">✓ 保温层</text>
+</g>
+<g class="spot fx-part" id="sp224-g-lamp" data-tip="lamp">
+<line x1="255" y1="120" x2="255" y2="150" stroke="#868e96" stroke-width="2"/>
+<circle cx="255" cy="166" r="14" fill="#fff3bf" stroke="#f59f00" stroke-width="2"/>
+<g id="sp224-lamp-rays" style="display:none"><line x1="255" y1="144" x2="255" y2="138" stroke="#f59f00" stroke-width="2"/><line x1="255" y1="188" x2="255" y2="194" stroke="#f59f00" stroke-width="2"/><line x1="233" y1="166" x2="227" y2="166" stroke="#f59f00" stroke-width="2"/><line x1="277" y1="166" x2="283" y2="166" stroke="#f59f00" stroke-width="2"/><line x1="239" y1="150" x2="235" y2="146" stroke="#f59f00" stroke-width="2"/><line x1="271" y1="150" x2="275" y2="146" stroke="#f59f00" stroke-width="2"/><line x1="239" y1="182" x2="235" y2="186" stroke="#f59f00" stroke-width="2"/><line x1="271" y1="182" x2="275" y2="186" stroke="#f59f00" stroke-width="2"/></g>
+<text id="sp224-ck-lamp" x="282" y="160" font-size="14" font-weight="700" fill="#30a46c" font-family="ui-sans-serif,system-ui,sans-serif" style="display:none">✓ LED</text>
+</g>
+<g class="spot fx-part" id="sp224-g-ac" data-tip="ac">
+<rect x="430" y="150" width="110" height="34" fill="#dee2e6" stroke="#868e96" stroke-width="1.5"/>
+<text id="sp224-ac-t" x="485" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#495057" font-family="ui-sans-serif,system-ui,sans-serif">空调</text>
+<line x1="440" y1="178" x2="530" y2="178" stroke="#868e96" stroke-width="1"/>
+<text id="sp224-ck-ac" x="544" y="160" font-size="14" font-weight="700" fill="#30a46c" font-family="ui-sans-serif,system-ui,sans-serif" style="display:none">✓ 26°C</text>
+</g>
+<g class="spot fx-part" id="sp224-g-win" data-tip="win">
+<rect x="450" y="240" width="100" height="90" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>
+<line x1="500" y1="240" x2="500" y2="330" stroke="#1971c2" stroke-width="1.5"/>
+<line x1="450" y1="285" x2="550" y2="285" stroke="#1971c2" stroke-width="1.5"/>
+<rect id="sp224-win2" x="458" y="248" width="84" height="74" fill="none" stroke="#1971c2" stroke-width="1.5" stroke-dasharray="4 3" style="display:none"/>
+<text id="sp224-ck-win" x="554" y="250" font-size="14" font-weight="700" fill="#30a46c" font-family="ui-sans-serif,system-ui,sans-serif" style="display:none">✓ 双层</text>
+</g>
+<text x="255" y="255" text-anchor="middle" font-size="13" fill="#868e96" font-family="ui-sans-serif,system-ui,sans-serif">客厅</text>
+<text x="485" y="255" text-anchor="middle" font-size="13" fill="#868e96" font-family="ui-sans-serif,system-ui,sans-serif">卧室</text>
+<text x="170" y="416" text-anchor="end" font-size="14" font-weight="700" fill="#495057" font-family="ui-sans-serif,system-ui,sans-serif">月用电（示意）</text>
+<rect x="180" y="400" width="440" height="22" rx="6" fill="#e9ecef"/>
+<rect id="sp224-elec" x="180" y="400" width="440" height="22" rx="6" fill="#f59f00"/>
+<text id="sp224-elecv" x="630" y="416" text-anchor="start" font-size="13" font-weight="700" fill="#495057" font-family="ui-sans-serif,system-ui,sans-serif">300 度/月</text>
+<text x="170" y="454" text-anchor="end" font-size="14" font-weight="700" fill="#495057" font-family="ui-sans-serif,system-ui,sans-serif">月电费（示意）</text>
+<rect x="180" y="438" width="440" height="22" rx="6" fill="#e9ecef"/>
+<rect id="sp224-money" x="180" y="438" width="440" height="22" rx="6" fill="#30a46c"/>
+<text id="sp224-moneyv" x="630" y="454" text-anchor="start" font-size="13" font-weight="700" fill="#495057" font-family="ui-sans-serif,system-ui,sans-serif">约 180 元/月</text>
+<text id="sp224-verdict" x="370" y="486" text-anchor="middle" font-size="15" font-weight="700" fill="#e5484d" font-family="ui-sans-serif,system-ui,sans-serif">还没改造：每月约 300 度电，电费约 180 元（示意数）</text>
+</svg></div></div><figcaption class="iso-legend"><span class="iso-keys"><span class="iso-key"><svg class="iso-swatch" data-mark="sp-f" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>橙色条：月用电量</span><span class="iso-key"><svg class="iso-swatch" data-mark="sp-b" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>绿色条：月电费</span></span><span class="iso-caption">数字均为示意：电价按约 0.6 元/度估算。</span></figcaption></figure>
+<div class="fx-steps"><button class="fx-stepbtn active" data-step="0">1 · 先算一笔账</button><button class="fx-stepbtn" data-step="1">2 · 换 LED 灯</button><button class="fx-stepbtn" data-step="2">3 · 空调 26°C</button><button class="fx-stepbtn" data-step="3">4 · 窗户 + 保温</button><button class="fx-stepbtn" data-step="4">5 · 生成我的方案</button></div><div class="fx-steptext" id="fx-steptext"></div>
+<div class="fx-controls">
+<div class="rd-btnrow">
+<button class="fx-btn" id="sp224-b-lamp">💡 换 LED 灯</button>
+<button class="fx-btn" id="sp224-b-ac">❄ 空调 26°C</button>
+<button class="fx-btn" id="sp224-b-win">🪟 双层玻璃窗</button>
+<button class="fx-btn" id="sp224-b-ins">🧱 墙体保温</button>
+<button class="fx-btn primary" id="sp224-plan">📋 生成我的节能方案</button>
+<button class="fx-btn" id="sp224-reset">↺ 复位</button>
+</div>
+<div class="fx-readline" id="fx-readline"></div>
+<div class="fx-msg" id="fx-msg"></div></div>
+
+<div class="ct-plan" id="sp224-planbox">还没生成方案：先点四处改造开关，再点「生成我的节能方案」。</div>
+<div class="quiz" id="quiz"><div class="quiz-title">小测验</div><div id="quiz-body"></div></div></main><script type="module">var STEPS=[{"t":"1 · 先算一笔账","html":"这间屋子每月约用 <b>300 度电</b>（示意数），电费约 180 元——改造前，先记住这个数。"},{"t":"2 · 换 LED 灯","html":"同样亮度，LED 灯比白炽灯<b>省电约八成</b>：点灯泡，看月用电少 25 度。"},{"t":"3 · 空调 26°C","html":"制冷每调高 1°C 约省电 7%（示意）：<b>26°C 又凉快又省电</b>，点空调试试。"},{"t":"4 · 窗户 + 保温","html":"双层玻璃、墙体保温，都是<b>挡住热量进出</b>：夏天热进不来，冬天暖跑不掉。"},{"t":"5 · 生成我的方案","html":"四处改完，点「生成我的节能方案」：<b>清单就是你的设计方案</b>，拿去就能照着做。"}];
+var TIPS={"lamp":["灯泡","白炽灯大半电变成了热；LED 灯同样亮度，省电约八成。"],"ac":["空调","制冷温度每调高 1°C，约省电 7%（示意）；26°C 是舒适又省电的度数。"],"win":["窗户","双层玻璃中间夹着空气层，热量进出都变慢，冬暖夏凉。"],"ins":["墙体保温","墙外加一层保温材料，像给房子穿了件棉袄。"]};
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var RETRO={lamp:{save:25,label:"换 LED 灯",desc:"同样亮度，LED 比白炽灯省电约八成"},ac:{save:40,label:"空调设 26°C",desc:"制冷每调高 1°C 约省电 7%（示意）"},win:{save:30,label:"双层玻璃窗",desc:"两层玻璃夹空气，热量进出都变慢"},ins:{save:35,label:"墙体保温",desc:"墙外加保温层，冬天暖、夏天凉"}};
+var done={};
+var roEl=document.querySelector("[data-readout]");
+function setRo(t){$("fx-readline").textContent=t;if(roEl)roEl.textContent=t;}
+function savedTotal(){var s=0;for(var k in RETRO){if(done[k])s+=RETRO[k].save;}return s;}
+function render(){
+  var sv=savedTotal(), used=300-sv, money=Math.round(used*0.6);
+  $("sp224-elec").setAttribute("width",Math.max(0,Math.round(used/300*440)));
+  $("sp224-elecv").textContent=used+" 度/月";
+  $("sp224-money").setAttribute("width",Math.max(0,Math.round(money/180*440)));
+  $("sp224-moneyv").textContent="约 "+money+" 元/月";
+  var V=$("sp224-verdict");
+  if(sv===0){V.textContent="还没改造：每月约 300 度电，电费约 180 元（示意数）";V.setAttribute("fill","#e5484d");}
+  else{V.textContent="已省 "+sv+" 度/月，省钱约 "+Math.round(sv*0.6)+" 元/月——月用电降到 "+used+" 度 ✓";V.setAttribute("fill","#30a46c");}
+  setRo("月用电 "+used+" 度 · 电费约 "+money+" 元 · 已省 "+sv+" 度 · 省钱约 "+Math.round(sv*0.6)+" 元");
+}
+function toggle(k){
+  done[k]=!done[k];
+  $("sp224-g-"+k).classList.toggle("on",!!done[k]);
+  $("sp224-b-"+k).classList.toggle("on",!!done[k]);
+  if(k==="lamp")$("sp224-lamp-rays").style.display=done[k]?"":"none";
+  if(k==="lamp")$("sp224-ck-lamp").style.display=done[k]?"":"none";
+  if(k==="ac"){$("sp224-ac-t").textContent=done[k]?"空调 26°C":"空调";$("sp224-ck-ac").style.display=done[k]?"":"none";}
+  if(k==="win"){$("sp224-win2").style.display=done[k]?"":"none";$("sp224-ck-win").style.display=done[k]?"":"none";}
+  if(k==="ins"){$("sp224-ins").style.display=done[k]?"":"none";$("sp224-ins-t").style.display=done[k]?"":"none";}
+  render();
+  $("fx-msg").textContent=done[k]?RETRO[k].label+"："+RETRO[k].desc+"，每月省约 "+RETRO[k].save+" 度。":RETRO[k].label+"已取消。";
+}
+["lamp","ac","win","ins"].forEach(function(k){
+  $("sp224-b-"+k).addEventListener("click",function(){toggle(k);});
+  $("sp224-g-"+k).addEventListener("click",function(){toggle(k);});
+});
+$("sp224-plan").addEventListener("click",function(){
+  var sv=savedTotal();
+  var box=$("sp224-planbox");
+  if(sv===0){$("fx-msg").textContent="先至少改一处，再生成方案。";return;}
+  var items=[];
+  for(var k in RETRO){if(done[k])items.push("①②③④"[items.length]+" "+RETRO[k].label+"：每月省约 "+RETRO[k].save+" 度");}
+  box.classList.add("done");
+  box.innerHTML="<b>我的节能方案（每月示意）</b><br>"+items.join("<br>")+"<br><b>合计：每月省约 "+sv+" 度电，省钱约 "+Math.round(sv*0.6)+" 元；月用电从 300 度降到 "+(300-sv)+" 度。</b>";
+  $("fx-msg").textContent="方案已生成：四处改造一共省 "+sv+" 度/月。拿去就能照着做！";
+});
+$("sp224-reset").addEventListener("click",function(){
+  done={};
+  ["lamp","ac","win","ins"].forEach(function(k){
+    $("sp224-g-"+k).classList.remove("on");$("sp224-b-"+k).classList.remove("on");
+  });
+  $("sp224-lamp-rays").style.display="none";$("sp224-ck-lamp").style.display="none";
+  $("sp224-ac-t").textContent="空调";$("sp224-ck-ac").style.display="none";
+  $("sp224-win2").style.display="none";$("sp224-ck-win").style.display="none";
+  $("sp224-ins").style.display="none";$("sp224-ins-t").style.display="none";
+  var box=$("sp224-planbox");
+  box.classList.remove("done");
+  box.textContent="还没生成方案：先点四处改造开关，再点「生成我的节能方案」。";
+  render();
+  $("fx-msg").textContent="已复位：四处改造全部取消，回到每月 300 度。";
+});
+function onStep(i){
+  if(i===0)$("fx-msg").textContent="先记住改造前的数：每月约 300 度，电费约 180 元。";
+  if(i===1)$("fx-msg").textContent="点灯泡：同样亮度，LED 灯省电约八成。";
+  if(i===2)$("fx-msg").textContent="点空调：26°C 又凉快又省电，每调高 1°C 约省 7%。";
+  if(i===3)$("fx-msg").textContent="点窗户和墙体：都是挡住热量进出，冬暖夏凉。";
+  if(i===4)$("fx-msg").textContent="四处改完，点「生成我的节能方案」，清单就是你的设计方案。";
+}
+var QUIZ=[
+  {q:"空调制冷设 26°C 比设 22°C 更省电，主要是因为？",o:["26 更吉利","室内外温差小，耗电少","空调喜欢 26"],a:1,
+   w:"温差越小，空调搬运热量越省力，耗电就越少；26°C 也是人体感觉舒适的温度。"},
+  {q:"下列哪项不是节能措施？",o:["换 LED 灯","出门不关灯","随手关灯"],a:1,
+   w:"出门不关灯是浪费电；换 LED 灯、随手关灯都是实打实的节能。"}
+];
+var qs={};
+function renderQuiz(){
+  var h="";
+  QUIZ.forEach(function(q,i){
+    var s=qs[i];
+    h+='<div class="quiz-q">'+(i+1)+". "+q.q+'</div><div class="quiz-opts">';
+    q.o.forEach(function(op,j){
+      var c="";
+      if(s!=null){if(j===q.a)c=" right";else if(j===s)c=" wrong";}
+      h+='<button class="quiz-opt'+c+'" data-q="'+i+'" data-o="'+j+'">'+op+"</button>";
+    });
+    h+="</div>";
+    if(s!=null)h+='<div class="quiz-why">'+(s===q.a?"✓ 答对了！":"✗ 再想想。")+q.w+"</div>";
+  });
+  $("quiz-body").innerHTML=h;
+}
+$("quiz-body").addEventListener("click",function(e){
+  var t=e.target;if(!t||t.dataset.q==null)return;
+  qs[+t.dataset.q]=+t.dataset.o;renderQuiz();
+});
+renderQuiz();render();renderStep(0);
+$("fx-msg").textContent="点四处改造开关：灯、空调、窗户、保温，每改一处，月用电就降一截。";
+
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var __step=0,__hold=-1;
+function renderStep(i){
+  __step=i;
+  var btns=document.querySelectorAll(".fx-stepbtn");
+  btns.forEach(function(b,j){b.classList.toggle("active",i===j);});
+  var s=STEPS[i];
+  $("fx-steptext").innerHTML="<b>"+s.t.replace(/^\d+\s*[·、]\s*/,"")+"</b>　"+s.html;
+  if(typeof onStep==="function")onStep(i);
+}
+function holdStep(i){__hold=i;renderStep(i);}
+function releaseHold(){__hold=-1;}
+document.querySelectorAll(".fx-stepbtn").forEach(function(b){
+  b.addEventListener("click",function(){holdStep(+b.dataset.step);});
+});
+(function initTips(){
+  var tip=$("fx-tip"),stage=$("fx-stage");
+  if(!tip||!stage||typeof TIPS==="undefined")return;
+  function show(id,x,y){
+    var t=TIPS[id];if(!t)return;
+    tip.innerHTML="<b>"+t[0]+"</b><span>"+t[1]+"</span>";
+    tip.style.display="block";
+    var r=stage.getBoundingClientRect();
+    tip.style.left=Math.min(r.width-250,Math.max(8,x-r.left+14))+"px";
+    tip.style.top=Math.max(8,y-r.top-10)+"px";
+  }
+  document.querySelectorAll(".fx-part").forEach(function(el){
+    el.addEventListener("pointerenter",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointermove",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointerleave",function(){tip.style.display="none";});
+    el.addEventListener("click",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+  });
+})();
+</script></body></html>

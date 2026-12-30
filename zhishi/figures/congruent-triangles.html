@@ -1,0 +1,527 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><title>全等三角形 · 找对应 · 交互式等距插图</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(740px,100% - 32px);margin:64px auto 96px}
+/* 平板断点：iPad 竖屏 768px 起放宽版心；iPad 横屏/桌面 1100px 起再放宽，阅读行宽设上限 */
+@media (min-width:768px){
+.iso-page{width:min(940px,100% - 48px)}
+.iso-plate{padding-left:32px;padding-right:32px}
+}
+@media (min-width:1100px){
+.iso-page{width:min(1080px,100% - 64px)}
+}
+
+
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.fx-slider{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;color:var(--anatomy-strong);margin:6px 0}
+.fx-slider input{width:min(300px,52vw);accent-color:#e5484d}
+.fx-slider b{font-variant-numeric:tabular-nums;min-width:64px;text-align:left}
+.fx-subhead{max-width:640px;margin:26px auto 8px;font-size:15px;font-weight:700;color:var(--anatomy-strong);text-align:center}
+.fx-micro{display:block;margin:0 auto;max-width:520px;width:100%}
+.fx-map{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
+#ms-state{background:#fff7ed;border:1px solid #f5a524;border-radius:10px;max-width:640px;margin-left:auto;margin-right:auto;padding:10px 16px}
+.quiz-qwrap{max-width:640px;margin:10px auto;padding:12px 16px;background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:10px}
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--anatomy-strong);margin-bottom:8px}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;padding:7px 14px;border-radius:18px;border:1px solid var(--anatomy-lo);background:var(--anatomy-card);color:var(--anatomy-text);cursor:pointer}
+.quiz-opt.right{border-color:#30a46c;background:#e8f7ef;color:#1c7a4d}
+.quiz-opt.wrong{border-color:#e5484d;background:#fdeeee;color:#b3272e}
+.quiz-why{font-size:12.5px;color:var(--anatomy-muted);margin-top:8px;line-height:1.6}
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.iso-swatch[data-mark="ct-cor"] path{stroke:#7048e8;stroke-dasharray:3 2}
+.iso-swatch[data-mark="ct-pub"] path{stroke:#e8590c;stroke-width:3}
+.fx-controls .fx-readline,.fx-controls .fx-msg{flex:1 1 100%}
+.rd-group{flex:1 1 100%;max-width:640px;margin:0 auto}
+.rd-btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.ct-hit{cursor:pointer}
+.ct-halo{opacity:0;pointer-events:none}
+.ct-halo.found{opacity:.85}
+.ct-halo.pulse{animation:ctPulse .45s ease-in-out 2}
+@keyframes ctPulse{50%{opacity:1}}
+.ct-eqs{max-width:640px;margin:14px auto 0;padding:12px 16px;border:1px dashed var(--anatomy-lo);border-radius:10px;text-align:center;font-size:15px;color:var(--anatomy-text);background:var(--anatomy-card)}
+.ct-eqs.done{border:1px solid #30a46c;background:#e6f6ea;color:#1f7a48;font-size:21px;font-weight:700;letter-spacing:.06em}
+.ct-eqs .lt{display:inline-block;animation:ctPop .5s ease both}
+@keyframes ctPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.ct-model{max-width:680px;margin:16px auto 0;padding:14px 16px 8px;border:1px solid var(--anatomy-faint);border-radius:12px;background:var(--anatomy-card)}
+.ct-model-title{font-size:13.5px;font-weight:700;color:var(--anatomy-strong);text-align:center}
+.ct-segsvg{width:100%;height:auto;display:block}
+.ct-sliderow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:4px 0}
+.ct-sliderow input[type=range]{width:220px;accent-color:#e8590c}
+.ct-nums{text-align:center;font-size:14.5px;color:var(--anatomy-strong);font-variant-numeric:tabular-nums}
+.ct-big{font-size:20px;color:#e8590c}
+.quiz{margin:22px 0 8px;padding:16px;border:1px solid var(--anatomy-faint);border-radius:12px;background:var(--anatomy-card)}
+.quiz-title{font-size:15px;font-weight:700;color:var(--anatomy-strong);margin-bottom:10px}
+.quiz-q{font-size:14px;color:var(--anatomy-strong);margin:10px 0 8px}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);background:var(--anatomy-page);border:1px solid var(--anatomy-lo);border-radius:8px;padding:6px 14px;cursor:pointer}
+.quiz-opt.right{border-color:#30a46c;background:#e6f6ea;color:#1f7a48;font-weight:700}
+.quiz-opt.wrong{border-color:#e5484d;background:#ffecec;color:#e5484d}
+.quiz-why{font-size:13px;color:var(--anatomy-text);margin:8px 0 4px;display:none}
+</style></head><body class="iso" data-theme="light"><main class="iso-page"><style>.kg-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 20px;font-size:14px}.kg-nav a{color:var(--anatomy-muted,#6e6e73);text-decoration:none;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kg-nav a:hover{text-decoration:underline;color:var(--anatomy-text,#1d1d1f)}.kg-nav .kg-home{flex:none;font-weight:600}.kg-nav .kg-next{text-align:right}</style><nav class="kg-nav"><a class="kg-prev" href="quadratic-function.html" title="上一个：二次函数 y = ax² + bx + c">← 上一个 · 二次函数 y = ax² + bx + c</a><a class="kg-home" href="../index.html">返回知识馆</a><a class="kg-next" href="linear-properties.html" title="下一个：一次函数的性质">下一个 · 一次函数的性质 →</a></nav>
+<header class="fx-pagehead"><h1>全等三角形 · 找对应</h1><p>平移、翻折、旋转都能完全重合——先锁对应顶点，再按对应顺序读全等式</p></header>
+<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 45</span><span class="iso-plate-corner" data-corner="title">全等三角形 · 找对应</span><span class="iso-plate-corner" data-corner="hint">点顶点 / 点边找对应 · 三按钮变换重合</span><span class="iso-plate-corner" data-corner="readout" data-readout>对应找到 0/6</span></div><div class="iso-stage" id="fx-stage" tabindex="0" role="group" aria-label="全等三角形找对应：两个不同朝向的全等三角形，可用平移翻折旋转使之完全重合，点击顶点和边寻找对应关系，下方有减公共段模型与小测验"><div class="fx-tip" id="fx-tip"></div><svg id="ct-svg" xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 740 520" role="img" aria-label="两个全等三角形 ABC 与 DEF 不同朝向摆放，可用平移、翻折、旋转把 DEF 移到与 ABC 完全重合；点击顶点和边寻找对应关系"><rect x="14" y="14" width="712" height="492" rx="10" fill="rgba(62,99,221,.03)" stroke="#d4d4d6" stroke-dasharray="2 5"/><g id="ct-links"></g><polygon id="ct-glow" points="150,130 110,330 330,330" fill="rgba(48,164,108,.16)" stroke="#30a46c" stroke-width="3" style="display:none"/><g id="ct-tri1"><polygon points="150,130 110,330 330,330" fill="rgba(62,99,221,.10)" stroke="none"/><line class="ct-edge" id="ct-edgeAB" x1="150" y1="130" x2="110" y2="330" stroke="#3e63dd" stroke-width="2"/><line class="fx-part ct-hit" data-e="AB" data-tip="eAB" x1="150" y1="130" x2="110" y2="330" stroke="rgba(0,0,0,0)" stroke-width="18"/><line class="ct-edge" id="ct-edgeBC" x1="110" y1="330" x2="330" y2="330" stroke="#3e63dd" stroke-width="2"/><line class="fx-part ct-hit" data-e="BC" data-tip="eBC" x1="110" y1="330" x2="330" y2="330" stroke="rgba(0,0,0,0)" stroke-width="18"/><line class="ct-edge" id="ct-edgeCA" x1="330" y1="330" x2="150" y2="130" stroke="#3e63dd" stroke-width="2"/><line class="fx-part ct-hit" data-e="CA" data-tip="eCA" x1="330" y1="330" x2="150" y2="130" stroke="rgba(0,0,0,0)" stroke-width="18"/><circle class="ct-halo" id="ct-haloA" cx="150" cy="130" r="13" fill="none" stroke="#e5484d" stroke-width="2.5"/><circle cx="150" cy="130" r="5.5" fill="#e5484d" stroke="#fff" stroke-width="1.5"/><circle class="fx-part ct-hit" data-v="A" data-tip="vA" cx="150" cy="130" r="16" fill="rgba(0,0,0,0)"/><circle class="ct-halo" id="ct-haloB" cx="110" cy="330" r="13" fill="none" stroke="#3e63dd" stroke-width="2.5"/><circle cx="110" cy="330" r="5.5" fill="#3e63dd" stroke="#fff" stroke-width="1.5"/><circle class="fx-part ct-hit" data-v="B" data-tip="vB" cx="110" cy="330" r="16" fill="rgba(0,0,0,0)"/><circle class="ct-halo" id="ct-haloC" cx="330" cy="330" r="13" fill="none" stroke="#30a46c" stroke-width="2.5"/><circle cx="330" cy="330" r="5.5" fill="#30a46c" stroke="#fff" stroke-width="1.5"/><circle class="fx-part ct-hit" data-v="C" data-tip="vC" cx="330" cy="330" r="16" fill="rgba(0,0,0,0)"/></g><text x="150" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#e5484d" font-family="ui-sans-serif,system-ui,sans-serif">A</text><text x="94" y="335" text-anchor="middle" font-size="15" font-weight="700" fill="#3e63dd" font-family="ui-sans-serif,system-ui,sans-serif">B</text><text x="346" y="335" text-anchor="middle" font-size="15" font-weight="700" fill="#30a46c" font-family="ui-sans-serif,system-ui,sans-serif">C</text><text x="197" y="382" text-anchor="middle" font-size="13" font-weight="700" fill="#333336" font-family="ui-sans-serif,system-ui,sans-serif">△ABC</text><g id="ct-mover"><polygon points="150,130 110,330 330,330" fill="rgba(229,72,77,.10)" stroke="none"/><line class="ct-edge" id="ct-edgeDE" x1="150" y1="130" x2="110" y2="330" stroke="#e5484d" stroke-width="2"/><line class="fx-part ct-hit" data-e="DE" data-tip="eDE" x1="150" y1="130" x2="110" y2="330" stroke="rgba(0,0,0,0)" stroke-width="18"/><line class="ct-edge" id="ct-edgeEF" x1="110" y1="330" x2="330" y2="330" stroke="#e5484d" stroke-width="2"/><line class="fx-part ct-hit" data-e="EF" data-tip="eEF" x1="110" y1="330" x2="330" y2="330" stroke="rgba(0,0,0,0)" stroke-width="18"/><line class="ct-edge" id="ct-edgeFD" x1="330" y1="330" x2="150" y2="130" stroke="#e5484d" stroke-width="2"/><line class="fx-part ct-hit" data-e="FD" data-tip="eFD" x1="330" y1="330" x2="150" y2="130" stroke="rgba(0,0,0,0)" stroke-width="18"/><circle class="ct-halo" id="ct-haloD" cx="150" cy="130" r="13" fill="none" stroke="#e5484d" stroke-width="2.5"/><circle cx="150" cy="130" r="5.5" fill="#e5484d" stroke="#fff" stroke-width="1.5"/><circle class="fx-part ct-hit" data-v="D" data-tip="vD" cx="150" cy="130" r="16" fill="rgba(0,0,0,0)"/><circle class="ct-halo" id="ct-haloE" cx="110" cy="330" r="13" fill="none" stroke="#3e63dd" stroke-width="2.5"/><circle cx="110" cy="330" r="5.5" fill="#3e63dd" stroke="#fff" stroke-width="1.5"/><circle class="fx-part ct-hit" data-v="E" data-tip="vE" cx="110" cy="330" r="16" fill="rgba(0,0,0,0)"/><circle class="ct-halo" id="ct-haloF" cx="330" cy="330" r="13" fill="none" stroke="#30a46c" stroke-width="2.5"/><circle cx="330" cy="330" r="5.5" fill="#30a46c" stroke="#fff" stroke-width="1.5"/><circle class="fx-part ct-hit" data-v="F" data-tip="vF" cx="330" cy="330" r="16" fill="rgba(0,0,0,0)"/></g><g id="ct-deflabels" font-family="ui-sans-serif,system-ui,sans-serif" font-size="15" font-weight="700"><text id="ct-labD" text-anchor="middle" fill="#e5484d">D</text><text id="ct-labE" text-anchor="middle" fill="#3e63dd">E</text><text id="ct-labF" text-anchor="middle" fill="#30a46c">F</text><text id="ct-labTri" text-anchor="middle" font-size="13" fill="#333336">△DEF</text></g></svg></div></div><figcaption class="iso-legend"><span class="iso-keys"><span class="iso-key"><svg class="iso-swatch" data-mark="ct-cor" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>对应连线（虚线）</span><span class="iso-key"><svg class="iso-swatch" data-mark="ct-pub" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>公共段 EC</span></span><span class="iso-caption">对应顶点同色（A↔D 红、B↔E 蓝、C↔F 绿）；找到的对应点之间会连虚线。全等式必须按对应顺序书写。</span></figcaption></figure>
+<div class="fx-steps"><button class="fx-stepbtn active" data-step="0">1 · 全等 = 完全重合</button><button class="fx-stepbtn" data-step="1">2 · 三种全等变换</button><button class="fx-stepbtn" data-step="2">3 · 找对应先锁顶点</button><button class="fx-stepbtn" data-step="3">4 · 全等式按顺序读</button><button class="fx-stepbtn" data-step="4">5 · 性质与减公共段</button></div><div class="fx-steptext" id="fx-steptext"></div>
+<div class="fx-controls">
+<div class="rd-group">
+  <div class="rd-btnrow">
+    <button class="fx-btn" id="ct-move">平移过去</button>
+    <button class="fx-btn" id="ct-flip">翻折过去</button>
+    <button class="fx-btn" id="ct-rot">旋转过去</button>
+    <button class="fx-btn primary" id="ct-reset">复位</button>
+  </div>
+</div>
+<div class="fx-readline" id="fx-readline"></div>
+<div class="fx-msg" id="fx-msg"></div></div>
+
+<div class="ct-eqs" id="ct-eqs">全等式拼装：对应找全后，这里会按对应顺序拼出全等式（现在找到 <b id="ct-eqn">0</b> / 6）</div>
+<div class="ct-model">
+  <div class="ct-model-title">减公共段小模型 · 共线四点 B—E—C—F（BC = EF = 7，公共段是 EC）</div>
+  <svg id="ct-seg" viewBox="0 0 700 150" class="ct-segsvg" role="img" aria-label="共线段模型：BC 与 EF 等长且部分重叠，重叠部分 EC 是公共段，CF 等于 EF 减 EC，BE 等于 BC 减 EC，两者相等">
+    <line x1="70" y1="46" x2="262" y2="46" stroke="#3e63dd" stroke-width="2"/>
+    <path d="M70 40v6M262 40v6" stroke="#3e63dd" stroke-width="2"/>
+    <text x="166" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#3e63dd">BC = 7</text>
+    <line id="ct-efline" x1="166" y1="104" x2="358" y2="104" stroke="#e5484d" stroke-width="2"/>
+    <path id="ct-eftick1" d="M166 98v6" stroke="#e5484d" stroke-width="2"/>
+    <path id="ct-eftick2" d="M358 98v6" stroke="#e5484d" stroke-width="2"/>
+    <text id="ct-eflab" x="262" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#e5484d">EF = 7</text>
+    <line x1="70" y1="72" x2="430" y2="72" stroke="#83888f" stroke-width="1.6"/>
+    <g class="fx-part" data-tip="pub"><line id="ct-pubseg" x1="166" y1="72" x2="262" y2="72" stroke="#e8590c" stroke-width="7" opacity="0.75"/></g>
+    <circle cx="70" cy="72" r="4" fill="#333336"/><circle id="ct-ptE" cx="166" cy="72" r="4" fill="#333336"/>
+    <circle cx="262" cy="72" r="4" fill="#333336"/><circle id="ct-ptF" cx="430" cy="72" r="4" fill="#333336"/>
+    <text x="70" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#333336">B</text>
+    <text id="ct-labE2" x="166" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#333336">E</text>
+    <text x="262" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#333336">C</text>
+    <text id="ct-labF2" x="430" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#333336">F</text>
+    <text id="ct-publab" x="214" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#e8590c">公共段 EC</text>
+  </svg>
+  <div class="ct-sliderow">
+    <label for="ct-ec">公共段 EC = <b id="ct-ecval">3</b></label>
+    <input type="range" id="ct-ec" min="0" max="6" step="0.5" value="3">
+  </div>
+  <div class="ct-nums">CF = EF − EC = 7 − <span id="ct-n1">3</span> = <b class="ct-big" id="ct-cf">4</b>　·　BE = BC − EC = 7 − <span id="ct-n2">3</span> = <b class="ct-big" id="ct-be">4</b></div>
+  <div class="fx-eq">同减公共段：CF ＝ BE —— 求一截线段，先找相等的大线段，再减去公共段</div>
+</div>
+<div class="quiz" id="quiz"><div class="quiz-title">小测验</div><div id="quiz-body"></div></div></main><script type="module">var STEPS=[{"t":"1 · 全等 = 完全重合","html":"两个三角形<b>能完全重合</b>，就是全等：形状相同、大小也相同。先动手点一点左图：<b>点任一顶点或边</b>，它的对应伙伴会同色亮起——同色就是对应。"},{"t":"2 · 三种全等变换","html":"点上方三个按钮试试：<b>平移 translation</b>（滑过去）、<b>翻折 reflection</b>（翻过去）、<b>旋转 rotation</b>（转过去）——△DEF 都能和 △ABC 完全重合。平移、翻折、旋转之后，图形<b>形状大小都不变</b>。"},{"t":"3 · 找对应先锁顶点","html":"对应关系先从<b>对应顶点</b>锁起：看图里的<b>公共点、对顶角</b>，再看<b>对应角所对的边</b>。顶点对上了，边和角自然跟着对上——本页 6 处对应（3 顶点 + 3 边）找全才算过关。"},{"t":"4 · 全等式按顺序读","html":"写全等式有个铁规矩：<b>对应顶点写在对应位置</b>。对应找全后，下方会自动按对应顺序拼出 △ABC ≌ △DEF——<b>顺序对了，全式就对了</b>；顺序一乱，边角全错位。"},{"t":"5 · 性质与减公共段","html":"全等的性质一句话：<b>对应边相等、对应角相等</b>。求线段长度常用一招——<b>减公共段</b>：拖动下方滑杆改 EC，看 CF 与 BE 怎样始终相等（都等于大线段减去公共段）。"}];
+var TIPS={"vA":["顶点 A","△ABC 的顶点，红色。点它，看哪个顶点和它同色脉冲——那就是对应顶点。"],"vB":["顶点 B","△ABC 的顶点，蓝色。找对应先锁对应顶点。"],"vC":["顶点 C","△ABC 的顶点，绿色。点它找它的对应顶点。"],"vD":["顶点 D","△DEF 的顶点，红色——和 A 同色，提示它俩是对应顶点。点一点验证。"],"vE":["顶点 E","△DEF 的顶点，蓝色——和 B 同色。"],"vF":["顶点 F","△DEF 的顶点，绿色——和 C 同色。"],"eAB":["边 AB","点这条边，找它在 △DEF 中的对应边。"],"eBC":["边 BC","△ABC 最底下的边。点它找对应边。"],"eCA":["边 CA","点它找对应边：对应边由它的两个端点的对应点决定。"],"eDE":["边 DE","点它找对应边。想一想：D 对应 A、E 对应 B，这条边对应谁？"],"eEF":["边 EF","点它找对应边。"],"eFD":["边 FD","点它找对应边。"],"pub":["公共段 EC","BC 与 EF 重叠的那一段，叫公共段。CF 和 BE 都要减去它，所以永远相等。"]};
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var PA={A:[150,130],B:[110,330],C:[330,330]};
+var PAIR={A:"D",B:"E",C:"F",D:"A",E:"B",F:"C"};
+var EPAIR={AB:"DE",BC:"EF",CA:"FD",DE:"AB",EF:"BC",FD:"CA"};
+var VCOL={A:"#e5484d",B:"#3e63dd",C:"#30a46c",D:"#e5484d",E:"#3e63dd",F:"#30a46c"};
+function r2(n){return Math.round(n*100)/100;}
+function poseRot(){var th=140*Math.PI/180,c=Math.cos(th),s=Math.sin(th);
+  var rx=c*197-s*263, ry=s*197+c*263;
+  return {th:th,s:1,tx:480-rx,ty:235-ry};}
+var POSE_HOME=poseRot();
+var POSE_ID={th:0,s:1,tx:0,ty:0};
+var POSE_TRANS={th:0,s:1,tx:330,ty:-5};
+var POSE_FLIP={th:0,s:-1,tx:745,ty:0};
+var cur={th:POSE_HOME.th,s:POSE_HOME.s,tx:POSE_HOME.tx,ty:POSE_HOME.ty};
+var animating=false, coincident=false;
+var roEl=document.querySelector("[data-readout]");
+function msg(t){$("fx-msg").textContent=t;}
+function setRo(t){$("fx-readline").textContent=t;if(roEl)roEl.textContent=t;}
+function applyP(p,pt){var c=Math.cos(p.th),s=Math.sin(p.th);
+  return [c*p.s*pt[0]-s*pt[1]+p.tx, s*p.s*pt[0]+c*pt[1]+p.ty];}
+function matStr(p){var c=Math.cos(p.th),s=Math.sin(p.th);
+  return "matrix("+r2(c*p.s)+" "+r2(s*p.s)+" "+r2(-s)+" "+r2(c)+" "+r2(p.tx)+" "+r2(p.ty)+")";}
+var foundV={}, foundE={};
+function foundCount(){var n=0;for(var k in foundV)n++;for(var k in foundE)n++;return n;}
+function progressRo(){setRo("对应找到 "+foundCount()+"/6（顶点 "+Object.keys(foundV).length+"/3 · 边 "+Object.keys(foundE).length+"/3）");}
+function applyPose(){
+  $("ct-mover").setAttribute("transform",matStr(cur));
+  var cen=applyP(cur,[197,263]);
+  [["D","A"],["E","B"],["F","C"]].forEach(function(pr){
+    var p=applyP(cur,PA[pr[1]]);
+    var dx=p[0]-cen[0],dy=p[1]-cen[1],l=Math.sqrt(dx*dx+dy*dy)||1;
+    var el=$("ct-lab"+pr[0]);
+    el.setAttribute("x",r2(p[0]+dx/l*17));el.setAttribute("y",r2(p[1]+dy/l*17+5));
+  });
+  var lt=$("ct-labTri");lt.setAttribute("x",r2(cen[0]));lt.setAttribute("y",r2(cen[1]+58));
+  var links="";
+  for(var v in foundV){
+    var p1=PA[v], p2=applyP(cur,PA[PAIR[v]==="D"?"A":PAIR[v]==="E"?"B":"C"]);
+    if("DEF".indexOf(v)>=0){p1=applyP(cur,PA[v==="D"?"A":v==="E"?"B":"C"]);p2=PA[PAIR[v]];}
+    links+='<line x1="'+r2(p1[0])+'" y1="'+r2(p1[1])+'" x2="'+r2(p2[0])+'" y2="'+r2(p2[1])+'" stroke="#7048e8" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.65"/>';
+  }
+  $("ct-links").innerHTML=links;
+}
+function animatePose(to,dur,done){
+  if(animating)return;
+  var from={th:cur.th,s:cur.s,tx:cur.tx,ty:cur.ty};
+  if(reduceMotion){cur={th:to.th,s:to.s,tx:to.tx,ty:to.ty};applyPose();if(done)done();return;}
+  animating=true;
+  var t0=null;
+  function fr(ts){
+    if(t0==null)t0=ts;
+    var k=Math.min(1,(ts-t0)/dur), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    cur={th:from.th+(to.th-from.th)*e, s:from.s+(to.s-from.s)*e,
+         tx:from.tx+(to.tx-from.tx)*e, ty:from.ty+(to.ty-from.ty)*e};
+    applyPose();
+    if(k<1)requestAnimationFrame(fr);
+    else{animating=false;if(done)done();}
+  }
+  requestAnimationFrame(fr);
+}
+function goCoincide(startPose,name){
+  if(animating)return;
+  coincident=false;$("ct-glow").style.display="none";
+  cur={th:startPose.th,s:startPose.s,tx:startPose.tx,ty:startPose.ty};applyPose();
+  animatePose(POSE_ID,950,function(){
+    coincident=true;$("ct-glow").style.display="";
+    setRo("完全重合 ＝ 全等 ✓（"+name+"）");
+    msg("完全重合！△DEF 与 △ABC 一点不差地叠在一起——这就是全等。"+name+"前后，形状大小都没变。");
+  });
+}
+$("ct-move").addEventListener("click",function(){goCoincide(POSE_TRANS,"平移");});
+$("ct-flip").addEventListener("click",function(){goCoincide(POSE_FLIP,"翻折");});
+$("ct-rot").addEventListener("click",function(){goCoincide(POSE_HOME,"旋转");});
+$("ct-reset").addEventListener("click",function(){
+  if(animating)return;
+  coincident=false;$("ct-glow").style.display="none";
+  animatePose(POSE_HOME,700,function(){progressRo();msg("已复位。继续点顶点和边找对应，或再试一种变换。");});
+});
+// ── 找对应游戏 ──
+function pulsePair(v1,v2){
+  [v1,v2].forEach(function(v){
+    var h=$("ct-halo"+v);if(!h)return;
+    h.classList.add("found","pulse");
+    setTimeout(function(){h.classList.remove("pulse");},1000);
+  });
+}
+function checkEqs(){
+  var n=foundCount();
+  $("ct-eqn").textContent=n;
+  if(n>=6){
+    var box=$("ct-eqs");
+    box.classList.add("done");
+    var cols={A:"#e5484d",B:"#3e63dd",C:"#30a46c",D:"#e5484d",E:"#3e63dd",F:"#30a46c"};
+    function sp(ch,i){return '<span class="lt" style="animation-delay:'+(i*0.16)+'s;color:'+cols[ch]+'">'+ch+"</span>";}
+    box.innerHTML="△"+"ABC".split("").map(function(ch,i){return sp(ch,i);}).join("")+
+      " ≌ △"+"DEF".split("").map(function(ch,i){return sp(ch,i+3);}).join("")+
+      '<div style="font-size:13px;font-weight:400;color:#1f7a48;margin-top:4px">对应顶点同色同位——顺序对了，全式就对了 ✓</div>';
+  }
+}
+function onVertex(v){
+  var pair=PAIR[v], key="ABC".indexOf(v)>=0?v:pair;
+  if(foundV[key]){msg(v+" ↔ "+pair+" 这对对应顶点已经找到了（同色）。还剩 "+(6-foundCount())+" 处。");return;}
+  foundV[key]=true;
+  pulsePair(v,pair);
+  applyPose();
+  progressRo();
+  msg("找到了："+v+" ↔ "+pair+" 是对应顶点（同色脉冲的就是它俩）！已找到 "+foundCount()+"/6。");
+  checkEqs();
+  if(foundCount()>=6)msg("6 处对应全部找齐！下方全等式已按对应顺序拼好：△ABC ≌ △DEF。");
+}
+function onEdge(e){
+  var pair=EPAIR[e], key=("AB BC CA".split(" ").indexOf(e)>=0)?e:pair;
+  if(foundE[key]){msg("边 "+e+" ↔ "+pair+" 已经找到了。还剩 "+(6-foundCount())+" 处。");return;}
+  foundE[key]=true;
+  [e,pair].forEach(function(x){
+    var el=$("ct-edge"+x);if(el){el.setAttribute("stroke",x==="AB"||x==="DE"?"#e5484d":x==="BC"||x==="EF"?"#3e63dd":"#30a46c");el.setAttribute("stroke-width","3.5");}
+  });
+  progressRo();
+  msg("找到了：边 "+e+" ↔ "+pair+" 是对应边（由对应顶点决定）！已找到 "+foundCount()+"/6。");
+  checkEqs();
+  if(foundCount()>=6)msg("6 处对应全部找齐！下方全等式已按对应顺序拼好：△ABC ≌ △DEF。");
+}
+document.querySelectorAll("[data-v]").forEach(function(el){
+  el.addEventListener("click",function(){onVertex(el.dataset.v);});
+});
+document.querySelectorAll("[data-e]").forEach(function(el){
+  el.addEventListener("click",function(){onEdge(el.dataset.e);});
+});
+// ── 减公共段模型 ──
+var U=24, BX=70;
+function fmtN(n){return (Math.round(n*10)/10).toString();}
+function renderSeg(){
+  var ec=parseFloat($("ct-ec").value);
+  var ex=BX+(7-ec)*U, fx=ex+7*U;
+  $("ct-ecval").textContent=fmtN(ec);
+  $("ct-ptE").setAttribute("cx",ex);$("ct-labE2").setAttribute("x",ex);
+  $("ct-ptF").setAttribute("cx",fx);$("ct-labF2").setAttribute("x",fx);
+  $("ct-pubseg").setAttribute("x1",ex);$("ct-pubseg").setAttribute("x2",BX+7*U);
+  $("ct-publab").setAttribute("x",(ex+BX+7*U)/2);
+  $("ct-efline").setAttribute("x1",ex);$("ct-efline").setAttribute("x2",fx);
+  $("ct-eftick1").setAttribute("d","M"+ex+" 98v6");$("ct-eftick2").setAttribute("d","M"+fx+" 98v6");
+  $("ct-eflab").setAttribute("x",(ex+fx)/2);
+  $("ct-n1").textContent=fmtN(ec);$("ct-n2").textContent=fmtN(ec);
+  $("ct-cf").textContent=fmtN(7-ec);$("ct-be").textContent=fmtN(7-ec);
+}
+$("ct-ec").addEventListener("input",renderSeg);
+// ── 步骤联动提示 ──
+function onStep(i){
+  if(i===0)msg("先点左图的顶点和边找对应：同色脉冲的就是一对。");
+  if(i===1)msg("点「平移过去 / 翻折过去 / 旋转过去」，看 △DEF 怎样完全重合到 △ABC 上。");
+  if(i===2)msg("找对应先锁对应顶点：公共点、对顶角、对应角所对的边，都是线索。");
+  if(i===3)msg("对应找全后，下方会自动拼出全等式——注意字母的顺序。");
+  if(i===4){msg("拖动下方 EC 滑杆：CF 与 BE 始终相等，因为都减去了同一段 EC。");renderSeg();}
+}
+// ── 小测验 ──
+var QUIZ=[
+  {q:"已知 △ABC ≌ △DEF（对应顺序已给），∠A 的对应角是哪个？",o:["∠D","∠E","∠F"],a:0,
+   w:"全等式按对应顺序书写：A 与 D 是对应顶点，所以 ∠A 的对应角是 ∠D。"},
+  {q:"BC = EF = 7，公共段 EC = 3，则 CF = ？",o:["4","3","10"],a:0,
+   w:"CF = EF − EC = 7 − 3 = 4：先找相等的大线段，再减去公共段。"}
+];
+var quizState={};
+function renderQuiz(){
+  var html="";
+  QUIZ.forEach(function(qq,qi){
+    var st=quizState[qi];
+    html+='<div class="quiz-q">'+(qi+1)+". "+qq.q+'</div><div class="quiz-opts">';
+    qq.o.forEach(function(op,oi){
+      var cls="";
+      if(st!=null){if(oi===qq.a)cls=" right";else if(oi===st)cls=" wrong";}
+      html+='<button class="quiz-opt'+cls+'" data-q="'+qi+'" data-o="'+oi+'">'+op+"</button>";
+    });
+    html+="</div>";
+    if(st!=null){
+      html+='<div class="quiz-why" style="display:block">'+(st===qq.a?"✓ 答对了！":"✗ 再想想。")+qq.w+"</div>";
+    }
+  });
+  $("quiz-body").innerHTML=html;
+}
+$("quiz-body").addEventListener("click",function(e){
+  var t=e.target;if(!t||!t.dataset||t.dataset.q==null)return;
+  quizState[+t.dataset.q]=+t.dataset.o;
+  renderQuiz();
+});
+renderQuiz();
+renderSeg();
+applyPose();
+progressRo();
+renderStep(0);
+// ── 测试钩 ──
+if(typeof window!=="undefined")window.__ct={
+  state:function(){return {found:foundCount(),coincident:coincident,cur:{th:cur.th,s:cur.s,tx:cur.tx,ty:cur.ty}};}
+};
+
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var __step=0,__hold=-1;
+function renderStep(i){
+  __step=i;
+  var btns=document.querySelectorAll(".fx-stepbtn");
+  btns.forEach(function(b,j){b.classList.toggle("active",i===j);});
+  var s=STEPS[i];
+  $("fx-steptext").innerHTML="<b>"+s.t.replace(/^\d+\s*[·、]\s*/,"")+"</b>　"+s.html;
+  if(typeof onStep==="function")onStep(i);
+}
+function holdStep(i){__hold=i;renderStep(i);}
+function releaseHold(){__hold=-1;}
+document.querySelectorAll(".fx-stepbtn").forEach(function(b){
+  b.addEventListener("click",function(){holdStep(+b.dataset.step);});
+});
+(function initTips(){
+  var tip=$("fx-tip"),stage=$("fx-stage");
+  if(!tip||!stage||typeof TIPS==="undefined")return;
+  function show(id,x,y){
+    var t=TIPS[id];if(!t)return;
+    tip.innerHTML="<b>"+t[0]+"</b><span>"+t[1]+"</span>";
+    tip.style.display="block";
+    var r=stage.getBoundingClientRect();
+    tip.style.left=Math.min(r.width-250,Math.max(8,x-r.left+14))+"px";
+    tip.style.top=Math.max(8,y-r.top-10)+"px";
+  }
+  document.querySelectorAll(".fx-part").forEach(function(el){
+    el.addEventListener("pointerenter",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointermove",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointerleave",function(){tip.style.display="none";});
+    el.addEventListener("click",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+  });
+})();
+</script></body></html>

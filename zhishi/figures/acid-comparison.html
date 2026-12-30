@@ -1,0 +1,340 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><title>稀盐酸 vs 稀硫酸 · 特性对比 · 交互式等距插图</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(740px,100% - 32px);margin:64px auto 96px}
+/* 平板断点：iPad 竖屏 768px 起放宽版心；iPad 横屏/桌面 1100px 起再放宽，阅读行宽设上限 */
+@media (min-width:768px){
+.iso-page{width:min(940px,100% - 48px)}
+.iso-plate{padding-left:32px;padding-right:32px}
+}
+@media (min-width:1100px){
+.iso-page{width:min(1080px,100% - 64px)}
+}
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.fx-controls .fx-readline,.fx-controls .fx-msg,.fx-controls .fx-eq{flex-basis:100%}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.ppt{transition:opacity .9s ease}
+.verdict{transition:opacity .5s ease}
+#tL-liq,#tL-liqtop,#tR-liq,#tR-liqtop{transition:fill .7s ease}
+.bub{opacity:0}
+.bubbles.on .bub{animation:fig18rise 1.15s linear infinite}
+@keyframes fig18rise{0%{transform:translateY(0);opacity:0}18%{opacity:.95}100%{transform:translateY(var(--dy,-34px));opacity:0}}
+@media (prefers-reduced-motion: reduce){.bubbles.on .bub{animation:none;opacity:.8}}
+.quiz{margin:22px 0 8px;padding:16px;border:1px solid var(--anatomy-faint);border-radius:12px;background:var(--anatomy-card)}
+.quiz-title{font-size:15px;font-weight:700;color:var(--anatomy-strong);margin-bottom:10px}
+.quiz-q{font-size:14px;color:var(--anatomy-strong);margin:10px 0 8px}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);background:var(--anatomy-page);border:1px solid var(--anatomy-lo);border-radius:8px;padding:6px 14px;cursor:pointer}
+.quiz-opt.right{border-color:#30a46c;background:#e6f6ea;color:#1f7a48;font-weight:700}
+.quiz-opt.wrong{border-color:#e5484d;background:#ffecec;color:#e5484d}
+.quiz-why{font-size:13px;color:var(--anatomy-text);margin:8px 0 4px}
+</style></head><body class="iso" data-theme="light"><main class="iso-page"><style>.kg-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 20px;font-size:14px}.kg-nav a{color:var(--anatomy-muted,#6e6e73);text-decoration:none;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kg-nav a:hover{text-decoration:underline;color:var(--anatomy-text,#1d1d1f)}.kg-nav .kg-home{flex:none;font-weight:600}.kg-nav .kg-next{text-align:right}</style><nav class="kg-nav"><a class="kg-prev" href="ionization.html" title="上一个：电离本质：酸碱的微观真相">← 上一个 · 电离本质：酸碱的微观真相</a><a class="kg-home" href="../index.html">返回知识馆</a><a class="kg-next" href="common-salts.html" title="下一个：三大常见盐的俗称陷阱">下一个 · 三大常见盐的俗称陷阱 →</a></nav>
+<header class="fx-pagehead"><h1>稀盐酸 vs 稀硫酸 · 特性对比</h1><p>同一种操作、两种命运：通性都一样，特性才分岔——BaCl₂ 抓 SO₄²⁻，AgNO₃ 抓 Cl⁻</p></header>
+<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 18</span><span class="iso-plate-corner" data-corner="title">稀盐酸 vs 稀硫酸 · 特性对比</span><span class="iso-plate-corner" data-corner="hint">点试剂按钮两边同步做 · 点部件看说明 · 1–5 切换步骤</span><span class="iso-plate-corner" data-corner="readout" data-readout>左 待鉴别 · 右 待鉴别</span></div><div class="iso-stage" id="fx-stage" tabindex="0" role="group" aria-label="双酸对比实验台：左稀盐酸右稀硫酸，同一操作两边同步进行，现象分岔"><div class="fx-tip" id="fx-tip"></div><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 740 520" role="img" aria-label="双酸对比实验台：左稀盐酸右稀硫酸，同一操作两边同步做，现象分岔"><g><path class="iso-halo" d="M155.6 346.1L155.9 344.1L157.1 342.2L158.9 340.5L161.4 339L309 265.2L312 263.9L315.5 263L319.3 262.4L323.2 262.3L327.1 262.4L330.9 263L334.3 263.9L337.4 265.2L578.6 385.8L581.1 387.3L582.9 389L584.1 390.9L584.4 392.9L584.1 394.8L582.9 396.7L581.1 398.5L578.6 400L431 473.8L428 475L424.5 475.9L420.7 476.5L416.8 476.7L412.9 476.5L409.1 475.9L405.7 475L402.6 473.8L161.4 353.2L158.9 351.6L157.1 349.9L155.9 348Z"/><g class="iso-solid"><path class="iso-fill" d="M313.3 274.3L314.2 272.8L316.1 271.6L318.6 270.7L321.6 270.2L324.7 270.2L327.7 270.7L330.3 271.6L332.1 272.8L333.1 274.3L333.1 303.7L332.1 305.2L330.3 306.5L327.7 307.4L324.7 307.9L321.6 307.9L318.6 307.4L316.1 306.5L314.2 305.2L313.3 303.7Z"/><path class="iso-top" d="M330.3 306.5L327.7 307.4L324.7 307.9L321.6 307.9L318.6 307.4L316.1 306.5L314.2 305.2L313.3 303.7L313.3 302.1L314.2 300.6L316.1 299.4L318.6 298.5L321.6 298L324.7 298L327.7 298.5L330.3 299.4L332.1 300.6L333.1 302.1L333.1 303.7L332.1 305.2Z"/><path class="iso-line iso-crease" data-tone="faint" d="M333.1 303.7L332.1 305.2L330.3 306.5L327.7 307.4L324.7 307.9L321.6 307.9L318.6 307.4L316.1 306.5L314.2 305.2L313.3 303.7"/><path class="iso-line iso-edge" data-tone="lo" d="M313.3 303.7L313.3 302.1L314.2 300.6L316.1 299.4L318.6 298.5L321.6 298L324.7 298L327.7 298.5L330.3 299.4L332.1 300.6L333.1 302.1L333.1 303.7"/></g><g class="iso-solid"><path class="iso-fill" d="M548.8 392.1L549.8 390.6L551.6 389.3L554.1 388.4L557.1 387.9L560.3 387.9L563.3 388.4L565.8 389.3L567.6 390.6L568.6 392.1L568.6 421.5L567.6 423L565.8 424.2L563.3 425.2L560.3 425.6L557.1 425.6L554.1 425.2L551.6 424.2L549.8 423L548.8 421.5Z"/><path class="iso-top" d="M565.8 424.2L563.3 425.2L560.3 425.6L557.1 425.6L554.1 425.2L551.6 424.2L549.8 423L548.8 421.5L548.8 419.9L549.8 418.4L551.6 417.1L554.1 416.2L557.1 415.7L560.3 415.7L563.3 416.2L565.8 417.1L567.6 418.4L568.6 419.9L568.6 421.5L567.6 423Z"/><path class="iso-line iso-crease" data-tone="faint" d="M568.6 421.5L567.6 423L565.8 424.2L563.3 425.2L560.3 425.6L557.1 425.6L554.1 425.2L551.6 424.2L549.8 423L548.8 421.5"/><path class="iso-line iso-edge" data-tone="lo" d="M548.8 421.5L548.8 419.9L549.8 418.4L551.6 417.1L554.1 416.2L557.1 415.7L560.3 415.7L563.3 416.2L565.8 417.1L567.6 418.4L568.6 419.9L568.6 421.5"/></g><g class="iso-solid"><path class="iso-fill" d="M171.4 345.3L172.4 343.8L174.2 342.5L176.7 341.6L179.7 341.1L182.9 341.1L185.9 341.6L188.4 342.5L190.2 343.8L191.2 345.3L191.2 373.1L191.2 374.7L190.2 376.1L188.4 377.4L185.9 378.3L182.9 378.8L179.7 378.8L176.7 378.3L174.2 377.4L172.4 376.1L171.4 374.7Z"/><path class="iso-top" d="M188.4 377.4L185.9 378.3L182.9 378.8L179.7 378.8L176.7 378.3L174.2 377.4L172.4 376.1L171.4 374.7L171.4 373.1L172.4 371.6L174.2 370.3L176.7 369.4L179.7 368.9L182.9 368.9L185.9 369.4L188.4 370.3L190.2 371.6L191.2 373.1L191.2 374.7L190.2 376.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M191.2 374.7L190.2 376.1L188.4 377.4L185.9 378.3L182.9 378.8L179.7 378.8L176.7 378.3L174.2 377.4L172.4 376.1L171.4 374.7"/><path class="iso-line iso-edge" data-tone="lo" d="M171.4 374.7L171.4 373.1L172.4 371.6L174.2 370.3L176.7 369.4L179.7 368.9L182.9 368.9L185.9 369.4L188.4 370.3L190.2 371.6L191.2 373.1L191.2 374.7"/></g><g class="iso-solid"><path class="iso-fill" d="M406.9 463L407.9 461.5L409.7 460.3L412.3 459.4L415.3 458.9L418.4 458.9L421.4 459.4L423.9 460.3L425.8 461.5L426.7 463L426.7 492.4L425.8 493.9L423.9 495.2L421.4 496.1L418.4 496.6L415.3 496.6L412.3 496.1L409.7 495.2L407.9 493.9L406.9 492.4Z"/><path class="iso-top" d="M423.9 495.2L421.4 496.1L418.4 496.6L415.3 496.6L412.3 496.1L409.7 495.2L407.9 493.9L406.9 492.4L406.9 490.8L407.9 489.3L409.7 488.1L412.3 487.2L415.3 486.7L418.4 486.7L421.4 487.2L423.9 488.1L425.8 489.3L426.7 490.8L426.7 492.4L425.8 493.9Z"/><path class="iso-line iso-crease" data-tone="faint" d="M426.7 492.4L425.8 493.9L423.9 495.2L421.4 496.1L418.4 496.6L415.3 496.6L412.3 496.1L409.7 495.2L407.9 493.9L406.9 492.4"/><path class="iso-line iso-edge" data-tone="lo" d="M406.9 492.4L406.9 490.8L407.9 489.3L409.7 488.1L412.3 487.2L415.3 486.7L418.4 486.7L421.4 487.2L423.9 488.1L425.8 489.3L426.7 490.8L426.7 492.4"/></g><g class="iso-solid"><path class="iso-fill" d="M155.6 273.1L155.9 271.1L157.1 269.2L158.9 267.5L161.4 266L309 192.2L312 191L315.5 190L319.3 189.5L323.2 189.3L327.1 189.5L330.9 190L334.3 191L337.4 192.2L578.6 312.8L581.1 314.3L582.9 316.1L584.1 317.9L584.4 319.9L584.1 321.9L582.9 323.7L581.1 325.5L578.6 327L431 400.8L428 402L424.5 402.9L420.7 403.5L416.8 403.7L412.9 403.5L409.1 402.9L405.7 402L402.6 400.8L161.4 280.2L158.9 278.7L157.1 276.9L155.9 275Z"/><path class="iso-top" d="M578.6 312.8L581.1 314.3L582.9 316.1L584.1 317.9L584.4 319.9L584.1 321.9L582.9 323.7L581.1 325.5L578.6 327L431 400.8L428 402L424.5 402.9L420.7 403.5L416.8 403.7L412.9 403.5L409.1 402.9L405.7 402L402.6 400.8L161.4 280.2L158.9 278.7L157.1 276.9L155.9 275L155.6 273.1L155.9 271.1L157.1 269.2L158.9 267.5L161.4 266L309 192.2L312 191L315.5 190L319.3 189.5L323.2 189.3L327.1 189.5L330.9 190L334.3 191L337.4 192.2Z"/><path class="iso-line iso-crease" data-tone="faint" d="M584.4 319.9L584.1 321.9L582.9 323.7L581.1 325.5L578.6 327L431 400.8L428 402L424.5 402.9L420.7 403.5L416.8 403.7L412.9 403.5L409.1 402.9L405.7 402L402.6 400.8L161.4 280.2L158.9 278.7L157.1 276.9L155.9 275L155.6 273.1"/><path class="iso-line iso-bevel" data-tone="faint" d="M584.4 319.9L581.7 321.6L580.7 323.3L579.1 324.8L576.8 326.2L429.4 399.9L426.6 401L423.6 401.8L420.3 402.3L416.8 402.5L413.4 402.3L410.1 401.8L407 401L404.2 399.9L163.2 279.4L160.9 278L159.3 276.5L158.3 274.8L155.6 273.1"/><path class="iso-line iso-edge" data-tone="mid" d="M155.6 273.1L155.9 271.1L157.1 269.2L158.9 267.5L161.4 266L309 192.2L312 191L315.5 190L319.3 189.5L323.2 189.3L327.1 189.5L330.9 190L334.3 191L337.4 192.2L578.6 312.8L581.1 314.3L582.9 316.1L584.1 317.9L584.4 319.9"/></g><path class="iso-line" data-tone="faint" d="M570.1 289.3L571 289.9L571.8 290.6L572.2 291.3L572.4 292.1L572.2 292.9L571.8 293.6L571 294.3L570.1 294.9L422.5 368.7L421.3 369.2L419.9 369.6L418.4 369.8L416.8 369.9L415.3 369.8L413.7 369.6L412.4 369.2L411.1 368.7L169.9 248.1L169 247.5L168.2 246.8L167.8 246.1L167.6 245.3L167.8 244.5L168.2 243.7L169 243L169.9 242.4L317.5 168.7L318.7 168.2L320.1 167.8L321.6 167.6L323.2 167.5L324.7 167.6L326.3 167.8L327.6 168.2L328.9 168.7Z"/><text class="iso-face-text" data-tone="faint" transform="matrix(1.419 0.709 -1.419 0.709 256.496 276.159)" font-size="5" text-anchor="start">双酸对比实验台</text><g id="bot-ba" class="fx-part" data-tip="botBa"><g class="iso-solid"><path class="iso-fill" d="M311.5 154.4L312.3 152.6L313.8 151L316.1 149.6L318.9 148.5L322.1 147.7L325.6 147.3L329.2 147.3L332.7 147.7L336 148.5L338.8 149.6L341 151L342.6 152.6L343.4 154.4L343.4 194.4L342.6 196.1L341 197.8L338.8 199.2L336 200.3L332.7 201.1L329.2 201.5L325.6 201.5L322.1 201.1L318.9 200.3L316.1 199.2L313.8 197.8L312.3 196.1L311.5 194.4Z"/><path class="iso-shade" data-shade="0" d="M338.8 199.2L336 200.3L336 162.1L338.8 160.9ZM343.4 194.4L342.6 196.1L342.6 157.9L343.4 156.2ZM342.6 196.1L341 197.8L341 159.5L342.6 157.9ZM341 197.8L338.8 199.2L338.8 160.9L341 159.5Z"/><path class="iso-shade" data-shade="1" d="M336 200.3L332.7 201.1L332.7 162.8L336 162.1ZM332.7 201.1L329.2 201.5L329.2 163.2L332.7 162.8ZM329.2 201.5L325.6 201.5L325.6 163.2L329.2 163.2Z"/><path class="iso-shade" data-shade="2" d="M325.6 201.5L322.1 201.1L322.1 162.8L325.6 163.2ZM322.1 201.1L318.9 200.3L318.9 162.1L322.1 162.8Z"/><path class="iso-shade" data-shade="3" d="M318.9 200.3L316.1 199.2L316.1 160.9L318.9 162.1ZM316.1 199.2L313.8 197.8L313.8 159.5L316.1 160.9ZM313.8 197.8L312.3 196.1L312.3 157.9L313.8 159.5ZM312.3 196.1L311.5 194.4L311.5 156.2L312.3 157.9Z"/><path class="iso-top" d="M338.8 160.9L336 162.1L332.7 162.8L329.2 163.2L325.6 163.2L322.1 162.8L318.9 162.1L316.1 160.9L313.8 159.5L312.3 157.9L311.5 156.2L311.5 154.4L312.3 152.6L313.8 151L316.1 149.6L318.9 148.5L322.1 147.7L325.6 147.3L329.2 147.3L332.7 147.7L336 148.5L338.8 149.6L341 151L342.6 152.6L343.4 154.4L343.4 156.2L342.6 157.9L341 159.5Z"/><path class="iso-line iso-crease" data-tone="faint" d="M343.4 156.2L342.6 157.9L341 159.5L338.8 160.9L336 162.1L332.7 162.8L329.2 163.2L325.6 163.2L322.1 162.8L318.9 162.1L316.1 160.9L313.8 159.5L312.3 157.9L311.5 156.2"/><path class="iso-line iso-edge" data-tone="mid" d="M311.5 156.2L311.5 154.4L312.3 152.6L313.8 151L316.1 149.6L318.9 148.5L322.1 147.7L325.6 147.3L329.2 147.3L332.7 147.7L336 148.5L338.8 149.6L341 151L342.6 152.6L343.4 154.4L343.4 156.2M343.4 194.4L342.6 196.1L341 197.8L338.8 199.2L336 200.3L332.7 201.1L329.2 201.5L325.6 201.5L322.1 201.1L318.9 200.3L316.1 199.2L313.8 197.8L312.3 196.1L311.5 194.4M311.5 156.2L311.5 194.4M343.4 156.2L343.4 194.4"/></g><g class="iso-solid"><path class="iso-fill" d="M318.7 107.7L319.6 106.3L321.2 105.2L323.4 104.4L326.1 104L328.8 104L331.4 104.4L333.7 105.2L335.3 106.3L336.2 107.7L336.2 156L335.3 157.3L333.7 158.4L331.4 159.2L328.8 159.6L326.1 159.6L323.4 159.2L321.2 158.4L319.6 157.3L318.7 156Z"/><path class="iso-shade" data-shade="0" d="M333.7 158.4L331.4 159.2L331.4 112.3L333.7 111.5ZM336.2 156L335.3 157.3L335.3 110.3L336.2 109ZM335.3 157.3L333.7 158.4L333.7 111.5L335.3 110.3Z"/><path class="iso-shade" data-shade="1" d="M331.4 159.2L328.8 159.6L328.8 112.7L331.4 112.3Z"/><path class="iso-shade" data-shade="2" d="M328.8 159.6L326.1 159.6L326.1 112.7L328.8 112.7ZM326.1 159.6L323.4 159.2L323.4 112.3L326.1 112.7Z"/><path class="iso-shade" data-shade="3" d="M323.4 159.2L321.2 158.4L321.2 111.5L323.4 112.3ZM321.2 158.4L319.6 157.3L319.6 110.3L321.2 111.5ZM319.6 157.3L318.7 156L318.7 109L319.6 110.3Z"/><path class="iso-top" d="M333.7 111.5L331.4 112.3L328.8 112.7L326.1 112.7L323.4 112.3L321.2 111.5L319.6 110.3L318.7 109L318.7 107.7L319.6 106.3L321.2 105.2L323.4 104.4L326.1 104L328.8 104L331.4 104.4L333.7 105.2L335.3 106.3L336.2 107.7L336.2 109L335.3 110.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M336.2 109L335.3 110.3L333.7 111.5L331.4 112.3L328.8 112.7L326.1 112.7L323.4 112.3L321.2 111.5L319.6 110.3L318.7 109"/><path class="iso-line iso-edge" data-tone="lo" d="M318.7 109L318.7 107.7L319.6 106.3L321.2 105.2L323.4 104.4L326.1 104L328.8 104L331.4 104.4L333.7 105.2L335.3 106.3L336.2 107.7L336.2 109M336.2 156L335.3 157.3L333.7 158.4L331.4 159.2L328.8 159.6L326.1 159.6L323.4 159.2L321.2 158.4L319.6 157.3L318.7 156M318.7 109L318.7 156M336.2 109L336.2 156"/></g><g class="iso-solid"><path class="iso-fill" d="M316.3 95L317.4 93.3L319.5 91.9L322.3 90.8L325.7 90.3L329.2 90.3L332.5 90.8L335.4 91.9L337.4 93.3L338.5 95L338.5 147.5L337.4 149.1L335.4 150.5L332.5 151.6L329.2 152.1L325.7 152.1L322.3 151.6L319.5 150.5L317.4 149.1L316.3 147.5Z"/><path class="iso-shade" data-shade="0" d="M335.4 150.5L332.5 151.6L332.5 100.8L335.4 99.8ZM338.5 147.5L337.4 149.1L337.4 98.4L338.5 96.7ZM337.4 149.1L335.4 150.5L335.4 99.8L337.4 98.4Z"/><path class="iso-shade" data-shade="1" d="M332.5 151.6L329.2 152.1L329.2 101.4L332.5 100.8Z"/><path class="iso-shade" data-shade="2" d="M329.2 152.1L325.7 152.1L325.7 101.4L329.2 101.4ZM325.7 152.1L322.3 151.6L322.3 100.8L325.7 101.4Z"/><path class="iso-shade" data-shade="3" d="M322.3 151.6L319.5 150.5L319.5 99.8L322.3 100.8ZM319.5 150.5L317.4 149.1L317.4 98.4L319.5 99.8ZM317.4 149.1L316.3 147.5L316.3 96.7L317.4 98.4Z"/><path class="iso-top" d="M335.4 99.8L332.5 100.8L329.2 101.4L325.7 101.4L322.3 100.8L319.5 99.8L317.4 98.4L316.3 96.7L316.3 95L317.4 93.3L319.5 91.9L322.3 90.8L325.7 90.3L329.2 90.3L332.5 90.8L335.4 91.9L337.4 93.3L338.5 95L338.5 96.7L337.4 98.4Z"/><path class="iso-line iso-crease" data-tone="faint" d="M338.5 96.7L337.4 98.4L335.4 99.8L332.5 100.8L329.2 101.4L325.7 101.4L322.3 100.8L319.5 99.8L317.4 98.4L316.3 96.7"/><path class="iso-line iso-edge" data-tone="lo" d="M316.3 96.7L316.3 95L317.4 93.3L319.5 91.9L322.3 90.8L325.7 90.3L329.2 90.3L332.5 90.8L335.4 91.9L337.4 93.3L338.5 95L338.5 96.7M338.5 147.5L337.4 149.1L335.4 150.5L332.5 151.6L329.2 152.1L325.7 152.1L322.3 151.6L319.5 150.5L317.4 149.1L316.3 147.5M316.3 96.7L316.3 147.5M338.5 96.7L338.5 147.5"/></g><text x="315.5" y="182.2" text-anchor="middle" font-size="9" fill="#57575a" font-family="ui-sans-serif,system-ui,sans-serif">BaCl₂</text></g><g id="bot-lit" class="fx-part" data-tip="botLit"><g class="iso-solid"><path class="iso-fill" d="M378.2 184.9L379 183.1L380.5 181.5L382.8 180.1L385.6 179L388.8 178.2L392.3 177.8L395.9 177.8L399.4 178.2L402.7 179L405.5 180.1L407.7 181.5L409.3 183.1L410.1 184.9L410.1 224.9L409.3 226.6L407.7 228.3L405.5 229.7L402.7 230.8L399.4 231.6L395.9 232L392.3 232L388.8 231.6L385.6 230.8L382.8 229.7L380.5 228.3L379 226.6L378.2 224.9Z"/><path class="iso-shade" data-shade="0" d="M405.5 229.7L402.7 230.8L402.7 192.6L405.5 191.4ZM410.1 224.9L409.3 226.6L409.3 188.4L410.1 186.7ZM409.3 226.6L407.7 228.3L407.7 190L409.3 188.4ZM407.7 228.3L405.5 229.7L405.5 191.4L407.7 190Z"/><path class="iso-shade" data-shade="1" d="M402.7 230.8L399.4 231.6L399.4 193.3L402.7 192.6ZM399.4 231.6L395.9 232L395.9 193.7L399.4 193.3Z"/><path class="iso-shade" data-shade="2" d="M395.9 232L392.3 232L392.3 193.7L395.9 193.7ZM392.3 232L388.8 231.6L388.8 193.3L392.3 193.7ZM388.8 231.6L385.6 230.8L385.6 192.6L388.8 193.3Z"/><path class="iso-shade" data-shade="3" d="M385.6 230.8L382.8 229.7L382.8 191.4L385.6 192.6ZM382.8 229.7L380.5 228.3L380.5 190L382.8 191.4ZM380.5 228.3L379 226.6L379 188.4L380.5 190ZM379 226.6L378.2 224.9L378.2 186.7L379 188.4Z"/><path class="iso-top" d="M405.5 191.4L402.7 192.6L399.4 193.3L395.9 193.7L392.3 193.7L388.8 193.3L385.6 192.6L382.8 191.4L380.5 190L379 188.4L378.2 186.7L378.2 184.9L379 183.1L380.5 181.5L382.8 180.1L385.6 179L388.8 178.2L392.3 177.8L395.9 177.8L399.4 178.2L402.7 179L405.5 180.1L407.7 181.5L409.3 183.1L410.1 184.9L410.1 186.7L409.3 188.4L407.7 190Z"/><path class="iso-line iso-crease" data-tone="faint" d="M410.1 186.7L409.3 188.4L407.7 190L405.5 191.4L402.7 192.6L399.4 193.3L395.9 193.7L392.3 193.7L388.8 193.3L385.6 192.6L382.8 191.4L380.5 190L379 188.4L378.2 186.7"/><path class="iso-line iso-edge" data-tone="mid" d="M378.2 186.7L378.2 184.9L379 183.1L380.5 181.5L382.8 180.1L385.6 179L388.8 178.2L392.3 177.8L395.9 177.8L399.4 178.2L402.7 179L405.5 180.1L407.7 181.5L409.3 183.1L410.1 184.9L410.1 186.7M410.1 224.9L409.3 226.6L407.7 228.3L405.5 229.7L402.7 230.8L399.4 231.6L395.9 232L392.3 232L388.8 231.6L385.6 230.8L382.8 229.7L380.5 228.3L379 226.6L378.2 224.9M378.2 186.7L378.2 224.9M410.1 186.7L410.1 224.9"/></g><g class="iso-solid"><path class="iso-fill" d="M385.4 138.2L386.3 136.8L387.9 135.7L390.1 134.9L392.7 134.5L395.5 134.5L398.1 134.9L400.4 135.7L402 136.8L402.8 138.2L402.8 186.5L402 187.8L400.4 188.9L398.1 189.7L395.5 190.1L392.7 190.1L390.1 189.7L387.9 188.9L386.3 187.8L385.4 186.5Z"/><path class="iso-shade" data-shade="0" d="M400.4 188.9L398.1 189.7L398.1 142.8L400.4 142ZM402.8 186.5L402 187.8L402 140.9L402.8 139.5ZM402 187.8L400.4 188.9L400.4 142L402 140.9Z"/><path class="iso-shade" data-shade="1" d="M398.1 189.7L395.5 190.1L395.5 143.2L398.1 142.8Z"/><path class="iso-shade" data-shade="2" d="M395.5 190.1L392.7 190.1L392.7 143.2L395.5 143.2ZM392.7 190.1L390.1 189.7L390.1 142.8L392.7 143.2Z"/><path class="iso-shade" data-shade="3" d="M390.1 189.7L387.9 188.9L387.9 142L390.1 142.8ZM387.9 188.9L386.3 187.8L386.3 140.9L387.9 142ZM386.3 187.8L385.4 186.5L385.4 139.5L386.3 140.9Z"/><path class="iso-top" d="M400.4 142L398.1 142.8L395.5 143.2L392.7 143.2L390.1 142.8L387.9 142L386.3 140.9L385.4 139.5L385.4 138.2L386.3 136.8L387.9 135.7L390.1 134.9L392.7 134.5L395.5 134.5L398.1 134.9L400.4 135.7L402 136.8L402.8 138.2L402.8 139.5L402 140.9Z"/><path class="iso-line iso-crease" data-tone="faint" d="M402.8 139.5L402 140.9L400.4 142L398.1 142.8L395.5 143.2L392.7 143.2L390.1 142.8L387.9 142L386.3 140.9L385.4 139.5"/><path class="iso-line iso-edge" data-tone="lo" d="M385.4 139.5L385.4 138.2L386.3 136.8L387.9 135.7L390.1 134.9L392.7 134.5L395.5 134.5L398.1 134.9L400.4 135.7L402 136.8L402.8 138.2L402.8 139.5M402.8 186.5L402 187.8L400.4 188.9L398.1 189.7L395.5 190.1L392.7 190.1L390.1 189.7L387.9 188.9L386.3 187.8L385.4 186.5M385.4 139.5L385.4 186.5M402.8 139.5L402.8 186.5"/></g><g class="iso-solid"><path class="iso-fill" d="M383 125.5L384.1 123.8L386.2 122.4L389 121.3L392.4 120.8L395.9 120.8L399.2 121.3L402.1 122.4L404.1 123.8L405.2 125.5L405.2 178L404.1 179.6L402.1 181.1L399.2 182.1L395.9 182.6L392.4 182.6L389 182.1L386.2 181.1L384.1 179.6L383 178Z"/><path class="iso-shade" data-shade="0" d="M402.1 181.1L399.2 182.1L399.2 131.3L402.1 130.3ZM405.2 178L404.1 179.6L404.1 128.9L405.2 127.2ZM404.1 179.6L402.1 181.1L402.1 130.3L404.1 128.9Z"/><path class="iso-shade" data-shade="1" d="M399.2 182.1L395.9 182.6L395.9 131.9L399.2 131.3Z"/><path class="iso-shade" data-shade="2" d="M395.9 182.6L392.4 182.6L392.4 131.9L395.9 131.9ZM392.4 182.6L389 182.1L389 131.3L392.4 131.9Z"/><path class="iso-shade" data-shade="3" d="M389 182.1L386.2 181.1L386.2 130.3L389 131.3ZM386.2 181.1L384.1 179.6L384.1 128.9L386.2 130.3ZM384.1 179.6L383 178L383 127.2L384.1 128.9Z"/><path class="iso-top" d="M402.1 130.3L399.2 131.3L395.9 131.9L392.4 131.9L389 131.3L386.2 130.3L384.1 128.9L383 127.2L383 125.5L384.1 123.8L386.2 122.4L389 121.3L392.4 120.8L395.9 120.8L399.2 121.3L402.1 122.4L404.1 123.8L405.2 125.5L405.2 127.2L404.1 128.9Z"/><path class="iso-line iso-crease" data-tone="faint" d="M405.2 127.2L404.1 128.9L402.1 130.3L399.2 131.3L395.9 131.9L392.4 131.9L389 131.3L386.2 130.3L384.1 128.9L383 127.2"/><path class="iso-line iso-edge" data-tone="lo" d="M383 127.2L383 125.5L384.1 123.8L386.2 122.4L389 121.3L392.4 120.8L395.9 120.8L399.2 121.3L402.1 122.4L404.1 123.8L405.2 125.5L405.2 127.2M405.2 178L404.1 179.6L402.1 181.1L399.2 182.1L395.9 182.6L392.4 182.6L389 182.1L386.2 181.1L384.1 179.6L383 178M383 127.2L383 178M405.2 127.2L405.2 178"/></g><text x="382.2" y="212.8" text-anchor="middle" font-size="9" fill="#57575a" font-family="ui-sans-serif,system-ui,sans-serif">石蕊试液</text></g><g id="bot-ag" class="fx-part" data-tip="botAg"><g class="iso-solid"><path class="iso-fill" d="M443.4 217.5L444.2 215.7L445.8 214.1L448 212.7L450.8 211.6L454.1 210.8L457.6 210.4L461.2 210.4L464.7 210.8L467.9 211.6L470.7 212.7L473 214.1L474.5 215.7L475.3 217.5L475.3 255.7L475.3 257.5L474.5 259.3L473 260.9L470.7 262.3L467.9 263.4L464.7 264.2L461.2 264.6L457.6 264.6L454.1 264.2L450.8 263.4L448 262.3L445.8 260.9L444.2 259.3L443.4 257.5Z"/><path class="iso-shade" data-shade="0" d="M470.7 262.3L467.9 263.4L467.9 225.2L470.7 224.1ZM475.3 257.5L474.5 259.3L474.5 221.1L475.3 219.3ZM474.5 259.3L473 260.9L473 222.7L474.5 221.1ZM473 260.9L470.7 262.3L470.7 224.1L473 222.7Z"/><path class="iso-shade" data-shade="1" d="M467.9 263.4L464.7 264.2L464.7 226L467.9 225.2ZM464.7 264.2L461.2 264.6L461.2 226.4L464.7 226Z"/><path class="iso-shade" data-shade="2" d="M461.2 264.6L457.6 264.6L457.6 226.4L461.2 226.4ZM457.6 264.6L454.1 264.2L454.1 226L457.6 226.4ZM454.1 264.2L450.8 263.4L450.8 225.2L454.1 226Z"/><path class="iso-shade" data-shade="3" d="M450.8 263.4L448 262.3L448 224.1L450.8 225.2ZM448 262.3L445.8 260.9L445.8 222.7L448 224.1ZM445.8 260.9L444.2 259.3L444.2 221.1L445.8 222.7ZM444.2 259.3L443.4 257.5L443.4 219.3L444.2 221.1Z"/><path class="iso-top" d="M470.7 224.1L467.9 225.2L464.7 226L461.2 226.4L457.6 226.4L454.1 226L450.8 225.2L448 224.1L445.8 222.7L444.2 221.1L443.4 219.3L443.4 217.5L444.2 215.7L445.8 214.1L448 212.7L450.8 211.6L454.1 210.8L457.6 210.4L461.2 210.4L464.7 210.8L467.9 211.6L470.7 212.7L473 214.1L474.5 215.7L475.3 217.5L475.3 219.3L474.5 221.1L473 222.7Z"/><path class="iso-line iso-crease" data-tone="faint" d="M475.3 219.3L474.5 221.1L473 222.7L470.7 224.1L467.9 225.2L464.7 226L461.2 226.4L457.6 226.4L454.1 226L450.8 225.2L448 224.1L445.8 222.7L444.2 221.1L443.4 219.3"/><path class="iso-line iso-edge" data-tone="mid" d="M443.4 219.3L443.4 217.5L444.2 215.7L445.8 214.1L448 212.7L450.8 211.6L454.1 210.8L457.6 210.4L461.2 210.4L464.7 210.8L467.9 211.6L470.7 212.7L473 214.1L474.5 215.7L475.3 217.5L475.3 219.3M475.3 257.5L474.5 259.3L473 260.9L470.7 262.3L467.9 263.4L464.7 264.2L461.2 264.6L457.6 264.6L454.1 264.2L450.8 263.4L448 262.3L445.8 260.9L444.2 259.3L443.4 257.5M443.4 219.3L443.4 257.5M475.3 219.3L475.3 257.5"/></g><g class="iso-solid"><path class="iso-fill" d="M450.7 170.8L451.5 169.5L453.1 168.4L455.4 167.5L458 167.1L460.8 167.1L463.4 167.5L465.6 168.4L467.3 169.5L468.1 170.8L468.1 219.1L467.3 220.4L465.6 221.5L463.4 222.3L460.8 222.8L458 222.8L455.4 222.3L453.1 221.5L451.5 220.4L450.7 219.1L450.7 217.7Z"/><path class="iso-shade" data-shade="0" d="M465.6 221.5L463.4 222.3L463.4 175.4L465.6 174.6ZM468.1 219.1L467.3 220.4L467.3 173.5L468.1 172.2ZM467.3 220.4L465.6 221.5L465.6 174.6L467.3 173.5Z"/><path class="iso-shade" data-shade="1" d="M463.4 222.3L460.8 222.8L460.8 175.8L463.4 175.4Z"/><path class="iso-shade" data-shade="2" d="M460.8 222.8L458 222.8L458 175.8L460.8 175.8ZM458 222.8L455.4 222.3L455.4 175.4L458 175.8Z"/><path class="iso-shade" data-shade="3" d="M455.4 222.3L453.1 221.5L453.1 174.6L455.4 175.4ZM453.1 221.5L451.5 220.4L451.5 173.5L453.1 174.6ZM451.5 220.4L450.7 219.1L450.7 172.2L451.5 173.5Z"/><path class="iso-top" d="M465.6 174.6L463.4 175.4L460.8 175.8L458 175.8L455.4 175.4L453.1 174.6L451.5 173.5L450.7 172.2L450.7 170.8L451.5 169.5L453.1 168.4L455.4 167.5L458 167.1L460.8 167.1L463.4 167.5L465.6 168.4L467.3 169.5L468.1 170.8L468.1 172.2L467.3 173.5Z"/><path class="iso-line iso-crease" data-tone="faint" d="M468.1 172.2L467.3 173.5L465.6 174.6L463.4 175.4L460.8 175.8L458 175.8L455.4 175.4L453.1 174.6L451.5 173.5L450.7 172.2"/><path class="iso-line iso-edge" data-tone="lo" d="M450.7 172.2L450.7 170.8L451.5 169.5L453.1 168.4L455.4 167.5L458 167.1L460.8 167.1L463.4 167.5L465.6 168.4L467.3 169.5L468.1 170.8L468.1 172.2M468.1 219.1L467.3 220.4L465.6 221.5L463.4 222.3L460.8 222.8L458 222.8L455.4 222.3L453.1 221.5L451.5 220.4L450.7 219.1M450.7 172.2L450.7 219.1M468.1 172.2L468.1 219.1"/></g><g class="iso-solid"><path class="iso-fill" d="M448.3 158.1L449.4 156.4L451.4 155L454.3 154L457.6 153.4L461.1 153.4L464.5 154L467.3 155L469.4 156.4L470.5 158.1L470.5 210.6L469.4 212.3L467.3 213.7L464.5 214.7L461.1 215.3L457.6 215.3L454.3 214.7L451.4 213.7L449.4 212.3L448.3 210.6Z"/><path class="iso-shade" data-shade="0" d="M467.3 213.7L464.5 214.7L464.5 164L467.3 162.9ZM470.5 210.6L469.4 212.3L469.4 161.5L470.5 159.9ZM469.4 212.3L467.3 213.7L467.3 162.9L469.4 161.5Z"/><path class="iso-shade" data-shade="1" d="M464.5 214.7L461.1 215.3L461.1 164.5L464.5 164Z"/><path class="iso-shade" data-shade="2" d="M461.1 215.3L457.6 215.3L457.6 164.5L461.1 164.5ZM457.6 215.3L454.3 214.7L454.3 164L457.6 164.5Z"/><path class="iso-shade" data-shade="3" d="M454.3 214.7L451.4 213.7L451.4 162.9L454.3 164ZM451.4 213.7L449.4 212.3L449.4 161.5L451.4 162.9ZM449.4 212.3L448.3 210.6L448.3 159.9L449.4 161.5Z"/><path class="iso-top" d="M467.3 162.9L464.5 164L461.1 164.5L457.6 164.5L454.3 164L451.4 162.9L449.4 161.5L448.3 159.9L448.3 158.1L449.4 156.4L451.4 155L454.3 154L457.6 153.4L461.1 153.4L464.5 154L467.3 155L469.4 156.4L470.5 158.1L470.5 159.9L469.4 161.5Z"/><path class="iso-line iso-crease" data-tone="faint" d="M470.5 159.9L469.4 161.5L467.3 162.9L464.5 164L461.1 164.5L457.6 164.5L454.3 164L451.4 162.9L449.4 161.5L448.3 159.9"/><path class="iso-line iso-edge" data-tone="lo" d="M448.3 159.9L448.3 158.1L449.4 156.4L451.4 155L454.3 154L457.6 153.4L461.1 153.4L464.5 154L467.3 155L469.4 156.4L470.5 158.1L470.5 159.9M470.5 210.6L469.4 212.3L467.3 213.7L464.5 214.7L461.1 215.3L457.6 215.3L454.3 214.7L451.4 213.7L449.4 212.3L448.3 210.6M448.3 159.9L448.3 210.6M470.5 159.9L470.5 210.6"/></g><text x="447.5" y="245.4" text-anchor="middle" font-size="9" fill="#57575a" font-family="ui-sans-serif,system-ui,sans-serif">AgNO₃</text></g><g id="bot-ca" class="fx-part" data-tip="botCa"><g class="iso-solid"><path class="iso-fill" d="M504.4 250.8L505.2 249.1L506.8 247.5L509 246.1L511.9 244.9L515.1 244.2L518.6 243.8L522.2 243.8L525.7 244.2L528.9 244.9L531.7 246.1L534 247.5L535.5 249.1L536.3 250.8L536.3 290.9L535.5 292.6L534 294.2L531.7 295.6L528.9 296.8L525.7 297.5L522.2 297.9L518.6 297.9L515.1 297.5L511.9 296.8L509 295.6L506.8 294.2L505.2 292.6L504.4 290.9L504.4 289.1Z"/><path class="iso-shade" data-shade="0" d="M531.7 295.6L528.9 296.8L528.9 258.5L531.7 257.4ZM536.3 290.9L535.5 292.6L535.5 254.4L536.3 252.6ZM535.5 292.6L534 294.2L534 256L535.5 254.4ZM534 294.2L531.7 295.6L531.7 257.4L534 256Z"/><path class="iso-shade" data-shade="1" d="M528.9 296.8L525.7 297.5L525.7 259.3L528.9 258.5ZM525.7 297.5L522.2 297.9L522.2 259.7L525.7 259.3Z"/><path class="iso-shade" data-shade="2" d="M522.2 297.9L518.6 297.9L518.6 259.7L522.2 259.7ZM518.6 297.9L515.1 297.5L515.1 259.3L518.6 259.7ZM515.1 297.5L511.9 296.8L511.9 258.5L515.1 259.3Z"/><path class="iso-shade" data-shade="3" d="M511.9 296.8L509 295.6L509 257.4L511.9 258.5ZM509 295.6L506.8 294.2L506.8 256L509 257.4ZM506.8 294.2L505.2 292.6L505.2 254.4L506.8 256ZM505.2 292.6L504.4 290.9L504.4 252.6L505.2 254.4Z"/><path class="iso-top" d="M531.7 257.4L528.9 258.5L525.7 259.3L522.2 259.7L518.6 259.7L515.1 259.3L511.9 258.5L509 257.4L506.8 256L505.2 254.4L504.4 252.6L504.4 250.8L505.2 249.1L506.8 247.5L509 246.1L511.9 244.9L515.1 244.2L518.6 243.8L522.2 243.8L525.7 244.2L528.9 244.9L531.7 246.1L534 247.5L535.5 249.1L536.3 250.8L536.3 252.6L535.5 254.4L534 256Z"/><path class="iso-line iso-crease" data-tone="faint" d="M536.3 252.6L535.5 254.4L534 256L531.7 257.4L528.9 258.5L525.7 259.3L522.2 259.7L518.6 259.7L515.1 259.3L511.9 258.5L509 257.4L506.8 256L505.2 254.4L504.4 252.6"/><path class="iso-line iso-edge" data-tone="mid" d="M504.4 252.6L504.4 250.8L505.2 249.1L506.8 247.5L509 246.1L511.9 244.9L515.1 244.2L518.6 243.8L522.2 243.8L525.7 244.2L528.9 244.9L531.7 246.1L534 247.5L535.5 249.1L536.3 250.8L536.3 252.6M536.3 290.9L535.5 292.6L534 294.2L531.7 295.6L528.9 296.8L525.7 297.5L522.2 297.9L518.6 297.9L515.1 297.5L511.9 296.8L509 295.6L506.8 294.2L505.2 292.6L504.4 290.9M504.4 252.6L504.4 290.9M536.3 252.6L536.3 290.9"/></g><g class="iso-solid"><path class="iso-fill" d="M511.7 204.1L512.5 202.8L514.2 201.7L516.4 200.9L519 200.5L521.8 200.5L524.4 200.9L526.6 201.7L528.3 202.8L529.1 204.1L529.1 252.4L528.3 253.7L526.6 254.9L524.4 255.7L521.8 256.1L519 256.1L516.4 255.7L514.2 254.9L512.5 253.7L511.7 252.4Z"/><path class="iso-shade" data-shade="0" d="M526.6 254.9L524.4 255.7L524.4 208.8L526.6 207.9ZM529.1 252.4L528.3 253.7L528.3 206.8L529.1 205.5ZM528.3 253.7L526.6 254.9L526.6 207.9L528.3 206.8Z"/><path class="iso-shade" data-shade="1" d="M524.4 255.7L521.8 256.1L521.8 209.2L524.4 208.8Z"/><path class="iso-shade" data-shade="2" d="M521.8 256.1L519 256.1L519 209.2L521.8 209.2ZM519 256.1L516.4 255.7L516.4 208.8L519 209.2Z"/><path class="iso-shade" data-shade="3" d="M516.4 255.7L514.2 254.9L514.2 207.9L516.4 208.8ZM514.2 254.9L512.5 253.7L512.5 206.8L514.2 207.9ZM512.5 253.7L511.7 252.4L511.7 205.5L512.5 206.8Z"/><path class="iso-top" d="M526.6 207.9L524.4 208.8L521.8 209.2L519 209.2L516.4 208.8L514.2 207.9L512.5 206.8L511.7 205.5L511.7 204.1L512.5 202.8L514.2 201.7L516.4 200.9L519 200.5L521.8 200.5L524.4 200.9L526.6 201.7L528.3 202.8L529.1 204.1L529.1 205.5L528.3 206.8Z"/><path class="iso-line iso-crease" data-tone="faint" d="M529.1 205.5L528.3 206.8L526.6 207.9L524.4 208.8L521.8 209.2L519 209.2L516.4 208.8L514.2 207.9L512.5 206.8L511.7 205.5"/><path class="iso-line iso-edge" data-tone="lo" d="M511.7 205.5L511.7 204.1L512.5 202.8L514.2 201.7L516.4 200.9L519 200.5L521.8 200.5L524.4 200.9L526.6 201.7L528.3 202.8L529.1 204.1L529.1 205.5M529.1 252.4L528.3 253.7L526.6 254.9L524.4 255.7L521.8 256.1L519 256.1L516.4 255.7L514.2 254.9L512.5 253.7L511.7 252.4M511.7 205.5L511.7 252.4M529.1 205.5L529.1 252.4"/></g><g class="iso-solid"><path class="iso-fill" d="M509.3 191.4L510.4 189.8L512.4 188.3L515.3 187.3L518.6 186.8L522.2 186.8L525.5 187.3L528.3 188.3L530.4 189.8L531.5 191.4L531.5 243.9L530.4 245.6L528.3 247L525.5 248.1L522.2 248.6L518.6 248.6L515.3 248.1L512.4 247L510.4 245.6L509.3 243.9Z"/><path class="iso-shade" data-shade="0" d="M528.3 247L525.5 248.1L525.5 197.3L528.3 196.3ZM531.5 243.9L530.4 245.6L530.4 194.9L531.5 193.2ZM530.4 245.6L528.3 247L528.3 196.3L530.4 194.9Z"/><path class="iso-shade" data-shade="1" d="M525.5 248.1L522.2 248.6L522.2 197.9L525.5 197.3Z"/><path class="iso-shade" data-shade="2" d="M522.2 248.6L518.6 248.6L518.6 197.9L522.2 197.9ZM518.6 248.6L515.3 248.1L515.3 197.3L518.6 197.9Z"/><path class="iso-shade" data-shade="3" d="M515.3 248.1L512.4 247L512.4 196.3L515.3 197.3ZM512.4 247L510.4 245.6L510.4 194.9L512.4 196.3ZM510.4 245.6L509.3 243.9L509.3 193.2L510.4 194.9Z"/><path class="iso-top" d="M528.3 196.3L525.5 197.3L522.2 197.9L518.6 197.9L515.3 197.3L512.4 196.3L510.4 194.9L509.3 193.2L509.3 191.4L510.4 189.8L512.4 188.3L515.3 187.3L518.6 186.8L522.2 186.8L525.5 187.3L528.3 188.3L530.4 189.8L531.5 191.4L531.5 193.2L530.4 194.9Z"/><path class="iso-line iso-crease" data-tone="faint" d="M531.5 193.2L530.4 194.9L528.3 196.3L525.5 197.3L522.2 197.9L518.6 197.9L515.3 197.3L512.4 196.3L510.4 194.9L509.3 193.2"/><path class="iso-line iso-edge" data-tone="lo" d="M509.3 193.2L509.3 191.4L510.4 189.8L512.4 188.3L515.3 187.3L518.6 186.8L522.2 186.8L525.5 187.3L528.3 188.3L530.4 189.8L531.5 191.4L531.5 193.2M531.5 243.9L530.4 245.6L528.3 247L525.5 248.1L522.2 248.6L518.6 248.6L515.3 248.1L512.4 247L510.4 245.6L509.3 243.9M509.3 193.2L509.3 243.9M531.5 193.2L531.5 243.9"/></g><text x="508.5" y="278.7" text-anchor="middle" font-size="9" fill="#57575a" font-family="ui-sans-serif,system-ui,sans-serif">石灰石粉</text></g><g class="fx-part" data-tip="tubeL"><polygon points="306.2,154.6 337.4,170.2 337.4,245 306.2,229.4" fill="rgba(150,195,235,.10)" stroke="#8fb8dd" stroke-width="1"/><ellipse cx="321.8" cy="162.4" rx="15.6" ry="5.9" fill="rgba(150,195,235,.16)" stroke="#8fb8dd" stroke-width="1"/><polygon id="tL-liq" points="306.2,185.9 337.4,201.5 337.4,245 306.2,229.4" fill="rgba(150,195,235,.30)" stroke="none"/><ellipse id="tL-liqtop" cx="321.8" cy="193.7" rx="15.6" ry="5.9" fill="rgba(150,195,235,.45)" stroke="none"/></g><g id="pptL" class="ppt" style="opacity:0"><polygon points="308.3,229.4 335.2,242.9 331.7,234.3 326,228 320.3,228.1 314.7,222.8 310.4,224.5" fill="#ffffff" opacity="0.95"/><circle cx="313.2" cy="215.5" r="1.7" fill="#ffffff" opacity="0.8"/><circle cx="326" cy="216.7" r="1.7" fill="#ffffff" opacity="0.8"/><circle cx="318.9" cy="206.2" r="1.7" fill="#ffffff" opacity="0.8"/><circle cx="330.3" cy="225.8" r="1.7" fill="#ffffff" opacity="0.8"/><circle cx="321.8" cy="200.7" r="1.7" fill="#ffffff" opacity="0.8"/></g><g id="bubL" class="bubbles"><circle class="bub" cx="313.2" cy="224.2" r="1.5" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.00s;animation-duration:1.00s"/><circle class="bub" cx="318.9" cy="221.8" r="2.0" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.17s;animation-duration:1.13s"/><circle class="bub" cx="324.6" cy="229.9" r="2.5" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.34s;animation-duration:1.26s"/><circle class="bub" cx="330.3" cy="227.5" r="1.5" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.51s;animation-duration:1.39s"/><circle class="bub" cx="316.1" cy="215.2" r="2.0" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.68s;animation-duration:1.00s"/><circle class="bub" cx="327.4" cy="219.1" r="2.5" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.85s;animation-duration:1.13s"/><circle class="bub" cx="321.8" cy="225" r="1.5" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:1.02s;animation-duration:1.26s"/><circle class="bub" cx="311.8" cy="216.6" r="2.0" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:1.19s;animation-duration:1.39s"/></g><text id="vL" class="verdict" x="321.8" y="146.8" text-anchor="middle" font-size="13" font-weight="800" style="opacity:0" font-family="ui-sans-serif,system-ui,sans-serif"></text><text x="294.8" y="250.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#333336" font-family="ui-sans-serif,system-ui,sans-serif">稀盐酸 HCl</text><text id="subL" x="294.8" y="263.6" text-anchor="middle" font-size="9.5" fill="#57575a" font-family="ui-sans-serif,system-ui,sans-serif">成分：待鉴别</text><g class="fx-part" data-tip="tubeR"><polygon points="414,208.5 445.2,224.2 445.2,298.9 414,283.3" fill="rgba(150,195,235,.10)" stroke="#8fb8dd" stroke-width="1"/><ellipse cx="429.6" cy="216.4" rx="15.6" ry="5.9" fill="rgba(150,195,235,.16)" stroke="#8fb8dd" stroke-width="1"/><polygon id="tR-liq" points="414,239.8 445.2,255.4 445.2,298.9 414,283.3" fill="rgba(150,195,235,.30)" stroke="none"/><ellipse id="tR-liqtop" cx="429.6" cy="247.6" rx="15.6" ry="5.9" fill="rgba(150,195,235,.45)" stroke="none"/></g><g id="pptR" class="ppt" style="opacity:0"><polygon points="416.1,283.3 443.1,296.8 439.5,288.2 433.8,281.9 428.2,282 422.5,276.7 418.2,278.4" fill="#ffffff" opacity="0.95"/><circle cx="421.1" cy="269.4" r="1.7" fill="#ffffff" opacity="0.8"/><circle cx="433.8" cy="270.6" r="1.7" fill="#ffffff" opacity="0.8"/><circle cx="426.8" cy="260.1" r="1.7" fill="#ffffff" opacity="0.8"/><circle cx="438.1" cy="279.7" r="1.7" fill="#ffffff" opacity="0.8"/><circle cx="429.6" cy="254.6" r="1.7" fill="#ffffff" opacity="0.8"/></g><g id="bubR" class="bubbles"><circle class="bub" cx="421.1" cy="278.1" r="1.5" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.00s;animation-duration:1.00s"/><circle class="bub" cx="426.8" cy="275.8" r="2.0" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.17s;animation-duration:1.13s"/><circle class="bub" cx="432.4" cy="283.8" r="2.5" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.34s;animation-duration:1.26s"/><circle class="bub" cx="438.1" cy="281.4" r="1.5" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.51s;animation-duration:1.39s"/><circle class="bub" cx="423.9" cy="269.1" r="2.0" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.68s;animation-duration:1.00s"/><circle class="bub" cx="435.3" cy="273.1" r="2.5" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:0.85s;animation-duration:1.13s"/><circle class="bub" cx="429.6" cy="278.9" r="1.5" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:1.02s;animation-duration:1.26s"/><circle class="bub" cx="419.7" cy="270.5" r="2.0" fill="rgba(255,255,255,.85)" stroke="rgba(140,180,220,.7)" stroke-width="0.6" style="--dy:-29.6px;animation-delay:1.19s;animation-duration:1.39s"/></g><text id="vR" class="verdict" x="429.6" y="200.7" text-anchor="middle" font-size="13" font-weight="800" style="opacity:0" font-family="ui-sans-serif,system-ui,sans-serif"></text><text x="402.6" y="304.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#333336" font-family="ui-sans-serif,system-ui,sans-serif">稀硫酸 H₂SO₄</text><text id="subR" x="402.6" y="317.5" text-anchor="middle" font-size="9.5" fill="#57575a" font-family="ui-sans-serif,system-ui,sans-serif">成分：待鉴别</text></g></svg></div></div><figcaption class="iso-legend"><span class="iso-keys"><span class="iso-key"><svg class="iso-swatch" data-mark="lit" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>白色沉淀 = 抓到了目标离子</span><span class="iso-key"><svg class="iso-swatch" data-mark="red" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>石蕊变红 = 酸的通性，两边一样</span><span class="iso-key"><svg class="iso-swatch" data-mark="edge" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>无变化 = 这种离子不存在</span></span><span class="iso-caption">鉴别两种酸靠“特性”不靠“通性”：BaCl₂ 只沉淀 SO₄²⁻（BaSO₄↓），AgNO₃ 只沉淀 Cl⁻（AgCl↓）；检验 SO₄²⁻ 必须先用稀盐酸酸化，排除 CO₃²⁻ 的干扰。</span></figcaption></figure>
+<div class="fx-steps"><button class="fx-stepbtn active" data-step="0">1 · 双胞胎登场</button><button class="fx-stepbtn" data-step="1">2 · 通性：一样的部分</button><button class="fx-stepbtn" data-step="2">3 · 分岔①：BaCl₂ 登场</button><button class="fx-stepbtn" data-step="3">4 · 分岔②：AgNO₃ 登场</button><button class="fx-stepbtn" data-step="4">5 · 检验小结</button></div><div class="fx-steptext" id="fx-steptext"></div>
+<div class="fx-controls">
+<button class="fx-btn" id="btn-litmus">滴紫色石蕊 · 两边</button>
+<button class="fx-btn" id="btn-caco3">加石灰石粉 · 两边</button>
+<button class="fx-btn primary" id="btn-bacl2">加 BaCl₂ · 两边</button>
+<button class="fx-btn primary" id="btn-agno3">加 AgNO₃ · 两边</button>
+<button class="fx-btn" id="btn-reset">重置</button>
+<div class="fx-readline" id="fx-readline"></div>
+<div class="fx-msg" id="fx-msg"></div>
+<div class="fx-eq" id="fx-eq"></div></div>
+
+<div class="fx-note">⚠️ 避坑：检验 SO₄²⁻ 不能直接加 BaCl₂ 就下结论——CO₃²⁻ 也会和 Ba²⁺ 生成白色 BaCO₃ 冒充。必须<b>先加稀盐酸酸化</b>排除 CO₃²⁻，再加 BaCl₂。另外 AgNO₃ 也<b>不能</b>用来区分两种酸：Ag₂SO₄ 微溶，硫酸稍浓时它也会出白色沉淀。</div>
+<div class="quiz" id="quiz"><div class="quiz-title">小测验</div><div id="quiz-body"></div></div></main><script type="module">var STEPS=[{"t":"1 · 双胞胎登场","html":"左边<b>稀盐酸</b>（HCl）、右边<b>稀硫酸</b>（H₂SO₄），都是无色透明液体，肉眼完全分不出。它们是“亲兄弟”：溶于水都电离出 <b>H⁺</b>——这是一切酸<b>通性</b>的根源。点试管和试剂瓶可以看说明。"},{"t":"2 · 通性：一样的部分","html":"滴<b>紫色石蕊</b>：两边<b>都变红</b>。加<b>石灰石粉</b>：两边<b>都冒气泡</b>（CO₂↑）。靠通性，永远分不出谁是谁。（小知识：硫酸那边气泡会渐渐变弱——生成的 CaSO₄ 微溶、裹住石灰石表面，这也是实验室制 CO₂ 不用稀硫酸的原因。）"},{"t":"3 · 分岔①：BaCl₂ 登场","html":"两边同时加 <b>BaCl₂ 溶液</b>：右边立刻出现<b>白色沉淀</b>（BaSO₄↓），左边<b>毫无变化</b>。Ba²⁺ 只“抓”SO₄²⁻——这是硫酸根的身份证。BaCl₂ + H₂SO₄ = BaSO₄↓ + 2HCl。"},{"t":"4 · 分岔②：AgNO₃ 登场","html":"再加 <b>AgNO₃ 溶液</b>：这次左边出<b>白色沉淀</b>（AgCl↓），右边无明显变化——这是 Cl⁻ 的身份证。⚠️ 顺序有讲究：鉴别时<b>先 BaCl₂、后 AgNO₃</b>；而且 Ag₂SO₄ 其实微溶，酸稍浓时右边也会冒白沉淀，所以 AgNO₃ 只能验 Cl⁻，不能拿它“区分”两种酸。"},{"t":"5 · 检验小结","html":"规范流程：验 <b>SO₄²⁻</b>——先加<b>稀盐酸酸化</b>（赶走 CO₃²⁻，它也会和 Ba²⁺ 生成白色 BaCO₃ 冒充），再加 BaCl₂，有白沉淀才算数；验 <b>Cl⁻</b>——AgNO₃ 溶液 + 稀硝酸，白沉淀不消失才是 AgCl。一句话：<b>通性认“酸”，特性认“哪种酸”</b>。"}];
+var TIPS={"tubeL":["稀盐酸 HCl","无色透明。电离出 H⁺ 和 Cl⁻——Cl⁻ 是它的“身份证”离子。"],"tubeR":["稀硫酸 H₂SO₄","无色透明，和盐酸长得一模一样。电离出 H⁺ 和 SO₄²⁻。"],"botBa":["BaCl₂ 溶液","SO₄²⁻ 的“抓捕手”：生成不溶于酸的白色沉淀 BaSO₄↓。"],"botAg":["AgNO₃ 溶液","Cl⁻ 的“抓捕手”：生成白色沉淀 AgCl↓。注意：Ag₂SO₄ 微溶，别用它区分两种酸。"],"botLit":["紫色石蕊试液","遇酸变红——但两种酸都变红，它只能证明“是酸”。"],"botCa":["石灰石粉（CaCO₃）","遇酸冒泡放出 CO₂——两种酸都冒泡，这是通性。"]};
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var ST={litmus:false,ba:false,ag:false};
+var LIQ0=["rgba(150,195,235,.30)","rgba(150,195,235,.45)"];
+var LIQR=["rgba(226,75,75,.38)","rgba(226,75,75,.55)"];
+function setFill(idp,cols){var a=$(idp+"-liq"),b=$(idp+"-liqtop");if(a)a.setAttribute("fill",cols[0]);if(b)b.setAttribute("fill",cols[1]);}
+function setPpt(id,on){var g=$(id);if(g)g.style.opacity=on?"1":"0";}
+function setVerdict(id,txt,color){var v=$(id);if(!v)return;v.textContent=txt;if(color)v.setAttribute("fill",color);v.style.opacity=txt?"1":"0";}
+function sub(id,t){var e=$(id);if(e)e.textContent=t;}
+function msg(t){$("fx-msg").textContent=t;}
+function eq(t){$("fx-eq").textContent=t;}
+function flash(id){var b=$(id);if(!b)return;b.setAttribute("opacity","0.4");setTimeout(function(){b.removeAttribute("opacity");},400);}
+function bubbles(id,on){var g=$(id);if(g)g.classList.toggle("on",!!on);}
+function readout(){
+  var ro=document.querySelector("[data-readout]");
+  if(ro)ro.textContent="左 "+(ST.ag?"含 Cl⁻ ✓":"待鉴别")+" · 右 "+(ST.ba?"含 SO₄²⁻ ✓":"待鉴别");
+  $("fx-readline").innerHTML="鉴别进度：左管 · 稀盐酸 "+(ST.ag?"—— Cl⁻ 已锁定 ✓":"—— 待验 Cl⁻")+"　｜　右管 · 稀硫酸 "+(ST.ba?"—— SO₄²⁻ 已锁定 ✓":"—— 待验 SO₄²⁻");
+}
+function doLitmus(){
+  ST.litmus=true;flash("bot-lit");
+  setFill("tL",LIQR);setFill("tR",LIQR);
+  msg("两边都变红！石蕊只认 H⁺——这是酸的通性，分不出谁是谁。");
+  eq("通性①：酸使紫色石蕊变红（H⁺ 的功劳）");
+}
+function doCaCO3(){
+  flash("bot-ca");bubbles("bubL",true);bubbles("bubR",true);
+  msg("两边都冒气泡（CO₂↑）——还是通性！注意右边气泡会渐渐变弱：CaSO₄ 微溶，裹住了石灰石。");
+  eq("CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑　；　CaCO₃ + H₂SO₄ = CaSO₄ + H₂O + CO₂↑");
+  setTimeout(function(){bubbles("bubL",false);bubbles("bubR",false);},reduceMotion?60:3200);
+}
+function doBa(){
+  ST.ba=true;flash("bot-ba");
+  setPpt("pptR",true);
+  setVerdict("vR","白色沉淀！","#1f7a48");
+  if(!ST.ag)setVerdict("vL","无变化","#8a8a8f");
+  sub("subR","含 SO₄²⁻ ✓");
+  msg("分岔了！右边白色沉淀是 BaSO₄↓——SO₄²⁻ 被 Ba²⁺ 当场抓住；左边 Cl⁻ 和 Ba²⁺ 不反应，毫无变化。");
+  eq("特性①：BaCl₂ + H₂SO₄ = BaSO₄↓ + 2HCl");
+  readout();
+}
+function doAg(){
+  ST.ag=true;flash("bot-ag");
+  setPpt("pptL",true);
+  setVerdict("vL","白色沉淀！","#1f7a48");
+  if(!ST.ba)setVerdict("vR","无明显变化","#8a8a8f");
+  sub("subL","含 Cl⁻ ✓");
+  msg("这次轮到左边！白色沉淀是 AgCl↓——Cl⁻ 的身份证。记住鉴别顺序：先 BaCl₂、后 AgNO₃。");
+  eq("特性②：AgNO₃ + HCl = AgCl↓ + HNO₃");
+  readout();
+}
+function resetAll(){
+  ST={litmus:false,ba:false,ag:false};
+  setFill("tL",LIQ0);setFill("tR",LIQ0);
+  setPpt("pptL",false);setPpt("pptR",false);
+  setVerdict("vL","");setVerdict("vR","");
+  sub("subL","成分：待鉴别");sub("subR","成分：待鉴别");
+  bubbles("bubL",false);bubbles("bubR",false);
+  msg("两支试管里的酸长得一模一样。跟着步骤走，或直接点试剂按钮——两边同步做，同一种操作，看两种命运。");
+  eq("酸的共同本质：HCl = H⁺ + Cl⁻　；　H₂SO₄ = 2H⁺ + SO₄²⁻");
+  readout();
+}
+function onStep(i){
+  if(i===0)resetAll();
+  else if(i===1){resetAll();doLitmus();doCaCO3();}
+  else if(i===2){resetAll();doBa();}
+  else{resetAll();doBa();doAg();}
+}
+$("btn-litmus").addEventListener("click",doLitmus);
+$("btn-caco3").addEventListener("click",doCaCO3);
+$("btn-bacl2").addEventListener("click",doBa);
+$("btn-agno3").addEventListener("click",doAg);
+$("btn-reset").addEventListener("click",resetAll);
+document.addEventListener("keydown",function(e){
+  if(e.key>="1"&&e.key<="5")holdStep(+e.key-1);
+  if(e.key==="r"||e.key==="R")resetAll();
+});
+var QUIZ=[
+ {q:"1. 要鉴别稀盐酸和稀硫酸，最可靠的一种试剂是？",opts:["紫色石蕊试液","BaCl₂ 溶液","AgNO₃ 溶液"],ans:1,why:"石蕊两边都变红（通性，分不出）；AgNO₃ 遇盐酸出 AgCl↓，遇较浓的硫酸也会出微溶的 Ag₂SO₄ 白色沉淀，不可靠；只有 BaCl₂ 只和硫酸生成 BaSO₄↓——左无变化、右有沉淀，一眼区分。"},
+ {q:"2. 检验某未知溶液中是否含有 SO₄²⁻，规范操作是？",opts:["直接滴加 BaCl₂ 溶液","先加稀盐酸酸化，再加 BaCl₂ 溶液","先加 AgNO₃ 溶液"],ans:1,why:"CO₃²⁻ 也能和 Ba²⁺ 生成白色沉淀 BaCO₃，会冒充 BaSO₄。先用稀盐酸酸化把 CO₃²⁻ 赶走，再加 BaCl₂ 出现白色沉淀，才能证明有 SO₄²⁻。"}
+];
+var QSTATE=[null,null];
+function renderQuiz(){
+  var h="";
+  QUIZ.forEach(function(item,qi){
+    var ch=QSTATE[qi];
+    h+='<div class="quiz-q">'+item.q+'</div><div class="quiz-opts">';
+    item.opts.forEach(function(op,oi){
+      var cls="quiz-opt";
+      if(ch!==null){if(oi===item.ans)cls+=" right";else if(oi===ch)cls+=" wrong";}
+      h+='<button class="'+cls+'" data-q="'+qi+'" data-o="'+oi+'">'+op+'</button>';
+    });
+    h+="</div>";
+    if(ch!==null)h+='<div class="quiz-why">'+(ch===item.ans?"✓ 答对了！":"✗ 答错了。")+item.why+"</div>";
+  });
+  $("quiz-body").innerHTML=h;
+}
+$("quiz-body").addEventListener("click",function(e){
+  var t=e.target||{},ds=t.dataset||{};
+  if(ds.q===undefined)return;
+  var qi=+ds.q;
+  if(QSTATE[qi]!==null)return;
+  QSTATE[qi]=+ds.o;
+  renderQuiz();
+});
+renderQuiz();
+renderStep(0);
+
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var __step=0,__hold=-1;
+function renderStep(i){
+  __step=i;
+  var btns=document.querySelectorAll(".fx-stepbtn");
+  btns.forEach(function(b,j){b.classList.toggle("active",i===j);});
+  var s=STEPS[i];
+  $("fx-steptext").innerHTML="<b>"+s.t.replace(/^\d+\s*[·、]\s*/,"")+"</b>　"+s.html;
+  if(typeof onStep==="function")onStep(i);
+}
+function holdStep(i){__hold=i;renderStep(i);}
+function releaseHold(){__hold=-1;}
+document.querySelectorAll(".fx-stepbtn").forEach(function(b){
+  b.addEventListener("click",function(){holdStep(+b.dataset.step);});
+});
+(function initTips(){
+  var tip=$("fx-tip"),stage=$("fx-stage");
+  if(!tip||!stage||typeof TIPS==="undefined")return;
+  function show(id,x,y){
+    var t=TIPS[id];if(!t)return;
+    tip.innerHTML="<b>"+t[0]+"</b><span>"+t[1]+"</span>";
+    tip.style.display="block";
+    var r=stage.getBoundingClientRect();
+    tip.style.left=Math.min(r.width-250,Math.max(8,x-r.left+14))+"px";
+    tip.style.top=Math.max(8,y-r.top-10)+"px";
+  }
+  document.querySelectorAll(".fx-part").forEach(function(el){
+    el.addEventListener("pointerenter",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointermove",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointerleave",function(){tip.style.display="none";});
+    el.addEventListener("click",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+  });
+})();
+</script></body></html>

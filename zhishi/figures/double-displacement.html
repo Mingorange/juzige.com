@@ -1,0 +1,366 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><title>复分解四格判定盘 · 交互式等距插图</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(740px,100% - 32px);margin:64px auto 96px}
+/* 平板断点：iPad 竖屏 768px 起放宽版心；iPad 横屏/桌面 1100px 起再放宽，阅读行宽设上限 */
+@media (min-width:768px){
+.iso-page{width:min(940px,100% - 48px)}
+.iso-plate{padding-left:32px;padding-right:32px}
+}
+@media (min-width:1100px){
+.iso-page{width:min(1080px,100% - 64px)}
+}
+
+
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.fx-slider{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;color:var(--anatomy-strong);margin:6px 0}
+.fx-slider input{width:min(300px,52vw);accent-color:#e5484d}
+.fx-slider b{font-variant-numeric:tabular-nums;min-width:64px;text-align:left}
+.fx-subhead{max-width:640px;margin:26px auto 8px;font-size:15px;font-weight:700;color:var(--anatomy-strong);text-align:center}
+.fx-micro{display:block;margin:0 auto;max-width:520px;width:100%}
+.fx-map{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
+#ms-state{background:#fff7ed;border:1px solid #f5a524;border-radius:10px;max-width:640px;margin-left:auto;margin-right:auto;padding:10px 16px}
+.quiz-qwrap{max-width:640px;margin:10px auto;padding:12px 16px;background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:10px}
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--anatomy-strong);margin-bottom:8px}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;padding:7px 14px;border-radius:18px;border:1px solid var(--anatomy-lo);background:var(--anatomy-card);color:var(--anatomy-text);cursor:pointer}
+.quiz-opt.right{border-color:#30a46c;background:#e8f7ef;color:#1c7a4d}
+.quiz-opt.wrong{border-color:#e5484d;background:#fdeeee;color:#b3272e}
+.quiz-why{font-size:12.5px;color:var(--anatomy-muted);margin-top:8px;line-height:1.6}
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+</style></head><body class="iso" data-theme="light"><main class="iso-page"><style>.kg-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 20px;font-size:14px}.kg-nav a{color:var(--anatomy-muted,#6e6e73);text-decoration:none;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kg-nav a:hover{text-decoration:underline;color:var(--anatomy-text,#1d1d1f)}.kg-nav .kg-home{flex:none;font-weight:600}.kg-nav .kg-next{text-align:right}</style><nav class="kg-nav"><a class="kg-prev" href="rust-removal.html" title="上一个：铁钉除锈双阶段时间线">← 上一个 · 铁钉除锈双阶段时间线</a><a class="kg-home" href="../index.html">返回知识馆</a><a class="kg-next" href="rust-protection.html" title="下一个：金属锈蚀条件与防护">下一个 · 金属锈蚀条件与防护 →</a></nav>
+<header class="fx-pagehead"><h1>复分解四格判定盘</h1><p>离子配对：凑出沉淀、气体或水，格子才点亮</p></header>
+<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 10</span><span class="iso-plate-corner" data-corner="title">复分解四格判定盘</span><span class="iso-plate-corner" data-corner="hint">点格子选中 · 点反应对配对 · 数字键 1–4 切换</span><span class="iso-plate-corner" data-corner="readout" data-readout>点亮 0/4</span></div><div class="iso-stage" id="fx-stage" tabindex="0" role="group" aria-label="复分解四格判定盘交互式插图。四个反应格，点选离子对判定能否反应。"><div class="fx-tip" id="fx-tip"></div><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 740 500" role="img" aria-label="复分解四格判定盘：酸加碱、碱加盐、盐加盐、盐加酸"><g><path class="iso-halo" d="M149.4 331.4L149.8 329.4L151 327.4L152.9 325.6L155.5 324.1L307.3 248.2L310.4 246.9L313.9 246L317.8 245.4L321.8 245.2L325.9 245.4L329.7 246L333.3 246.9L336.4 248.2L584.5 372.2L587.1 373.8L589 375.6L590.2 377.5L590.6 379.5L590.2 381.5L589 383.5L587.1 385.3L584.5 386.8L432.7 462.7L429.6 464L426.1 464.9L422.2 465.5L418.2 465.7L414.1 465.5L410.3 464.9L406.7 464L403.6 462.7L155.5 338.7L152.9 337.1L151 335.3L149.8 333.4Z"/><g class="iso-solid"><path class="iso-fill" d="M311.7 257.6L312.7 256.1L314.5 254.8L317.2 253.8L320.2 253.3L323.5 253.3L326.5 253.8L329.1 254.8L331 256.1L332 257.6L332 287.8L331 289.3L329.1 290.6L326.5 291.6L323.5 292.1L320.2 292.1L317.2 291.6L314.5 290.6L312.7 289.3L311.7 287.8Z"/><path class="iso-top" d="M329.1 290.6L326.5 291.6L323.5 292.1L320.2 292.1L317.2 291.6L314.5 290.6L312.7 289.3L311.7 287.8L311.7 286.2L312.7 284.7L314.5 283.4L317.2 282.4L320.2 281.9L323.5 281.9L326.5 282.4L329.1 283.4L331 284.7L332 286.2L332 287.8L331 289.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M332 287.8L331 289.3L329.1 290.6L326.5 291.6L323.5 292.1L320.2 292.1L317.2 291.6L314.5 290.6L312.7 289.3L311.7 287.8"/><path class="iso-line iso-edge" data-tone="lo" d="M311.7 287.8L311.7 286.2L312.7 284.7L314.5 283.4L317.2 282.4L320.2 281.9L323.5 281.9L326.5 282.4L329.1 283.4L331 284.7L332 286.2L332 287.8"/></g><g class="iso-solid"><path class="iso-fill" d="M553.9 380.3L553.9 378.7L554.9 377.2L556.8 375.9L559.4 374.9L562.5 374.4L565.7 374.4L568.8 374.9L571.4 375.9L573.3 377.2L574.3 378.7L574.3 408.9L573.3 410.5L571.4 411.8L568.8 412.7L565.7 413.2L562.5 413.2L559.4 412.7L556.8 411.8L554.9 410.5L553.9 408.9Z"/><path class="iso-top" d="M571.4 411.8L568.8 412.7L565.7 413.2L562.5 413.2L559.4 412.7L556.8 411.8L554.9 410.5L553.9 408.9L553.9 407.3L554.9 405.8L556.8 404.5L559.4 403.5L562.5 403L565.7 403L568.8 403.5L571.4 404.5L573.3 405.8L574.3 407.3L574.3 408.9L573.3 410.5Z"/><path class="iso-line iso-crease" data-tone="faint" d="M574.3 408.9L573.3 410.5L571.4 411.8L568.8 412.7L565.7 413.2L562.5 413.2L559.4 412.7L556.8 411.8L554.9 410.5L553.9 408.9"/><path class="iso-line iso-edge" data-tone="lo" d="M553.9 408.9L553.9 407.3L554.9 405.8L556.8 404.5L559.4 403.5L562.5 403L565.7 403L568.8 403.5L571.4 404.5L573.3 405.8L574.3 407.3L574.3 408.9"/></g><g class="iso-solid"><path class="iso-fill" d="M165.7 330.6L166.7 329L168.6 327.7L171.2 326.8L174.3 326.3L177.5 326.3L180.6 326.8L183.2 327.7L185.1 329L186.1 330.6L186.1 359.2L186.1 360.8L185.1 362.3L183.2 363.6L180.6 364.6L177.5 365.1L174.3 365.1L171.2 364.6L168.6 363.6L166.7 362.3L165.7 360.8Z"/><path class="iso-top" d="M183.2 363.6L180.6 364.6L177.5 365.1L174.3 365.1L171.2 364.6L168.6 363.6L166.7 362.3L165.7 360.8L165.7 359.2L166.7 357.6L168.6 356.3L171.2 355.4L174.3 354.9L177.5 354.9L180.6 355.4L183.2 356.3L185.1 357.6L186.1 359.2L186.1 360.8L185.1 362.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M186.1 360.8L185.1 362.3L183.2 363.6L180.6 364.6L177.5 365.1L174.3 365.1L171.2 364.6L168.6 363.6L166.7 362.3L165.7 360.8"/><path class="iso-line iso-edge" data-tone="lo" d="M165.7 360.8L165.7 359.2L166.7 357.6L168.6 356.3L171.2 355.4L174.3 354.9L177.5 354.9L180.6 355.4L183.2 356.3L185.1 357.6L186.1 359.2L186.1 360.8"/></g><g class="iso-solid"><path class="iso-fill" d="M408 453.3L408 451.7L409 450.1L410.9 448.8L413.5 447.9L416.5 447.4L419.8 447.4L422.8 447.9L425.5 448.8L427.3 450.1L428.3 451.7L428.3 481.9L427.3 483.4L425.5 484.7L422.8 485.7L419.8 486.2L416.5 486.2L413.5 485.7L410.9 484.7L409 483.4L408 481.9Z"/><path class="iso-top" d="M425.5 484.7L422.8 485.7L419.8 486.2L416.5 486.2L413.5 485.7L410.9 484.7L409 483.4L408 481.9L408 480.3L409 478.7L410.9 477.4L413.5 476.5L416.5 476L419.8 476L422.8 476.5L425.5 477.4L427.3 478.7L428.3 480.3L428.3 481.9L427.3 483.4Z"/><path class="iso-line iso-crease" data-tone="faint" d="M428.3 481.9L427.3 483.4L425.5 484.7L422.8 485.7L419.8 486.2L416.5 486.2L413.5 485.7L410.9 484.7L409 483.4L408 481.9"/><path class="iso-line iso-edge" data-tone="lo" d="M408 481.9L408 480.3L409 478.7L410.9 477.4L413.5 476.5L416.5 476L419.8 476L422.8 476.5L425.5 477.4L427.3 478.7L428.3 480.3L428.3 481.9"/></g><g class="iso-solid"><path class="iso-fill" d="M149.4 256.3L149.8 254.3L151 252.4L152.9 250.6L155.5 249L307.3 173.1L310.4 171.8L313.9 170.9L317.8 170.3L321.8 170.1L325.9 170.3L329.7 170.9L333.3 171.8L336.4 173.1L584.5 297.2L587.1 298.7L589 300.5L590.2 302.4L590.6 304.5L590.2 306.5L589 308.4L587.1 310.2L584.5 311.8L432.7 387.6L429.6 388.9L426.1 389.9L422.2 390.5L418.2 390.7L414.1 390.5L410.3 389.9L406.7 388.9L403.6 387.6L155.5 263.6L152.9 262L151 260.3L149.8 258.3Z"/><path class="iso-top" d="M584.5 297.2L587.1 298.7L589 300.5L590.2 302.4L590.6 304.5L590.2 306.5L589 308.4L587.1 310.2L584.5 311.8L432.7 387.6L429.6 388.9L426.1 389.9L422.2 390.5L418.2 390.7L414.1 390.5L410.3 389.9L406.7 388.9L403.6 387.6L155.5 263.6L152.9 262L151 260.3L149.8 258.3L149.4 256.3L149.8 254.3L151 252.4L152.9 250.6L155.5 249L307.3 173.1L310.4 171.8L313.9 170.9L317.8 170.3L321.8 170.1L325.9 170.3L329.7 170.9L333.3 171.8L336.4 173.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M590.6 304.5L590.2 306.5L589 308.4L587.1 310.2L584.5 311.8L432.7 387.6L429.6 388.9L426.1 389.9L422.2 390.5L418.2 390.7L414.1 390.5L410.3 389.9L406.7 388.9L403.6 387.6L155.5 263.6L152.9 262L151 260.3L149.8 258.3L149.4 256.3"/><path class="iso-line iso-bevel" data-tone="faint" d="M590.6 304.5L587.7 306.2L586.7 307.9L585 309.5L582.7 310.9L431.1 386.7L428.2 387.9L425.1 388.7L421.7 389.2L418.2 389.4L414.6 389.2L411.2 388.7L408.1 387.9L405.2 386.7L157.3 262.8L155 261.3L153.3 259.8L152.3 258.1L149.4 256.3"/><path class="iso-line iso-edge" data-tone="mid" d="M149.4 256.3L149.8 254.3L151 252.4L152.9 250.6L155.5 249L307.3 173.1L310.4 171.8L313.9 170.9L317.8 170.3L321.8 170.1L325.9 170.3L329.7 170.9L333.3 171.8L336.4 173.1L584.5 297.2L587.1 298.7L589 300.5L590.2 302.4L590.6 304.5"/></g><path class="iso-line" data-tone="faint" d="M575.8 272.9L576.8 273.6L577.5 274.3L578 275.1L578.2 275.9L578 276.7L577.5 277.4L576.8 278.2L575.8 278.8L424 354.7L422.7 355.2L421.3 355.6L419.8 355.8L418.2 355.9L416.5 355.8L415 355.6L413.6 355.2L412.3 354.7L164.2 230.6L163.2 230L162.5 229.3L162 228.5L161.8 227.7L162 226.9L162.5 226.1L163.2 225.4L164.2 224.8L316 148.9L317.3 148.4L318.7 148L320.2 147.8L321.8 147.7L323.5 147.8L325 148L326.4 148.4L327.7 148.9Z"/><text class="iso-face-text" data-tone="faint" transform="matrix(1.459 0.73 -1.459 0.73 262.014 260.93)" font-size="5" text-anchor="start">复分解判定盘</text><g id="dish0" class="fx-part" data-tip="dish0"><g class="iso-solid"><path class="iso-fill" d="M300.1 186.6L301.9 182.7L305.3 179.2L310.2 176.1L316.3 173.7L323.4 172L331 171.1L338.9 171.1L346.6 172L353.6 173.7L359.8 176.1L364.7 179.2L368.1 182.7L369.8 186.6L369.8 201.2L368.1 205L364.7 208.6L359.8 211.7L353.6 214.1L346.6 215.8L338.9 216.7L331 216.7L323.4 215.8L316.3 214.1L310.2 211.7L305.3 208.6L301.9 205L300.1 201.2Z"/><path class="iso-shade" data-shade="0" d="M359.8 211.7L353.6 214.1L353.6 203.4L359.8 200.9ZM369.8 201.2L368.1 205L368.1 194.3L369.8 190.5ZM368.1 205L364.7 208.6L364.7 197.9L368.1 194.3ZM364.7 208.6L359.8 211.7L359.8 200.9L364.7 197.9Z"/><path class="iso-shade" data-shade="1" d="M353.6 214.1L346.6 215.8L346.6 205.1L353.6 203.4ZM346.6 215.8L338.9 216.7L338.9 206L346.6 205.1ZM338.9 216.7L331 216.7L331 206L338.9 206Z"/><path class="iso-shade" data-shade="2" d="M331 216.7L323.4 215.8L323.4 205.1L331 206ZM323.4 215.8L316.3 214.1L316.3 203.4L323.4 205.1Z"/><path class="iso-shade" data-shade="3" d="M316.3 214.1L310.2 211.7L310.2 200.9L316.3 203.4ZM310.2 211.7L305.3 208.6L305.3 197.9L310.2 200.9ZM305.3 208.6L301.9 205L301.9 194.3L305.3 197.9ZM301.9 205L300.1 201.2L300.1 190.5L301.9 194.3Z"/><path class="iso-top" d="M359.8 200.9L353.6 203.4L346.6 205.1L338.9 206L331 206L323.4 205.1L316.3 203.4L310.2 200.9L305.3 197.9L301.9 194.3L300.1 190.5L300.1 186.6L301.9 182.7L305.3 179.2L310.2 176.1L316.3 173.7L323.4 172L331 171.1L338.9 171.1L346.6 172L353.6 173.7L359.8 176.1L364.7 179.2L368.1 182.7L369.8 186.6L369.8 190.5L368.1 194.3L364.7 197.9Z"/><path class="iso-line iso-crease" data-tone="faint" d="M369.8 190.5L368.1 194.3L364.7 197.9L359.8 200.9L353.6 203.4L346.6 205.1L338.9 206L331 206L323.4 205.1L316.3 203.4L310.2 200.9L305.3 197.9L301.9 194.3L300.1 190.5"/><path class="iso-line iso-edge" data-tone="mid" d="M300.1 190.5L300.1 186.6L301.9 182.7L305.3 179.2L310.2 176.1L316.3 173.7L323.4 172L331 171.1L338.9 171.1L346.6 172L353.6 173.7L359.8 176.1L364.7 179.2L368.1 182.7L369.8 186.6L369.8 190.5M369.8 201.2L368.1 205L364.7 208.6L359.8 211.7L353.6 214.1L346.6 215.8L338.9 216.7L331 216.7L323.4 215.8L316.3 214.1L310.2 211.7L305.3 208.6L301.9 205L300.1 201.2M300.1 190.5L300.1 201.2M369.8 190.5L369.8 201.2"/></g><ellipse id="g0-liq" cx="335" cy="188.5" rx="13.5" ry="5.2" fill="rgba(150,195,235,.25)" stroke="#8fb8dd" stroke-width="1"/><g id="g0-prod"></g><ellipse id="g0-halo" cx="335" cy="188.5" rx="16" ry="7" fill="none" stroke="#30a46c" stroke-width="3" opacity="0"/></g><text x="300" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#333336" font-family="ui-sans-serif,system-ui,sans-serif">酸＋碱</text><text x="300" y="225.7" text-anchor="middle" font-size="8" fill="#8a8a8f" font-family="ui-sans-serif,system-ui,sans-serif">至少一种可溶</text><text id="g0-verdict" x="335" y="170.7" text-anchor="middle" font-size="9" font-weight="700" fill="#8a8a8f" font-family="ui-sans-serif,system-ui,sans-serif">待判定</text><g id="dish1" class="fx-part" data-tip="dish1"><g class="iso-solid"><path class="iso-fill" d="M413.9 243.5L415.7 239.6L419.1 236.1L424 233L430.1 230.6L437.2 228.9L444.9 228L452.7 228L460.4 228.9L467.5 230.6L473.6 233L478.5 236.1L481.9 239.6L483.7 243.5L483.7 258.1L481.9 262L478.5 265.5L473.6 268.6L467.5 271L460.4 272.7L452.7 273.6L444.9 273.6L437.2 272.7L430.1 271L424 268.6L419.1 265.5L415.7 262L413.9 258.1Z"/><path class="iso-shade" data-shade="0" d="M473.6 268.6L467.5 271L467.5 260.3L473.6 257.8ZM483.7 258.1L481.9 262L481.9 251.2L483.7 247.4ZM481.9 262L478.5 265.5L478.5 254.8L481.9 251.2ZM478.5 265.5L473.6 268.6L473.6 257.8L478.5 254.8Z"/><path class="iso-shade" data-shade="1" d="M467.5 271L460.4 272.7L460.4 262L467.5 260.3ZM460.4 272.7L452.7 273.6L452.7 262.9L460.4 262ZM452.7 273.6L444.9 273.6L444.9 262.9L452.7 262.9Z"/><path class="iso-shade" data-shade="2" d="M444.9 273.6L437.2 272.7L437.2 262L444.9 262.9ZM437.2 272.7L430.1 271L430.1 260.3L437.2 262Z"/><path class="iso-shade" data-shade="3" d="M430.1 271L424 268.6L424 257.8L430.1 260.3ZM424 268.6L419.1 265.5L419.1 254.8L424 257.8ZM419.1 265.5L415.7 262L415.7 251.2L419.1 254.8ZM415.7 262L413.9 258.1L413.9 247.4L415.7 251.2Z"/><path class="iso-top" d="M473.6 257.8L467.5 260.3L460.4 262L452.7 262.9L444.9 262.9L437.2 262L430.1 260.3L424 257.8L419.1 254.8L415.7 251.2L413.9 247.4L413.9 243.5L415.7 239.6L419.1 236.1L424 233L430.1 230.6L437.2 228.9L444.9 228L452.7 228L460.4 228.9L467.5 230.6L473.6 233L478.5 236.1L481.9 239.6L483.7 243.5L483.7 247.4L481.9 251.2L478.5 254.8Z"/><path class="iso-line iso-crease" data-tone="faint" d="M483.7 247.4L481.9 251.2L478.5 254.8L473.6 257.8L467.5 260.3L460.4 262L452.7 262.9L444.9 262.9L437.2 262L430.1 260.3L424 257.8L419.1 254.8L415.7 251.2L413.9 247.4"/><path class="iso-line iso-edge" data-tone="mid" d="M413.9 247.4L413.9 243.5L415.7 239.6L419.1 236.1L424 233L430.1 230.6L437.2 228.9L444.9 228L452.7 228L460.4 228.9L467.5 230.6L473.6 233L478.5 236.1L481.9 239.6L483.7 243.5L483.7 247.4M483.7 258.1L481.9 262L478.5 265.5L473.6 268.6L467.5 271L460.4 272.7L452.7 273.6L444.9 273.6L437.2 272.7L430.1 271L424 268.6L419.1 265.5L415.7 262L413.9 258.1M413.9 247.4L413.9 258.1M483.7 247.4L483.7 258.1"/></g><ellipse id="g1-liq" cx="448.8" cy="245.4" rx="13.5" ry="5.2" fill="rgba(150,195,235,.25)" stroke="#8fb8dd" stroke-width="1"/><g id="g1-prod"></g><ellipse id="g1-halo" cx="448.8" cy="245.4" rx="16" ry="7" fill="none" stroke="#30a46c" stroke-width="3" opacity="0"/></g><text x="413.8" y="271.9" text-anchor="middle" font-size="10" font-weight="700" fill="#333336" font-family="ui-sans-serif,system-ui,sans-serif">碱＋盐</text><text x="413.8" y="282.6" text-anchor="middle" font-size="8" fill="#8a8a8f" font-family="ui-sans-serif,system-ui,sans-serif">双方都可溶</text><text id="g1-verdict" x="448.8" y="227.6" text-anchor="middle" font-size="9" font-weight="700" fill="#8a8a8f" font-family="ui-sans-serif,system-ui,sans-serif">待判定</text><g id="dish2" class="fx-part" data-tip="dish2"><g class="iso-solid"><path class="iso-fill" d="M227.2 223L228.9 219.2L232.3 215.7L237.2 212.6L243.3 210.2L250.4 208.5L258.1 207.6L265.9 207.6L273.6 208.5L280.7 210.2L286.8 212.6L291.7 215.7L295.1 219.2L296.9 223L296.9 227L296.9 237.7L295.1 241.5L291.7 245.1L286.8 248.1L280.7 250.6L273.6 252.3L265.9 253.2L258.1 253.2L250.4 252.3L243.3 250.6L237.2 248.1L232.3 245.1L228.9 241.5L227.2 237.7Z"/><path class="iso-shade" data-shade="0" d="M286.8 248.1L280.7 250.6L280.7 239.9L286.8 237.4ZM296.9 237.7L295.1 241.5L295.1 230.8L296.9 227ZM295.1 241.5L291.7 245.1L291.7 234.3L295.1 230.8ZM291.7 245.1L286.8 248.1L286.8 237.4L291.7 234.3Z"/><path class="iso-shade" data-shade="1" d="M280.7 250.6L273.6 252.3L273.6 241.6L280.7 239.9ZM273.6 252.3L265.9 253.2L265.9 242.4L273.6 241.6Z"/><path class="iso-shade" data-shade="2" d="M265.9 253.2L258.1 253.2L258.1 242.4L265.9 242.4ZM258.1 253.2L250.4 252.3L250.4 241.6L258.1 242.4ZM250.4 252.3L243.3 250.6L243.3 239.9L250.4 241.6Z"/><path class="iso-shade" data-shade="3" d="M243.3 250.6L237.2 248.1L237.2 237.4L243.3 239.9ZM237.2 248.1L232.3 245.1L232.3 234.3L237.2 237.4ZM232.3 245.1L228.9 241.5L228.9 230.8L232.3 234.3ZM228.9 241.5L227.2 237.7L227.2 227L228.9 230.8Z"/><path class="iso-top" d="M286.8 237.4L280.7 239.9L273.6 241.6L265.9 242.4L258.1 242.4L250.4 241.6L243.3 239.9L237.2 237.4L232.3 234.3L228.9 230.8L227.2 227L227.2 223L228.9 219.2L232.3 215.7L237.2 212.6L243.3 210.2L250.4 208.5L258.1 207.6L265.9 207.6L273.6 208.5L280.7 210.2L286.8 212.6L291.7 215.7L295.1 219.2L296.9 223L296.9 227L295.1 230.8L291.7 234.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M296.9 227L295.1 230.8L291.7 234.3L286.8 237.4L280.7 239.9L273.6 241.6L265.9 242.4L258.1 242.4L250.4 241.6L243.3 239.9L237.2 237.4L232.3 234.3L228.9 230.8L227.2 227"/><path class="iso-line iso-edge" data-tone="mid" d="M227.2 227L227.2 223L228.9 219.2L232.3 215.7L237.2 212.6L243.3 210.2L250.4 208.5L258.1 207.6L265.9 207.6L273.6 208.5L280.7 210.2L286.8 212.6L291.7 215.7L295.1 219.2L296.9 223L296.9 227M296.9 237.7L295.1 241.5L291.7 245.1L286.8 248.1L280.7 250.6L273.6 252.3L265.9 253.2L258.1 253.2L250.4 252.3L243.3 250.6L237.2 248.1L232.3 245.1L228.9 241.5L227.2 237.7M227.2 227L227.2 237.7M296.9 227L296.9 237.7"/></g><ellipse id="g2-liq" cx="262" cy="225" rx="13.5" ry="5.2" fill="rgba(150,195,235,.25)" stroke="#8fb8dd" stroke-width="1"/><g id="g2-prod"></g><ellipse id="g2-halo" cx="262" cy="225" rx="16" ry="7" fill="none" stroke="#30a46c" stroke-width="3" opacity="0"/></g><text x="227" y="251.5" text-anchor="middle" font-size="10" font-weight="700" fill="#333336" font-family="ui-sans-serif,system-ui,sans-serif">盐＋盐</text><text x="227" y="262.2" text-anchor="middle" font-size="8" fill="#8a8a8f" font-family="ui-sans-serif,system-ui,sans-serif">双方都可溶</text><text id="g2-verdict" x="262" y="207.1" text-anchor="middle" font-size="9" font-weight="700" fill="#8a8a8f" font-family="ui-sans-serif,system-ui,sans-serif">待判定</text><g id="dish3" class="fx-part" data-tip="dish3"><g class="iso-solid"><path class="iso-fill" d="M341 280L342.7 276.1L346.1 272.6L351 269.5L357.2 267.1L364.2 265.4L371.9 264.5L379.8 264.5L387.4 265.4L394.5 267.1L400.6 269.5L405.5 272.6L409 276.1L410.7 280L410.7 294.6L409 298.4L405.5 302L400.6 305.1L394.5 307.5L387.4 309.2L379.8 310.1L371.9 310.1L364.2 309.2L357.2 307.5L351 305.1L346.1 302L342.7 298.4L341 294.6Z"/><path class="iso-shade" data-shade="0" d="M400.6 305.1L394.5 307.5L394.5 296.8L400.6 294.3ZM410.7 294.6L409 298.4L409 287.7L410.7 283.9ZM409 298.4L405.5 302L405.5 291.3L409 287.7ZM405.5 302L400.6 305.1L400.6 294.3L405.5 291.3Z"/><path class="iso-shade" data-shade="1" d="M394.5 307.5L387.4 309.2L387.4 298.5L394.5 296.8ZM387.4 309.2L379.8 310.1L379.8 299.4L387.4 298.5Z"/><path class="iso-shade" data-shade="2" d="M379.8 310.1L371.9 310.1L371.9 299.4L379.8 299.4ZM371.9 310.1L364.2 309.2L364.2 298.5L371.9 299.4ZM364.2 309.2L357.2 307.5L357.2 296.8L364.2 298.5Z"/><path class="iso-shade" data-shade="3" d="M357.2 307.5L351 305.1L351 294.3L357.2 296.8ZM351 305.1L346.1 302L346.1 291.3L351 294.3ZM346.1 302L342.7 298.4L342.7 287.7L346.1 291.3ZM342.7 298.4L341 294.6L341 283.9L342.7 287.7Z"/><path class="iso-top" d="M400.6 294.3L394.5 296.8L387.4 298.5L379.8 299.4L371.9 299.4L364.2 298.5L357.2 296.8L351 294.3L346.1 291.3L342.7 287.7L341 283.9L341 280L342.7 276.1L346.1 272.6L351 269.5L357.2 267.1L364.2 265.4L371.9 264.5L379.8 264.5L387.4 265.4L394.5 267.1L400.6 269.5L405.5 272.6L409 276.1L410.7 280L410.7 283.9L409 287.7L405.5 291.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M410.7 283.9L409 287.7L405.5 291.3L400.6 294.3L394.5 296.8L387.4 298.5L379.8 299.4L371.9 299.4L364.2 298.5L357.2 296.8L351 294.3L346.1 291.3L342.7 287.7L341 283.9"/><path class="iso-line iso-edge" data-tone="mid" d="M341 283.9L341 280L342.7 276.1L346.1 272.6L351 269.5L357.2 267.1L364.2 265.4L371.9 264.5L379.8 264.5L387.4 265.4L394.5 267.1L400.6 269.5L405.5 272.6L409 276.1L410.7 280L410.7 283.9M410.7 294.6L409 298.4L405.5 302L400.6 305.1L394.5 307.5L387.4 309.2L379.8 310.1L371.9 310.1L364.2 309.2L357.2 307.5L351 305.1L346.1 302L342.7 298.4L341 294.6M341 283.9L341 294.6M410.7 283.9L410.7 294.6"/></g><ellipse id="g3-liq" cx="375.8" cy="281.9" rx="13.5" ry="5.2" fill="rgba(150,195,235,.25)" stroke="#8fb8dd" stroke-width="1"/><g id="g3-prod"></g><ellipse id="g3-halo" cx="375.8" cy="281.9" rx="16" ry="7" fill="none" stroke="#30a46c" stroke-width="3" opacity="0"/></g><text x="340.8" y="308.4" text-anchor="middle" font-size="10" font-weight="700" fill="#333336" font-family="ui-sans-serif,system-ui,sans-serif">盐＋酸</text><text x="340.8" y="319.1" text-anchor="middle" font-size="8" fill="#8a8a8f" font-family="ui-sans-serif,system-ui,sans-serif">酸须可溶</text><text id="g3-verdict" x="375.8" y="264.1" text-anchor="middle" font-size="9" font-weight="700" fill="#8a8a8f" font-family="ui-sans-serif,system-ui,sans-serif">待判定</text></g></svg></div></div><figcaption class="iso-legend"><span class="iso-keys"><span class="iso-key"><svg class="iso-swatch" data-mark="green" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>点亮：生成沉淀/气体/水</span><span class="iso-key"><svg class="iso-swatch" data-mark="red" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>灰掉：不能反应</span></span><span class="iso-caption">金标准：离子相遇，能凑出难电离的物质（沉淀、气体、水），反应才发生。化合价前后不变。</span></figcaption></figure>
+<div class="fx-steps"><button class="fx-stepbtn active" data-step="0">1 · 判定金标准</button><button class="fx-stepbtn" data-step="1">2 · 四格实验</button><button class="fx-stepbtn" data-step="2">3 · 溶解性速查</button><button class="fx-stepbtn" data-step="3">4 · 挑战 5 题</button></div><div class="fx-steptext" id="fx-steptext"></div>
+<div class="fx-controls"><div class="fx-msg" id="fx-pairtitle">先点一个格子选中</div><div class="fx-controls" id="fx-pairs"></div><div class="fx-controls"><button class="fx-btn" id="fx-quiz10">挑战 5 题</button><button class="fx-btn" id="fx-reset10">重置</button></div><div id="fx-qzone" style="display:none;width:100%"><div class="fx-msg" id="fx-qtext"></div><div class="fx-controls"><button class="fx-btn primary" id="fx-yes">能反应</button><button class="fx-btn" id="fx-no">不能反应</button></div></div></div>
+<div class="fx-msg" id="fx-msg"></div><div class="fx-readline" id="fx-readline"></div><div class="fx-eq">AB ＋ CD → AD ＋ CB（化合价不变）　　金标准：沉淀 / 气体 / 水</div></main><script type="module">var STEPS=[{"t":"1 · 判定金标准","html":"复分解 AB＋CD → AD＋CB，化合价<b>不变</b>。能不能发生只看一条：<b>离子相遇，能凑出沉淀、气体或水，反应才发生！</b>四个格子各有各的溶解性硬规则，看格子下面的小字。"},{"t":"2 · 四格实验","html":"点一个格子选中，再点下面的<b>候选反应对</b>——离子配对成功、生成沉淀/气体/水，格子就<b>点亮通过</b>；否则灰掉告诉你为什么不反应。四个全点亮！"},{"t":"3 · 溶解性速查","html":"常见沉淀背下来：<b>AgCl、BaSO₄</b> 白色（不溶于水、也不溶于稀硝酸）；<b>Cu(OH)₂</b> 蓝色；<b>Fe(OH)₃</b> 红褐色；<b>CaCO₃</b> 白色（遇酸溶解）。"},{"t":"4 · 挑战 5 题","html":"终极检验：5 道“<b>能 / 不能</b>”判断，全对点亮整盘。错了会告诉你错在哪条规则上。"}];
+var TIPS={"dish0":["酸＋碱","规则：至少一种可溶。如 HCl＋NaOH→H₂O。"],"dish1":["碱＋盐","规则：双方都可溶。如 NaOH＋CuSO₄→Cu(OH)₂↓（蓝）。"],"dish2":["盐＋盐","规则：双方都可溶。如 AgNO₃＋NaCl→AgCl↓（白）。"],"dish3":["盐＋酸","规则：酸须可溶。如 CaCO₃＋HCl→CO₂↑。"]};
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var PAIRS=[[["HCl ＋ NaOH",true,"生成 H₂O","H⁺＋OH⁻＝H₂O，有水生成 → 能反应"],["H₂SO₄ ＋ KOH",true,"生成 H₂O","2H⁺＋2OH⁻＝2H₂O → 能反应"],["HCl ＋ NaCl",false,"无沉淀、无气体、无水","离子还是 H⁺、Na⁺、Cl⁻，凑不出难电离物质 → 不能"]],[["NaOH ＋ CuSO₄",true,"Cu(OH)₂↓ 蓝色沉淀","双方都可溶，生成蓝色沉淀 → 能反应"],["NaOH ＋ Na₂SO₄",false,"无沉淀、无气体、无水","Na⁺、OH⁻、SO₄²⁻ 凑不出东西 → 不能"],["KOH ＋ NaCl",false,"无沉淀、无气体、无水","都是可溶强电解质，无难电离物质 → 不能"]],[["AgNO₃ ＋ NaCl",true,"AgCl↓ 白色沉淀","双方都可溶，AgCl 不溶于水也不溶于稀硝酸 → 能反应"],["BaCl₂ ＋ Na₂SO₄",true,"BaSO₄↓ 白色沉淀","双方都可溶 → 能反应"],["NaCl ＋ KNO₃",false,"无沉淀、无气体、无水","四种离子全可溶，凑不出 → 不能"]],[["CaCO₃ ＋ HCl",true,"CO₂↑ 气体","酸可溶，CaCO₃＋2HCl＝CaCl₂＋CO₂↑＋H₂O → 能反应"],["Na₂CO₃ ＋ H₂SO₄",true,"CO₂↑ 气体","→ 能反应"],["NaCl ＋ HCl",false,"无沉淀、无气体、无水","H⁺、Na⁺、Cl⁻ 凑不出 → 不能"]]];
+var QUIZ=[["NaOH ＋ CuSO₄",true,"Cu(OH)₂ 蓝色沉淀"],["CaCO₃ ＋ NaCl 溶液",false,"盐＋盐要求双方可溶，CaCO₃ 不溶"],["AgNO₃ ＋ NaCl",true,"AgCl 白色沉淀"],["NaCl ＋ KNO₃",false,"全可溶，凑不出沉淀/气体/水"],["CaCO₃ ＋ 2HCl",true,"CO₂ 气体"]];
+var DISH=[{"x":335,"y":188.5},{"x":448.8,"y":245.4},{"x":262,"y":225},{"x":375.8,"y":281.9}];
+var sel=-1,lit=[false,false,false,false];
+var qIdx=-1,qScore=0,qLock=false;
+function updateReadline(){
+var n=lit.filter(Boolean).length;
+$("fx-readline").textContent="已点亮 "+n+" / 4 格";
+var ro=document.querySelector("[data-readout]");
+if(ro)ro.textContent="点亮 "+n+"/4";
+}
+function selectDish(i){
+sel=i;
+var box=$("fx-pairs");box.innerHTML="";
+$("fx-pairtitle").textContent="选一对离子配对：";
+PAIRS[i].forEach(function(p,pi){
+var b=document.createElement("button");
+b.className="fx-btn";b.textContent=p[0];
+b.addEventListener("click",function(){testPair(i,pi);});
+box.appendChild(b);
+});
+$("fx-msg").textContent="格子规则："+["酸＋碱：至少一种可溶","碱＋盐：双方都可溶","盐＋盐：双方都可溶","盐＋酸：酸须可溶"][i]+"。";
+}
+function testPair(i,pi){
+var p=PAIRS[i],d=$("dish"+i);
+var verdict=$("g"+i+"-verdict"),halo=$("g"+i+"-halo"),prod=$("g"+i+"-prod");
+var cx=DISH[i].x,cy=DISH[i].y;
+if(p[1]){
+lit[i]=true;
+halo.setAttribute("opacity","1");
+verdict.textContent="✓ 通过";verdict.setAttribute("fill","#30a46c");
+var inner="";
+if(/沉淀/.test(p[2])){
+var col=/蓝/.test(p[2])?"#3e63dd":"#e8e8e8";
+for(var k=0;k<8;k++){inner+='<circle cx="'+(cx-9+(k*23)%18).toFixed(1)+'" cy="'+(cy-2+((k*37)%7)).toFixed(1)+'" r="2.4" fill="'+col+'" stroke="#8a8a8f" stroke-width="0.5"/>';}
+}else{
+for(var k2=0;k2<5;k2++){inner+='<circle cx="'+(cx-8+k2*4).toFixed(1)+'" cy="'+(cy-4).toFixed(1)+'" r="2" fill="rgba(255,255,255,.9)" stroke="#9cc4e8"/>';}
+}
+prod.innerHTML=inner;
+$("fx-msg").textContent="✅ "+p[0]+" → "+p[2]+"，"+p[3]+"。";
+}else{
+halo.setAttribute("opacity","0");
+verdict.textContent="✗ 不反应";verdict.setAttribute("fill","#e5484d");
+prod.innerHTML="";
+$("fx-msg").textContent="❌ "+p[0]+"："+p[2]+"——"+p[3]+"。";
+}
+updateReadline();
+var n=lit.filter(Boolean).length;
+if(n===4)$("fx-msg").textContent+="　🎉 四格全点亮！去第 4 步挑战 5 题吧。";
+}
+function startQuiz10(){
+$("fx-qzone").style.display="";
+qIdx=0;qScore=0;qLock=false;askQ();
+}
+function askQ(){
+if(qIdx>=QUIZ.length){
+$("fx-qtext").innerHTML=qScore===5
+?"🎉 <b>5 题全对！整盘点亮——复分解判定出师了。</b>"
+:"答对 "+qScore+" / 5 题，再去第 2 步练练手。";
+var ro=document.querySelector("[data-readout]");
+if(ro)ro.textContent="挑战："+qScore+"/5";
+return;
+}
+qLock=false;
+$("fx-qtext").innerHTML="第 "+(qIdx+1)+" / 5 题：<b>"+QUIZ[qIdx][0]+"</b> —— 能发生复分解反应吗？";
+}
+function answer(v){
+if(qLock||qIdx>=QUIZ.length)return;
+qLock=true;
+var q=QUIZ[qIdx],ok=v===q[1];
+if(ok){qScore++;$("fx-qtext").innerHTML="✅ 正确！"+q[2]+"。";}
+else{$("fx-qtext").innerHTML="❌ 错了："+q[2]+"。";}
+qIdx++;
+setTimeout(askQ,1400);
+}
+function reset10(){
+sel=-1;lit=[false,false,false,false];
+for(var i=0;i<4;i++){
+$("g"+i+"-halo").setAttribute("opacity","0");
+$("g"+i+"-verdict").textContent="待判定";$("g"+i+"-verdict").setAttribute("fill","#8a8a8f");
+$("g"+i+"-prod").innerHTML="";
+}
+$("fx-pairs").innerHTML="";$("fx-qzone").style.display="none";
+$("fx-pairtitle").textContent="先点一个格子选中";
+$("fx-msg").textContent="已重置。";
+updateReadline();
+}
+document.querySelectorAll('[data-tip="dish0"],[data-tip="dish1"],[data-tip="dish2"],[data-tip="dish3"]').forEach(function(el){
+el.addEventListener("click",function(){selectDish(+el.dataset.tip.slice(4));});
+});
+$("fx-quiz10").addEventListener("click",startQuiz10);
+$("fx-reset10").addEventListener("click",reset10);
+$("fx-yes").addEventListener("click",function(){answer(true);});
+$("fx-no").addEventListener("click",function(){answer(false);});
+function onStep(i){
+reset10();
+if(i===1)$("fx-msg").textContent="点任意格子，选一对试试。";
+if(i===3)startQuiz10();
+}
+updateReadline();
+
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var __step=0,__hold=-1;
+function renderStep(i){
+  __step=i;
+  var btns=document.querySelectorAll(".fx-stepbtn");
+  btns.forEach(function(b,j){b.classList.toggle("active",i===j);});
+  var s=STEPS[i];
+  $("fx-steptext").innerHTML="<b>"+s.t.replace(/^\d+\s*[·、]\s*/,"")+"</b>　"+s.html;
+  if(typeof onStep==="function")onStep(i);
+}
+function holdStep(i){__hold=i;renderStep(i);}
+function releaseHold(){__hold=-1;}
+document.querySelectorAll(".fx-stepbtn").forEach(function(b){
+  b.addEventListener("click",function(){holdStep(+b.dataset.step);});
+});
+(function initTips(){
+  var tip=$("fx-tip"),stage=$("fx-stage");
+  if(!tip||!stage||typeof TIPS==="undefined")return;
+  function show(id,x,y){
+    var t=TIPS[id];if(!t)return;
+    tip.innerHTML="<b>"+t[0]+"</b><span>"+t[1]+"</span>";
+    tip.style.display="block";
+    var r=stage.getBoundingClientRect();
+    tip.style.left=Math.min(r.width-250,Math.max(8,x-r.left+14))+"px";
+    tip.style.top=Math.max(8,y-r.top-10)+"px";
+  }
+  document.querySelectorAll(".fx-part").forEach(function(el){
+    el.addEventListener("pointerenter",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointermove",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointerleave",function(){tip.style.display="none";});
+    el.addEventListener("click",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+  });
+})();
+</script></body></html>

@@ -1,0 +1,363 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><title>垂线段最短与点到直线的距离 · 交互式等距插图</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(740px,100% - 32px);margin:64px auto 96px}
+/* 平板断点：iPad 竖屏 768px 起放宽版心；iPad 横屏/桌面 1100px 起再放宽，阅读行宽设上限 */
+@media (min-width:768px){
+.iso-page{width:min(940px,100% - 48px)}
+.iso-plate{padding-left:32px;padding-right:32px}
+}
+@media (min-width:1100px){
+.iso-page{width:min(1080px,100% - 64px)}
+}
+
+
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.fx-slider{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;color:var(--anatomy-strong);margin:6px 0}
+.fx-slider input{width:min(300px,52vw);accent-color:#e5484d}
+.fx-slider b{font-variant-numeric:tabular-nums;min-width:64px;text-align:left}
+.fx-subhead{max-width:640px;margin:26px auto 8px;font-size:15px;font-weight:700;color:var(--anatomy-strong);text-align:center}
+.fx-micro{display:block;margin:0 auto;max-width:520px;width:100%}
+.fx-map{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
+#ms-state{background:#fff7ed;border:1px solid #f5a524;border-radius:10px;max-width:640px;margin-left:auto;margin-right:auto;padding:10px 16px}
+.quiz-qwrap{max-width:640px;margin:10px auto;padding:12px 16px;background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:10px}
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--anatomy-strong);margin-bottom:8px}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;padding:7px 14px;border-radius:18px;border:1px solid var(--anatomy-lo);background:var(--anatomy-card);color:var(--anatomy-text);cursor:pointer}
+.quiz-opt.right{border-color:#30a46c;background:#e8f7ef;color:#1c7a4d}
+.quiz-opt.wrong{border-color:#e5484d;background:#fdeeee;color:#b3272e}
+.quiz-why{font-size:12.5px;color:var(--anatomy-muted);margin-top:8px;line-height:1.6}
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.fx-controls .fx-readline,.fx-controls .fx-msg{flex:1 1 100%}
+.rd-btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.qc-sliderow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.qc-sliderow label{font-size:14px;color:var(--anatomy-strong);min-width:170px;text-align:right}
+.qc-sliderow input{width:min(280px,58vw)}
+.quiz{margin:22px 0 8px;padding:16px;border:1px solid var(--anatomy-faint);border-radius:12px;background:var(--anatomy-card)}
+.quiz-title{font-size:15px;font-weight:700;color:var(--anatomy-strong);margin-bottom:10px}
+.quiz-q{font-size:14px;color:var(--anatomy-strong);margin:10px 0 8px}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);background:var(--anatomy-page);border:1px solid var(--anatomy-lo);border-radius:8px;padding:6px 14px;cursor:pointer}
+.quiz-opt.right{border-color:#30a46c;background:#e6f6ea;color:#1f7a48;font-weight:700}
+.quiz-opt.wrong{border-color:#e5484d;background:#ffecec;color:#e5484d}
+.quiz-why{font-size:13px;color:var(--anatomy-text);margin:8px 0 4px}
+</style></head><body class="iso" data-theme="light"><main class="iso-page"><style>.kg-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 20px;font-size:14px}.kg-nav a{color:var(--anatomy-muted,#6e6e73);text-decoration:none;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kg-nav a:hover{text-decoration:underline;color:var(--anatomy-text,#1d1d1f)}.kg-nav .kg-home{flex:none;font-weight:600}.kg-nav .kg-next{text-align:right}</style><nav class="kg-nav"><a class="kg-prev" href="transposition-combining.html" title="上一个：移项与合并同类项解方程">← 上一个 · 移项与合并同类项解方程</a><a class="kg-home" href="../index.html">返回知识馆</a><a class="kg-next" href="proof-format.html" title="下一个：几何证明的基本格式">下一个 · 几何证明的基本格式 →</a></nav>
+<header class="fx-pagehead"><h1>垂线段最短与点到直线的距离</h1><p>点到直线的距离，就是垂线段的长度</p></header>
+<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 192</span><span class="iso-plate-corner" data-corner="title">垂线段最短与点到直线的距离</span><span class="iso-plate-corner" data-corner="hint">拖滑杆 · 滑到垂足最短</span><span class="iso-plate-corner" data-corner="readout" data-readout>点到直线距离 AH ＝ 9.0 格 · AB ＝ 11.2 格</span></div><div class="iso-stage" id="fx-stage" tabindex="0" role="group" aria-label="垂线段最短与点到直线的距离：拖动点 B 沿直线滑动，线段长度实时比较，滑到垂足处最短，下方有小测验"><div class="fx-tip" id="fx-tip"></div><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 740 520" role="img" aria-label="垂线段最短：拖动点 B 沿直线滑动，线段长度实时比较，滑到垂足处最短"><rect x="14" y="14" width="712" height="492" rx="10" fill="#fbfbfa" stroke="#d4d4d6"/><text x="370" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#333336" font-family="ui-sans-serif,system-ui,sans-serif">拖动点 B 沿直线滑：哪条线段最短，一比就知道</text>
+<line x1="80" y1="360" x2="660" y2="360" stroke="#495057" stroke-width="4"/>
+<text x="668" y="368" font-size="16" font-weight="700" fill="#495057" font-family="ui-sans-serif,system-ui,sans-serif">l</text>
+<line id="sp192-ph" x1="370" y1="180" x2="370" y2="360" stroke="#e8590c" stroke-width="4" stroke-dasharray="8 5"/>
+<path d="M 370 346 L 384 346 L 384 360 L 370 360" fill="none" stroke="#e8590c" stroke-width="2.5"/>
+<line id="sp192-ab" x1="370" y1="180" x2="500" y2="360" stroke="#1971c2" stroke-width="4"/>
+<circle cx="370" cy="180" r="9" fill="#1971c2" stroke="#fff" stroke-width="2"/>
+<text x="370" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#1971c2" font-family="ui-sans-serif,system-ui,sans-serif">A</text>
+<circle id="sp192-b" cx="500" cy="360" r="9" fill="#1971c2" stroke="#fff" stroke-width="2"/>
+<text id="sp192-blab" x="500" y="392" text-anchor="middle" font-size="15" font-weight="700" fill="#1971c2" font-family="ui-sans-serif,system-ui,sans-serif">B</text>
+<circle cx="370" cy="360" r="8" fill="#e8590c" stroke="#fff" stroke-width="2"/>
+<text x="370" y="392" text-anchor="middle" font-size="15" font-weight="700" fill="#e8590c" font-family="ui-sans-serif,system-ui,sans-serif">垂足 H</text>
+<text id="sp192-cmp" x="370" y="92" text-anchor="middle" font-size="17" font-weight="700" fill="#e5484d" font-family="ui-sans-serif,system-ui,sans-serif">AB ＝ 11.2 格 ＞ 垂线段 AH ＝ 9.0 格</text>
+<g font-family="ui-sans-serif,system-ui,sans-serif"><text id="sp192-ablab" x="110" y="428" font-size="14" font-weight="700" fill="#1971c2">斜线段 AB ＝ 11.2 格</text><rect id="sp192-abar" x="110" y="438" width="246" height="20" rx="5" fill="#1971c2"/><text id="sp192-ahlab" x="110" y="478" font-size="14" font-weight="700" fill="#e8590c">垂线段 AH ＝ 9.0 格</text><rect id="sp192-ahbar" x="110" y="488" width="198" height="20" rx="5" fill="#e8590c"/></g></svg></div></div><figcaption class="iso-legend"><span class="iso-keys"><span class="iso-key"><svg class="iso-swatch" data-mark="sp-f" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>蓝色线段：斜线段 AB，随 B 滑动变长变短</span><span class="iso-key"><svg class="iso-swatch" data-mark="sp-b" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>橙色虚线：垂线段 AH，永远最短</span></span><span class="iso-caption">垂线段最短：连接直线外一点与直线上各点的线段中，垂线段最短；点到直线的距离就是垂线段的长度。</span></figcaption></figure>
+<div class="fx-steps"><button class="fx-stepbtn active" data-step="0">1 · 从点到直线连线段</button><button class="fx-stepbtn" data-step="1">2 · 动手比一比</button><button class="fx-stepbtn" data-step="2">3 · 垂线段最短</button><button class="fx-stepbtn" data-step="3">4 · 点到直线的距离</button><button class="fx-stepbtn" data-step="4">5 · 生活中的最短</button></div><div class="fx-steptext" id="fx-steptext"></div>
+<div class="fx-controls">
+<div class="qc-sliderow"><label>↔ 点 B 沿直线滑动 <span id="sp192-bx-v">500</span></label><input type="range" id="sp192-bx" min="120" max="620" step="10" value="500"></div>
+<div class="qc-sliderow"><label>↕ 点 A 的高度 <span id="sp192-ay-v">180</span></label><input type="range" id="sp192-ay" min="140" max="260" step="10" value="180"></div>
+<div class="rd-btnrow"><button class="fx-btn primary" id="sp192-tofoot">🎯 一键滑到垂足</button><button class="fx-btn" id="sp192-reset">↺ 复位</button></div>
+<div class="fx-readline" id="fx-readline"></div>
+<div class="fx-msg" id="fx-msg"></div></div>
+<div class="quiz" id="quiz"><div class="quiz-title">小测验</div><div id="quiz-body"></div></div></main><script type="module">var STEPS=[{"t":"1 · 从点到直线连线段","html":"点 A 到直线 l 可以连无数条线段：<b>斜着连的叫斜线段，垂直连的叫垂线段</b>，哪条最短？"},{"t":"2 · 动手比一比","html":"拖滑杆让点 B 沿直线滑动：<b>AB 的长度实时变化</b>，条形图和垂线段一比，长短马上见分晓。"},{"t":"3 · 垂线段最短","html":"B 离垂足越远，AB 越长；<b>B 一滑到垂足 H，AB 就变成了垂线段 AH，也就最短了</b>。"},{"t":"4 · 点到直线的距离","html":"点到直线的距离不是随便一条线段，<b>就是垂线段的长度</b>：A 到 l 的距离 ＝ AH 的长。"},{"t":"5 · 生活中的最短","html":"修路、挖水渠、跳远量成绩，<b>都走垂线方向</b>——因为垂线段最短，省时省力又省料。"}];
+var TIPS={};
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var roEl=document.querySelector("[data-readout]");
+function setRo(t){$("fx-readline").textContent=t;if(roEl)roEl.textContent=t;}
+var bx=500,ay=180;
+var AX=370,LY=360;
+function r1(n){return Math.round(n*10)/10;}
+function render(){
+  $("sp192-bx-v").textContent=bx;
+  $("sp192-ay-v").textContent=ay;
+  var ab=Math.hypot(bx-AX,LY-ay)/20,ah=(LY-ay)/20;
+  var abEl=$("sp192-ab");
+  abEl.setAttribute("x1",AX);abEl.setAttribute("y1",ay);
+  abEl.setAttribute("x2",bx);abEl.setAttribute("y2",LY);
+  var ph=$("sp192-ph");
+  ph.setAttribute("x1",AX);ph.setAttribute("y1",ay);
+  ph.setAttribute("x2",AX);ph.setAttribute("y2",LY);
+  var B=$("sp192-b");
+  B.setAttribute("cx",bx);B.setAttribute("cy",LY);
+  $("sp192-blab").setAttribute("x",bx);
+  var cmp=$("sp192-cmp");
+  if(bx===AX){
+    cmp.textContent="B 滑到了垂足 H：AB ＝ AH ＝ "+r1(ah)+" 格，垂线段最短 ✓";
+    cmp.setAttribute("fill","#30a46c");
+  }else{
+    cmp.textContent="AB ＝ "+r1(ab)+" 格 ＞ 垂线段 AH ＝ "+r1(ah)+" 格";
+    cmp.setAttribute("fill","#e5484d");
+  }
+  $("sp192-ablab").textContent="斜线段 AB ＝ "+r1(ab)+" 格";
+  $("sp192-ahlab").textContent="垂线段 AH ＝ "+r1(ah)+" 格";
+  $("sp192-abar").setAttribute("width",Math.max(4,Math.round(ab*22)));
+  $("sp192-ahbar").setAttribute("width",Math.max(4,Math.round(ah*22)));
+  setRo(bx===AX?"垂线段最短 · AB ＝ AH ＝ "+r1(ah)+" 格":"点到直线距离 AH ＝ "+r1(ah)+" 格 · AB ＝ "+r1(ab)+" 格");
+}
+$("sp192-bx").addEventListener("input",function(){bx=+$("sp192-bx").value;render();});
+$("sp192-ay").addEventListener("input",function(){ay=+$("sp192-ay").value;render();});
+$("sp192-tofoot").addEventListener("click",function(){
+  bx=AX;$("sp192-bx").value=AX;render();
+  $("fx-msg").textContent="B 滑到了垂足 H：这时 AB 与垂线段 AH 重合，AB 最短——垂线段最短，点到直线的距离就是 AH 的长度。";
+});
+$("sp192-reset").addEventListener("click",function(){
+  bx=500;ay=180;$("sp192-bx").value=500;$("sp192-ay").value=180;render();
+  $("fx-msg").textContent="已复位：B 在直线 l 上滑动，离垂足越远 AB 越长。";
+});
+var QUIZ=[{"q": "点 A 到直线 l 的距离是指哪条线段的长度？", "o": ["垂线段 AH 的长度", "最长的斜线段", "任意一条连线段"], "a": 0, "w": "点到直线的距离就是垂线段的长度：过 A 作 l 的垂线，垂足是 H，距离 ＝ AH。"}, {"q": "点 B 在直线 l 上滑动，AB 什么时候最短？", "o": ["B 滑到垂足 H 时", "B 离垂足最远时", "B 在哪里都一样长"], "a": 0, "w": "垂线段最短：B 越靠近垂足，AB 越短；B 一到垂足，AB 就变成垂线段，最短。"}];
+var qs={};
+function renderQuiz(){
+  var h="";
+  QUIZ.forEach(function(q,i){
+    var s=qs[i];
+    h+='<div class="quiz-q">'+(i+1)+". "+q.q+'</div><div class="quiz-opts">';
+    q.o.forEach(function(op,j){
+      var c="";
+      if(s!=null){if(j===q.a)c=" right";else if(j===s)c=" wrong";}
+      h+='<button class="quiz-opt'+c+'" data-q="'+i+'" data-o="'+j+'">'+op+"</button>";
+    });
+    h+="</div>";
+    if(s!=null)h+='<div class="quiz-why">'+(s===q.a?"✓ 答对了！":"✗ 再想想。")+q.w+"</div>";
+  });
+  $("quiz-body").innerHTML=h;
+}
+$("quiz-body").addEventListener("click",function(e){
+  var t=e.target;if(!t||t.dataset.q==null)return;
+  qs[+t.dataset.q]=+t.dataset.o;renderQuiz();
+});
+renderQuiz();render();renderStep(0);
+$("fx-msg").textContent="拖滑杆让点 B 沿直线滑动：AB 长度实时变，滑到垂足处就是最短。";
+
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var __step=0,__hold=-1;
+function renderStep(i){
+  __step=i;
+  var btns=document.querySelectorAll(".fx-stepbtn");
+  btns.forEach(function(b,j){b.classList.toggle("active",i===j);});
+  var s=STEPS[i];
+  $("fx-steptext").innerHTML="<b>"+s.t.replace(/^\d+\s*[·、]\s*/,"")+"</b>　"+s.html;
+  if(typeof onStep==="function")onStep(i);
+}
+function holdStep(i){__hold=i;renderStep(i);}
+function releaseHold(){__hold=-1;}
+document.querySelectorAll(".fx-stepbtn").forEach(function(b){
+  b.addEventListener("click",function(){holdStep(+b.dataset.step);});
+});
+(function initTips(){
+  var tip=$("fx-tip"),stage=$("fx-stage");
+  if(!tip||!stage||typeof TIPS==="undefined")return;
+  function show(id,x,y){
+    var t=TIPS[id];if(!t)return;
+    tip.innerHTML="<b>"+t[0]+"</b><span>"+t[1]+"</span>";
+    tip.style.display="block";
+    var r=stage.getBoundingClientRect();
+    tip.style.left=Math.min(r.width-250,Math.max(8,x-r.left+14))+"px";
+    tip.style.top=Math.max(8,y-r.top-10)+"px";
+  }
+  document.querySelectorAll(".fx-part").forEach(function(el){
+    el.addEventListener("pointerenter",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointermove",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointerleave",function(){tip.style.display="none";});
+    el.addEventListener("click",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+  });
+})();
+</script></body></html>
