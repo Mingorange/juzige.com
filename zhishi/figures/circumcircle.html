@@ -379,7 +379,7 @@ document.querySelectorAll(".fx-stepbtn").forEach(function(b){
 })();
 </script>
 
-<!-- kg-fix-v4: sticky bar, live slider value, drag scrolls its figure into view + hint, 2026-12-30 -->
+<!-- kg-fix-v5: sticky bar, buttons+sliders rescan per step, live slider value, drag scrolls figure into view, 2026-12-30 -->
 <style>
 .iso-page{margin-top:20px!important}
 body{padding-bottom:140px}
@@ -391,6 +391,7 @@ body{padding-bottom:140px}
 .kg-bar .kg-btns::-webkit-scrollbar{display:none}
 .kg-bar button{flex:none;border:1px solid #e7ddc9;background:#fff;color:#1d1d1f;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
 .kg-bar button:hover{border-color:#F79343}
+.kg-bar button:disabled{opacity:.45;cursor:not-allowed}
 .kg-bar button.kg-on{background:#F79343;border-color:#F79343;color:#fff}
 .kg-bar .kg-sliders{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 .kg-bar .kg-sliders:empty{display:none}
@@ -407,24 +408,48 @@ body{padding-bottom:140px}
     if(document.querySelector('.kg-bar'))return;
     var nav=document.querySelector('.kg-nav');
     if(nav){var hint=document.createElement('div');hint.className='kg-hint';
-      hint.textContent='这一页可以动手玩：用屏幕底部的操作条点步骤、拖滑杆，图会跟着变';
+      hint.textContent='这一页可以动手玩：用屏幕底部的操作条点一点，图会跟着变';
       nav.insertAdjacentElement('afterend',hint);}
-    var all=[].slice.call(document.querySelectorAll('button')).filter(function(b){return b.getBoundingClientRect().width>0});
-    var steps=all.filter(function(b){return /^\s*\d+\s*[·.、]/.test(b.innerText||'')});
-    var actions=all.filter(function(b){return steps.indexOf(b)<0 && /播放|暂停|重置|滴|开始|试一试|挑战|检查|提交|换一|随机|下一步|上一步/.test(b.innerText||'')});
-    var chosen=steps.slice(0,8).concat(actions.slice(0,3));
-    if(!chosen.length)chosen=all.slice(0,8);
     var bar=document.createElement('div');bar.className='kg-bar';
     var top=document.createElement('div');top.className='kg-bar-top';
     var lab=document.createElement('span');lab.className='kg-bar-label';lab.textContent='动手玩';top.appendChild(lab);
     var btns=document.createElement('div');btns.className='kg-btns';top.appendChild(btns);bar.appendChild(top);
     var row=document.createElement('div');row.className='kg-sliders';bar.appendChild(row);
-    var proxies=chosen.map(function(orig){
-      var b=document.createElement('button');b.type='button';
-      b.textContent=(orig.innerText||'按钮').trim().replace(/\s+/g,' ');
-      b.addEventListener('click',function(){orig.click();setTimeout(function(){sync();rescan()},80)});
-      btns.appendChild(b);return {orig:orig,proxy:b};
-    });
+    document.body.appendChild(bar);
+    function label(b){return (b.innerText||'按钮').trim().replace(/\s+/g,' ')}
+    function isStep(b){return /stepbtn/.test(b.className||'')||/^\d+\s*·/.test(label(b))}
+    function pickButtons(){
+      var all=[].slice.call(document.querySelectorAll('button')).filter(function(b){
+        return !b.closest('.kg-bar')&&!b.closest('.quiz')&&!/quiz-opt/.test(b.className||'')
+          &&b.getBoundingClientRect().width>0;});
+      var steps=all.filter(isStep).slice(0,8);
+      var stepLabels=steps.map(label);
+      var actions=all.filter(function(b){
+        if(isStep(b))return false;
+        if(stepLabels.indexOf(label(b))>=0)return false;
+        if(label(b).length>16)return false;
+        return /fx-btn|tb-btn|qd-ghostbtn|mcard/.test(b.className||'')
+          ||b.closest('.fx-controls,.qd-controls,.tb-controls')||b.id;
+      }).slice(0,8);
+      var chosen=steps.concat(actions);
+      if(!chosen.length)chosen=all.slice(0,8);
+      return chosen;
+    }
+    var proxies=[], lastBtnEls=[];
+    function rescanButtons(){
+      var chosen=pickButtons();
+      var same=chosen.length===lastBtnEls.length&&chosen.every(function(e,i){return e===lastBtnEls[i]});
+      if(same)return;
+      lastBtnEls=chosen.slice();
+      var sl=btns.scrollLeft;
+      btns.innerHTML='';proxies=[];
+      chosen.forEach(function(orig){
+        var b=document.createElement('button');b.type='button';b.textContent=label(orig);
+        b.addEventListener('click',function(){orig.click();setTimeout(function(){rescanButtons();rescanSliders();sync()},90)});
+        btns.appendChild(b);proxies.push({orig:orig,proxy:b});
+      });
+      btns.scrollLeft=sl;sync();
+    }
     var sliderProxies=[], sliderSig='', lastEls=[];
     function labelFor(orig,i){
       var id=orig.id||'';
@@ -436,12 +461,12 @@ body{padding-bottom:140px}
       if(t&&t.innerText.trim()&&t.innerText.trim().length<=12)return t.innerText.trim();
       return '滑杆'+(i+1);
     }
-    function rescan(){
+    function rescanSliders(){
       var sliders=[].slice.call(document.querySelectorAll('input[type=range]'))
         .filter(function(e){return !e.closest('.kg-bar')&&e.getBoundingClientRect().width>0}).slice(0,3);
       if(!sliders.length){
         if(!row.querySelector('.kg-placeholder')){
-          row.innerHTML='<span class="kg-placeholder">先点上面的步骤按钮，滑杆会出现在这里，拖它图就跟着变</span>';
+          row.innerHTML='<span class="kg-placeholder">点上面的按钮往下玩，图会跟着变</span>';
           sliderProxies=[]; lastEls=[]; sliderSig='';
         }
         return;
@@ -477,18 +502,17 @@ body{padding-bottom:140px}
         sliderProxies.push({orig:orig,proxy:r,val:val});
       });
     }
-    document.body.appendChild(bar);
     function sync(){
       proxies.forEach(function(p){
-        var t=(p.orig.innerText||'').trim().replace(/\s+/g,' ');
+        var t=label(p.orig);
         if(t&&p.proxy.textContent!==t)p.proxy.textContent=t;
         var on=/active|selected|current|\bon\b/.test(p.orig.className||'')||p.orig.getAttribute('aria-pressed')==='true'||p.orig.getAttribute('aria-current')==='true';
-        p.proxy.classList.toggle('kg-on',!!on);
+        p.proxy.classList.toggle('kg-on',!!on);p.proxy.disabled=!!p.orig.disabled;
       });
       sliderProxies.forEach(function(p){if(document.activeElement!==p.proxy)p.proxy.value=p.orig.value;if(p.val&&p.val.textContent!==String(p.orig.value))p.val.textContent=p.orig.value});
     }
-    rescan();sync();
-    setInterval(function(){if(!bar.isConnected)document.body.appendChild(bar);rescan();sync()},500);
+    rescanButtons();rescanSliders();sync();
+    setInterval(function(){if(!bar.isConnected)document.body.appendChild(bar);rescanButtons();rescanSliders();sync()},500);
   });
 })();
 </script>
