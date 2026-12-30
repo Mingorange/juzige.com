@@ -364,7 +364,7 @@ document.querySelectorAll(".fx-stepbtn").forEach(function(b){
 })();
 </script>
 
-<!-- kg-fix-v2: sticky interaction bar (dynamic sliders) + hint, 2026-12-30 -->
+<!-- kg-fix-v3: sticky interaction bar (dynamic sliders, identity rescan, step placeholder) + hint, 2026-12-30 -->
 <style>
 .iso-page{margin-top:20px!important}
 body{padding-bottom:140px}
@@ -379,6 +379,7 @@ body{padding-bottom:140px}
 .kg-bar button.kg-on{background:#F79343;border-color:#F79343;color:#fff}
 .kg-bar .kg-sliders{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 .kg-bar .kg-sliders:empty{display:none}
+.kg-bar .kg-placeholder{font-size:13px;color:#9a5a1e;font-weight:600;padding:4px 2px}
 .kg-bar .kg-sl{display:flex;align-items:center;gap:8px;flex:1;min-width:190px;font-size:13px;color:#6e6e73;font-weight:700}
 .kg-bar input[type=range]{flex:1;accent-color:#F79343;height:28px;cursor:pointer}
 @media (max-width:640px){.kg-bar button{padding:7px 11px;font-size:12.5px}.kg-bar .kg-bar-label{display:none}}
@@ -408,7 +409,7 @@ body{padding-bottom:140px}
       b.addEventListener('click',function(){orig.click();setTimeout(function(){sync();rescan()},80)});
       btns.appendChild(b);return {orig:orig,proxy:b};
     });
-    var sliderProxies=[], sliderSig='';
+    var sliderProxies=[], sliderSig='', lastEls=[];
     function labelFor(orig,i){
       var id=orig.id||'';
       var m=id.match(/(?:^|[-_])([a-zA-Z])$/);
@@ -422,8 +423,16 @@ body{padding-bottom:140px}
     function rescan(){
       var sliders=[].slice.call(document.querySelectorAll('input[type=range]'))
         .filter(function(e){return !e.closest('.kg-bar')&&e.getBoundingClientRect().width>0}).slice(0,3);
+      if(!sliders.length){
+        if(!row.querySelector('.kg-placeholder')){
+          row.innerHTML='<span class="kg-placeholder">先点上面的步骤按钮，滑杆会出现在这里，拖它图就跟着变</span>';
+          sliderProxies=[]; lastEls=[]; sliderSig='';
+        }
+        return;
+      }
       var sig=sliders.map(function(e){return e.id+'|'+e.min+'|'+e.max}).join(',');
-      if(sig===sliderSig)return; sliderSig=sig;
+      var sameEls=sliders.length===lastEls.length&&sliders.every(function(e,i){return e===lastEls[i]});
+      if(sig===sliderSig&&sameEls)return; sliderSig=sig; lastEls=sliders.slice();
       row.innerHTML=''; sliderProxies=[];
       sliders.forEach(function(orig,i){
         var wrap=document.createElement('label');wrap.className='kg-sl';
@@ -451,7 +460,7 @@ body{padding-bottom:140px}
       sliderProxies.forEach(function(p){if(document.activeElement!==p.proxy)p.proxy.value=p.orig.value});
     }
     rescan();sync();
-    setInterval(function(){rescan();sync()},700);
+    setInterval(function(){if(!bar.isConnected)document.body.appendChild(bar);rescan();sync()},500);
   });
 })();
 </script>
