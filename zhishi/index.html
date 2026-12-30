@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>互动知识馆 — 把难懂的知识点，做成能动手玩的图 | 看橘子哥</title>
+<meta name="description" content="互动知识馆：把初中数学、物理、化学里难懂的知识点，做成能动手拖、能看变化过程的互动图解。先免费试玩 6 个明星知识点。">
+<style>
+  :root{--bg:#f6f1e7;--card:#fffefb;--line:#e7ddc9;--ink:#1d1d1f;--grey:#6e6e73;--sage:#7A8B6F;--orange:#F79343;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}
+  header{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .bar{max-width:1080px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:10px;}
+  .bar .name{font-size:19px;font-weight:700;}
+  .bar .tag{font-size:14px;color:var(--grey);letter-spacing:.06em;}
+  .bar .sp{flex:1;}
+  .bar a.home{font-size:15px;color:var(--ink);text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;}
+  main{max-width:1080px;margin:0 auto;padding:44px 22px 20px;}
+  .hero{text-align:center;padding:18px 0 34px;}
+  .hero .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--sage);}
+  .hero h1{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.18;margin:14px 0 14px;}
+  .hero h1 .o{color:var(--orange);}
+  .hero p{max-width:640px;margin:0 auto;font-size:17px;line-height:1.75;color:#3d3d40;}
+  .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:28px 0 6px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 24px;min-width:140px;}
+  .stat b{display:block;font-size:28px;font-weight:800;}
+  .stat span{font-size:13.5px;color:var(--grey);}
+  h2.sec{font-size:23px;font-weight:800;margin:40px 0 6px;}
+  .secsub{font-size:15px;color:var(--grey);line-height:1.65;margin-bottom:18px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
+  @media (max-width:640px){.grid{grid-template-columns:1fr;}}
+  a.play{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease;}
+  a.play:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(29,29,31,.09);}
+  .play .meta{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--sage);}
+  .play h3{font-size:20px;font-weight:800;line-height:1.4;}
+  .play p{font-size:14.5px;line-height:1.65;color:#3d3d40;flex:1;}
+  .play .go{font-size:15px;font-weight:700;color:var(--orange);}
+  .why{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+  .why .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;}
+  .why h3{font-size:18px;font-weight:800;margin-bottom:8px;}
+  .why p{font-size:14.5px;line-height:1.7;color:#3d3d40;}
+  .cta{margin:44px 0 10px;background:#1d1d1f;color:#f5f2ea;border-radius:24px;padding:34px 28px;text-align:center;}
+  .cta h2{font-size:clamp(23px,4vw,31px);font-weight:800;line-height:1.35;margin-bottom:12px;}
+  .cta p{max-width:600px;margin:0 auto;font-size:15.5px;line-height:1.75;color:#cfc9ba;}
+  .cta .btn{display:inline-block;margin-top:20px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border-radius:999px;padding:13px 30px;}
+  footer{max-width:1080px;margin:0 auto;padding:24px 22px 44px;color:var(--grey);font-size:13.5px;display:flex;gap:8px;flex-wrap:wrap;}
+  footer a{color:var(--grey);text-decoration:none;}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <span class="name">🍊 看橘子哥</span>
+    <span class="tag">互动知识馆</span>
+    <span class="sp"></span>
+    <a class="home" href="/">回首页</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="kicker">互动知识馆 · 初中数理化</div>
+    <h1>把难懂的知识点，<br>做成<span class="o">能动手玩</span>的图</h1>
+    <p>课本上的图是静止的，可知识点偏偏藏在「变化」里：滴定管一滴滴落下、锈一层层溶解、水柱的轨迹随参数弯曲。互动知识馆把这些过程做成可以拖、可以调、可以亲手试的图——先玩懂，再记住。</p>
+    <div class="stats">
+      <div class="stat"><b>430+</b><span>已做好的互动知识点</span></div>
+      <div class="stat"><b>3 科</b><span>数学 · 物理 · 化学</span></div>
+      <div class="stat"><b>6 个</b><span>明星页免费试玩</span></div>
+    </div>
+  </section>
+
+  <h2 class="sec">先免费试玩这 6 个</h2>
+  <p class="secsub">不用注册，点开就能玩。手机、平板、电脑都能打开，建议横屏或大屏玩得更过瘾。</p>
+  <div class="grid">
+    <a class="play" href="figures/acid-base-titration.html">
+      <span class="meta">化学 · 酸碱盐</span>
+      <h3>酸碱中和滴定</h3>
+      <p>一滴滴加 NaOH，pH 与温度双曲线实时生长，酚酞「啪」地变粉红——亲手抓住恰好完全反应的那一刻。</p>
+      <span class="go">开始玩 →</span>
+    </a>
+    <a class="play" href="figures/rust-removal.html">
+      <span class="meta">化学 · 酸碱盐</span>
+      <h3>铁钉除锈双阶段时间线</h3>
+      <p>拖动时间轴：先看锈溶解、溶液变黄（注意：没有气泡），再看铁冒泡、溶液变浅绿。颜色变化就是第一叙事线。</p>
+      <span class="go">开始玩 →</span>
+    </a>
+    <a class="play" href="figures/quadratic-function.html">
+      <span class="meta">数学 · 函数</span>
+      <h3>二次函数 y = ax² + bx + c</h3>
+      <p>广场喷泉的剖面：拖滑杆看水柱轨迹怎么变，a 管开口宽窄，b 管偏向，c 是喷口高度，顶点和落水点自动标出。</p>
+      <span class="go">开始玩 →</span>
+    </a>
+    <a class="play" href="figures/convex-lens.html">
+      <span class="meta">物理 · 光学</span>
+      <h3>凸透镜成像规律</h3>
+      <p>移动蜡烛，看像的大小、正倒、虚实怎么一步步翻转——凸透镜那张最容易背混的表，玩一遍就顺了。</p>
+      <span class="go">开始玩 →</span>
+    </a>
+    <a class="play" href="figures/buoyancy.html">
+      <span class="meta">物理 · 力学</span>
+      <h3>浮力</h3>
+      <p>把物体一点点按进水里，看排开的水、浮力的大小怎么跟着变，阿基米德原理不再是一句要背的话。</p>
+      <span class="go">开始玩 →</span>
+    </a>
+    <a class="play" href="figures/ohm-law.html">
+      <span class="meta">物理 · 电学</span>
+      <h3>欧姆定律</h3>
+      <p>调电压、换电阻，看电流怎么响应。I = U/R 三个量谁牵动谁，动手调一轮比刷十道题记得牢。</p>
+      <span class="go">开始玩 →</span>
+    </a>
+  </div>
+
+  <h2 class="sec">为什么做这个馆</h2>
+  <p class="secsub">我是橘子哥，一个刚从加拿大回来、女儿正在国内读初中的爸爸。这套东西最初是做给自己孩子看的。</p>
+  <div class="why">
+    <div class="box">
+      <h3>过程，比结论重要</h3>
+      <p>很多知识点难，不是因为公式难，而是变化的过程看不见。我们专门挑「动起来的那一下」来做：曲线怎么长、颜色怎么变、像怎么翻。</p>
+    </div>
+    <div class="box">
+      <h3>先玩懂，再做题</h3>
+      <p>孩子亲手拖过、调过、试错过，脑子里就有了画面。之后再看题目，调的是自己玩过的场景，而不是死记的条文。</p>
+    </div>
+    <div class="box">
+      <h3>老师和机构也能用</h3>
+      <p>上课演示、课后发给家长看、招生时让家长亲手试一页——一页能玩的图，比十页介绍更有说服力。想合作的老师和机构，欢迎来聊。</p>
+    </div>
+  </div>
+
+  <section class="cta">
+    <h2>全馆 430+ 个知识点，正在逐步开放</h2>
+    <p>数学、物理、化学三科已经成馆。想给孩子用、想在课堂上用，或者想一起把这件事做大——来公众号「看橘子哥」留言找我，或者从首页看看我还在做些什么。</p>
+    <a class="btn" href="/">去橘子哥首页看看 →</a>
+  </section>
+</main>
+<footer>
+  <span>🍊 看橘子哥 · 互动知识馆</span><span>·</span>
+  <a href="/">juzige.com</a><span>·</span>
+  <span>我是橘子哥，你有想法，我通过 AI 帮你来落地。</span>
+</footer>
+</body>
+</html>

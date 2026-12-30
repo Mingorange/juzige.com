@@ -1,0 +1,377 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><title>铁钉除锈双阶段时间线 · 交互式等距插图</title><style>
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(740px,100% - 32px);margin:64px auto 96px}
+/* 平板断点：iPad 竖屏 768px 起放宽版心；iPad 横屏/桌面 1100px 起再放宽，阅读行宽设上限 */
+@media (min-width:768px){
+.iso-page{width:min(940px,100% - 48px)}
+.iso-plate{padding-left:32px;padding-right:32px}
+}
+@media (min-width:1100px){
+.iso-page{width:min(1080px,100% - 64px)}
+}
+
+
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.fx-slider{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;color:var(--anatomy-strong);margin:6px 0}
+.fx-slider input{width:min(300px,52vw);accent-color:#e5484d}
+.fx-slider b{font-variant-numeric:tabular-nums;min-width:64px;text-align:left}
+.fx-subhead{max-width:640px;margin:26px auto 8px;font-size:15px;font-weight:700;color:var(--anatomy-strong);text-align:center}
+.fx-micro{display:block;margin:0 auto;max-width:520px;width:100%}
+.fx-map{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
+#ms-state{background:#fff7ed;border:1px solid #f5a524;border-radius:10px;max-width:640px;margin-left:auto;margin-right:auto;padding:10px 16px}
+.quiz-qwrap{max-width:640px;margin:10px auto;padding:12px 16px;background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:10px}
+.quiz-q{font-size:13.5px;font-weight:700;color:var(--anatomy-strong);margin-bottom:8px}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-opt{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;padding:7px 14px;border-radius:18px;border:1px solid var(--anatomy-lo);background:var(--anatomy-card);color:var(--anatomy-text);cursor:pointer}
+.quiz-opt.right{border-color:#30a46c;background:#e8f7ef;color:#1c7a4d}
+.quiz-opt.wrong{border-color:#e5484d;background:#fdeeee;color:#b3272e}
+.quiz-why{font-size:12.5px;color:var(--anatomy-muted);margin-top:8px;line-height:1.6}
+
+.kg-back{margin:2px 0 20px}.kg-back a{color:var(--anatomy-muted);text-decoration:none;font-size:14px}
+.kg-back a:hover{text-decoration:underline;color:var(--anatomy-text)}
+.fx-part{cursor:pointer}
+.iso-stage{position:relative;touch-action:pan-y}
+.iso-stage:focus{outline:none}
+.iso-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.fx-tip{position:absolute;display:none;z-index:5;max-width:240px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:8px;padding:8px 10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none}
+.fx-tip b{display:block;color:var(--anatomy-strong);font-size:13px;margin-bottom:2px}
+.fx-tip span{color:var(--anatomy-text);font-size:12px;line-height:1.5}
+.fx-pagehead{text-align:center;margin:6px 0 26px}
+.fx-pagehead h1{font-size:26px;margin:0 0 8px;letter-spacing:.02em;color:var(--anatomy-strong)}
+.fx-pagehead p{color:var(--anatomy-muted);margin:0;font-size:14px}
+.fx-steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fx-stepbtn{font:13px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-text);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:20px;
+  padding:7px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.fx-stepbtn:hover{border-color:var(--anatomy-blue)}
+.fx-stepbtn.active{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-steptext{max-width:640px;margin:10px auto 4px;padding:12px 16px;background:var(--anatomy-card);
+  border:1px solid var(--anatomy-faint);border-radius:10px;font-size:13.5px;line-height:1.65;
+  color:var(--anatomy-text);min-height:66px}
+.fx-steptext b{color:var(--anatomy-strong)}
+.fx-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.fx-btn{font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:var(--anatomy-strong);
+  background:var(--anatomy-card);border:1px solid var(--anatomy-lo);border-radius:8px;
+  padding:8px 18px;cursor:pointer}
+.fx-btn:hover{border-color:var(--anatomy-blue)}
+.fx-btn.primary{background:var(--anatomy-blue);border-color:var(--anatomy-blue);color:#fff}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-msg{min-height:24px;text-align:center;font-size:13.5px;margin:6px 0;color:var(--anatomy-strong)}
+.fx-readline{text-align:center;font-size:13.5px;color:var(--anatomy-strong);
+  font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.fx-eq{text-align:center;font-size:13px;color:var(--anatomy-muted);margin:10px 0 4px;
+  font-family:ui-monospace,Menlo,monospace}
+.fx-note{max-width:640px;margin:8px auto 0;font-size:12.5px;color:var(--anatomy-muted);line-height:1.6;text-align:center}
+@media (max-width:560px){.fx-steptext{min-height:88px}}
+@media (min-width:768px){.iso-page{width:min(940px,100% - 48px)}.iso-plate{padding-left:32px;padding-right:32px}}
+@media (min-width:1100px){.iso-page{width:min(1080px,100% - 64px)}}
+
+.fx-stagebanner{max-width:640px;margin:14px auto 10px;padding:12px 18px;text-align:center;
+  font-size:17px;font-weight:700;color:var(--anatomy-strong);background:var(--anatomy-card);
+  border:2px solid var(--anatomy-blue);border-radius:12px}
+.fx-colorband{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:4px auto 10px;max-width:640px}
+.cb{flex:1;background:var(--anatomy-card);border:2px solid var(--anatomy-faint);border-radius:12px;
+  padding:10px 8px;text-align:center;opacity:.55;transition:all .25s}
+.cb-swatch{display:block;height:34px;border-radius:8px;margin-bottom:6px;border:1px solid rgba(0,0,0,.12)}
+.cb b{display:block;font-size:15px;color:var(--anatomy-strong)}
+.cb i{display:block;font-style:normal;font-size:11.5px;color:var(--anatomy-muted);margin-top:2px}
+.cb.active{opacity:1;border-color:var(--anatomy-blue);box-shadow:0 0 0 3px rgba(62,99,221,.18);transform:scale(1.04)}
+.cb-arrow{align-self:center;font-size:20px;color:var(--anatomy-muted);font-weight:700}
+.fx-eqbig{font-size:15px;padding:10px 12px}
+.fx-eqbig span{color:var(--anatomy-blue);font-weight:700}
+.fx-warn{max-width:640px;margin:12px auto 0;padding:12px 16px;font-size:13.5px;line-height:1.7;
+  color:var(--anatomy-strong);background:#fff7e8;border:2px solid #e8930c;border-radius:12px}
+.fx-warn b{color:#b25e09}
+@media (max-width:560px){.cb i{display:none}.fx-stagebanner{font-size:15px}}
+</style></head><body class="iso" data-theme="light"><main class="iso-page"><nav class="kg-back"><a href="../index.html">← 返回知识馆</a></nav>
+<header class="fx-pagehead"><h1>铁钉除锈双阶段时间线</h1><p>拖时间轴：先看锈溶解变黄，再看铁冒泡变绿</p></header>
+<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 9</span><span class="iso-plate-corner" data-corner="title">铁钉除锈双阶段时间线</span><span class="iso-plate-corner" data-corner="hint">拖时间滑杆 · 数字键 1–4 切换 · 点钉/烧杯看说明</span><span class="iso-plate-corner" data-corner="readout" data-readout>进度 0% · 待开始</span></div><div class="iso-stage" id="fx-stage" tabindex="0" role="group" aria-label="铁钉除锈时间线交互式插图。拖动时间滑杆观察两阶段变化。"><div class="fx-tip" id="fx-tip"></div><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 740 500" role="img" aria-label="铁钉除锈时间线：锈溶解变黄，铁反应冒泡变绿"><g><path class="iso-halo" d="M149.4 331.4L149.8 329.4L151 327.4L152.9 325.6L155.5 324.1L307.3 248.2L310.4 246.9L313.9 246L317.8 245.4L321.8 245.2L325.9 245.4L329.7 246L333.3 246.9L336.4 248.2L584.5 372.2L587.1 373.8L589 375.6L590.2 377.5L590.6 379.5L590.2 381.5L589 383.5L587.1 385.3L584.5 386.8L432.7 462.7L429.6 464L426.1 464.9L422.2 465.5L418.2 465.7L414.1 465.5L410.3 464.9L406.7 464L403.6 462.7L155.5 338.7L152.9 337.1L151 335.3L149.8 333.4Z"/><g class="iso-solid"><path class="iso-fill" d="M311.7 257.6L312.7 256.1L314.5 254.8L317.2 253.8L320.2 253.3L323.5 253.3L326.5 253.8L329.1 254.8L331 256.1L332 257.6L332 287.8L331 289.3L329.1 290.6L326.5 291.6L323.5 292.1L320.2 292.1L317.2 291.6L314.5 290.6L312.7 289.3L311.7 287.8Z"/><path class="iso-top" d="M329.1 290.6L326.5 291.6L323.5 292.1L320.2 292.1L317.2 291.6L314.5 290.6L312.7 289.3L311.7 287.8L311.7 286.2L312.7 284.7L314.5 283.4L317.2 282.4L320.2 281.9L323.5 281.9L326.5 282.4L329.1 283.4L331 284.7L332 286.2L332 287.8L331 289.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M332 287.8L331 289.3L329.1 290.6L326.5 291.6L323.5 292.1L320.2 292.1L317.2 291.6L314.5 290.6L312.7 289.3L311.7 287.8"/><path class="iso-line iso-edge" data-tone="lo" d="M311.7 287.8L311.7 286.2L312.7 284.7L314.5 283.4L317.2 282.4L320.2 281.9L323.5 281.9L326.5 282.4L329.1 283.4L331 284.7L332 286.2L332 287.8"/></g><g class="iso-solid"><path class="iso-fill" d="M553.9 380.3L553.9 378.7L554.9 377.2L556.8 375.9L559.4 374.9L562.5 374.4L565.7 374.4L568.8 374.9L571.4 375.9L573.3 377.2L574.3 378.7L574.3 408.9L573.3 410.5L571.4 411.8L568.8 412.7L565.7 413.2L562.5 413.2L559.4 412.7L556.8 411.8L554.9 410.5L553.9 408.9Z"/><path class="iso-top" d="M571.4 411.8L568.8 412.7L565.7 413.2L562.5 413.2L559.4 412.7L556.8 411.8L554.9 410.5L553.9 408.9L553.9 407.3L554.9 405.8L556.8 404.5L559.4 403.5L562.5 403L565.7 403L568.8 403.5L571.4 404.5L573.3 405.8L574.3 407.3L574.3 408.9L573.3 410.5Z"/><path class="iso-line iso-crease" data-tone="faint" d="M574.3 408.9L573.3 410.5L571.4 411.8L568.8 412.7L565.7 413.2L562.5 413.2L559.4 412.7L556.8 411.8L554.9 410.5L553.9 408.9"/><path class="iso-line iso-edge" data-tone="lo" d="M553.9 408.9L553.9 407.3L554.9 405.8L556.8 404.5L559.4 403.5L562.5 403L565.7 403L568.8 403.5L571.4 404.5L573.3 405.8L574.3 407.3L574.3 408.9"/></g><g class="iso-solid"><path class="iso-fill" d="M165.7 330.6L166.7 329L168.6 327.7L171.2 326.8L174.3 326.3L177.5 326.3L180.6 326.8L183.2 327.7L185.1 329L186.1 330.6L186.1 359.2L186.1 360.8L185.1 362.3L183.2 363.6L180.6 364.6L177.5 365.1L174.3 365.1L171.2 364.6L168.6 363.6L166.7 362.3L165.7 360.8Z"/><path class="iso-top" d="M183.2 363.6L180.6 364.6L177.5 365.1L174.3 365.1L171.2 364.6L168.6 363.6L166.7 362.3L165.7 360.8L165.7 359.2L166.7 357.6L168.6 356.3L171.2 355.4L174.3 354.9L177.5 354.9L180.6 355.4L183.2 356.3L185.1 357.6L186.1 359.2L186.1 360.8L185.1 362.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M186.1 360.8L185.1 362.3L183.2 363.6L180.6 364.6L177.5 365.1L174.3 365.1L171.2 364.6L168.6 363.6L166.7 362.3L165.7 360.8"/><path class="iso-line iso-edge" data-tone="lo" d="M165.7 360.8L165.7 359.2L166.7 357.6L168.6 356.3L171.2 355.4L174.3 354.9L177.5 354.9L180.6 355.4L183.2 356.3L185.1 357.6L186.1 359.2L186.1 360.8"/></g><g class="iso-solid"><path class="iso-fill" d="M408 453.3L408 451.7L409 450.1L410.9 448.8L413.5 447.9L416.5 447.4L419.8 447.4L422.8 447.9L425.5 448.8L427.3 450.1L428.3 451.7L428.3 481.9L427.3 483.4L425.5 484.7L422.8 485.7L419.8 486.2L416.5 486.2L413.5 485.7L410.9 484.7L409 483.4L408 481.9Z"/><path class="iso-top" d="M425.5 484.7L422.8 485.7L419.8 486.2L416.5 486.2L413.5 485.7L410.9 484.7L409 483.4L408 481.9L408 480.3L409 478.7L410.9 477.4L413.5 476.5L416.5 476L419.8 476L422.8 476.5L425.5 477.4L427.3 478.7L428.3 480.3L428.3 481.9L427.3 483.4Z"/><path class="iso-line iso-crease" data-tone="faint" d="M428.3 481.9L427.3 483.4L425.5 484.7L422.8 485.7L419.8 486.2L416.5 486.2L413.5 485.7L410.9 484.7L409 483.4L408 481.9"/><path class="iso-line iso-edge" data-tone="lo" d="M408 481.9L408 480.3L409 478.7L410.9 477.4L413.5 476.5L416.5 476L419.8 476L422.8 476.5L425.5 477.4L427.3 478.7L428.3 480.3L428.3 481.9"/></g><g class="iso-solid"><path class="iso-fill" d="M149.4 256.3L149.8 254.3L151 252.4L152.9 250.6L155.5 249L307.3 173.1L310.4 171.8L313.9 170.9L317.8 170.3L321.8 170.1L325.9 170.3L329.7 170.9L333.3 171.8L336.4 173.1L584.5 297.2L587.1 298.7L589 300.5L590.2 302.4L590.6 304.5L590.2 306.5L589 308.4L587.1 310.2L584.5 311.8L432.7 387.6L429.6 388.9L426.1 389.9L422.2 390.5L418.2 390.7L414.1 390.5L410.3 389.9L406.7 388.9L403.6 387.6L155.5 263.6L152.9 262L151 260.3L149.8 258.3Z"/><path class="iso-top" d="M584.5 297.2L587.1 298.7L589 300.5L590.2 302.4L590.6 304.5L590.2 306.5L589 308.4L587.1 310.2L584.5 311.8L432.7 387.6L429.6 388.9L426.1 389.9L422.2 390.5L418.2 390.7L414.1 390.5L410.3 389.9L406.7 388.9L403.6 387.6L155.5 263.6L152.9 262L151 260.3L149.8 258.3L149.4 256.3L149.8 254.3L151 252.4L152.9 250.6L155.5 249L307.3 173.1L310.4 171.8L313.9 170.9L317.8 170.3L321.8 170.1L325.9 170.3L329.7 170.9L333.3 171.8L336.4 173.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M590.6 304.5L590.2 306.5L589 308.4L587.1 310.2L584.5 311.8L432.7 387.6L429.6 388.9L426.1 389.9L422.2 390.5L418.2 390.7L414.1 390.5L410.3 389.9L406.7 388.9L403.6 387.6L155.5 263.6L152.9 262L151 260.3L149.8 258.3L149.4 256.3"/><path class="iso-line iso-bevel" data-tone="faint" d="M590.6 304.5L587.7 306.2L586.7 307.9L585 309.5L582.7 310.9L431.1 386.7L428.2 387.9L425.1 388.7L421.7 389.2L418.2 389.4L414.6 389.2L411.2 388.7L408.1 387.9L405.2 386.7L157.3 262.8L155 261.3L153.3 259.8L152.3 258.1L149.4 256.3"/><path class="iso-line iso-edge" data-tone="mid" d="M149.4 256.3L149.8 254.3L151 252.4L152.9 250.6L155.5 249L307.3 173.1L310.4 171.8L313.9 170.9L317.8 170.3L321.8 170.1L325.9 170.3L329.7 170.9L333.3 171.8L336.4 173.1L584.5 297.2L587.1 298.7L589 300.5L590.2 302.4L590.6 304.5"/></g><path class="iso-line" data-tone="faint" d="M575.8 272.9L576.8 273.6L577.5 274.3L578 275.1L578.2 275.9L578 276.7L577.5 277.4L576.8 278.2L575.8 278.8L424 354.7L422.7 355.2L421.3 355.6L419.8 355.8L418.2 355.9L416.5 355.8L415 355.6L413.6 355.2L412.3 354.7L164.2 230.6L163.2 230L162.5 229.3L162 228.5L161.8 227.7L162 226.9L162.5 226.1L163.2 225.4L164.2 224.8L316 148.9L317.3 148.4L318.7 148L320.2 147.8L321.8 147.7L323.5 147.8L325 148L326.4 148.4L327.7 148.9Z"/><text class="iso-face-text" data-tone="faint" transform="matrix(1.459 0.73 -1.459 0.73 264.932 259.471)" font-size="5" text-anchor="start">除锈时间线</text><g id="beaker" class="fx-part" data-tip="beaker"><polygon points="371.5,174.2 421.1,199 421.1,256.2 371.5,231.4" fill="rgba(150,195,235,.10)" stroke="#8fb8dd" stroke-width="1"/><ellipse cx="396.3" cy="186.6" rx="24.8" ry="9.4" fill="rgba(150,195,235,.16)" stroke="#8fb8dd" stroke-width="1"/><polygon id="sol-liq" points="371.5,192.1 421.1,216.9 421.1,256.2 371.5,231.4" fill="rgba(150,195,235,.30)" stroke="none"/><ellipse id="sol-liqtop" cx="396.3" cy="204.5" rx="24.8" ry="9.4" fill="rgba(150,195,235,.45)" stroke="none"/></g><g class="fx-part" data-tip="nail"><polygon id="nail" points="389.3,161.6 403.3,161.6 403.3,240.3 389.3,240.3" fill="#8f3d1e" stroke="#6e2f14" stroke-width="1.2"/><ellipse cx="396.3" cy="161.6" rx="7" ry="3" fill="#a0522d" stroke="#6e2f14" stroke-width="1"/></g><rect x="386.3" y="153.6" width="20" height="8" rx="3" fill="#7c3a1c" stroke="#6e2f14"/><circle id="bub0" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub1" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub2" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub3" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub4" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub5" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub6" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub7" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub8" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub9" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub10" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><circle id="bub11" r="2.6" fill="rgba(255,255,255,.9)" stroke="#9cc4e8" stroke-width="0.6" style="display:none"/><g id="nobub" style="display:none"><rect x="400" y="193.5" width="80" height="28" rx="14" fill="#fff" stroke="#e5484d" stroke-width="2.5"/><text x="440" y="213.5" text-anchor="middle" font-size="14" font-weight="700" fill="#e5484d" font-family="ui-sans-serif,system-ui,sans-serif">🚫 无气泡</text></g><g id="manybub" style="display:none"><rect x="391" y="184.3" width="104" height="28" rx="14" fill="#e6f6ea" stroke="#30a46c" stroke-width="2.5"/><text x="443" y="204.3" text-anchor="middle" font-size="13" font-weight="700" fill="#1f7a48" font-family="ui-sans-serif,system-ui,sans-serif">💨 大量气泡 H₂↑</text></g><g class="fx-part" data-tip="hcl"><g class="iso-solid"><path class="iso-fill" d="M327.3 148.8L328.1 147L329.8 145.3L332.1 143.9L334.9 142.7L338.3 141.9L341.9 141.5L345.6 141.5L349.2 141.9L352.5 142.7L355.4 143.9L357.7 145.3L359.3 147L360.1 148.8L360.1 190L359.3 191.8L357.7 193.4L355.4 194.9L352.5 196L349.2 196.8L345.6 197.2L341.9 197.2L338.3 196.8L334.9 196L332.1 194.9L329.8 193.4L328.1 191.8L327.3 190Z"/><path class="iso-shade" data-shade="0" d="M355.4 194.9L352.5 196L352.5 156.7L355.4 155.6ZM360.1 190L359.3 191.8L359.3 152.4L360.1 150.6ZM359.3 191.8L357.7 193.4L357.7 154.1L359.3 152.4ZM357.7 193.4L355.4 194.9L355.4 155.6L357.7 154.1Z"/><path class="iso-shade" data-shade="1" d="M352.5 196L349.2 196.8L349.2 157.5L352.5 156.7ZM349.2 196.8L345.6 197.2L345.6 157.9L349.2 157.5ZM345.6 197.2L341.9 197.2L341.9 157.9L345.6 157.9Z"/><path class="iso-shade" data-shade="2" d="M341.9 197.2L338.3 196.8L338.3 157.5L341.9 157.9ZM338.3 196.8L334.9 196L334.9 156.7L338.3 157.5Z"/><path class="iso-shade" data-shade="3" d="M334.9 196L332.1 194.9L332.1 155.6L334.9 156.7ZM332.1 194.9L329.8 193.4L329.8 154.1L332.1 155.6ZM329.8 193.4L328.1 191.8L328.1 152.4L329.8 154.1ZM328.1 191.8L327.3 190L327.3 150.6L328.1 152.4Z"/><path class="iso-top" d="M355.4 155.6L352.5 156.7L349.2 157.5L345.6 157.9L341.9 157.9L338.3 157.5L334.9 156.7L332.1 155.6L329.8 154.1L328.1 152.4L327.3 150.6L327.3 148.8L328.1 147L329.8 145.3L332.1 143.9L334.9 142.7L338.3 141.9L341.9 141.5L345.6 141.5L349.2 141.9L352.5 142.7L355.4 143.9L357.7 145.3L359.3 147L360.1 148.8L360.1 150.6L359.3 152.4L357.7 154.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M360.1 150.6L359.3 152.4L357.7 154.1L355.4 155.6L352.5 156.7L349.2 157.5L345.6 157.9L341.9 157.9L338.3 157.5L334.9 156.7L332.1 155.6L329.8 154.1L328.1 152.4L327.3 150.6"/><path class="iso-line iso-edge" data-tone="mid" d="M327.3 150.6L327.3 148.8L328.1 147L329.8 145.3L332.1 143.9L334.9 142.7L338.3 141.9L341.9 141.5L345.6 141.5L349.2 141.9L352.5 142.7L355.4 143.9L357.7 145.3L359.3 147L360.1 148.8L360.1 150.6M360.1 190L359.3 191.8L357.7 193.4L355.4 194.9L352.5 196L349.2 196.8L345.6 197.2L341.9 197.2L338.3 196.8L334.9 196L332.1 194.9L329.8 193.4L328.1 191.8L327.3 190M327.3 150.6L327.3 190M360.1 150.6L360.1 190"/></g><g class="iso-solid"><path class="iso-fill" d="M334.8 102.2L334.8 100.8L335.6 99.4L337.3 98.3L339.6 97.4L342.3 97L345.2 97L347.9 97.4L350.2 98.3L351.8 99.4L352.7 100.8L352.7 150.4L351.8 151.8L350.2 152.9L347.9 153.8L345.2 154.2L342.3 154.2L339.6 153.8L337.3 152.9L335.6 151.8L334.8 150.4Z"/><path class="iso-shade" data-shade="0" d="M350.2 152.9L347.9 153.8L347.9 105.5L350.2 104.7ZM352.7 150.4L351.8 151.8L351.8 103.5L352.7 102.2ZM351.8 151.8L350.2 152.9L350.2 104.7L351.8 103.5Z"/><path class="iso-shade" data-shade="1" d="M347.9 153.8L345.2 154.2L345.2 105.9L347.9 105.5Z"/><path class="iso-shade" data-shade="2" d="M345.2 154.2L342.3 154.2L342.3 105.9L345.2 105.9ZM342.3 154.2L339.6 153.8L339.6 105.5L342.3 105.9Z"/><path class="iso-shade" data-shade="3" d="M339.6 153.8L337.3 152.9L337.3 104.7L339.6 105.5ZM337.3 152.9L335.6 151.8L335.6 103.5L337.3 104.7ZM335.6 151.8L334.8 150.4L334.8 102.2L335.6 103.5Z"/><path class="iso-top" d="M350.2 104.7L347.9 105.5L345.2 105.9L342.3 105.9L339.6 105.5L337.3 104.7L335.6 103.5L334.8 102.2L334.8 100.8L335.6 99.4L337.3 98.3L339.6 97.4L342.3 97L345.2 97L347.9 97.4L350.2 98.3L351.8 99.4L352.7 100.8L352.7 102.2L351.8 103.5Z"/><path class="iso-line iso-crease" data-tone="faint" d="M352.7 102.2L351.8 103.5L350.2 104.7L347.9 105.5L345.2 105.9L342.3 105.9L339.6 105.5L337.3 104.7L335.6 103.5L334.8 102.2"/><path class="iso-line iso-edge" data-tone="lo" d="M334.8 102.2L334.8 100.8L335.6 99.4L337.3 98.3L339.6 97.4L342.3 97L345.2 97L347.9 97.4L350.2 98.3L351.8 99.4L352.7 100.8L352.7 102.2M352.7 150.4L351.8 151.8L350.2 152.9L347.9 153.8L345.2 154.2L342.3 154.2L339.6 153.8L337.3 152.9L335.6 151.8L334.8 150.4M334.8 102.2L334.8 150.4M352.7 102.2L352.7 150.4"/></g><g class="iso-solid"><path class="iso-fill" d="M332.3 87.7L333.4 86L335.6 84.5L338.5 83.4L341.9 82.9L345.5 82.9L349 83.4L351.9 84.5L354 86L355.1 87.7L355.1 141.7L354 143.4L351.9 144.9L349 145.9L345.5 146.5L341.9 146.5L338.5 145.9L335.6 144.9L333.4 143.4L332.3 141.7Z"/><path class="iso-shade" data-shade="0" d="M351.9 144.9L349 145.9L349 93.7L351.9 92.7ZM355.1 141.7L354 143.4L354 91.2L355.1 89.5ZM354 143.4L351.9 144.9L351.9 92.7L354 91.2Z"/><path class="iso-shade" data-shade="1" d="M349 145.9L345.5 146.5L345.5 94.3L349 93.7ZM345.5 146.5L341.9 146.5L341.9 94.3L345.5 94.3Z"/><path class="iso-shade" data-shade="2" d="M341.9 146.5L338.5 145.9L338.5 93.7L341.9 94.3Z"/><path class="iso-shade" data-shade="3" d="M338.5 145.9L335.6 144.9L335.6 92.7L338.5 93.7ZM335.6 144.9L333.4 143.4L333.4 91.2L335.6 92.7ZM333.4 143.4L332.3 141.7L332.3 89.5L333.4 91.2Z"/><path class="iso-top" d="M351.9 92.7L349 93.7L345.5 94.3L341.9 94.3L338.5 93.7L335.6 92.7L333.4 91.2L332.3 89.5L332.3 87.7L333.4 86L335.6 84.5L338.5 83.4L341.9 82.9L345.5 82.9L349 83.4L351.9 84.5L354 86L355.1 87.7L355.1 89.5L354 91.2Z"/><path class="iso-line iso-crease" data-tone="faint" d="M355.1 89.5L354 91.2L351.9 92.7L349 93.7L345.5 94.3L341.9 94.3L338.5 93.7L335.6 92.7L333.4 91.2L332.3 89.5"/><path class="iso-line iso-edge" data-tone="lo" d="M332.3 89.5L332.3 87.7L333.4 86L335.6 84.5L338.5 83.4L341.9 82.9L345.5 82.9L349 83.4L351.9 84.5L354 86L355.1 87.7L355.1 89.5M355.1 141.7L354 143.4L351.9 144.9L349 145.9L345.5 146.5L341.9 146.5L338.5 145.9L335.6 144.9L333.4 143.4L332.3 141.7M332.3 89.5L332.3 141.7M355.1 89.5L355.1 141.7"/></g><text x="331.5" y="177.5" text-anchor="middle" font-size="9" fill="#57575a" font-family="ui-sans-serif,system-ui,sans-serif">稀盐酸</text></g><text x="362.7" y="262.4" text-anchor="middle" font-size="9" fill="#57575a" font-family="ui-sans-serif,system-ui,sans-serif">生锈铁钉 ＋ 稀盐酸 —— 拖时间轴看两阶段</text></g></svg></div></div><figcaption class="iso-legend"><span class="iso-keys"><span class="iso-key"><svg class="iso-swatch" data-mark="red" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>黄色溶液：Fe³⁺（锈溶解）</span><span class="iso-key"><svg class="iso-swatch" data-mark="green" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>浅绿溶液：Fe²⁺（铁反应）</span><span class="iso-key"><svg class="iso-swatch" data-mark="blue" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>气泡：H₂</span></span><span class="iso-caption">除锈分先后：先是 Fe₂O₃＋6HCl＝2FeCl₃＋3H₂O（变黄、无气泡），锈除净后才是 Fe＋2HCl＝FeCl₂＋H₂↑（冒泡、变浅绿）。</span></figcaption></figure>
+<div class="fx-steps"><button class="fx-stepbtn active" data-step="0">1 · 锈是什么</button><button class="fx-stepbtn" data-step="1">2 · 第一阶段：锈溶解</button><button class="fx-stepbtn" data-step="2">3 · 第二阶段：铁产氢</button><button class="fx-stepbtn" data-step="3">4 · 方程式总结</button></div><div class="fx-steptext" id="fx-steptext"></div>
+<div class="fx-controls"><input type="range" id="fx-time" min="0" max="100" value="0" step="1" style="width:min(420px,80%);accent-color:#3e63dd"><button class="fx-btn primary" id="fx-play">▶ 播放</button><button class="fx-btn" id="fx-reset9">重置</button></div>
+<div class="fx-stagebanner" id="fx-stagebanner">待开始 · 把铁钉放入稀盐酸</div>
+<div class="fx-colorband" id="fx-colorband" aria-label="颜色时间线">
+  <div class="cb" id="cb0"><span class="cb-swatch" style="background:#8f3d1e"></span><b>红棕色</b><i>铁锈 Fe₂O₃</i></div>
+  <div class="cb-arrow">→</div>
+  <div class="cb" id="cb1"><span class="cb-swatch" style="background:#eab308"></span><b>黄色</b><i>FeCl₃ 溶液 · 无气泡</i></div>
+  <div class="cb-arrow">→</div>
+  <div class="cb" id="cb2"><span class="cb-swatch" style="background:#a9d6a5"></span><b>浅绿色</b><i>FeCl₂ 溶液 · 大量气泡</i></div>
+</div>
+<div class="fx-msg" id="fx-msg"></div><div class="fx-readline" id="fx-readline"></div>
+<div class="fx-eq fx-eqbig" id="eq1">① Fe₂O₃ ＋ 6HCl ＝ 2FeCl₃ ＋ 3H₂O　<span>锈溶解 · 溶液变黄 · 无气泡</span></div>
+<div class="fx-eq fx-eqbig" id="eq2">② Fe ＋ 2HCl ＝ FeCl₂ ＋ H₂↑　<span>铁反应 · 溶液变浅绿 · 大量气泡</span></div>
+<div class="fx-warn">⚠️ <b>名师扫雷</b>：第一阶段<b>不产生任何气体</b>！你看到的气泡，是第二阶段铁锈除净后、银灰色铁本体与盐酸反应产生的 H₂。中考最爱考"为什么一开始没有气泡"——因为第一阶段是复分解，根本不产气。</div></main><script type="module">var STEPS=[{"t":"1 · 锈是什么","html":"铁钉表面的红棕色是 <b>Fe₂O₃（氧化铁）</b>。把它丢进稀盐酸，接下来的变化分<b>先后两阶段</b>——顺序是必考点！"},{"t":"2 · 第一阶段：锈溶解","html":"先反应的是<b>锈</b>：Fe₂O₃＋6HCl＝2FeCl₃＋3H₂O。红棕色消失、溶液变<b>黄</b>，<b>没有气泡</b>——这不是置换，是复分解。"},{"t":"3 · 第二阶段：铁产氢","html":"锈除净后，内层<b>铁</b>和过量盐酸反应：Fe＋2HCl＝FeCl₂＋H₂↑。大量<b>无色气泡</b>冒出，溶液由黄变<b>浅绿</b>（Fe²⁺ 的颜色）。"},{"t":"4 · 方程式总结","html":"两条方程式、两种颜色、一种气体：<b>先黄后绿、先无泡后有泡</b>。考题最爱问“为什么一开始没气泡”——因为第一阶段根本不产生气体。"}];
+var TIPS={"nail":["生锈铁钉","表面红棕色是 Fe₂O₃。拖时间轴看它先被酸溶掉，再露出铁。"],"beaker":["稀盐酸","先溶锈（复分解），再和铁反应（置换，产生 H₂）。"],"hcl":["稀盐酸试剂瓶","除锈的酸。注意：是“稀”盐酸，浓硫酸会让铁钝化！"]};
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var SOLC={"x":396.3,"y":204.5},NAILCX=396.3;
+var t=0,playing=false,timer=null;
+function lerp(a,b,k){return a+(b-a)*k;}
+function mix(c1,c2,k){
+  return "rgb("+Math.round(lerp(c1[0],c2[0],k))+","+Math.round(lerp(c1[1],c2[1],k))+","+Math.round(lerp(c1[2],c2[2],k))+")";
+}
+var CLEAR=[150,195,235],YELLOW=[235,175,20],GREEN=[169,214,165];
+var RUST=[143,61,30],IRON=[154,158,164];
+function render(){
+  var k1=Math.min(1,t/50),k2=Math.max(0,(t-50)/50);
+  // 溶液颜色：清→黄→浅绿（颜色是第一叙事线，加深不透明度）
+  var sol=t<=50?mix(CLEAR,YELLOW,k1):mix(YELLOW,GREEN,k2);
+  $("sol-liq").setAttribute("fill",sol.replace("rgb","rgba").replace(")",",.55)"));
+  $("sol-liqtop").setAttribute("fill",sol.replace("rgb","rgba").replace(")",",.7)"));
+  // 铁钉：红棕锈→银灰铁本体
+  $("nail").setAttribute("fill",mix(RUST,IRON,k2));
+  // 气泡（只在第二阶段）
+  var n=Math.round(k2*12);
+  for(var i=0;i<12;i++){
+    var b=$("bub"+i);
+    if(i<n){b.style.display="";}else{b.style.display="none";continue;}
+  }
+  // 阶段徽章：第一阶段强调“无气泡”，第二阶段强调“大量气泡”
+  var s1=t>2&&t<=50,s2=t>50;
+  $("nobub").style.display=s1?"":"none";
+  $("manybub").style.display=t>55?"":"none";
+  // 颜色时间线色带同步高亮
+  var active=t<=2?0:(t<=50?1:2);
+  for(var c=0;c<3;c++)$("cb"+c).classList.toggle("active",c===active);
+  // 大字阶段横幅
+  var banner=t<=2?"待开始 · 把铁钉放入稀盐酸"
+    :s1?"第一阶段 · 锈溶解 —— 溶液变黄，🚫 无气泡"
+    :"第二阶段 · 铁产氢 —— 大量气泡，溶液变浅绿";
+  $("fx-stagebanner").textContent=banner;
+  // 方程式高亮
+  $("eq1").style.color=s1?"#e5484d":"";
+  $("eq1").style.fontWeight=s1?"700":"";
+  $("eq1").style.background=s1?"#fff0f0":"";
+  $("eq2").style.color=s2?"#1f7a48":"";
+  $("eq2").style.fontWeight=s2?"700":"";
+  $("eq2").style.background=s2?"#eef7ef":"";
+  // 读数
+  var stage=t<=2?"待开始":s1?"第一阶段：锈溶解（变黄·无气泡）":"第二阶段：铁反应（冒泡·变浅绿）";
+  $("fx-readline").textContent="除锈进度 "+t+"% · "+stage;
+  var ro=document.querySelector("[data-readout]");
+  if(ro)ro.textContent="进度 "+t+"% · "+(t<=2?"红棕锈":s1?"黄色":"浅绿");
+  if(t>=100)stop();
+}
+function bubblesAnim(){
+  if(!playing||reduceMotion)return;
+  var ts=Date.now()/1000;
+  var n=Math.round(Math.max(0,(t-50)/50)*12);
+  for(var i=0;i<n;i++){
+    var b=$("bub"+i);
+    var yy=(ts*30+i*17)%44;
+    b.setAttribute("cx",(NAILCX+((i*53)%18)-9).toFixed(1));
+    b.setAttribute("cy",(SOLC.y+10-yy).toFixed(1));
+  }
+  requestAnimationFrame(bubblesAnim);
+}
+function play(){
+  if(playing)return;
+  if(t>=100)t=0;
+  playing=true;$("fx-play").textContent="⏸ 暂停";$("fx-play").classList.remove("primary");
+  bubblesAnim();
+  timer=setInterval(function(){t=Math.min(100,t+1);$("fx-time").value=t;render();},60);
+}
+function stop(){
+  playing=false;clearInterval(timer);
+  $("fx-play").textContent="▶ 播放";$("fx-play").classList.add("primary");
+}
+$("fx-play").addEventListener("click",function(){playing?stop():play();});
+$("fx-time").addEventListener("input",function(){stop();t=+this.value;render();});
+$("fx-reset9").addEventListener("click",function(){stop();t=0;$("fx-time").value=0;render();$("fx-msg").textContent="已重置。铁钉重新生锈（并没有）。";});
+function onStep(i){
+  stop();
+  if(i===1){t=30;$("fx-time").value=30;render();$("fx-msg").textContent="拖到约 30%：看颜色带——黄色块亮起，溶液变黄，🚫 无气泡徽章出现。";}
+  if(i===2){t=75;$("fx-time").value=75;render();$("fx-msg").textContent="拖到约 75%：浅绿块亮起，大量气泡 H₂↑，铁钉露出银灰色本体。";}
+  if(i===0){t=0;$("fx-time").value=0;render();}
+  if(i===3){t=100;$("fx-time").value=100;render();$("fx-msg").textContent="完整走一遍：红棕 → 黄（无气泡）→ 浅绿（有气泡）。记住扫雷卡：第一阶段不产气！";}
+}
+render();
+
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var __step=0,__hold=-1;
+function renderStep(i){
+  __step=i;
+  var btns=document.querySelectorAll(".fx-stepbtn");
+  btns.forEach(function(b,j){b.classList.toggle("active",i===j);});
+  var s=STEPS[i];
+  $("fx-steptext").innerHTML="<b>"+s.t.replace(/^\d+\s*[·、]\s*/,"")+"</b>　"+s.html;
+  if(typeof onStep==="function")onStep(i);
+}
+function holdStep(i){__hold=i;renderStep(i);}
+function releaseHold(){__hold=-1;}
+document.querySelectorAll(".fx-stepbtn").forEach(function(b){
+  b.addEventListener("click",function(){holdStep(+b.dataset.step);});
+});
+(function initTips(){
+  var tip=$("fx-tip"),stage=$("fx-stage");
+  if(!tip||!stage||typeof TIPS==="undefined")return;
+  function show(id,x,y){
+    var t=TIPS[id];if(!t)return;
+    tip.innerHTML="<b>"+t[0]+"</b><span>"+t[1]+"</span>";
+    tip.style.display="block";
+    var r=stage.getBoundingClientRect();
+    tip.style.left=Math.min(r.width-250,Math.max(8,x-r.left+14))+"px";
+    tip.style.top=Math.max(8,y-r.top-10)+"px";
+  }
+  document.querySelectorAll(".fx-part").forEach(function(el){
+    el.addEventListener("pointerenter",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointermove",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+    el.addEventListener("pointerleave",function(){tip.style.display="none";});
+    el.addEventListener("click",function(e){show(el.dataset.tip,e.clientX,e.clientY);});
+  });
+})();
+</script></body></html>
