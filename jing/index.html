@@ -205,7 +205,7 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
       <div class="legend"><span><i class="lm"></i>文殊心咒（左轴）</span><span><i class="lz"></i>心经咒（左轴）</span><span><i class="lx"></i>心经（右轴）</span></div>
       <div id="chart-svg"></div>
       <p class="tip" id="chart-tip">点某一天，看当天数字</p>
-      <p class="note2">两把尺子不一样：心咒与心经咒看左轴、心经看右轴，柱上是当天遍数；🌟 是突破此前单日最高的一天</p>
+      <p class="note2">两把尺子不一样：心咒与心经咒看左轴、心经看右轴，柱上是当天遍数；🌟 是该种单日最高的一天</p>
     </div>
     <div id="history-list"></div>
     <p class="empty" id="history-empty">还没有记录。<br>完成一次完整功课后，会记在这里。</p>
@@ -351,10 +351,15 @@ h2{color:var(--red);font-size:18px;letter-spacing:.18em;margin:0 0 22px;font-wei
       if(!byDay[x.date])byDay[x.date]={m:0,x:0,z:0};
       byDay[x.date].m+=x.mantra||0;byDay[x.date].x+=x.xinjing||0;byDay[x.date].z+=x.xinjingzhou||0;
     });
-    var best={m:0,x:0,z:0},star={};
+    var peak={m:{v:0,d:null},x:{v:0,d:null},z:{v:0,d:null}},star={};
     Object.keys(byDay).sort().forEach(function(k){
-      var v=byDay[k];star[k]={m:v.m>best.m,x:v.x>best.x,z:v.z>best.z};
-      if(v.m>best.m)best.m=v.m;if(v.x>best.x)best.x=v.x;if(v.z>best.z)best.z=v.z;
+      var v=byDay[k];
+      if(v.m>peak.m.v)peak.m={v:v.m,d:k};
+      if(v.x>peak.x.v)peak.x={v:v.x,d:k};
+      if(v.z>peak.z.v)peak.z={v:v.z,d:k};
+    });
+    ['m','x','z'].forEach(function(t){
+      if(peak[t].d){if(!star[peak[t].d])star[peak[t].d]={};star[peak[t].d][t]=true;}
     });
     var days=[],d=new Date();d.setDate(d.getDate()-13);
     for(var i=0;i<14;i++){
