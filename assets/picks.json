@@ -1,55 +1,55 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "items": [
     {
       "no": 1,
-      "cat": "投资纪律 · CLAUDE COWORK",
-      "chip": "15 分钟 / 一份备忘录+模型",
-      "name": "15 分钟一份投资备忘录，还自带跟踪表",
-      "intro": "一位作者用 Claude Cowork 给 Adyen 做了一整套投资备忘录：下载财报、电话会记录与行情数据，生成业务概览、三情景 DCF 与可比公司 Excel 模型、投资论点和一页纸摘要，全程不到 15 分钟，并固化成可复用技能，之后做 IREN 的备忘录只用几分钟。局限是其他股票的文件下载可能失败，每周更新任务需要电脑与 Claude 保持开启。",
-      "promptZh": "帮我写一份关于 [公司或代码] 的投资备忘录。涵盖业务、近期财务、竞争对手、关键风险、估值，并给出明确的买入/持有/放弃观点，注明所用来源。保存为 [Word 文档或 PDF] 放进我的 [文件夹]，另外做一张简单的跟踪表，包含入场价、我的投资论点，以及我应该复盘的日期和指标。两个文件都保存好就停下，给我一个简短摘要。",
-      "promptEn": "Write an investment memo on [company or ticker] for me. Cover the business, recent financials, competitors, key risks, valuation, and a clear buy/hold/pass view, citing the sources you used. Save it as a [Word doc or PDF] in my [folder], and also create a simple tracking sheet with the entry price, my thesis, and the dates and metrics I should review. Stop once both files are saved and give me a short summary.",
-      "url": "https://agentusecases.ai/use-case/produce-investment-memos-with-claude-cowork"
+      "cat": "交易纪律 · MANUS",
+      "chip": "模拟模式 / Telegram+双日志",
+      "name": "只发信号不下单：交易规则先在模拟盘留痕",
+      "intro": "一位交易者让 Manus 写脚本，经 ProjectX API 拉实时图表，按规则生成信号并通过 Telegram 推送，同时把日志写入 Google Sheets 和 CSV，计划次日测试后再复盘优化。搭建耗时主要在建 Telegram 机器人和接 API 密钥，原文尚未报告测试收益。",
+      "promptZh": "写一个 Python 脚本，连接[券商或行情数据 API]获取[品种或市场]的实时图表，执行这条信号规则：[描述规则]。把每个信号通过[机器人令牌占位符]发到我的 Telegram，并把每个信号都记进一份 Google 表格和一个 CSV 文件。只能在模拟模式运行；当测试信号同时出现在 Telegram 和两份日志里时才算完成。未经我事先同意，绝不下真实订单或动用资金。",
+      "promptEn": "Write a Python script that connects to [broker or market data API] for realtime charts on [instrument or market], applies this signal rule: [describe rule]. Send each signal to my Telegram chat via [bot token placeholder] and log every signal to a Google Sheet and a CSV file. Run it in paper or simulation mode only, and you're done when a test signal shows up in Telegram and both logs. Never place real trades or move money without asking me first.",
+      "url": "https://agentusecases.ai/use-case/teach-an-agent-to-trade-with-signals-and-logging"
     },
     {
       "no": 2,
-      "cat": "做产品 · REPLIT AGENT",
-      "chip": "$10,000 / 约 $15 积分",
-      "name": "手机拍试卷 AI 批改，22 小时赢下 $10,000",
-      "intro": "一位参赛者在 24 小时黑客松中用 Replit Agent 做出手机网页应用：摄像头拍试卷、上传服务器、用 OpenAI API 视觉识读并返回 JSON 成绩，最终赢得 10,000 美元奖金，成本约 15 美元 Replit 积分、耗时 22 小时。其中约 6 小时花在修复 AI 生成逻辑顺序错误上，作者提醒连续修复失败时要亲自检查代码、重新规划流程。",
-      "promptZh": "做一个手机友好的网页应用，让我能用手机摄像头 [扫描/上传] [文档类型，如试卷]，并用 AI 对照 [标准答案或评分标准] 来 [批改/打分/总结]。完成标准：我能上传一份样例文档，看到总分和每道题的简短讲解。发布它或接入任何付费 API 密钥之前，先问我。",
-      "promptEn": "Build a mobile-friendly web app that lets me [scan/upload] [type of document, e.g. exam papers] with my phone camera and uses AI to [mark/grade/summarize] them against [answer key or rubric]. Finish when I can upload a sample document and see a score with a short explanation for each answer. Ask me before you publish it or connect any paid API keys.",
-      "url": "https://agentusecases.ai/use-case/build-an-exam-marking-app-for-a-hackathon"
+      "cat": "家庭财务 · REPLIT AGENT",
+      "chip": "约 5 分钟设置 / 沙盒数据先行",
+      "name": "5 分钟搭支出看板，先用假数据别急着连真账户",
+      "intro": "Plaid 介绍了一种 Replit 连接器：非程序员把 Plaid 凭证存入 Replit 保险库，先用沙盒合成数据，再让 Agent 按分类交易生成支出看板或聊天界面。设置约五分钟，但原文是厂商文章，未报告成品应用的实际使用结果。",
+      "promptZh": "帮我做一个网页应用，通过 Plaid 连接我自己的银行账户并读取近期交易。按[类别，如食品杂货、餐饮、订阅]分组支出，展示月度图表和我最大的[数量]笔支出清单。先用 Plaid 沙盒测试数据，看板能加载、我能看到图表就停；连接任何真实账户或存储任何凭证前，先问我。",
+      "promptEn": "Build me a web app that connects to my own bank account through Plaid and reads my recent transactions. It should group spending by [categories, e.g. groceries, dining, subscriptions] and show a monthly chart plus a list of my biggest [number] expenses. Use Plaid sandbox test data first, and stop once the dashboard loads and I can see the chart; ask me before connecting any real account or storing any credentials.",
+      "url": "https://agentusecases.ai/use-case/build-a-spending-insights-app-from-bank-transactions"
     },
     {
       "no": 3,
-      "cat": "内容运营 · META MUSE",
-      "chip": "连用数天 / 真实工作",
-      "name": "把 Muse 当几天真助理：内容、排期、提醒、调研",
-      "intro": "CodeMyPixel 团队连续数天把 Meta 的 Muse 当助理使用，处理内容管理、排期、提醒与调研，并连接私有 MCP 工具测试与自有系统的对接。团队认为它能真正接手工作而非只回答问题；局限包括长任务可能被终止、远程浏览器较慢，以及弹窗、登录与验证码会让它卡住，重要操作仍需人工监督。",
-      "promptZh": "在接下来 [几天] 里当我的助理。帮我处理 [内容规划、排期、提醒，以及我给你的主题的快速调研]。每项任务都告诉我你做了什么，凡是卡在登录、弹窗或验证码上的，如实标记，不要猜。发送任何消息、发布任何内容或更改我的日历之前，先把你要做的事原样给我看，等我批准。",
-      "promptEn": "Act as my assistant for the next [few days]. Help me with [content planning, scheduling, reminders, and quick research on topics I give you]. For each task, tell me what you did and flag anything that got stuck on a login, popup, or CAPTCHA instead of guessing. Before sending any message, publishing anything, or changing my calendar, show me exactly what you're about to do and wait for my approval.",
-      "url": "https://agentusecases.ai/use-case/run-content-scheduling-reminders-and-research-with-muse"
+      "cat": "省钱谈判 · CHATGPT",
+      "chip": "省 $3,000+ / 提示词打磨 1 个多月",
+      "name": "在 4S 店现场叫 AI 陪砍价，省下 3000 多美元",
+      "intro": "一位家长让女儿在经销商现场用 ChatGPT 查厂家优惠、附近同款报价和加装陷阱，并准备离场话术；她最终在另一家买到同配置、更喜欢颜色、保修更好的车，称省下 3000 多美元。提示词提前打磨了一个多月，VIN 精确查询并非每次可靠。",
+      "promptZh": "我要买一辆[新车/二手车][品牌和型号]，预算[金额]，付款方式[现金/贷款详情]。帮我做一份验车与购车清单，再陪我谈判：给出开场报价、离场价，以及应对经销商常见话术的台词。我把对方回复粘给你时，帮我逐条回应。最后汇总最终成交条款，供我签约前核对。",
+      "promptEn": "I'm buying a [new/used] [make and model] with a budget of [amount] and a financing plan of [cash/loan details]. Build me a checklist for inspecting and buying it, then coach me through negotiating: give me an opening offer, a walk-away price, and scripts for common dealer tactics. When I paste the dealer's replies, help me answer each one. Finish with a summary of the final deal terms to verify before I sign.",
+      "url": "https://agentusecases.ai/use-case/negotiate-a-car-purchase-with-chatgpt"
     },
     {
       "no": 4,
-      "cat": "省钱基建 · CLAUDE CODE",
-      "chip": "省 $5–15 / 每应用每月",
-      "name": "让 Agent SSH 进家里服务器，自托管应用省月费",
-      "intro": "一位作者让 Agent 通过 SSH 进入本地服务器，安装开源自托管应用（如婴儿喂养记录、个人财务追踪），并配置 Cloudflare 隧道对外访问，省去手动维护 Docker 与配置文件的麻烦，也避免每个应用每月 5–15 美元的订阅费。作者的 AI 订阅约每月 20 美元，大项目时约 100 美元；原文未给出耗时与失败案例。",
-      "promptZh": "SSH 登录我的家庭服务器 [服务器地址和用户名]，用 Docker 安装 [自托管应用，如婴儿记录或个人财务追踪]，数据放在持久化文件夹里。然后设置 Cloudflare 隧道，让我能通过 [我的域名或子域名] 访问，并确认应用能通过该地址打开。在把任何东西开放到互联网、更改防火墙规则或删除任何文件之前，停下来，把你计划做的事原样给我看。",
-      "promptEn": "SSH into my home server at [server address and username] and install [self-hosted app, e.g. a baby tracker or personal finance tracker] using Docker, keeping its data in a persistent folder. Then set up a Cloudflare tunnel so I can reach it at [my domain or subdomain], and confirm the app loads through that address. Before you open anything to the internet, change firewall rules, or delete any files, pause and show me exactly what you plan to do.",
-      "url": "https://agentusecases.ai/use-case/self-host-open-source-apps-by-having-an-agent-do-the-setup"
+      "cat": "做产品 · HERMES AGENT",
+      "chip": "Ubuntu 24.04 / 程序退出码 0",
+      "name": "给 Agent 一台自己的 Linux：写完、跑通、留 README 再交差",
+      "intro": "作者在 Ubuntu 24.04 虚拟机上运行 Hermes Agent，经 SSH 派活：先检查机器、建工作区，再写小 Python 项目、运行验证并把输出写入 README。环境报告与小项目均跑通，任务规模较小，任务管理测试未报告结果。",
+      "promptZh": "连接我的远程 Ubuntu 服务器[服务器地址]，先检查机器（系统版本、已装工具、磁盘空间）。然后建一个工作区文件夹，用[语言]做一个小的[项目想法，如实现 X 的命令行工具]，运行确认可用，并写一份简短 README 说明用法。最后把测试输出和你做了什么的摘要给我看；安装系统级软件包或删除任何文件前，先停下问我。",
+      "promptEn": "Connect to my remote Ubuntu server at [server address] and first inspect the machine (OS version, installed tools, disk space). Then create a workspace folder, build a small [project idea, e.g. a command-line tool that does X] in [language], run it to confirm it works, and write a short README explaining how to use it. Finish by showing me the test output and a summary of what you built, and pause and ask me before installing system-wide packages or deleting any files.",
+      "url": "https://agentusecases.ai/use-case/let-an-agent-build-and-verify-a-project-on-its-own-linux-ser"
     },
     {
       "no": 5,
-      "cat": "家庭出行 · GROK BOT",
-      "chip": "€400 / 落地前到账",
-      "name": "航司拒赔 €400，Agent 查航班数据驳回成功",
-      "intro": "一位旅客让基于 Grok 的 Agent 处理欧盟 EU261 延误赔偿：Agent 查询航班状态数据，发现延误源于机组轮换且天气晴好，不属于规则中的特殊情况，于是起草申诉邮件，经用户批准后发送，航空公司在航班落地前批准了 400 欧元赔偿。流程要求用户批准每一封发送的邮件。",
-      "promptZh": "我的航空公司拒绝了我 [航班号和日期] 的 EU261 延误赔偿申领。请查实际航班数据和 EU261 规则，然后起草一封回复，论证对方给出的理由（[航司给出的理由，如机组问题]）不属于特殊情况。完成标准：我拿到一封可直接发送的邮件，附证据和我应索赔的金额。发送前先给我看邮件，等我批准。",
-      "promptEn": "My airline rejected my EU261 delay compensation claim for [flight number and date]. Look up the actual flight data and the EU261 rules, then draft a reply arguing that the stated reason ([reason the airline gave, e.g. crew issue]) is not an extraordinary circumstance. You are done when I have a ready-to-send email with the evidence and the compensation amount I should claim. Show me the email and wait for my approval before sending it.",
-      "url": "https://agentusecases.ai/use-case/dispute-an-airline-s-eu261-delay-compensation-rejection"
+      "cat": "家庭出行 · GEMINI",
+      "chip": "约 5 周 / 改签费获赔",
+      "name": "旅行保险拒赔别认栽：把保单整份喂给 AI 找条款",
+      "intro": "一位旅行者把完整保单 PDF 与理赔往来交给 Gemini 分析拒赔是否符合条款，并据此多轮申诉；约五周后保险公司内部复核改口，赔付航空改签费。AI 主要帮助文件分析与措辞。",
+      "promptZh": "我的旅行保险理赔（[行程与事件]）被拒，理由是：[拒赔理由]。这是我的保单条款和拒赔信：[粘贴或附件]。找出支持我的保单条款，列出我应收集的证据，并起草一封申诉信，供我审阅后再发送。",
+      "promptEn": "My travel insurance claim for [trip and incident] was denied for this reason: [denial reason]. Here are my policy terms and the denial letter: [paste or attach]. Identify which policy clauses support me, list the evidence I should gather, and draft an appeal letter that I can review before I send it.",
+      "url": "https://agentusecases.ai/use-case/appeal-a-denied-travel-insurance-claim"
     }
   ]
 }
