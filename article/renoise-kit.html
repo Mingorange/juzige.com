@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零积分白嫖专业剪辑内核：把 Renoise.app 封装成 MCP，让任意 AI Agent 直接剪片｜看橘子哥</title>
+<meta name="description" content="Renoise.app 本机自带原生 C++ 剪辑引擎 mmk、媒体工具链 rn 和全量 libass 版 FFmpeg。把它封装成本地 MCP Server（renoise-kit），Claude Code、Codex、Antigravity、Orca 里的任意大模型都能离线、零积分直接剪片。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
+<style>
+  :root{ --bg:#f5f5f7; --ink:#1d1d1f; --grey:#6e6e73; --line:#d2d2d7; --orange:#F79343; --sage:#7A8B6F; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .site-nav{ position:fixed;top:22px;left:26px;z-index:10; display:flex;align-items:center;gap:9px; font-weight:600;color:var(--ink);text-decoration:none; transition:opacity .25s ease; }
+  .site-nav:hover{opacity:.65;}
+  .site-nav svg{width:22px;height:22px;display:block;flex:none;}
+  .site-nav .name{font-size:14px;letter-spacing:.3em;}
+  .article{max-width:720px;margin:0 auto;padding:120px 6vw 40px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--sage);font-weight:700;}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-top:18px;}
+  .meta{margin-top:18px;font-size:14px;color:var(--grey);line-height:1.9;}
+  .hero{width:100%;height:auto;display:block;border-radius:14px;margin-top:28px;}
+  .videowrap{margin-top:28px;}
+  .videowrap video{width:100%;height:auto;display:block;border-radius:14px;background:#000;}
+  .cap{font-size:13.5px;color:var(--grey);text-align:center;margin-top:10px;line-height:1.7;}
+  .body{margin-top:32px;}
+  .body p{font-size:17px;line-height:1.95;margin-bottom:1.1em;}
+  .body h2{font-size:22px;font-weight:700;line-height:1.5;margin:44px 0 16px;padding-left:14px;border-left:4px solid var(--orange);}
+  .body h3{font-size:18.5px;font-weight:700;line-height:1.5;margin:32px 0 12px;}
+  .body ul,.body ol{margin:0 0 1.1em;padding-left:24px;}
+  .body li{font-size:17px;line-height:1.95;margin-bottom:.45em;}
+  .body a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all;}
+  .body hr{border:none;border-top:1px solid var(--line);margin:36px 0;}
+  .body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#ececf0;border-radius:5px;padding:1px 6px;word-break:break-all;}
+  .body pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:0 0 1.1em;}
+  .body pre code{background:none;padding:0;color:inherit;word-break:normal;font-size:13.5px;line-height:1.65;}
+  .body blockquote{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:20px 0;color:#3d3d40;}
+  .body table{width:100%;border-collapse:collapse;margin:0 0 1.1em;font-size:15px;line-height:1.7;background:#fff;}
+  .body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+  .callout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:16px 18px;margin:0 0 1.1em;}
+  .callout p{margin-bottom:.6em;}
+  .callout p:last-child{margin-bottom:0;}
+  .warn{background:#fff8ec;border:1px solid #f0dcb8;border-radius:12px;padding:16px 18px;margin:0 0 1.1em;}
+  .warn p{margin-bottom:.8em;}
+  .warn p:last-child{margin-bottom:0;}
+  .signoff{margin:56px auto 0;max-width:560px;text-align:center;padding-top:30px;border-top:1px solid var(--line);}
+  .signoff svg{width:52px;height:52px;}
+  .signoff .colname{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.35em;}
+  .signoff .fm{font-size:11px;letter-spacing:.3em;color:var(--grey);margin-top:5px;}
+  .signoff .tagline{font-size:14px;color:var(--grey);margin-top:12px;line-height:1.8;}
+  .signoff .contact{font-size:14px;color:var(--grey);margin-top:8px;line-height:1.8;}
+  .signoff .contact a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--orange);}
+  .signoff .backhome{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px;}
+  .foot{margin:44px auto 10px;text-align:center;font-size:11px;letter-spacing:.4em;color:#c7c7cc;}
+</style>
+</head>
+<body>
+  <a class="site-nav" href="/" aria-label="回主页">
+    <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+    <span class="name">看橘子哥</span>
+  </a>
+  <main class="article">
+    <p class="kicker">AI 工作流实战 · MCP 工具封装</p>
+    <h1>零积分白嫖专业剪辑内核：把 Renoise.app 封装成 MCP，让任意 AI Agent 直接剪片</h1>
+    <p class="meta">看橘子哥 · 2026 年 12 月 31 日</p>
+
+    <div class="videowrap">
+      <video controls preload="metadata" poster="assets/renoise-kit-cover.jpg" src="assets/renoise-kit-demo.mp4"></video>
+      <p class="cap">这条片就是用 renoise-kit 现场配音、加音效、烧字幕、质检出片的。</p>
+    </div>
+
+    <div class="body">
+      <div class="callout">
+        <p>很多人装了 <strong>Renoise.app</strong>，以为它只是一个靠云端积分计费的 AI 视频软件。拆开它的安装包你会发现：它本机自带了一整套<strong>原生 C++ 剪辑引擎（mmk）+ 媒体工具链（rn）+ 全量 libass 版 FFmpeg</strong>。</p>
+        <p>今天用 5 分钟，教你把它封装成一个标准的本地 <strong>MCP Server（renoise-kit）</strong>，让 Claude Code、Codex、Antigravity、Orca 里的任意大模型都能离线、零积分直接调用。</p>
+      </div>
+
+      <h2>01 先看原理：为什么能“白嫖”？</h2>
+      <p>Renoise 桌面端的架构其实分成两半：</p>
+      <div class="callout">
+        <p><strong>1. 云端部分：</strong>负责 Agent 对话和生图/生视频（Seedance、Kling 等），这部分硬编码连官方服务器、扣积分。</p>
+        <p><strong>2. 本地引擎（宝藏在这里）：</strong>在 <code>/Applications/Renoise.app/Contents/Resources/tools/bin/</code> 下，完整内置了三件套：</p>
+      </div>
+      <table>
+        <thead>
+          <tr><th>内置工具</th><th>核心能力</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>mmk</code></td>
+            <td>原生 arm64 C++ 媒体引擎：镜头切分、音频节拍、Whisper 词级转写、多轨时间线、字幕、闪避混音、导出，且<strong>原生自带 MCP 协议</strong></td>
+          </tr>
+          <tr>
+            <td><code>rn</code></td>
+            <td>30+ 条媒体 CLI：EDL 帧精确拼装（assemble）、内置免版权音效包（pack）、接触表预览（sheet）、成片质检（qa）</td>
+          </tr>
+          <tr>
+            <td><code>ffmpeg 9.1</code></td>
+            <td>自带 <strong>libass 字幕滤镜</strong> 与完整 60 个滤镜，直接避开 Homebrew 版 ffmpeg 缺字幕滤镜的坑</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>所以，与其折腾怎么把外部模型塞进 Renoise 壳子，不如<strong>反过来——把 Renoise 的本地内核封装成标准 MCP，交给你自己常用的 AI Agent 去驱动</strong>。</p>
+
+      <h2>02 三步落地：封装成通用 renoise-kit</h2>
+
+      <h3>第一步：建一个统一的环境变量包装脚本</h3>
+      <p>直接裸跑 <code>rn</code> 容易误调用系统的 ffmpeg 或找不到 <code>mmk</code>。先建一个目录（如 <code>~/.agents/skills/renoise-kit/scripts/</code>），放一个 <code>renoise-env.sh</code>：</p>
+      <pre><code>#!/bin/sh
+RENOISE_BIN="/Applications/Renoise.app/Contents/Resources/tools/bin"
+export PATH="$RENOISE_BIN:$PATH"
+export RN_MMK="$RENOISE_BIN/mmk"
+export MMK_PACK_PATH="/Applications/Renoise.app/Contents/Resources/mmk/packs"</code></pre>
+      <p>验证一下环境是否打通：加载它后运行 <code>rn doctor</code>，看到 <strong>ffmpeg filters: subtitles (libass) included</strong> 和 <strong>mmk: runs</strong> 就说明全部就绪。</p>
+
+      <h3>第二步：选择适合你的 MCP 接入模式</h3>
+      <p>有两种接法，按需求二选一（也可以同时配）：</p>
+      <div class="callout">
+        <p><strong>模式 A · 全局常驻 MCP（推荐，零门槛）</strong></p>
+        <p>用 Renoise 自带的 Python 3.13 写一个零依赖的 stdio MCP 包装脚本 <code>renoise-mcp</code>，一次性暴露 8 个高频工具：<strong>renoise_probe</strong>（探测）、<strong>renoise_shots</strong>（自动切镜）、<strong>renoise_sound</strong>（人声/节拍）、<strong>renoise_transcribe</strong>（Whisper 转写）、<strong>renoise_frame</strong>（抽帧）、<strong>renoise_media_op</strong>（裁剪/转码）、<strong>renoise_project</strong>（工程操作）、<strong>renoise_rn</strong>（直通全部 rn 命令）。</p>
+      </div>
+      <div class="callout">
+        <p><strong>模式 B · 单工程原生 mmk MCP（零代码直连）</strong></p>
+        <p>如果你不需要全局工具，只想针对某个 <code>.mmkproj</code> 工程做精细时间线剪辑，直接调用官方内置命令即可，一行代码都不用写：</p>
+        <pre><code>/Applications/Renoise.app/Contents/Resources/tools/bin/mmk mcp /path/to/work.mmkproj --allow-code</code></pre>
+      </div>
+
+      <h3>第三步：把 MCP 写进你的 AI 客户端配置</h3>
+      <p>以 <strong>Antigravity</strong>（<code>~/.gemini/config/mcp_config.json</code>）为例，其他支持 MCP 的客户端（Claude Code、Codex、Cursor、Orca）格式完全一致：</p>
+      <pre><code>{
+  "mcpServers": {
+    "renoise-kit": {
+      "command": "/Users/你的用户名/.agents/skills/renoise-kit/scripts/renoise-mcp",
+      "args": []
+    }
+  }
+}</code></pre>
+      <p>顺手在同目录下放一份 <code>SKILL.md</code>，写清楚“什么时候优先用原生 C++ <code>mmk</code>、什么时候用 <code>rn</code>”，新开一个会话就能直接生效。</p>
+
+      <h2>03 配置好之后，平时怎么用？</h2>
+      <p>接入完成后，你完全不需要自己记复杂的 FFmpeg 参数，直接用自然语言跟 AI 说就行：</p>
+      <div class="callout">
+        <p><strong>场景 1 · 拉片与素材分析：</strong>“用 renoise-kit 帮我把这段 3 分钟视频切分镜头，并提取人声停顿点和字幕时间轴。”</p>
+        <p><strong>场景 2 · 自动加音效与硬烧字幕：</strong>“把这 5 段视频按顺序拼起来，每个切点加上内置的 UI 转场音效，烧上中文字幕并把音量统一到 -14 LUFS。”</p>
+        <p><strong>场景 3 · 成片交付前质检：</strong>“用 rn qa 检查成片有没有黑帧、音画不同步或爆音，顺便出一张 10 帧预览图给我看。”</p>
+      </div>
+      <p><strong>也可以直接在终端做批处理：</strong></p>
+      <pre><code># 1. 原生 C++ 镜头切分 &amp; 中文 Whisper 转写
+scripts/mmk shots demo.mp4
+scripts/mmk transcribe demo.mp4 --language zh
+
+# 2. 自动在所有镜头切点加上内置转场音效并渲染成片
+scripts/rn edit edit.json hits swipe/ui-1 --at cuts
+scripts/rn assemble edit.json -o final.mp4
+
+# 3. 自动质检 + 输出 10 帧接触表
+scripts/rn qa final.mp4 --edl edit.json
+scripts/rn sheet final.mp4 --count 10 -o preview.jpg</code></pre>
+
+      <h2>04 两个实测避坑提醒</h2>
+      <div class="warn">
+        <p><strong>坑 1：优先用 mmk，别盲目跑 rn 的重依赖子命令。</strong><br>
+        Renoise 内置的 Python 环境没装 OpenCV 和 librosa，所以 <code>rn shots</code> / <code>rn listen</code> 会报缺包；但同样功能的 <code>mmk shots</code>、<code>mmk sound</code>、<code>mmk transcribe</code> 是原生 C++ 写的，不仅零依赖，速度还快得多。</p>
+        <p><strong>坑 2：必须把 Renoise 自带的 bin 放在 PATH 最前面。</strong><br>
+        macOS 通过 Homebrew 装的默认 ffmpeg 通常不带 <code>libass</code>，烧录 ASS 字幕会直接报错。用包装脚本把 Renoise 自带的 ffmpeg 顶到最前面就能一步解决。</p>
+      </div>
+
+      <h2>05 写在最后</h2>
+      <p>这一套思路最爽的地方在于<strong>“大脑归你，工具归本地”</strong>——你可以用自己最顺手的模型（通过网关或任意 Agent）来做创意编排、写分镜、审片，把机械的切镜、对轨、音效、烧字幕和质检全部交给本地 C++ 引擎完成。</p>
+      <blockquote><p>把专业软件拆成 Agent 的工具，而不是被软件的对话框框住。</p></blockquote>
+    </div>
+
+    <div class="signoff">
+      <svg viewBox="0 0 100 100" role="img" aria-label="看橘子哥 Logo"><circle cx="50" cy="56" r="38" fill="#F79343"/><path d="M52 20 C58 6, 74 4, 82 8 C80 20, 68 26, 54 24 Z" fill="#7A8B6F"/></svg>
+      <div class="colname">看橘子哥</div>
+      <div class="fm">JUZIGE.COM</div>
+      <p class="tagline">我是橘子哥，你有想法，我通过 AI 帮你来落地。</p>
+      <p class="contact">联系邮箱：<a href="mailto:ym@juzige.com">ym@juzige.com</a></p>
+      <a class="backhome" href="/">← 回 juzige.com 首页</a>
+    </div>
+    <div class="foot">JUZIGE.COM</div>
+  </main>
+</body>
+</html>
