@@ -9,6 +9,7 @@
 <link rel="preload" as="image" href="./assets/act4.jpg">
 <link rel="preload" as="image" href="./assets/act5.jpg">
 <link rel="preload" as="image" href="./assets/act6.jpg">
+<link rel="preload" as="image" href="./assets/act7.jpg">
 <style>
 :root{
   --orange:#f28d3b;
@@ -93,10 +94,8 @@ body.act6-scrim #scrim{
 }
 
 /* Act 7: Warm Finale Canvas (echoing the opening orange dot) */
-.scene-act7{
-  background:radial-gradient(circle at 50% 38%,#fffaf3 0%,#fcfbf8 55%,#f4f0e6 100%);
-  display:flex;align-items:center;justify-content:center;
-}
+.scene-act7{background:#fcfbf8}
+.scene-act7::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to bottom,rgba(252,251,248,0),rgba(252,251,248,.88) 55%,rgba(252,251,248,.97));pointer-events:none}
 .finale-orb{
   position:relative;width:220px;height:220px;transform:translateY(-13vh);
   display:grid;place-items:center;
@@ -294,20 +293,7 @@ body.dark #copy{text-shadow:0 2px 24px rgba(18,12,8,.42)}
   <!-- Act 6: Return & Re-ignite (C) -->
   <div class="scene" id="scene5"><img id="img5" src="./assets/act6.jpg" alt=""></div>
   <!-- Act 7: New World Warm Orb -->
-  <div class="scene scene-act7" id="scene6">
-    <div class="finale-orb" id="finaleOrb">
-      <div class="ring r1"></div>
-      <div class="ring r2"></div>
-      <div class="ring r3"></div>
-      <div class="core"></div>
-      <span class="node" style="left:-190px;top:8px">橘子电台</span>
-      <span class="node" style="right:-205px;top:8px">700studio AI 员工</span>
-      <span class="node" style="left:-215px;bottom:28px">公众号「看橘子哥」</span>
-      <span class="node" style="right:-215px;bottom:28px">橘子哥走访</span>
-      <span class="node" style="left:-120px;bottom:-38px">商业视频</span>
-      <span class="node" style="right:-120px;bottom:-38px">AI 落地案例</span>
-    </div>
-  </div>
+  <div class="scene scene-act7" id="scene6"><img id="img6" src="./assets/act7.jpg" alt="橘子哥和 Muse 员工们一起庆祝"></div>
 
   <div id="mistVeil"></div>
   <canvas id="snowCanvas"></canvas>
@@ -363,7 +349,7 @@ const chapters = [
 ];
 
 const scenes = [0,1,2,3,4,5,6].map(i => $('scene' + i));
-const imgs = [null, $('img1'), $('img2'), $('img3'), $('img4'), $('img5'), null];
+const imgs = [null, $('img1'), $('img2'), $('img3'), $('img4'), $('img5'), $('img6')];
 const dotPortal = $('dotPortal');
 const dotSilhouette = $('dotSilhouette');
 const finaleOrb = $('finaleOrb');
@@ -493,9 +479,8 @@ function applySceneMotion(idx, local) {
     imgs[4].style.transform = `scale(${1.06 - local * 0.06})`;
   } else if (idx === 5 && imgs[5]) {
     imgs[5].style.transform = `scale(${1.0 + local * 0.07})`;
-  } else if (idx === 6) {
-    const sc = 0.85 + smooth(local) * 0.22;
-    finaleOrb.style.transform = `translateY(-13vh) scale(${sc})`;
+  } else if (idx === 6 && imgs[6]) {
+    imgs[6].style.transform = `scale(${1.06 - local * 0.06})`;
   }
 }
 
