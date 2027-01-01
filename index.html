@@ -7,7 +7,7 @@
 <link rel="shortcut icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<title>看橘子哥 — 分享经验</title>
+<title>看橘子哥 — 从一个点，到另一个世界</title>
 <meta name="description" content="看橘子哥的经验分享：AI 走访手记、橘子电台、互动知识馆。每天都有新的。">
 <style>
   :root{
@@ -120,9 +120,543 @@
   .wool-due{display:inline-block;font-size:11.5px;font-weight:700;color:#b3402a;background:#fbe9e2;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:1px;white-space:nowrap;}
   .wool-go{font-size:13.5px;color:var(--orange);font-weight:700;text-decoration:none;white-space:nowrap;}
 </style>
+<style>#film header.top{position:absolute;background:none;border:0;backdrop-filter:none}
+#film main#copy{max-width:none;margin:0;padding:0}
+#film{position:relative;height:760dvh;background:#fcfbf8;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+
+:root{
+  --orange:#f28d3b;
+  --orange-vivid:#ff6b1a;
+  --ink:#282723;
+  --muted:#817e74;
+  --line:rgba(40,39,35,.16);
+  --paper:#fcfbf8;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;width:100%;
+  font-family:"PingFang SC","SF Pro Display","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+
+button,a{font:inherit;color:inherit}
+button{cursor:pointer}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:5px}
+
+/* ===== Fixed Cinema Stage ===== */
+#film #stage{
+  position:sticky;top:0;height:100dvh;overflow:hidden;background:#fcfbf8;
+}
+#film .scene{
+  position:absolute;inset:0;opacity:0;pointer-events:none;
+  will-change:opacity,transform;
+}
+#film .scene img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  will-change:transform;
+}
+
+/* Soft edge readability vignette */
+#film #scrim{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:
+    linear-gradient(to bottom,rgba(252,251,248,.42) 0%,transparent 18%,transparent 52%,rgba(252,251,248,.82) 100%);
+  transition:background .5s ease,opacity .4s ease;
+}
+#film.act4-scrim #scrim{
+  background:
+    linear-gradient(to bottom,rgba(24,20,18,.38) 0%,transparent 22%,transparent 42%,rgba(24,18,14,.74) 100%);
+}
+#film.act6-scrim #scrim{
+  background:
+    linear-gradient(to bottom,rgba(248,246,242,.36) 0%,transparent 20%,transparent 55%,rgba(248,246,242,.72) 100%);
+}
+
+/* Act 1: Snow White + Expanding Orange Dot */
+#film .scene-act1{
+  background:radial-gradient(circle at 50% 44%,#fefdfa 0%,#f8f6ef 100%);
+  display:flex;align-items:center;justify-content:center;
+  opacity:1;
+}
+#film .dot-portal{
+  position:relative;width:14px;height:14px;border-radius:50%;
+  background:var(--orange-vivid);
+  box-shadow:0 0 0 0 rgba(255,107,26,.32),0 0 36px rgba(255,107,26,.52);
+  display:flex;align-items:center;justify-content:center;
+  will-change:transform,opacity;
+  transform:translateY(-8vh);
+  animation:breathe 2.8s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,107,26,.30),0 0 28px rgba(255,107,26,.45)}
+  50%{box-shadow:0 0 0 18px rgba(255,107,26,0),0 0 48px rgba(255,107,26,.70)}
+}
+#film .dot-silhouette{width:54%;height:54%;opacity:0;will-change:opacity}
+
+/* B -> C White Snow Mist Bridge */
+#film #mistVeil{
+  position:absolute;inset:0;background:#fcfbf8;opacity:0;z-index:3;pointer-events:none;
+  will-change:opacity;
+}
+
+/* Subtle Falling Snow Canvas for Acts 5 & 6 */
+#film #snowCanvas{
+  position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+}
+
+/* Act 7: Warm Finale Canvas (echoing the opening orange dot) */
+#film .scene-act7{background:#fcfbf8}
+#film .scene-act7::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to bottom,rgba(252,251,248,0),rgba(252,251,248,.88) 55%,rgba(252,251,248,.97));pointer-events:none}
+#film .finale-orb{
+  position:relative;width:220px;height:220px;transform:translateY(-13vh);
+  display:grid;place-items:center;
+}
+#film .finale-orb .ring{
+  position:absolute;border-radius:50%;border:1px solid rgba(242,141,59,.18);
+  animation:orbitPulse 6s ease-in-out infinite;
+}
+#film .finale-orb .r1{width:140px;height:140px;animation-delay:0s}
+#film .finale-orb .r2{width:230px;height:230px;opacity:.7;animation-delay:1s}
+#film .finale-orb .r3{width:340px;height:340px;opacity:.45;animation-delay:2s}
+#film .finale-orb .core{
+  width:72px;height:72px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ff9347,var(--orange-vivid));
+  box-shadow:0 0 60px rgba(255,107,26,.42),0 0 120px rgba(255,107,26,.18);
+  position:relative;
+}
+#film .finale-orb .core::after{
+  content:"";position:absolute;width:22px;height:11px;border-radius:100% 0 100% 0;
+  background:#6f8269;right:2px;top:-6px;transform:rotate(-24deg);
+}
+#film .finale-orb .node{position:absolute;white-space:nowrap;background:rgba(255,253,247,.94);border:1px solid #e6dccb;border-radius:999px;padding:7px 14px;font-size:13px;color:#665d51;box-shadow:0 6px 18px rgba(120,90,50,.08)}
+#film .finale-orb .node::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:7px;vertical-align:1px}
+@media(max-width:700px){#film .finale-orb .node{display:none}}
+@keyframes orbitPulse{
+  0%,100%{transform:scale(1);opacity:.55}
+  50%{transform:scale(1.06);opacity:.9}
+}
+
+/* ===== Reference Typography & Layout ===== */
+#film .top{
+  position:absolute;top:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:28px 42px;z-index:10;transition:color .45s;
+}
+#film .brand{
+  display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.03em;
+}
+#film .mark{
+  width:16px;height:16px;background:var(--orange);border-radius:50%;position:relative;display:block;flex:none;
+}
+#film .mark::after{
+  content:"";position:absolute;width:7px;height:4px;border-radius:100% 0 100% 0;
+  background:#6f8269;right:0;top:-2px;transform:rotate(-26deg);
+}
+#film .top-right{display:flex;align-items:center;gap:23px;font-size:12px}
+#film .top-right button{border:0;background:none;padding:8px 0}
+#film .top-right a{border-bottom:1px solid currentColor;padding:8px 0}
+
+#film #copy{
+  position:absolute;z-index:8;
+  left:clamp(32px,7.2vw,115px);bottom:17%;
+  max-width:min(570px,80vw);
+  pointer-events:none;
+  transition:opacity .25s,transform .5s,color .4s;
+  will-change:opacity,transform;
+}
+#film #copy.center{
+  left:50%;bottom:19%;width:min(640px,85vw);max-width:none;
+  text-align:center;transform:translateX(-50%);
+}
+#film #copy.final{bottom:25%}
+#film #kicker{
+  font-size:11px;letter-spacing:.27em;text-transform:uppercase;
+  margin-bottom:18px;color:#a47348;font-weight:650;
+}
+#film h1{
+  font-size:clamp(33px,5vw,76px);line-height:1.13;letter-spacing:-.045em;
+  font-weight:650;margin:0 0 13px;text-wrap:balance;
+}
+#film #subtitle{
+  font-size:clamp(14px,1.5vw,20px);line-height:1.9;letter-spacing:.02em;
+  margin:0;max-width:35em;
+}
+#film #copy.center #film #subtitle{margin:auto}
+
+/* Dark text polarity for Act 4 dense orange megacities */
+#film.dark{color:#fff6e6}
+#film.dark #film #kicker{color:#ffb778}
+#film.dark #film #copy{text-shadow:0 2px 24px rgba(18,12,8,.42)}
+
+/* Act 7 Real Links */
+#film #links{
+  position:absolute;z-index:9;left:50%;bottom:14.5%;
+  width:min(720px,88vw);transform:translateX(-50%);
+  display:none;gap:10px;justify-content:center;flex-wrap:wrap;
+}
+#film #links.show{display:flex}
+#film #links a{
+  background:rgba(252,250,244,.92);border:1px solid #dfd6c7;border-radius:999px;
+  padding:10px 18px;font-size:13px;font-weight:500;color:var(--ink);
+  backdrop-filter:blur(8px);
+  transition:background .2s,border-color .2s,transform .2s;
+}
+#film #links a:hover{background:#fff;border-color:var(--orange);transform:translateY(-1px)}
+#film #links a.primary{
+  background:var(--orange);color:#fff;border-color:var(--orange);font-weight:600;
+  box-shadow:0 10px 24px rgba(242,141,59,.28);
+}
+
+/* Bottom Cinema Controls */
+#film #controls{
+  position:absolute;bottom:0;left:0;right:0;z-index:10;
+  padding:0 42px 27px;display:flex;align-items:center;gap:22px;transition:color .45s;
+}
+#film #play{
+  border:1px solid currentColor;border-radius:50%;width:42px;height:42px;
+  display:grid;place-items:center;background:transparent;flex:none;
+}
+#film #play .triangle{
+  width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;
+  border-left:10px solid currentColor;margin-left:3px;
+}
+#film #play.playing .triangle{
+  width:10px;height:12px;border:0;border-left:3px solid currentColor;
+  border-right:3px solid currentColor;margin:0;
+}
+#film .timeline{
+  position:relative;flex:1;display:flex;justify-content:space-between;align-items:center;min-width:0;
+}
+#film .timeline::before,#film .timeline::after{
+  content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;opacity:.24;
+}
+#film .timeline::after{
+  right:auto;width:var(--progress,0%);background:var(--orange);opacity:1;height:2px;
+}
+#film .chapter{
+  z-index:1;position:relative;border:0;background:none;padding:12px 0;
+  width:18px;height:32px;display:grid;place-items:center;
+}
+#film .chapter::before{
+  content:"";display:block;width:7px;height:7px;border-radius:50%;
+  background:currentColor;opacity:.35;transition:all .25s;
+}
+#film .chapter.active::before{background:var(--orange);opacity:1;transform:scale(1.6)}
+#film .chapter.done::before{background:var(--orange);opacity:1}
+#film .chapter .tip{
+  position:absolute;bottom:34px;font-size:11px;white-space:nowrap;
+  opacity:0;transform:translateY(5px);transition:all .2s;
+}
+#film .chapter:hover .tip,#film .chapter:focus-visible .tip,#film .chapter.active .tip{opacity:1;transform:translateY(0)}
+#film .counter{font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap;opacity:.72}
+
+#film .scrollhint{
+  position:absolute;right:42px;bottom:100px;display:flex;align-items:center;gap:12px;
+  font-size:11px;letter-spacing:.13em;z-index:9;opacity:.66;transition:opacity .3s,color .45s;
+}
+#film .scrollhint i{
+  display:block;width:1px;height:32px;background:linear-gradient(transparent,currentColor);
+  animation:bob 1.6s infinite;
+}
+@keyframes bob{50%{transform:translateY(7px);opacity:.5}}
+
+@media(max-width:650px){
+  #film .top{padding:20px 20px}
+  #film .top-right{gap:14px;font-size:11px}
+  #film .brand{font-size:14px}
+  #film #copy{left:25px;bottom:20%;max-width:85vw}
+  #film #copy.center{bottom:22%}
+  #film #copy.final{bottom:28%}
+  #film #controls{padding:0 19px 24px;gap:13px}
+  #film #play{width:35px;height:35px}
+  #film .counter{font-size:10px}
+  #film .chapter .tip{font-size:10px}
+  #film .scrollhint{right:22px;bottom:84px}
+  #film .scrollhint i{height:22px}
+  #film #links{bottom:13.5%;width:94%;gap:6px}
+  #film #links a{font-size:11.5px;padding:8px 12px}
+  #film h1{font-size:36px}
+  #film .top-right a{padding:7px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="59feebcb-7ddd-48f8-94a1-3457c8f643f0"></script>
 </head>
 <body>
+<!-- ===== 2027 电影式主页开场（/story 同源） ===== -->
+<section id="film" aria-label="橘子哥的故事">
+
+
+<div id="stage" aria-hidden="true">
+  <!-- Act 1: Pure White + Orange Dot -->
+  <div class="scene scene-act1" id="scene0">
+    <div class="dot-portal" id="dotPortal">
+      <svg class="dot-silhouette" id="dotSilhouette" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="18" r="7" fill="#fff"/>
+        <path d="M22 50C22 39.5 26 32 32 32C38 32 42 39.5 42 50" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <!-- Act 2: Climb Out (B) -->
+  <div class="scene" id="scene1"><img id="img1" src="/story/assets/act2.jpg" alt=""></div>
+  <!-- Act 3: Rural -> City (B) -->
+  <div class="scene" id="scene2"><img id="img2" src="/story/assets/act3.jpg" alt=""></div>
+  <!-- Act 4: Megacities (B) -->
+  <div class="scene" id="scene3"><img id="img3" src="/story/assets/act4.jpg" alt=""></div>
+  <!-- Act 5: Let Go / Canada (C) -->
+  <div class="scene" id="scene4"><img id="img4" src="/story/assets/act5.jpg" alt=""></div>
+  <!-- Act 6: Return & Re-ignite (C) -->
+  <div class="scene" id="scene5"><img id="img5" src="/story/assets/act6.jpg" alt=""></div>
+  <!-- Act 7: New World Warm Orb -->
+  <div class="scene scene-act7" id="scene6"><img id="img6" src="/story/assets/act7.jpg" alt="橘子哥和 Muse 员工们一起庆祝"></div>
+
+  <div id="mistVeil"></div>
+  <canvas id="snowCanvas"></canvas>
+  <div id="scrim"></div>
+
+<header class="top">
+  <a class="brand" href="#start" id="film-home"><span class="mark"></span>看橘子哥</a>
+  <div class="top-right">
+    <button id="replay">重新开始</button>
+    <a href="#home">进入主页 ↗</a>
+  </div>
+</header>
+
+<main id="copy" class="center" aria-live="polite">
+  <div id="kicker">01 / 原点</div>
+  <h1 id="headline">一开始，我只是一个小点。</h1>
+  <p id="subtitle">和所有人一样，淹没在一片白色里。</p>
+</main>
+
+<div id="links">
+  <a href="#home" class="primary">进入橘子哥主页 ↗</a>
+  <a href="https://juzige.com/radio/ai-money-2027.html">橘子电台</a>
+  <a href="https://juzige.com/commercial/">商业视频</a>
+  <a href="#zoufang">橘子哥走访</a>
+  <a href="#cases">AI 落地案例</a>
+</div>
+
+<div class="scrollhint" id="hint"><i></i><span>滚动继续</span></div>
+
+<footer id="controls">
+  <button id="play" aria-label="自动播放" title="自动播放"><span class="triangle"></span></button>
+  <div class="timeline" id="timeline"></div>
+  <span class="counter" id="counter">01 / 07</span>
+</footer>
+
+
+</section>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+
+const chapters = [
+  ['原点',     '一开始，我只是一个小点。',   '和所有人一样，淹没在一片白色里。'],
+  ['爬出来',   '我想看看外面的世界。',       '那片白，曾经是我想要逃离的地方。'],
+  ['离开',     '从乡村，走向城市。',         '一条铁轨，带我离开了熟悉的世界。'],
+  ['向远方',   '世界越来越大。',             '深圳、上海、北京、香港。看见的越多，想要的也越多。'],
+  ['归零',     '后来，我放下了一切。',       '我默默去了加拿大。世界突然安静了下来。'],
+  ['重新看见', '原来，白色也是一张新纸。',   '世界没有变，变的是我看世界的方式。'],
+  ['新世界',   '我是橘子哥。',               '你有想法，我通过 AI 帮你来落地。现在，我和一群 AI 员工一起，把想法一件件做成作品。']
+];
+
+const scenes = [0,1,2,3,4,5,6].map(i => $('scene' + i));
+const imgs = [null, $('img1'), $('img2'), $('img3'), $('img4'), $('img5'), $('img6')];
+const dotPortal = $('dotPortal');
+const dotSilhouette = $('dotSilhouette');
+const finaleOrb = $('finaleOrb');
+const mistVeil = $('mistVeil');
+const snowCanvas = $('snowCanvas');
+const sctx = snowCanvas.getContext('2d');
+
+let position = 0, target = 0, active = -1, playing = false, last = 0;
+
+// Build bottom 7-chapter timeline
+chapters.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'chapter';
+  b.setAttribute('aria-label', '第' + (i + 1) + '幕 ' + c[0]);
+  const s = document.createElement('span');
+  s.className = 'tip';
+  s.textContent = c[0];
+  b.append(s);
+  b.onclick = () => goto(i);
+  $('timeline').append(b);
+});
+
+const filmEl=document.getElementById('film'); const maxScroll=()=>Math.max(1, filmEl.offsetHeight-innerHeight); const filmTop=()=>filmEl.offsetTop;
+function goto(n) {
+  setPlay(false);
+  const ratio = clamp(n, 0, 6) / 6;
+  scrollTo({ top: filmTop()+ratio*maxScroll(), behavior: reduced ? 'instant' : 'smooth' });
+}
+function setPlay(v) {
+  playing = v;
+  $('play').classList.toggle('playing', v);
+  $('play').setAttribute('aria-label', v ? '暂停' : '自动播放');
+  $('play').title = v ? '暂停' : '自动播放';
+}
+
+$('replay').onclick = () => goto(0);
+$('film-home').onclick = e => { e.preventDefault(); goto(0); };
+$('play').onclick = () => {
+  if (playing) { setPlay(false); return; }
+  if (position >= 5.92) { scrollTo(0, 0); position = 0; }
+  setPlay(true);
+};
+
+addEventListener('keydown', e => {
+  if (['ArrowRight','ArrowDown','PageDown','ArrowLeft','ArrowUp','PageUp','Home','End',' '].includes(e.key)
+      && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+    e.preventDefault();
+    if (e.key === ' ') { $('play').click(); return; }
+    if (e.key === 'Home') goto(0);
+    else if (e.key === 'End') goto(6);
+    else goto(active + (['ArrowRight','ArrowDown','PageDown'].includes(e.key) ? 1 : -1));
+  }
+});
+addEventListener('wheel', () => setPlay(false), { passive: true });
+addEventListener('touchstart', e => { if (!e.target.closest('button,a')) setPlay(false); }, { passive: true });
+
+// Snow system for Acts 5 & 6
+let flakes = [];
+function resizeSnow() {
+  snowCanvas.width = innerWidth;
+  snowCanvas.height = innerHeight;
+  flakes = Array.from({ length: 68 }, () => ({
+    x: Math.random() * snowCanvas.width,
+    y: Math.random() * snowCanvas.height,
+    r: Math.random() * 2.1 + 0.8,
+    vy: Math.random() * 0.75 + 0.3,
+    vx: (Math.random() - 0.5) * 0.4,
+    a: Math.random() * 0.55 + 0.25
+  }));
+}
+resizeSnow();
+addEventListener('resize', resizeSnow);
+
+function drawSnow(alpha) {
+  if (alpha <= 0.01) { sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height); return; }
+  sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+  for (const f of flakes) {
+    f.y += f.vy; f.x += f.vx;
+    if (f.y > snowCanvas.height) { f.y = -4; f.x = Math.random() * snowCanvas.width; }
+    if (f.x > snowCanvas.width) f.x = 0;
+    if (f.x < 0) f.x = snowCanvas.width;
+    sctx.beginPath();
+    sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    sctx.fillStyle = `rgba(255,255,255,${f.a * alpha})`;
+    sctx.fill();
+  }
+}
+
+function updateUI(i, phase) {
+  if (i !== active) {
+    active = i;
+    const c = chapters[i];
+    $('kicker').textContent = String(i + 1).padStart(2, '0') + ' / ' + c[0];
+    $('headline').textContent = c[1];
+    $('subtitle').textContent = c[2];
+    $('copy').classList.toggle('center', i === 0 || i === 5 || i === 6);
+    $('copy').classList.toggle('final', i === 6);
+    $('links').classList.toggle('show', i === 6);
+    $('counter').textContent = String(i + 1).padStart(2, '0') + ' / 07';
+    document.querySelectorAll('.chapter').forEach((x, j) => {
+      x.classList.toggle('active', j === i);
+      x.classList.toggle('done', j < i);
+      x.setAttribute('aria-current', j === i ? 'step' : 'false');
+    });
+    filmEl.classList.toggle('dark', i === 3);
+    filmEl.classList.toggle('act4-scrim', i === 3);
+    filmEl.classList.toggle('act6-scrim', i === 5);
+    $('hint').style.opacity = i === 6 ? '0' : '.66';
+  }
+  $('timeline').style.setProperty('--progress', (clamp(position / 6) * 100) + '%');
+  $('copy').style.opacity = phase;
+}
+
+function applySceneMotion(idx, local) {
+  if (idx === 0) {
+    const grow = smooth(local);
+    const sc = 1 + Math.pow(grow, 1.65) * 18;
+    dotPortal.style.transform = `translateY(-8vh) scale(${sc})`;
+    dotSilhouette.style.opacity = smooth((local - 0.18) / 0.45);
+  } else if (idx === 1 && imgs[1]) {
+    imgs[1].style.transform = `scale(${1.08 - local * 0.08})`;
+  } else if (idx === 2 && imgs[2]) {
+    imgs[2].style.transform = `scale(1.08) translateX(${(0.5 - local) * 3.8}%)`;
+  } else if (idx === 3 && imgs[3]) {
+    imgs[3].style.transform = `scale(${1.0 + local * 0.11})`;
+  } else if (idx === 4 && imgs[4]) {
+    imgs[4].style.transform = `scale(${1.06 - local * 0.06})`;
+  } else if (idx === 5 && imgs[5]) {
+    imgs[5].style.transform = `scale(${1.0 + local * 0.07})`;
+  } else if (idx === 6 && imgs[6]) {
+    imgs[6].style.transform = `scale(${1.06 - local * 0.06})`;
+  }
+}
+
+function frame(now) {
+  const dt = Math.min((now - last) / 1000 || 0, 0.05);
+  last = now;
+  if (playing) {
+    const y = scrollY + dt * maxScroll() / 42;
+    if (y >= filmTop()+maxScroll() - 1) { scrollTo(0, filmTop()+maxScroll()); setPlay(false); }
+    else scrollTo(0, y);
+  }
+
+  target = clamp(scrollY / maxScroll() * 6, 0, 6);
+  position = reduced ? target : lerp(position, target, 1 - Math.exp(-dt * 10));
+
+  const i = Math.min(6, Math.floor(position));
+  const local = i < 6 ? (position - i) : 1;
+  const fade = i < 6 ? smooth((local - 0.68) / 0.32) : 0;
+
+  // Render scene opacities & gentle camera motion
+  scenes.forEach((el, idx) => {
+    if (idx === i) {
+      el.style.opacity = 1 - fade;
+      applySceneMotion(idx, Math.min(1, local / 0.78));
+    } else if (idx === i + 1 && fade > 0) {
+      el.style.opacity = fade;
+      applySceneMotion(idx, 0);
+    } else {
+      el.style.opacity = 0;
+    }
+  });
+
+  // White snow mist veil peaks cleanly between Act 4 (idx 3) and Act 5 (idx 4)
+  if (i === 3 && fade > 0) {
+    const peak = 1 - Math.abs(fade * 2 - 1);
+    mistVeil.style.opacity = peak * 0.92;
+  } else {
+    mistVeil.style.opacity = 0;
+  }
+
+  // Snowflakes active on Acts 5 & 6 (position 3.7 -> 5.85)
+  const snowIn = smooth((position - 3.7) / 0.4);
+  const snowOut = 1 - smooth((position - 5.45) / 0.4);
+  const snowAlpha = snowIn * snowOut;
+  snowCanvas.style.opacity = snowAlpha;
+  drawSnow(snowAlpha);
+
+  const index = fade > 0.52 ? i + 1 : i;
+  const copyAlpha = 1 - 0.65 * (1 - Math.abs(fade * 2 - 1));
+  updateUI(index, copyAlpha);
+
+  requestAnimationFrame(frame);
+}
+
+requestAnimationFrame(frame);
+</script>
+<!-- ===== 电影结束，以下为原主页内容 ===== -->
+<div id="home"></div>
 
 <header>
   <div class="bar">
@@ -186,7 +720,7 @@
   </section>
 
   <!-- 橘子精选 · 每日 Agent 案例 -->
-  <section class="picks" id="panel-picks" aria-label="橘子精选" data-src="assets/picks.json">
+  <span id="cases"></span><section class="picks" id="panel-picks" aria-label="橘子精选" data-src="assets/picks.json">
     <div class="picks-head">
       <div class="picks-titlerow"><span class="badge">每日更新</span><h2>橘子精选</h2><span class="picks-date">2027 年 1 月 1 日</span></div>
       <p class="picks-sub">真实 Agent 案例 · 提示词拿走就能用</p>
@@ -569,7 +1103,7 @@
       </div>
     </article>
 
-    <a class="card" data-umami-event="article-click" data-umami-event-card="shanghai-mengoo" href="https://mp.weixin.qq.com/s/BqdRtH9EDlb3GeJVd2nm7A" target="_blank" rel="noopener">
+    <span id="zoufang"></span><a class="card" data-umami-event="article-click" data-umami-event-card="shanghai-mengoo" href="https://mp.weixin.qq.com/s/BqdRtH9EDlb3GeJVd2nm7A" target="_blank" rel="noopener">
       <img class="cover" src="assets/cover-medical.webp" loading="lazy" decoding="async" alt="橘子哥与医生看心电图变成数据网络的大屏">
       <div class="cbody">
         <div class="meta">走访手记 · 2026 年 11 月 6 日</div>
